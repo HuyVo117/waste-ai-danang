@@ -12,8 +12,8 @@ const ALL_BADGES = [
   { id: 'first_scan', name: 'Bước Chân Đầu Tiên', desc: 'Nhận diện & phân loại món rác đầu tiên', icon: '🥇' },
   { id: 'streak_3', name: 'Thói Quen Vàng', desc: 'Duy trì chuỗi 3 ngày phân loại xanh liên tiếp', icon: '🔥' },
   { id: 'pts_100', name: 'Hiệp Sĩ Xanh', desc: 'Tích lũy đạt cột mốc 100 Điểm Xanh', icon: '💯' },
-  { id: 'hazard_hero', name: 'Hộ Vệ Sinh Thái', desc: 'Thu gom an toàn pin hoặc rác điện tử nguy hại', icon: '🛡️' },
-  { id: 'co2_1kg', name: 'Lá Chắn Trái Đất', desc: 'Giảm thiểu tương đương hơn 1.0 kg CO₂ phát thải', icon: '🌿' },
+  { id: 'hazard_hero', name: 'Hộ Vệ Sinh Thái', desc: 'Hoàn thành một lượt nhận diện thuộc nhóm rác khác', icon: '🛡️' },
+  { id: 'co2_1kg', name: 'Lá Chắn Trái Đất', desc: 'Đạt mốc 1 kg CO₂ trong mô phỏng của ứng dụng', icon: '🌿' },
 ];
 
 export default function EcoProfileModal({ profile, onClose, onReset }) {
@@ -33,7 +33,7 @@ export default function EcoProfileModal({ profile, onClose, onReset }) {
             <span className="eco-modal-icon">{currentRank.icon}</span>
             <div>
               <h3>Hồ Sơ Sinh Thái & Danh Hiệu Xanh</h3>
-              <p>Thành tích bảo vệ môi trường từ thói quen phân loại rác</p>
+              <p>Điểm và huy hiệu từ các lượt nhận diện. Chỉ số CO₂ là giá trị mô phỏng.</p>
             </div>
           </div>
           <button type="button" className="eco-modal-close" onClick={onClose} aria-label="Đóng">
@@ -74,7 +74,7 @@ export default function EcoProfileModal({ profile, onClose, onReset }) {
           </div>
           <div className="eco-stat-box">
             <span className="eco-stat-val">💧 {profile.co2SavedKg} kg</span>
-            <span className="eco-stat-lbl">Giảm phát thải CO₂</span>
+            <span className="eco-stat-lbl">CO₂ mô phỏng</span>
           </div>
           <div className="eco-stat-box">
             <span className="eco-stat-val">📦 {profile.totalScans}</span>

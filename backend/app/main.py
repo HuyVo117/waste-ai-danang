@@ -1,4 +1,5 @@
 from backend.app.knowledge_base import RECOMMENDATIONS_FROM_KB as RECOMMENDATIONS, get_disposal_guidance
+import base64
 import csv
 import io
 import json
@@ -63,8 +64,36 @@ DEFAULT_UNCERTAINTY_THRESHOLD = 0.65
 UNCERTAINTY_THRESHOLD = float(os.getenv("UNCERTAIN_CONFIDENCE_THRESHOLD", str(DEFAULT_UNCERTAINTY_THRESHOLD)))
 DEFAULT_TOP2_MARGIN_THRESHOLD = 0.15
 TOP2_MARGIN_THRESHOLD = float(os.getenv("TOP2_MARGIN_THRESHOLD", str(DEFAULT_TOP2_MARGIN_THRESHOLD)))
-DEFAULT_CALIBRATION_TEMPERATURE = 1.6348
-CALIBRATION_TEMPERATURE = float(os.getenv("CALIBRATION_TEMPERATURE", str(DEFAULT_CALIBRATION_TEMPERATURE)))
+DEFAULT_CALIBRATION_TEMPERATURE = 1.6366
+
+def validate_calibration_temperature(env_val: Optional[str] = None) -> float:
+    """
+    Validates CALIBRATION_TEMPERATURE configuration strictly:
+    - Absent or empty string: returns verified default 1.6366.
+    - Explicitly set: must parse as finite positive float (T > 0).
+    - Rejects 0, negative, NaN, inf, -inf, non-numeric with ValueError.
+    """
+    raw = os.getenv("CALIBRATION_TEMPERATURE") if env_val is None else env_val
+    if raw is None or raw.strip() == "":
+        return DEFAULT_CALIBRATION_TEMPERATURE
+
+    try:
+        val = float(raw)
+    except (ValueError, TypeError) as err:
+        raise ValueError(
+            f"Invalid CALIBRATION_TEMPERATURE configuration: '{raw}'. "
+            f"Temperature must be a valid finite float greater than 0."
+        ) from err
+
+    import math
+    if not math.isfinite(val) or val <= 0.0:
+        raise ValueError(
+            f"Invalid CALIBRATION_TEMPERATURE configuration: {val}. "
+            f"Temperature must be a strictly positive finite float (T > 0)."
+        )
+    return val
+
+CALIBRATION_TEMPERATURE = validate_calibration_temperature()
 
 # Cấu hình ngưỡng kiểm tra chất lượng hình ảnh
 MIN_IMAGE_DIMENSION = int(os.getenv("MIN_IMAGE_DIMENSION", "64"))
@@ -719,12 +748,15 @@ def process_waste_image_bytes(
     probs_list = probs.cpu().tolist()
     pred_idx = int(torch.argmax(probs).item())
     predicted_class = classes[pred_idx]
-    confidence = float(probs_list[pred_idx])
+    confidence_raw_full = float(probs_list[pred_idx])
+    confidence = round(confidence_raw_full, 4)
 
     # Temperature Scaling (Calibrated on Validation Set T*=1.6366)
     calibrated_logits = logits / CALIBRATION_TEMPERATURE
     calibrated_probs_t = torch.softmax(calibrated_logits, dim=1)[0]
-    calibrated_confidence = round(float(calibrated_probs_t[pred_idx].item()), 4)
+    cal_probs_list = calibrated_probs_t.cpu().tolist()
+    calibrated_confidence_full = float(cal_probs_list[pred_idx])
+    calibrated_confidence = round(calibrated_confidence_full, 4)
 
     probabilities: Dict[str, float] = {}
     for i, cls_name in enumerate(classes):
@@ -747,26 +779,42 @@ def process_waste_image_bytes(
     top2_idx = sorted_class_indices[1] if len(sorted_class_indices) > 1 else top1_idx
     top1_prob = probs_list[top1_idx]
     top2_prob = probs_list[top2_idx] if len(sorted_class_indices) > 1 else 0.0
-    prob_gap = top1_prob - top2_prob
+    raw_prob_gap = top1_prob - top2_prob
 
-    is_low_conf = confidence < UNCERTAINTY_THRESHOLD
-    is_close_margin = prob_gap < TOP2_MARGIN_THRESHOLD and len(classes) > 1
+    # Full-precision calibrated margin
+    top1_cal_full = cal_probs_list[top1_idx]
+    top2_cal_full = cal_probs_list[top2_idx] if len(sorted_class_indices) > 1 else 0.0
+    calibrated_prob_gap_full = top1_cal_full - top2_cal_full
+
+    # Threshold evaluation on full-precision calibrated values
+    is_low_conf = calibrated_confidence_full < UNCERTAINTY_THRESHOLD
+    is_close_margin = calibrated_prob_gap_full < TOP2_MARGIN_THRESHOLD and len(classes) > 1
     is_uncertain = is_low_conf or is_close_margin
     uncertainty_note = None
 
-    if is_close_margin:
-        c1_name = classes[top1_idx]
-        c2_name = classes[top2_idx]
-        c1_lbl = RECOMMENDATIONS.get(c1_name, {}).get("label_vi", c1_name)
-        c2_lbl = RECOMMENDATIONS.get(c2_name, {}).get("label_vi", c2_name)
+    c1_name = classes[top1_idx]
+    c2_name = classes[top2_idx]
+    c1_lbl = RECOMMENDATIONS.get(c1_name, {}).get("label_vi", c1_name)
+    c2_lbl = RECOMMENDATIONS.get(c2_name, {}).get("label_vi", c2_name)
+
+    if is_close_margin and is_low_conf:
         uncertainty_note = (
-            f"Mô hình đang phân vân giữa hai nhóm: '{c1_lbl}' ({top1_prob * 100:.1f}%) và '{c2_lbl}' ({top2_prob * 100:.1f}%), "
-            f"độ chênh lệch xác suất chỉ {prob_gap * 100:.1f}% (< {TOP2_MARGIN_THRESHOLD * 100:.0f}%). "
+            f"Độ tin cậy sau hiệu chuẩn ({calibrated_confidence_full * 100:.1f}%) thấp hơn ngưỡng an toàn ({UNCERTAINTY_THRESHOLD * 100:.0f}%), "
+            f"đồng thời mô hình đang phân vân giữa hai nhóm: '{c1_lbl}' ({top1_cal_full * 100:.1f}%) và '{c2_lbl}' ({top2_cal_full * 100:.1f}%) "
+            f"với độ chênh lệch chỉ {calibrated_prob_gap_full * 100:.1f}% (< {TOP2_MARGIN_THRESHOLD * 100:.0f}%). "
+            "Vui lòng kiểm tra kỹ chất liệu thực tế của đồ vật hoặc chụp cận cảnh hơn."
+        )
+    elif is_close_margin:
+        # Defensive fallback: Mathematically unreachable for valid normalized distributions under current
+        # thresholds (tau_conf=0.65, tau_margin=0.15), but retained for defensive robustness.
+        uncertainty_note = (
+            f"Mô hình đang phân vân giữa hai nhóm: '{c1_lbl}' ({top1_cal_full * 100:.1f}%) và '{c2_lbl}' ({top2_cal_full * 100:.1f}%) "
+            f"với độ chênh lệch xác suất hiệu chuẩn chỉ {calibrated_prob_gap_full * 100:.1f}% (< {TOP2_MARGIN_THRESHOLD * 100:.0f}%). "
             "Vui lòng kiểm tra kỹ chất liệu thực tế của đồ vật hoặc chụp cận cảnh hơn."
         )
     elif is_low_conf:
         uncertainty_note = (
-            f"Độ tin cậy dự đoán ({confidence * 100:.1f}%) thấp hơn ngưỡng an toàn ({UNCERTAINTY_THRESHOLD * 100:.0f}%). "
+            f"Độ tin cậy sau hiệu chuẩn ({calibrated_confidence_full * 100:.1f}%) thấp hơn ngưỡng an toàn ({UNCERTAINTY_THRESHOLD * 100:.0f}%). "
             "Hình ảnh có thể bị mờ, thiếu sáng, chụp góc nghiêng hoặc chứa nhiều vật liệu lẫn lộn. "
             "Khuyến nghị bạn kiểm tra lại hoặc chụp cận cảnh rõ nét hơn."
         )

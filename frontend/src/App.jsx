@@ -10,6 +10,22 @@ const getBackendUrl = () => {
 };
 
 const BACKEND_URL = getBackendUrl();
+const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
+
+const NAV_ITEMS = [
+  ['predict', 'Nhận diện'],
+  ['detect', 'Nhiều vật'],
+  ['centers', 'Điểm thu gom'],
+  ['litter_map', 'Bản đồ rác'],
+  ['history', 'Lịch sử'],
+  ['analytics', 'Thống kê'],
+  ['metrics', 'Đánh giá AI'],
+];
+
+function scanError(detail, status) {
+  if (status === 503) return 'Mô hình chưa sẵn sàng. Vui lòng thử lại sau.';
+  return typeof detail === 'string' ? detail : 'Không thể nhận diện ảnh. Vui lòng thử lại.';
+}
 
 const CLASS_META = {
   plastic: { icon: '🧴', label: 'Nhựa', color: '#eab308' },
@@ -93,8 +109,8 @@ function formatDate(isoString) {
 export default function App() {
   const [activeTab, setActiveTab] = useState('predict'); // 'predict' | 'history' | 'analytics' | 'metrics' | 'centers'
   const [darkMode, setDarkMode] = useState(() => {
-    return localStorage.getItem('theme') === 'dark' ||
-      window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const savedTheme = localStorage.getItem('theme');
+    return savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
 
   useEffect(() => {
@@ -142,6 +158,19 @@ export default function App() {
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef(null);
   const mobileCameraInputRef = useRef(null);
+  const imageUrlRef = useRef(null);
+  const resultHeadingRef = useRef(null);
+  const cameraRequestRef = useRef(0);
+
+  useEffect(() => {
+    if (result && window.matchMedia('(max-width: 819px)').matches) {
+      resultHeadingRef.current?.focus();
+    }
+  }, [result]);
+
+  useEffect(() => {
+    if (previewUrl?.startsWith('blob:')) return () => URL.revokeObjectURL(previewUrl);
+  }, [previewUrl]);
 
   // Grad-CAM View: 'overlay' | 'heatmap' | 'original'
   const [xaiView, setXaiView] = useState('overlay');
@@ -165,6 +194,7 @@ export default function App() {
 
   // Batch prediction states
   const [batchFiles, setBatchFiles] = useState([]);
+  const [batchError, setBatchError] = useState(null);
   const [batchResults, setBatchResults] = useState(null);
   const [isBatchLoading, setIsBatchLoading] = useState(false);
   const batchInputRef = useRef(null);
@@ -327,8 +357,8 @@ export default function App() {
       setDetectError('Vui lòng chọn tệp hình ảnh hợp lệ (JPEG, PNG, WEBP).');
       return;
     }
-    if (file.size > 15 * 1024 * 1024) {
-      setDetectError('Kích thước ảnh quá lớn (tối đa 15MB). Vui lòng chọn ảnh nhỏ hơn.');
+    if (file.size > MAX_IMAGE_SIZE) {
+      setDetectError('Kích thước ảnh quá lớn (tối đa 10 MB). Vui lòng chọn ảnh nhỏ hơn.');
       return;
     }
     setDetectFile(file);
@@ -387,7 +417,7 @@ export default function App() {
       });
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.detail || `Lỗi máy chủ (${res.status})`);
+        throw new Error(scanError(errData.detail, res.status));
       }
       const data = await res.json();
       setDetectResult(data);
@@ -419,7 +449,7 @@ export default function App() {
       });
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.detail || `Lỗi máy chủ (${res.status})`);
+        throw new Error(scanError(errData.detail, res.status));
       }
       const data = await res.json();
       setDetectResult(data);
@@ -445,6 +475,7 @@ export default function App() {
   };
 
   const handleTabChange = (tab) => {
+    if (tab !== 'predict' && activeTab === 'predict') stopCamera();
     setActiveTab(tab);
     if (tab === 'history') {
       fetchHistory(1);
@@ -460,24 +491,29 @@ export default function App() {
 
   // Webcam Controls
   const startCamera = async () => {
+    const request = ++cameraRequestRef.current;
     setCameraError(null);
     setIsCameraActive(true);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: 'environment', width: { ideal: 640 }, height: { ideal: 480 } }
       });
-      streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.play();
+      if (request !== cameraRequestRef.current || !videoRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
       }
-    } catch (err) {
-      setCameraError('Không thể mở camera hoặc quyền camera bị từ chối.');
-      setIsCameraActive(false);
+      streamRef.current = stream;
+      videoRef.current.srcObject = stream;
+      await videoRef.current.play();
+    } catch {
+      if (request !== cameraRequestRef.current) return;
+      stopCamera();
+      setCameraError('Không thể mở camera. Hãy kiểm tra quyền truy cập hoặc chọn ảnh có sẵn.');
     }
   };
 
   const stopCamera = () => {
+    cameraRequestRef.current += 1;
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
@@ -487,9 +523,36 @@ export default function App() {
     setLiveScanResult(null);
   };
 
+  const selectInputMode = (mode) => {
+    if (mode === inputMode) return;
+    setInputMode(mode);
+    setError(null);
+    setResult(null);
+    setPreviewUrl(null);
+    setSelectedFile(null);
+    if (mode === 'webcam') startCamera();
+    else stopCamera();
+  };
+
+  const retakePhoto = () => {
+    setResult(null);
+    setSelectedFile(null);
+    setPreviewUrl(null);
+    setImageUrlInput('');
+    setError(null);
+
+    if (inputMode === 'webcam' && !isCameraActive) startCamera();
+    else if (inputMode === 'url') imageUrlRef.current?.focus();
+    else if (inputMode === 'upload') {
+      const picker = fileInputRef.current;
+      picker.value = '';
+      picker.click();
+    }
+  };
+
   const awardEcoPoints = (predictionData) => {
     const cls = predictionData?.predicted_class;
-    if (!cls || cls === 'unsupported_non_waste') return;
+    if (!cls || predictionData.is_uncertain || predictionData.is_waste_detected === false) return;
 
     const pointMap = {
       plastic: { pts: 10, co2: 0.082, label: 'Chai / Đồ nhựa' },
@@ -597,7 +660,7 @@ export default function App() {
   }, [isCameraActive, isLiveScan, isLiveScanning]);
 
   const capturePhoto = () => {
-    if (!videoRef.current) return;
+    if (!videoRef.current?.videoWidth) return;
     const canvas = document.createElement('canvas');
     canvas.width = videoRef.current.videoWidth || 640;
     canvas.height = videoRef.current.videoHeight || 480;
@@ -624,14 +687,13 @@ export default function App() {
       setError('Tệp được chọn không phải là hình ảnh hợp lệ.');
       return;
     }
-    if (file.size > 10 * 1024 * 1024) {
+    if (file.size > MAX_IMAGE_SIZE) {
       setError('Kích thước ảnh vượt quá giới hạn 10 MB.');
       return;
     }
 
     setSelectedFile(file);
-    const objectUrl = URL.createObjectURL(file);
-    setPreviewUrl(objectUrl);
+    setPreviewUrl(URL.createObjectURL(file));
     setClientQuality(null);
     analyzeClientImageQuality(file).then(setClientQuality);
   };
@@ -658,7 +720,8 @@ export default function App() {
         body: formData,
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || `Lỗi máy chủ (${res.status})`);
+      if (!res.ok) throw new Error(scanError(data.detail, res.status));
+      setXaiView('overlay');
       setResult(data);
       awardEcoPoints(data);
       fetchStats();
@@ -688,7 +751,8 @@ export default function App() {
         body: JSON.stringify({ image_url: imageUrlInput.trim() })
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || `Lỗi xử lý URL (${res.status})`);
+      if (!res.ok) throw new Error(scanError(data.detail, res.status));
+      setXaiView('overlay');
       setResult(data);
       setPreviewUrl(imageUrlInput.trim());
       fetchStats();
@@ -703,9 +767,10 @@ export default function App() {
   const handleBatchFileSelect = (e) => {
     const files = Array.from(e.target.files || []);
     if (files.length > 10) {
-      alert('Tối đa 10 ảnh trong 1 lần phân loại hàng loạt.');
+      setBatchError('Chọn tối đa 10 ảnh mỗi lượt.');
       return;
     }
+    setBatchError(null);
     setBatchFiles(files);
     setBatchResults(null);
   };
@@ -713,6 +778,8 @@ export default function App() {
   const handleBatchSubmit = async () => {
     if (batchFiles.length === 0) return;
     setIsBatchLoading(true);
+    setBatchError(null);
+    setBatchResults(null);
     const formData = new FormData();
     batchFiles.forEach((file) => formData.append('files', file));
 
@@ -727,7 +794,7 @@ export default function App() {
       showToast(`Đã hoàn tất phân loại hàng loạt: ${data.successful}/${data.total} thành công.`);
       fetchStats();
     } catch (err) {
-      alert('Lỗi: ' + err.message);
+      setBatchError(err.message || 'Không thể nhận diện nhiều ảnh. Vui lòng thử lại.');
     } finally {
       setIsBatchLoading(false);
     }
@@ -759,9 +826,11 @@ export default function App() {
           showToast('📝 Đã lưu ca báo sai kèm nhãn thực tế để cải thiện mô hình!');
         }
         fetchStats();
+      } else {
+        showToast('Chưa gửi được phản hồi. Vui lòng thử lại.');
       }
-    } catch (err) {
-      console.error('Feedback error:', err);
+    } catch {
+      showToast('Chưa gửi được phản hồi. Vui lòng kiểm tra kết nối và thử lại.');
     } finally {
       setIsSubmittingFeedback(false);
     }
@@ -785,108 +854,58 @@ export default function App() {
 
       <PwaInstallBanner />
 
-      {/* Header Actions: Eco Badge & Dark Mode */}
-      <div className="header-actions" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-        <button
-          type="button"
-          className="eco-header-badge"
-          onClick={() => setShowEcoModal(true)}
-          title="Xem Hồ sơ Sinh Thái & Huy Hiệu Xanh"
-        >
-          <span>🌱</span>
-          <span className="eco-pts-tag">{ecoProfile.points} Điểm</span>
-          <span>•</span>
-          <span className="eco-streak-tag">🔥 Chuỗi {ecoProfile.streak} ngày</span>
+      <header className="workspace-header">
+        <button type="button" className="workspace-brand" onClick={() => handleTabChange('predict')}>
+          <img src="/icon-192.png" width="38" height="38" alt="" />
+          <span>Phân loại rác</span>
         </button>
-
-        <button
-          type="button"
-          className="theme-toggle-btn"
-          onClick={() => setDarkMode(!darkMode)}
-          title="Chuyển đổi giao diện Sáng / Tối"
-        >
-          <span>{darkMode ? '☀️ Sáng' : '🌙 Tối'}</span>
-        </button>
-      </div>
-
-      <header className="app-header">
-        <div className="brand-badge">
-          <span>🌿 AI Capstone Project</span>
-          <span>•</span>
-          <span>Phân Loại Rác Thông Minh & Hướng Dẫn Tái Chế</span>
+        <div className="header-actions">
+          <button
+            type="button"
+            className="eco-header-badge"
+            onClick={() => setShowEcoModal(true)}
+            aria-label={`Hồ sơ xanh, ${ecoProfile.points} điểm`}
+          >
+            <span aria-hidden="true">🌱</span>
+            <span className="eco-pts-tag">{ecoProfile.points} điểm</span>
+          </button>
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={() => setDarkMode(!darkMode)}
+            aria-label={darkMode ? 'Chuyển giao diện sáng' : 'Chuyển giao diện tối'}
+          >
+            {darkMode ? '☀ Sáng' : '☾ Tối'}
+          </button>
         </div>
-        <h1>Hệ Thống Nhận Diện Rác Thải & Phân Tích Tái Chế</h1>
-        <p>Ứng dụng mạng nơ-ron MobileNetV3-Large, phân tích thuộc tính bắt cháy, mức độ tái chế và giải thích AI (Grad-CAM).</p>
       </header>
 
-      {/* Navigation Tabs (5 Tabs) */}
-      <div className="tab-nav-wrapper">
-        <nav className="tab-nav">
+      <nav className="workspace-nav" aria-label="Điều hướng chính">
+        {NAV_ITEMS.map(([id, label]) => (
           <button
+            key={id}
             type="button"
-            className={`tab-btn ${activeTab === 'predict' ? 'active' : ''}`}
-            onClick={() => handleTabChange('predict')}
+            className={activeTab === id ? 'current' : ''}
+            aria-current={activeTab === id ? 'page' : undefined}
+            onClick={() => handleTabChange(id)}
           >
-            <span className="tab-icon">🔍</span>
-            <span>Phân Loại Rác</span>
+            {label}
           </button>
-          <button
-            type="button"
-            className={`tab-btn ${activeTab === 'detect' ? 'active' : ''}`}
-            onClick={() => handleTabChange('detect')}
-          >
-            <span className="tab-icon">🎯</span>
-            <span>Phát Hiện Đa Vật Thể</span>
-          </button>
+        ))}
+      </nav>
 
-          <button
-            type="button"
-            className={`tab-btn ${activeTab === 'history' ? 'active' : ''}`}
-            onClick={() => handleTabChange('history')}
-          >
-            <span className="tab-icon">📜</span>
-            <span>Lịch Sử</span>
-            {historyStats && historyStats.total_predictions > 0 && (
-              <span className="tab-counter">{historyStats.total_predictions}</span>
-            )}
-          </button>
-          <button
-            type="button"
-            className={`tab-btn ${activeTab === 'analytics' ? 'active' : ''}`}
-            onClick={() => handleTabChange('analytics')}
-          >
-            <span className="tab-icon">📊</span>
-            <span>Bảng Thống Kê (Dashboard)</span>
-          </button>
-          <button
-            type="button"
-            className={`tab-btn ${activeTab === 'metrics' ? 'active' : ''}`}
-            onClick={() => handleTabChange('metrics')}
-          >
-            <span className="tab-icon">📈</span>
-            <span>Hiệu Suất AI (XAI)</span>
-          </button>
-          <button
-            type="button"
-            className={`tab-btn ${activeTab === 'centers' ? 'active' : ''}`}
-            onClick={() => handleTabChange('centers')}
-          >
-            <span className="tab-icon">📍</span>
-            <span>Điểm Thu Gom</span>
-          </button>
-          <button
-            type="button"
-            className={`tab-btn ${activeTab === 'litter_map' ? 'active' : ''}`}
-            onClick={() => handleTabChange('litter_map')}
-          >
-            <span className="tab-icon">🏙️</span>
-            <span>Bản Đồ Rác Đô Thị</span>
-          </button>
-        </nav>
-      </div>
+      <main className="workspace-main">
+        {activeTab === 'predict' ? (
+          <header className="scan-intro">
+            <h1>Rác này bỏ ở đâu?</h1>
+            <p>Chụp hoặc chọn ảnh để nhận diện vật liệu và xem cách xử lý phù hợp.</p>
+          </header>
+        ) : (
+          <h1 className="workspace-title">{NAV_ITEMS.find(([id]) => id === activeTab)[1]}</h1>
+        )}
 
       {notification && (
-        <div className="toast-notification">
+        <div className="toast-notification" role="status">
           <span>{notification}</span>
         </div>
       )}
@@ -895,15 +914,15 @@ export default function App() {
       {/* TAB 1: PREDICTION VIEW                                              */}
       {/* ==================================================================== */}
       {activeTab === 'predict' && (
-        <div className="main-grid">
+        <div className="main-grid scan-grid">
           {/* Left Column: Input Selection */}
           <div className="card">
             <div className="card-title">
-              <span>Đầu Vào Hình Ảnh</span>
+              <h2>Ảnh cần nhận diện</h2>
               {backendHealth && (
-                <span className={`backend-status-pill ${backendHealth.online ? 'backend-online' : 'backend-offline'}`}>
+                <span className={`backend-status-pill ${backendHealth.data?.ai_model_loaded ? 'backend-online' : 'backend-offline'}`}>
                   <span className="status-dot"></span>
-                  {backendHealth.online ? (backendHealth.data?.ai_model_loaded ? 'Model Ready' : 'Online') : 'Offline'}
+                  {backendHealth.online ? (backendHealth.data?.ai_model_loaded ? 'AI sẵn sàng' : 'Mô hình chưa sẵn sàng') : 'Mất kết nối'}
                 </span>
               )}
             </div>
@@ -913,30 +932,38 @@ export default function App() {
               <button
                 type="button"
                 className={`mode-tab-btn ${inputMode === 'upload' ? 'active' : ''}`}
-                onClick={() => { setInputMode('upload'); stopCamera(); }}
+                aria-pressed={inputMode === 'upload'}
+                disabled={isLoading || isBatchLoading}
+                onClick={() => selectInputMode('upload')}
               >
-                📁 Tải Tệp
+                Chọn ảnh
               </button>
               <button
                 type="button"
                 className={`mode-tab-btn ${inputMode === 'webcam' ? 'active' : ''}`}
-                onClick={() => { setInputMode('webcam'); startCamera(); }}
+                aria-pressed={inputMode === 'webcam'}
+                disabled={isLoading || isBatchLoading}
+                onClick={() => selectInputMode('webcam')}
               >
-                📸 Camera
+                Camera
               </button>
               <button
                 type="button"
                 className={`mode-tab-btn ${inputMode === 'url' ? 'active' : ''}`}
-                onClick={() => { setInputMode('url'); stopCamera(); }}
+                aria-pressed={inputMode === 'url'}
+                disabled={isLoading || isBatchLoading}
+                onClick={() => selectInputMode('url')}
               >
-                🌐 Link Ảnh
+                Link ảnh
               </button>
               <button
                 type="button"
                 className={`mode-tab-btn ${inputMode === 'batch' ? 'active' : ''}`}
-                onClick={() => { setInputMode('batch'); stopCamera(); }}
+                aria-pressed={inputMode === 'batch'}
+                disabled={isLoading || isBatchLoading}
+                onClick={() => selectInputMode('batch')}
               >
-                🔁 Hàng Loạt
+                Nhiều ảnh
               </button>
             </div>
 
@@ -950,24 +977,28 @@ export default function App() {
                   onDrop={(e) => {
                     e.preventDefault();
                     setIsDragging(false);
-                    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    if (!isLoading && e.dataTransfer.files?.[0]) {
                       handleFileChange(e.dataTransfer.files[0]);
                     }
                   }}
-                  onClick={() => fileInputRef.current && fileInputRef.current.click()}
                 >
                   <input
                     ref={fileInputRef}
                     type="file"
                     accept="image/*"
                     className="hidden-file-input"
-                    onChange={(e) => e.target.files && handleFileChange(e.target.files[0])}
+                    disabled={isLoading}
+                    onChange={(e) => {
+                      handleFileChange(e.target.files?.[0]);
+                      e.target.value = '';
+                    }}
                   />
-                  <div className="dropzone-icon">📷</div>
-                  <div className="dropzone-text">
-                    {selectedFile ? 'Nhấp hoặc kéo thả để đổi ảnh khác' : 'Chọn hoặc kéo thả ảnh vào đây'}
-                  </div>
-                  <div className="dropzone-hint">Hỗ trợ JPEG, PNG, WebP (Tối đa 10 MB)</div>
+                  <button type="button" className="photo-picker" disabled={isLoading}
+                    onClick={() => fileInputRef.current?.click()}>
+                    <span className="photo-picker-icon" aria-hidden="true">↑</span>
+                    <span className="dropzone-text">{selectedFile ? 'Chọn ảnh khác' : 'Chọn hoặc kéo thả ảnh'}</span>
+                    <span className="dropzone-hint">JPG, PNG, WebP · Tối đa 10 MB</span>
+                  </button>
                 </div>
 
                 {/* Nút chụp camera native dành cho điện thoại */}
@@ -979,24 +1010,14 @@ export default function App() {
                   className="hidden-file-input"
                   onChange={(e) => e.target.files && handleFileChange(e.target.files[0])}
                 />
-                <div style={{ marginTop: '10px' }}>
-                  <button
-                    type="button"
-                    className="btn-secondary"
-                    style={{
-                      width: '100%',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px',
-                      padding: '10px 14px',
-                      fontWeight: 600
-                    }}
-                    onClick={() => mobileCameraInputRef.current && mobileCameraInputRef.current.click()}
-                  >
-                    📱 Chụp Bằng Camera Điện Thoại
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className="btn-secondary native-camera-button"
+                  onClick={() => mobileCameraInputRef.current?.click()}
+                  disabled={isLoading}
+                >
+                  Chụp bằng điện thoại
+                </button>
 
                 {previewUrl && (
                   <div className="preview-container">
@@ -1010,7 +1031,7 @@ export default function App() {
                 )}
 
                 {error && (
-                  <div className="alert alert-error" style={{ marginTop: '12px' }}>
+                  <div className="alert alert-error" role="alert" style={{ marginTop: '12px' }}>
                     <span className="alert-icon">⚠️</span>
                     <div>{error}</div>
                   </div>
@@ -1022,15 +1043,16 @@ export default function App() {
                     className="btn-primary"
                     disabled={!selectedFile || isLoading}
                   >
-                    {isLoading ? 'Đang phân tích AI & Thuộc tính...' : 'Phân Tích AI & Đề Xuất Xử Lý'}
+                    {isLoading ? 'Đang nhận diện…' : 'Nhận diện ảnh'}
                   </button>
                   {selectedFile && (
                     <button
                       type="button"
                       className="btn-secondary"
+                      disabled={isLoading}
                       onClick={() => { setSelectedFile(null); setPreviewUrl(null); setResult(null); }}
                     >
-                      Xóa
+                      Bỏ ảnh
                     </button>
                   )}
                 </div>
@@ -1040,8 +1062,9 @@ export default function App() {
             {/* MODE 2: WEBCAM */}
             {inputMode === 'webcam' && (
               <div className="webcam-container">
-                {cameraError ? (
-                  <div className="alert alert-error">{cameraError}</div>
+                {cameraError && <div className="alert alert-error" role="alert">{cameraError}</div>}
+                {!isCameraActive ? (
+                  <button type="button" className="btn-secondary" onClick={startCamera}>Mở camera</button>
                 ) : (
                   <>
                     <div style={{ position: 'relative', overflow: 'hidden', borderRadius: '12px' }}>
@@ -1052,7 +1075,8 @@ export default function App() {
                           {liveScanResult && (
                             <div className="live-scan-pill">
                               <span>{CLASS_META[liveScanResult.predicted_class]?.icon}</span>
-                              <span>{liveScanResult.label_vi} ({Math.round((liveScanResult.calibrated_confidence || liveScanResult.confidence) * 100)}%)</span>
+                              <span>{liveScanResult.is_waste_detected === false ? 'Chưa nhận diện được rác' :
+                                liveScanResult.is_uncertain ? 'Chưa đủ chắc chắn' : liveScanResult.label_vi}</span>
                             </div>
                           )}
                         </div>
@@ -1067,7 +1091,7 @@ export default function App() {
                         {isLiveScan ? '🟢 Đang Quét Trực Tiếp' : '⚡ Bật Quét Trực Tiếp (Live Scan)'}
                       </button>
                       <button type="button" className="btn-snap" onClick={capturePhoto}>
-                        📸 Chụp & Phân Tích Đầy Đủ
+                        Chụp ảnh
                       </button>
                       <button type="button" className="btn-cancel-cam" onClick={stopCamera}>
                         Dừng Camera
@@ -1075,6 +1099,7 @@ export default function App() {
                     </div>
                   </>
                 )}
+                {error && <div className="alert alert-error" role="alert">{error}</div>}
                 {selectedFile && previewUrl && (
                   <div className="preview-container" style={{ width: '100%', marginTop: '10px' }}>
                     <img src={previewUrl} alt="Ảnh chụp" className="preview-image" />
@@ -1085,7 +1110,7 @@ export default function App() {
                       onClick={handleSubmitPrediction}
                       disabled={isLoading}
                     >
-                      {isLoading ? 'Đang phân tích...' : 'Gửi Nhận Diện Ảnh Vừa Chụp'}
+                      {isLoading ? 'Đang phân tích...' : 'Nhận diện ảnh đã chụp'}
                     </button>
                   </div>
                 )}
@@ -1095,10 +1120,13 @@ export default function App() {
             {/* MODE 3: URL INPUT */}
             {inputMode === 'url' && (
               <form onSubmit={handleSubmitUrlPrediction} className="url-input-container">
+                <label htmlFor="scan-image-url">Đường dẫn ảnh công khai</label>
                 <input
+                  id="scan-image-url"
+                  ref={imageUrlRef}
                   type="url"
                   className="url-input-field"
-                  placeholder="Dán link ảnh tại đây (vd: https://images.unsplash.com/...)"
+                  placeholder="https://…"
                   value={imageUrlInput}
                   onChange={(e) => setImageUrlInput(e.target.value)}
                 />
@@ -1107,7 +1135,7 @@ export default function App() {
                   className="btn-primary"
                   disabled={!imageUrlInput.trim() || isLoading}
                 >
-                  {isLoading ? 'Đang tải và nhận diện...' : 'Tải Ảnh & Phân Loại AI'}
+                  {isLoading ? 'Đang tải và nhận diện...' : 'Nhận diện từ link'}
                 </button>
                 {previewUrl && (
                   <div className="preview-container" style={{ marginTop: '10px' }}>
@@ -1115,8 +1143,8 @@ export default function App() {
                   </div>
                 )}
                 {error && (
-                  <div className="alert alert-error">
-                    <span>⚠️</span>
+                  <div className="alert alert-error" role="alert">
+                    <span aria-hidden="true">⚠️</span>
                     <div>{error}</div>
                   </div>
                 )}
@@ -1126,10 +1154,7 @@ export default function App() {
             {/* MODE 4: BATCH PROCESSING */}
             {inputMode === 'batch' && (
               <div>
-                <div
-                  className="dropzone"
-                  onClick={() => batchInputRef.current && batchInputRef.current.click()}
-                >
+                <div className="dropzone">
                   <input
                     ref={batchInputRef}
                     type="file"
@@ -1138,10 +1163,15 @@ export default function App() {
                     className="hidden-file-input"
                     onChange={handleBatchFileSelect}
                   />
-                  <div className="dropzone-icon">🗂️</div>
-                  <div className="dropzone-text">Chọn nhiều ảnh cùng lúc (Tối đa 10 ảnh)</div>
-                  <div className="dropzone-hint">Phù hợp khi cần phân loại giỏ rác nhiều món</div>
+                  <button type="button" className="photo-picker" disabled={isBatchLoading}
+                    onClick={() => batchInputRef.current?.click()}>
+                    <span className="photo-picker-icon" aria-hidden="true">↑</span>
+                    <span className="dropzone-text">Chọn nhiều ảnh</span>
+                    <span className="dropzone-hint">Tối đa 10 ảnh mỗi lượt</span>
+                  </button>
                 </div>
+
+                {batchError && <div className="alert alert-error" role="alert">{batchError}</div>}
 
                 {batchFiles.length > 0 && (
                   <div style={{ marginTop: '12px' }}>
@@ -1171,21 +1201,22 @@ export default function App() {
                 {batchResults && (
                   <div className="batch-results-list">
                     <div className="alert alert-success">
-                      Hoàn thành: {batchResults.successful}/{batchResults.total} ảnh phân loại thành công!
+                      Đã xử lý {batchResults.successful}/{batchResults.total} ảnh.
                     </div>
                     {batchResults.items.map((item, idx) => (
                       <div key={idx} className="batch-result-card">
                         <div>
                           <strong>{item.filename}</strong>
                           {item.success && item.result ? (
-                            <div style={{ fontSize: '12.5px', color: '#059669', marginTop: '2px' }}>
-                              → {CLASS_META[item.result.predicted_class]?.icon} {item.result.label_vi} ({(item.result.confidence * 100).toFixed(1)}%)
+                            <div className="batch-outcome">
+                              {item.result.is_waste_detected === false ? 'Chưa nhận diện được rác' :
+                                item.result.is_uncertain ? 'Chưa đủ chắc chắn' : item.result.label_vi}
                             </div>
                           ) : (
                             <div style={{ fontSize: '12px', color: '#ef4444' }}>Lỗi: {item.error}</div>
                           )}
                         </div>
-                        {item.success && item.result && (
+                        {item.success && item.result?.recommendation && item.result.is_waste_detected !== false && !item.result.is_uncertain && (
                           <span className="bin-tag" style={{ fontSize: '11px', padding: '3px 8px' }}>
                             {item.result.recommendation.bin}
                           </span>
@@ -1198,137 +1229,96 @@ export default function App() {
             )}
           </div>
 
-          {/* Right Column: Prediction Results & Analysis */}
-          <div className="card">
+          <section className="card scan-results" aria-busy={isLoading}>
             <div className="card-title">
-              <span>Kết Quả Nhận Diện AI</span>
-              {result && <span className="real-badge">MobileNetV3-Large</span>}
+              <h2 ref={resultHeadingRef} tabIndex={-1}>Kết quả nhận diện</h2>
             </div>
 
             {!result && !isLoading && (
-              <div className="results-empty">
-                <div style={{ fontSize: '42px', marginBottom: '12px' }}>♻️</div>
-                <p>Chưa có kết quả phân loại.</p>
-                <p style={{ fontSize: '13px', marginTop: '6px', color: '#64748b' }}>
-                  Hãy chọn tải tệp, mở camera hoặc dán URL bên trái để bắt đầu.
-                </p>
+              <div className="results-empty scan-placeholder">
+                <span className="scan-placeholder-icon" aria-hidden="true">♻</span>
+                <p>Hướng dẫn xử lý sẽ hiện ở đây</p>
+                <span>Để có ảnh rõ hơn, chụp gần một vật dưới ánh sáng đều.</span>
               </div>
             )}
 
             {isLoading && (
-              <div className="results-empty">
-                <div className="spinner" style={{ width: '36px', height: '36px', margin: '0 auto 16px' }}></div>
-                <p>Đang đưa ảnh qua mạng nơ-ron MobileNetV3, trích xuất thuộc tính bắt cháy & tái chế...</p>
+              <div className="results-empty" role="status">
+                <div className="spinner" aria-hidden="true" />
+                <p>Đang nhận diện ảnh…</p>
               </div>
             )}
 
             {result && (
               <div>
-                {/* Non-Waste / OOD Warning Alert */}
                 {result.is_waste_detected === false ? (
-                  <div style={{ padding: "20px", borderRadius: "12px", background: "var(--card-bg, #fff)", border: "2px solid #ef4444", margin: "8px 0" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "14px", marginBottom: "14px" }}>
-                      <div style={{ fontSize: "40px" }}>
-                        {result.detection_status === "person_detected" ? "🧍‍♂️" :
-                         result.detection_status === "pet_detected" ? "🐕" :
-                         result.detection_status === "furniture_detected" ? "🛋️" :
-                         result.detection_status === "scenery_detected" ? "🏞️" : "⚠️"}
-                      </div>
-                      <div>
-                        <div style={{ fontSize: "18px", fontWeight: 700, color: "#dc2626" }}>
-                          Phát Hiện Đối Tượng Ngoại Lai (Không Phải Rác Thải)
-                        </div>
-                        <div style={{ fontSize: "13px", color: "#64748b" }}>
-                          Trạng thái kiểm định: <span className="uncertain-tag" style={{ marginLeft: "4px" }}>{result.detection_status}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="alert alert-danger" style={{ marginBottom: "12px", lineHeight: "1.6" }}>
-                      <strong>Lý do từ chối:</strong> {result.rejection_reason || "Hình ảnh chứa người, động vật hoặc đồ vật gia đình không thuộc danh mục rác thải."}
-                    </div>
-
-                    <div className="alert alert-warning" style={{ marginBottom: "16px", lineHeight: "1.6" }}>
-                      💡 <strong>Khuyến nghị chụp lại:</strong> {result.suggested_action || "Vui lòng chỉ chụp cận cảnh một vật thể rác thải sinh hoạt (chai lọ, vỏ lon, túi giấy, thức ăn thừa...)."} 
-                    </div>
-
-                    <div style={{ padding: "14px", background: "var(--bg-secondary, #f8fafc)", borderRadius: "8px", fontSize: "13px", color: "#475569", lineHeight: "1.6" }}>
-                      <div style={{ fontWeight: 600, color: "#334155", marginBottom: "6px" }}>📌 Quy tắc an toàn & giải thích kỹ thuật:</div>
-                      <div>• Để bảo đảm độ tin cậy và không nhận diện sai người, thú cưng hoặc nội thất thành rác tái chế, hệ thống kích hoạt cơ chế <strong>Semantic Gatekeeper</strong> để từ chối các phân loại không có cơ sở.</div>
-                      <div>• Hãy đặt riêng vật thể rác lên mặt phẳng (bàn hoặc sàn) và chụp trực diện, chiếm ít nhất 50% khung hình.</div>
-                    </div>
-
-                    <button
-                      type="button"
-                      className="btn-primary"
-                      style={{ marginTop: "16px", width: "100%" }}
-                      onClick={() => {
-                        setResult(null);
-                        setSelectedFile(null);
-                        setPreviewUrl(null);
-                        setImageUrlInput("");
-                      }}
-                    >
-                      🔄 Chụp / Chọn Lại Ảnh Rác Khác
-                    </button>
+                  <div className="scan-outcome needs-review" role="status">
+                    <h3>Chưa nhận diện được rác</h3>
+                    <p>{result.rejection_reason || 'Ảnh chưa cho thấy vật cần phân loại.'}</p>
+                    <p>{result.suggested_action || 'Thử chụp cận cảnh một vật cần phân loại.'}</p>
+                    <button type="button" className="btn-secondary" onClick={retakePhoto}>Thử ảnh khác</button>
                   </div>
                 ) : (
                   <div>
-                    {/* Hero Prediction Header */}
-                <div className="prediction-hero">
-                  <div className="prediction-hero-header">
-                    <div className="prediction-class-title">
-                      <span>{CLASS_META[result.predicted_class]?.icon || '🏷️'}</span>
-                      <span>{result.label_vi}</span>
-                    </div>
-                    <div className="hero-badges-group">
-                      {result.is_uncertain && (
-                        <span className="uncertain-tag">⚠️ Cần kiểm tra lại</span>
+                    <div className={`scan-outcome ${result.is_uncertain ? 'needs-review' : ''}`}>
+                      <h3>{result.is_uncertain ? 'Chưa đủ chắc chắn' : result.label_vi}</h3>
+                      {result.recommendation?.is_override_applied && (
+                        <p className="alert alert-danger">{result.recommendation.override_reason}</p>
                       )}
-                      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '3px' }}>
-                        <span className={`confidence-badge ${result.is_uncertain ? 'uncertain' : ''}`} title="Độ tin cậy thô từ hàm Softmax">
-                          {(result.confidence * 100).toFixed(1)}% (Raw)
-                        </span>
-                        {result.calibrated_confidence !== undefined && result.calibrated_confidence !== null && (
-                          <span 
-                            style={{ 
-                              fontSize: '11px', 
-                              color: '#065f46', 
-                              fontWeight: 600, 
-                              background: '#d1fae5', 
-                              padding: '2px 7px', 
-                              borderRadius: '4px', 
-                              border: '1px solid #6ee7b7' 
-                            }} 
-                            title="Độ tin cậy sau hiệu chuẩn nhiệt độ (Temperature Scaling T=1.6366, giảm sai số ECE còn 1.19%)"
-                          >
-                            🎯 {(result.calibrated_confidence * 100).toFixed(1)}% (Hiệu chuẩn)
-                          </span>
-                        )}
-                      </div>
+                      {result.is_uncertain ? (
+                        <>
+                          <p>Thử chụp gần hơn, đặt vật trên nền đơn giản và dùng ánh sáng đều.</p>
+                          <button type="button" className="btn-secondary" onClick={retakePhoto}>Thử ảnh khác</button>
+                        </>
+                      ) : result.recommendation && (
+                        <>
+                          <p>{result.recommendation.guidance}</p>
+                          <span className="scan-bin">{result.recommendation.bin}</span>
+                        </>
+                      )}
+                      {result.recommendation?.special_destination && (
+                        <div className="scan-destination">
+                          {result.is_uncertain && <p>Nếu xác nhận đây là loại rác đặc thù, hãy kiểm tra nơi tiếp nhận sau.</p>}
+                          <p>{result.recommendation.special_destination}</p>
+                        </div>
+                      )}
                     </div>
-                  </div>
-                  {result.recommendation?.is_override_applied && (
-                    <div style={{ marginTop: '10px', padding: '10px 14px', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '8px', fontSize: '12.5px', color: '#991b1b', lineHeight: 1.5 }}>
-                      <strong>🚨 Cơ chế an toàn kích hoạt:</strong> {result.recommendation.override_reason}
-                    </div>
-                  )}
-                  {result.uncertainty_note && (
-                    <div style={{ marginTop: '8px', padding: '8px 12px', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '6px', fontSize: '12px', color: '#92400e' }}>
-                      <strong>ℹ️ Lưu ý phân loại:</strong> {result.uncertainty_note}
-                    </div>
-                  )}
-                  <div style={{ fontSize: '11px', color: '#047857', marginTop: '6px', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '4px' }}>
-                    <span>* Phân tích phân bổ xác suất trên 6 nhóm danh mục rác tiêu chuẩn.</span>
-                    {result.calibrated_confidence && <span>* Hiệu chuẩn ECE 1.19% (T*=1.6366).</span>}
-                  </div>
-                </div>
 
                 {/* Backend Image Quality Assessment */}
                 <BackendQualityCard assessment={result.quality_assessment} />
 
+                {!result.is_uncertain && result.recommendation?.processing_steps?.length > 0 && (
+                  <div className="scan-steps">
+                    <h3>Cách xử lý</h3>
+                    <ol>
+                      {result.recommendation.processing_steps.map((step, index) => <li key={index}>{step}</li>)}
+                    </ol>
+                  </div>
+                )}
+
+                {(!result.is_uncertain || result.recommendation?.special_destination) &&
+                  result.recommendation?.preparation_requirements?.length > 0 && (
+                    <div className="scan-steps">
+                      <h3>{result.is_uncertain ? 'Nếu xác nhận đúng loại vật liệu' : 'Chuẩn bị trước khi bỏ'}</h3>
+                      <ul>
+                        {result.recommendation.preparation_requirements.map((requirement, index) => (
+                          <li key={index}>{requirement}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                <details className="scan-details">
+                  <summary>Xem phân tích AI</summary>
+                  <p className="scan-technical">
+                    {result.is_uncertain && `Dự đoán tham khảo: ${result.label_vi}. `}
+                    Điểm mô hình {(result.confidence * 100).toFixed(1)}%
+                    {result.calibrated_confidence != null &&
+                      ` · Sau hiệu chuẩn ${(result.calibrated_confidence * 100).toFixed(1)}%`}
+                  </p>
+                  {result.uncertainty_note && <p className="scan-technical">{result.uncertainty_note}</p>}
                 {/* Advanced Combustibility & Recyclability Analysis */}
-                {result.recommendation && (
+                {!result.is_uncertain && result.recommendation && (
                   <div className="analysis-grid">
                     {/* Combustibility Card */}
                     {result.recommendation.combustibility && (
@@ -1378,43 +1368,15 @@ export default function App() {
                   </div>
                 )}
 
-                {/* 3-Step Disposal & Recycling Workflow */}
-                {result.recommendation?.processing_steps && (
-                  <div className="steps-container">
-                    <div className="steps-title">📋 Quy Trình Xử Lý & Tái Chế Tiêu Chuẩn:</div>
-                    {result.recommendation.processing_steps.map((st, i) => (
-                      <div key={i} className="step-item">{st}</div>
-                    ))}
-                    {result.recommendation.environmental_impact && (
-                      <div style={{ marginTop: '10px', paddingTop: '8px', borderTop: '1px dashed var(--border)', fontSize: '12px' }}>
-                        <div>⏳ <strong>Thời gian phân hủy tự nhiên:</strong> {result.recommendation.environmental_impact.decomposition_time}</div>
-                        <div style={{ color: '#059669', marginTop: '3px' }}>🌱 <strong>Lợi ích môi trường:</strong> {result.recommendation.environmental_impact.carbon_saving}</div>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                
-                {/* Special Destination (Hazardous / E-Waste) */}
-                {result.recommendation?.special_destination && (
-                  <div className="alert alert-danger" style={{ marginTop: '12px', background: '#fef2f2', border: '1px solid #f87171', color: '#991b1b' }}>
-                    <strong>📍 Điểm thu gom đặc thù bắt buộc:</strong>
-                    <div style={{ marginTop: '4px', fontSize: '13px' }}>{result.recommendation.special_destination}</div>
-                  </div>
-                )}
-
-                {/* Preparation Requirements */}
-                {result.recommendation?.preparation_requirements && result.recommendation.preparation_requirements.length > 0 && (
-                  <div className="steps-container" style={{ marginTop: '12px' }}>
-                    <div className="steps-title">🧤 Yêu Cầu Chuẩn Bị & An Toàn Trước Khi Bỏ:</div>
-                    {result.recommendation.preparation_requirements.map((req, rIdx) => (
-                      <div key={rIdx} className="step-item" style={{ fontSize: '12.5px' }}>✓ {req}</div>
-                    ))}
+                {result.recommendation?.environmental_impact && !result.is_uncertain && (
+                  <div className="scan-technical">
+                    <p><strong>Thời gian phân hủy tham khảo:</strong> {result.recommendation.environmental_impact.decomposition_time}</p>
+                    <p>{result.recommendation.environmental_impact.carbon_saving}</p>
                   </div>
                 )}
 
                 {/* Mixed Material Notes */}
-                {result.recommendation?.mixed_material_notes && (
+                {!result.is_uncertain && result.recommendation?.mixed_material_notes && (
                   <div style={{ marginTop: '10px', fontSize: '12px', color: 'var(--text-muted)', fontStyle: 'italic', background: 'var(--surface)', padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--border)' }}>
                     ℹ️ <strong>Lưu ý vật liệu hỗn hợp:</strong> {result.recommendation.mixed_material_notes}
                   </div>
@@ -1475,12 +1437,48 @@ export default function App() {
                     </div>
 
                     <div className="xai-explainer">
-                      💡 <strong>Giải thích vùng kích hoạt:</strong> Các vùng màu <strong>Đỏ - Vàng</strong> là nơi mô hình AI tập trung trích xuất đặc trưng để quyết định nhóm <strong>{result.label_vi}</strong>.
+                      Các vùng đỏ và vàng gợi ý phần ảnh có ảnh hưởng đến dự đoán {result.label_vi}.
                     </div>
                   </div>
                 )}
 
+                {/* Top 3 Predictions */}
+                {result.top_predictions && (
+                  <div className="top3-card" style={{ marginTop: '14px' }}>
+                    <div className="top3-title">
+                      <span>Top 3 Khả Năng Cao Nhất</span>
+                    </div>
+                    <div className="top3-list">
+                      {result.top_predictions.map((item, idx) => {
+                        const meta = CLASS_META[item.class_name] || { icon: '🏷️', label: item.label_vi };
+                        const pct = (item.probability * 100).toFixed(1);
+                        return (
+                          <div key={idx} className={`top3-item ${idx === 0 ? 'rank-1' : ''}`}>
+                            <div className="top3-rank">#{idx + 1}</div>
+                            <div className="top3-info">
+                              <div className="top3-header">
+                                <span>{meta.icon} {item.label_vi}</span>
+                                <strong>{pct}%</strong>
+                              </div>
+                              <div className="top3-bar-bg">
+                                <div
+                                  className="top3-bar-fill"
+                                  style={{
+                                    width: `${Math.max(Number(pct), 1)}%`,
+                                    backgroundColor: idx === 0 ? '#10b981' : '#94a3b8'
+                                  }}
+                                />
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+                </details>
                 {/* User Feedback & Error Reporting Loop */}
+                {result.record_id && (
                 <div className="feedback-box">
                   <div className="feedback-header">
                     <span className="feedback-title">🎯 Đánh giá kết quả nhận diện:</span>
@@ -1563,45 +1561,12 @@ export default function App() {
                   )}
                 </div>
 
-                {/* Top 3 Predictions */}
-                {result.top_predictions && (
-                  <div className="top3-card" style={{ marginTop: '14px' }}>
-                    <div className="top3-title">
-                      <span>Top 3 Khả Năng Cao Nhất</span>
-                    </div>
-                    <div className="top3-list">
-                      {result.top_predictions.map((item, idx) => {
-                        const meta = CLASS_META[item.class_name] || { icon: '🏷️', label: item.label_vi };
-                        const pct = (item.probability * 100).toFixed(1);
-                        return (
-                          <div key={idx} className={`top3-item ${idx === 0 ? 'rank-1' : ''}`}>
-                            <div className="top3-rank">#{idx + 1}</div>
-                            <div className="top3-info">
-                              <div className="top3-header">
-                                <span>{meta.icon} {item.label_vi}</span>
-                                <strong>{pct}%</strong>
-                              </div>
-                              <div className="top3-bar-bg">
-                                <div
-                                  className="top3-bar-fill"
-                                  style={{
-                                    width: `${Math.max(Number(pct), 1)}%`,
-                                    backgroundColor: idx === 0 ? '#10b981' : '#94a3b8'
-                                  }}
-                                />
-                              </div>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
                 )}
                   </div>
                 )}
               </div>
             )}
-          </div>
+          </section>
         </div>
       )}
 
@@ -1616,7 +1581,7 @@ export default function App() {
               <div>
                 <h2>Phát Hiện & Khoanh Vùng Đa Vật Thể Rác Thải</h2>
                 <p style={{ color: 'var(--text-muted)', fontSize: '13.5px', marginTop: '4px' }}>
-                  Định vị đồng thời nhiều vật thể rác trong cùng một bức ảnh, gán bounding box màu đỏ và phân loại theo 6 danh mục rác thải chuẩn.
+                  Tải một ảnh để xem vị trí và nhóm rác dự đoán của từng vật.
                 </p>
               </div>
             </div>
@@ -1733,17 +1698,19 @@ export default function App() {
                         <p className="dropzone-text">
                           {isDetectDragging ? 'Thả ảnh vào đây ngay!' : 'Kéo thả ảnh chứa nhiều vật thể rác vào đây'}
                         </p>
-                        <p className="dropzone-hint">
-                          {isDetectDragging ? 'Sẵn sàng phân tích đa vật thể' : 'Kéo thả ảnh từ thư mục/trình duyệt hoặc Dán trực tiếp (Ctrl + V)'}
-                        </p>
+                        <button type="button" className="btn-secondary" onClick={(event) => {
+                          event.stopPropagation();
+                          detectFileInputRef.current?.click();
+                        }}>Chọn ảnh nhiều vật</button>
                       </div>
                     )}
                   </div>
                 ) : (
                   <div style={{ marginBottom: '16px' }}>
-                    <div style={{ display: 'flex', gap: '8px' }}>
+                    <div className="detect-url-fields">
                       <input
                         type="url"
+                        aria-label="Đường dẫn ảnh nhiều vật"
                         className="form-input"
                         placeholder="Dán link ảnh (http:// hoặc https://)..."
                         value={detectUrlInput}
@@ -2133,7 +2100,7 @@ export default function App() {
                   <div className="metric-number" style={{ color: '#059669' }}>
                     {analyticsData.feedback_metrics ? `${analyticsData.feedback_metrics.accuracy_rate}%` : 'N/A'}
                   </div>
-                  <div className="metric-label">Tỷ Lệ Đúng Theo Phản Hồi</div>
+                  <div className="metric-label">Tỷ lệ phản hồi đồng ý</div>
                   <div style={{ fontSize: '11px', color: '#64748b', marginTop: '4px' }}>
                     Từ {analyticsData.feedback_metrics?.total_feedbacks || 0} lượt người dùng đánh giá
                   </div>
@@ -2152,7 +2119,7 @@ export default function App() {
 
               {/* 2. TỶ LỆ TỪNG LOẠI RÁC (WASTE CATEGORY BREAKDOWN) */}
               <div className="analytic-card" style={{ marginTop: '20px' }}>
-                <div className="analytic-card-title">Phân Bố & Tỷ Lệ Từng Loại Rác Thải (6 Nhóm)</div>
+                <div className="analytic-card-title">Phân bố lượt nhận diện theo nhóm</div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '12px', marginTop: '14px' }}>
                   {analyticsData.class_distribution.map((item) => (
                     <div key={item.class_name} style={{ padding: '14px', background: 'var(--surface)', borderRadius: '8px', border: '1px solid var(--border)' }}>
@@ -2257,7 +2224,7 @@ export default function App() {
                     </div>
                   </div>
                   <div style={{ padding: '12px', background: 'var(--surface)', borderRadius: '8px', border: '1px solid var(--border)' }}>
-                    <div style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 700 }}>🎯 Độ Hài Lòng Chung:</div>
+                    <div style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 700 }}>🎯 Tỷ lệ phản hồi đồng ý:</div>
                     <div style={{ fontSize: '22px', fontWeight: 800, color: '#059669', marginTop: '4px' }}>
                       {analyticsData.feedback_metrics?.accuracy_rate || 0}%
                     </div>
@@ -2342,24 +2309,29 @@ export default function App() {
         <div className="metrics-container">
           {modelMetrics && (
             <>
+              <p className="metrics-provenance">Số liệu từ báo cáo kiểm thử đã lưu trong dự án. Phiên bản trọng số tương ứng chưa được xác minh.</p>
               <div className="metrics-spec-card">
                 <div className="spec-item">
                   <span className="spec-label">Kiến Trúc AI</span>
                   <span className="spec-val">{modelMetrics.model_spec.architecture}</span>
                 </div>
                 <div className="spec-item">
-                  <span className="spec-label">Kích Thước Mô Hình</span>
-                  <span className="spec-val">{modelMetrics.model_spec.parameters_count}</span>
+                  <span className="spec-label">Ảnh trong báo cáo đã lưu</span>
+                  <span className="spec-val">
+                    {Object.values(modelMetrics.evaluation.per_class || {}).reduce((total, item) => total + item.support, 0) || 'Chưa có dữ liệu'}
+                  </span>
                 </div>
                 <div className="spec-item">
                   <span className="spec-label">Độ Chính Xác Tổng (Accuracy)</span>
                   <span className="spec-val" style={{ color: '#059669' }}>
-                    {(modelMetrics.evaluation.accuracy * 100).toFixed(2)}%
+                    {Number.isFinite(modelMetrics.evaluation.accuracy) ?
+                      `${(modelMetrics.evaluation.accuracy * 100).toFixed(2)}%` : 'Chưa có dữ liệu'}
                   </span>
                 </div>
                 <div className="spec-item">
-                  <span className="spec-label">Thời Gian Suy Luận (Latency)</span>
-                  <span className="spec-val">{modelMetrics.model_spec.average_inference_latency_ms} ms</span>
+                  <span className="spec-label">Macro-F1 trên tập test đã lưu</span>
+                  <span className="spec-val">{Number.isFinite(modelMetrics.evaluation.macro_f1) ?
+                    `${(modelMetrics.evaluation.macro_f1 * 100).toFixed(2)}%` : 'Chưa có dữ liệu'}</span>
                 </div>
               </div>
 
@@ -2396,7 +2368,7 @@ export default function App() {
 
               {/* Confusion Matrix 6x6 */}
               <div className="analytic-card">
-                <div className="analytic-card-title">Ma Trận Nhầm Lẫn (Confusion Matrix 6x6)</div>
+                <div className="analytic-card-title">Ma trận nhầm lẫn</div>
                 <div className="confusion-matrix-wrapper">
                   <table className="confusion-table">
                     <thead>
@@ -2531,13 +2503,15 @@ export default function App() {
           showNotification={showToast}
         />
       )}
+      </main>
+
       {/* Floating Eco Toast Notification */}
       {ecoToast && (
         <div className="eco-toast">
           <div className="eco-toast-icon">🌱</div>
           <div>
             <div className="eco-toast-title">+{ecoToast.points} Điểm Xanh ({ecoToast.label})</div>
-            <div className="eco-toast-desc">Đã giảm phát thải ~{ecoToast.co2} kg CO₂ tương đương</div>
+            <div className="eco-toast-desc">Điểm được ghi khi hoàn thành lượt nhận diện.</div>
           </div>
         </div>
       )}

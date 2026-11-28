@@ -13,7 +13,7 @@ Stage 2: Fine-Grained Waste Classification using MobileNetV3-Large (mobilenetv3_
 - Keeps detector confidence and classifier confidence strictly separated.
 
 Stage 3: High-Contrast Visual Annotation.
-- Renders red bounding boxes (#ef4444) with scalable stroke width.
+- Renders red ellipses (#ef4444) over detected bounding boxes with scalable stroke width.
 - Generates index tags (#1, #2...) and dual-language labels.
 - Encodes the annotated image to Base64 JPEG.
 """
@@ -27,6 +27,7 @@ from typing import Dict, List, Optional, Tuple, Any
 
 from PIL import Image, ImageDraw, ImageFont
 from backend.app.knowledge_base import get_disposal_guidance
+from backend.app.recognition_policy import NON_WASTE_CLASS, classify_waste_logits
 import numpy as np
 import torch
 import torch.nn as nn
@@ -41,6 +42,7 @@ logger = logging.getLogger("waste_recognition_detector")
 DEFAULT_DETECTOR_SCORE_THRESH = float(os.getenv("DETECTOR_SCORE_THRESH", "0.10"))
 DEFAULT_NMS_IOU_THRESH = float(os.getenv("DETECTOR_NMS_IOU_THRESH", "0.38"))
 DEFAULT_CLASSIFIER_CONF_THRESH = float(os.getenv("CLASSIFIER_CONF_THRESH", "0.35"))
+MIXED_SCENE_WASTE_CONFIDENCE = 0.65
 CROP_PADDING_RATIO = float(os.getenv("CROP_PADDING_RATIO", "0.06"))
 MIN_CROP_DIMENSION = int(os.getenv("MIN_CROP_DIMENSION", "16"))
 MAX_DETECTED_OBJECTS = int(os.getenv("MAX_DETECTED_OBJECTS", "35"))
@@ -163,7 +165,7 @@ def draw_detection_annotations(
     box_color: str = "#ef4444"
 ) -> str:
     """
-    Draws high-contrast red bounding boxes and labeled badges on the image.
+    Draws red ellipses around detected regions and labeled badges on the image.
     Returns Base64 encoded JPEG data URI.
     """
     annotated = image.copy().convert("RGB")
@@ -192,8 +194,8 @@ def draw_detection_annotations(
         
         x1, y1, x2, y2 = box
 
-        # 1. Draw outer high-contrast red bounding box
-        draw.rectangle([x1, y1, x2, y2], outline=box_color, width=line_width)
+        # 1. Draw an ellipse using the detected bounding box as its extent.
+        draw.ellipse([x1, y1, x2, y2], outline=box_color, width=line_width)
 
         # 2. Text badge string: "#1 Nhựa | 98%"
         badge_text = f"#{idx} {waste_label_vi} ({class_conf * 100:.0f}%)"
@@ -331,7 +333,9 @@ def detect_and_classify_multiple_objects(
     )
 
     # If no candidate waste proposals found
+    rejection_threshold = getattr(classifier_model, "waste_reject_threshold", 0.5)
     if not candidate_boxes_list:
+        scene_rejected = False
         # Check image texture/variance to avoid triggering on blank/uniform images
         img_variance = float(np.std(np.array(img_rgb)))
         if not has_person_or_animal and img_variance > 25.0:
@@ -340,13 +344,17 @@ def detect_and_classify_multiple_objects(
                 full_tensor = classifier_transform(img_rgb).unsqueeze(0).to(device)
                 with torch.inference_mode():
                     full_logits = classifier_model(full_tensor)
-                    full_probs = torch.softmax(full_logits, dim=1)[0].cpu().numpy()
+                    output = classify_waste_logits(full_logits, target_classes, rejection_threshold)
+                if output is None:
+                    scene_rejected = True
+                else:
+                    waste_logits, waste_labels = output
+                    full_probs = torch.softmax(waste_logits, dim=1)[0].cpu().numpy()
+                    scene_pred_idx = int(full_probs.argmax())
+                    scene_class = waste_labels[scene_pred_idx]
+                    scene_conf = float(full_probs[scene_pred_idx])
                 
-                scene_pred_idx = int(full_probs.argmax())
-                scene_class = target_classes[scene_pred_idx]
-                scene_conf = float(full_probs[scene_pred_idx])
-                
-                if scene_conf >= 0.40 and scene_class in target_classes:
+                if output is not None and scene_conf >= 0.40:
                     scene_box = [10.0, 10.0, float(width - 10), float(height - 10)]
                     scene_label_vi = f"{scene_class.capitalize()} (Bãi/Đống phế liệu tổng thể)"
                     if scene_class == "metal":
@@ -373,13 +381,13 @@ def detect_and_classify_multiple_objects(
                         "waste_class": scene_class,
                         "label_vi": scene_label_vi,
                         "classifier_confidence": round(scene_conf, 4),
-                        "probabilities": {cls_name: round(float(p), 4) for cls_name, p in zip(target_classes, full_probs)},
+                        "probabilities": {cls_name: round(float(p), 4) for cls_name, p in zip(waste_labels, full_probs)},
                         "confidence_source": "scene_level_classifier_fallback",
                         "recommendation": recom
                     }
                     
                     annotated_base64 = draw_detection_annotations(img_rgb, [scene_object])
-                    cat_counts = {c: 0 for c in target_classes}
+                    cat_counts = {c: 0 for c in waste_labels}
                     cat_counts[scene_class] = 1
                     
                     return {
@@ -399,8 +407,8 @@ def detect_and_classify_multiple_objects(
         return {
             "total_objects": 0,
             "objects": [],
-            "category_counts": {c: 0 for c in target_classes},
-            "has_non_waste": len(detected_non_waste) > 0,
+            "category_counts": {c: 0 for c in target_classes if c != NON_WASTE_CLASS},
+            "has_non_waste": scene_rejected or bool(detected_non_waste),
             "non_waste_objects": detected_non_waste,
             "annotated_image": None,
             "image_dimensions": {"width": width, "height": height}
@@ -414,6 +422,9 @@ def detect_and_classify_multiple_objects(
     keep_indices = ops.nms(t_boxes, t_scores, nms_iou_thresh)
 
     confirmed_candidates: List[Dict[str, Any]] = []
+    mixed_scene_candidates: List[Dict[str, Any]] = []
+    learned_rejection = NON_WASTE_CLASS in target_classes
+    temperature = getattr(classifier_model, "waste_temperature", 1.0)
 
     for k_idx in keep_indices:
         i = k_idx.item()
@@ -431,10 +442,19 @@ def detect_and_classify_multiple_objects(
         crop_tensor = classifier_transform(crop).unsqueeze(0).to(device)
         with torch.inference_mode():
             logits = classifier_model(crop_tensor)
-            probs = torch.softmax(logits, dim=1)[0].cpu().numpy()
+            output = classify_waste_logits(logits, target_classes, rejection_threshold)
+        if output is None:
+            detected_non_waste.append({
+                "class_name": NON_WASTE_CLASS,
+                "detector_confidence": det_score,
+                "bbox": box,
+            })
+            continue
+        waste_logits, waste_labels = output
+        probs = torch.softmax(waste_logits, dim=1)[0].cpu().numpy()
 
         pred_idx = int(probs.argmax())
-        waste_class = target_classes[pred_idx]
+        waste_class = waste_labels[pred_idx]
         class_conf = float(probs[pred_idx])
 
         # Filter out crops where classifier confidence is unreliably low
@@ -445,7 +465,7 @@ def detect_and_classify_multiple_objects(
         recom = get_disposal_guidance(
             waste_class=waste_class,
             detected_object=coco_label,
-            is_uncertain=(class_conf < 0.65)
+            is_uncertain=(class_conf < MIXED_SCENE_WASTE_CONFIDENCE)
         )
         label_vi = recom.get("label_vi", waste_class.capitalize())
 
@@ -464,7 +484,7 @@ def detect_and_classify_multiple_objects(
             "waste_class": waste_class,
             "label_vi": label_vi,
             "classifier_confidence": round(class_conf, 4),
-            "probabilities": {cls_name: round(float(p), 4) for cls_name, p in zip(target_classes, probs)},
+            "probabilities": {cls_name: round(float(p), 4) for cls_name, p in zip(waste_labels, probs)},
             "recommendation": {
                 "bin": recom.get("bin", "Thùng rác phân loại"),
                 "bin_color": recom.get("bin_color", "#10b981"),
@@ -477,15 +497,19 @@ def detect_and_classify_multiple_objects(
             }
         }
         confirmed_candidates.append(obj_item)
+        if learned_rejection and float((waste_logits / temperature).softmax(dim=1)[0, pred_idx]) >= MIXED_SCENE_WASTE_CONFIDENCE:
+            mixed_scene_candidates.append(obj_item)
 
     # Sort confirmed items by combination of classifier confidence and detector confidence
+    if learned_rejection and detected_non_waste:
+        confirmed_candidates = mixed_scene_candidates
     confirmed_candidates.sort(key=lambda x: (x["classifier_confidence"] * 0.7 + x["detector_confidence"] * 0.3), reverse=True)
 
     # Cap to MAX_DETECTED_OBJECTS to keep rendering responsive and clutter-free
     final_objects = confirmed_candidates[:MAX_DETECTED_OBJECTS]
 
     # Assign sequential 1-based indexes and count categories
-    category_counts: Dict[str, int] = {c: 0 for c in target_classes}
+    category_counts: Dict[str, int] = {c: 0 for c in target_classes if c != NON_WASTE_CLASS}
     for idx, obj in enumerate(final_objects, 1):
         obj["index"] = idx
         w_cls = obj["waste_class"]

@@ -9,6 +9,39 @@ const getBackendUrl = () => {
   return '';
 };
 
+function BatchThumbnail({ file }) {
+  const image = useRef(null);
+  useEffect(() => {
+    const url = URL.createObjectURL(file);
+    image.current.src = url;
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+  return <img ref={image} alt="" className="batch-thumb" />;
+}
+
+function supportedImageUrls(candidates) {
+  return candidates.flatMap(candidate => {
+    try {
+      const url = new URL(candidate?.trim());
+      return ['http:', 'https:'].includes(url.protocol) ? [url.href] : [];
+    } catch {
+      return [];
+    }
+  });
+}
+
+// Browsers may expose dragged web images as HTML or a list of URLs.
+function getDroppedImageUrls(transfer) {
+  const html = transfer.getData('text/html');
+  if (html) {
+    const document = new DOMParser().parseFromString(html, 'text/html');
+    const imageUrls = supportedImageUrls(Array.from(document.images, image => image.getAttribute('src')));
+    if (imageUrls.length) return imageUrls;
+  }
+  const uris = supportedImageUrls(transfer.getData('text/uri-list').split(/\r?\n/));
+  return uris.length ? uris : supportedImageUrls([transfer.getData('text/plain')]);
+}
+
 const BACKEND_URL = getBackendUrl();
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
 
@@ -193,7 +226,8 @@ export default function App() {
   const [imageUrlInput, setImageUrlInput] = useState('');
 
   // Batch prediction states
-  const [batchFiles, setBatchFiles] = useState([]);
+  const [batchInputs, setBatchInputs] = useState([]);
+  const [isBatchDragging, setIsBatchDragging] = useState(false);
   const [batchError, setBatchError] = useState(null);
   const [batchResults, setBatchResults] = useState(null);
   const [isBatchLoading, setIsBatchLoading] = useState(false);
@@ -763,38 +797,96 @@ export default function App() {
     }
   };
 
-  // Batch prediction handler
-  const handleBatchFileSelect = (e) => {
-    const files = Array.from(e.target.files || []);
-    if (files.length > 10) {
+  const selectBatchInputs = (files, urls = [], append = false) => {
+    if (isBatchLoading) return;
+    const existing = append ? batchInputs : [];
+    const seen = new Set(existing.map(input => input.key));
+    const incoming = [
+      ...Array.from(files, file => ({
+        file, name: file.name, key: `file:${file.name}:${file.size}:${file.lastModified}`,
+      })),
+      ...urls.map(url => ({ url, name: new URL(url).pathname.split('/').pop() || url, key: url })),
+    ].filter(input => {
+      if (seen.has(input.key)) return false;
+      seen.add(input.key);
+      return true;
+    });
+
+    if (existing.length + incoming.length > 10) {
       setBatchError('Chọn tối đa 10 ảnh mỗi lượt.');
       return;
     }
+    if (incoming.some(({ file }) => file?.type && !file.type.startsWith('image/'))) {
+      setBatchError('Chỉ chọn tệp ảnh để nhận diện.');
+      return;
+    }
+    if (incoming.some(({ file }) => file && file.size > MAX_IMAGE_SIZE)) {
+      setBatchError('Mỗi ảnh phải có dung lượng tối đa 10 MB.');
+      return;
+    }
     setBatchError(null);
-    setBatchFiles(files);
+    setBatchInputs([...existing, ...incoming]);
     setBatchResults(null);
   };
 
+  const handleBatchDrop = (event) => {
+    event.preventDefault();
+    setIsBatchDragging(false);
+    if (isBatchLoading) return;
+    const transfer = event.dataTransfer;
+    if (transfer.files.length) {
+      selectBatchInputs(transfer.files, [], true);
+      return;
+    }
+    const urls = getDroppedImageUrls(transfer);
+    if (urls.length) selectBatchInputs([], urls, true);
+    else setBatchError('Không tìm thấy ảnh hoặc liên kết ảnh hợp lệ.');
+  };
+
   const handleBatchSubmit = async () => {
-    if (batchFiles.length === 0) return;
+    if (!batchInputs.length || isBatchLoading) return;
     setIsBatchLoading(true);
     setBatchError(null);
     setBatchResults(null);
-    const formData = new FormData();
-    batchFiles.forEach((file) => formData.append('files', file));
-
+    const items = new Map();
+    const failed = (input, error) => ({ filename: input.name, success: false, error });
     try {
-      const res = await fetch(`${BACKEND_URL}/api/predict/batch`, {
-        method: 'POST',
-        body: formData
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.detail || 'Lỗi khi xử lý hàng loạt.');
-      setBatchResults(data);
-      showToast(`Đã hoàn tất phân loại hàng loạt: ${data.successful}/${data.total} thành công.`);
+      const files = batchInputs.filter(input => input.file);
+      if (files.length) {
+        const formData = new FormData();
+        files.forEach(input => formData.append('files', input.file));
+        try {
+          const res = await fetch(`${BACKEND_URL}/api/predict/batch`, {
+            method: 'POST', body: formData,
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(scanError(data.detail, res.status));
+          files.forEach((input, index) => {
+            items.set(input.key, data.items[index] ?? failed(input, 'Thiếu kết quả từ máy chủ.'));
+          });
+        } catch (error) {
+          files.forEach(input => items.set(input.key, failed(input, error.message)));
+        }
+      }
+
+      for (const input of batchInputs.filter(item => item.url)) {
+        try {
+          const res = await fetch(`${BACKEND_URL}/api/predict/url?include_gradcam=false`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ image_url: input.url }),
+          });
+          const result = await res.json();
+          if (!res.ok) throw new Error(scanError(result.detail, res.status));
+          items.set(input.key, { filename: input.name, success: true, result });
+        } catch (error) {
+          items.set(input.key, failed(input, error.message));
+        }
+      }
+
+      const ordered = batchInputs.map(input => items.get(input.key));
+      const successful = ordered.filter(item => item.success).length;
+      setBatchResults({ items: ordered, successful, total: ordered.length });
       fetchStats();
-    } catch (err) {
-      setBatchError(err.message || 'Không thể nhận diện nhiều ảnh. Vui lòng thử lại.');
     } finally {
       setIsBatchLoading(false);
     }
@@ -977,8 +1069,18 @@ export default function App() {
                   onDrop={(e) => {
                     e.preventDefault();
                     setIsDragging(false);
-                    if (!isLoading && e.dataTransfer.files?.[0]) {
-                      handleFileChange(e.dataTransfer.files[0]);
+                    if (isLoading) return;
+                    const file = e.dataTransfer.files?.[0];
+                    if (file) {
+                      handleFileChange(file);
+                    } else {
+                      const [url] = getDroppedImageUrls(e.dataTransfer);
+                      if (!url) {
+                        setError('Không tìm thấy ảnh hoặc liên kết ảnh hợp lệ.');
+                        return;
+                      }
+                      selectInputMode('url');
+                      setImageUrlInput(url);
                     }
                   }}
                 >
@@ -1154,47 +1256,56 @@ export default function App() {
             {/* MODE 4: BATCH PROCESSING */}
             {inputMode === 'batch' && (
               <div>
-                <div className="dropzone">
+                <div
+                  className={`dropzone ${isBatchDragging ? 'active' : ''}`}
+                  onDragOver={event => { event.preventDefault(); if (!isBatchLoading) setIsBatchDragging(true); }}
+                  onDragLeave={event => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) setIsBatchDragging(false);
+                  }}
+                  onDrop={handleBatchDrop}
+                >
                   <input
                     ref={batchInputRef}
                     type="file"
                     multiple
                     accept="image/*"
                     className="hidden-file-input"
-                    onChange={handleBatchFileSelect}
+                    onChange={event => {
+                      if (event.target.files.length) selectBatchInputs(event.target.files);
+                      event.target.value = '';
+                    }}
                   />
                   <button type="button" className="photo-picker" disabled={isBatchLoading}
                     onClick={() => batchInputRef.current?.click()}>
                     <span className="photo-picker-icon" aria-hidden="true">↑</span>
-                    <span className="dropzone-text">Chọn nhiều ảnh</span>
+                    <span className="dropzone-text">Chọn hoặc kéo thả nhiều ảnh</span>
                     <span className="dropzone-hint">Tối đa 10 ảnh mỗi lượt</span>
                   </button>
                 </div>
 
                 {batchError && <div className="alert alert-error" role="alert">{batchError}</div>}
 
-                {batchFiles.length > 0 && (
+                {batchInputs.length > 0 && (
                   <div style={{ marginTop: '12px' }}>
                     <div style={{ fontSize: '13px', fontWeight: 600, marginBottom: '6px' }}>
-                      Đã chọn {batchFiles.length} tệp:
+                      Đã chọn {batchInputs.length} ảnh
                     </div>
-                    <div className="batch-preview-list">
-                      {batchFiles.map((f, i) => (
-                        <div key={i} className="batch-preview-item">
-                          <img src={URL.createObjectURL(f)} alt="" className="batch-thumb" />
-                          <div className="batch-thumb-info">{f.name}</div>
-                        </div>
+                    <ul className="batch-preview-list">
+                      {batchInputs.map(input => (
+                        <li key={input.key} className="batch-preview-item">
+                          {input.file && <BatchThumbnail file={input.file} />}
+                          <div className="batch-thumb-info" title={input.name}>{input.name}</div>
+                        </li>
                       ))}
+                    </ul>
+                    <div className="action-group">
+                      <button type="button" className="btn-primary"
+                        onClick={handleBatchSubmit} disabled={isBatchLoading}>
+                        {isBatchLoading ? 'Đang xử lý hàng loạt...' : `Phân Loại Cả ${batchInputs.length} Ảnh`}
+                      </button>
+                      <button type="button" className="btn-secondary" disabled={isBatchLoading}
+                        onClick={() => selectBatchInputs([])}>Bỏ tất cả</button>
                     </div>
-                    <button
-                      type="button"
-                      className="btn-primary"
-                      style={{ marginTop: '12px' }}
-                      onClick={handleBatchSubmit}
-                      disabled={isBatchLoading}
-                    >
-                      {isBatchLoading ? 'Đang xử lý hàng loạt...' : `Phân Loại Cả ${batchFiles.length} Ảnh`}
-                    </button>
                   </div>
                 )}
 
@@ -1634,8 +1745,23 @@ export default function App() {
                       e.preventDefault();
                       e.stopPropagation();
                       setIsDetectDragging(false);
-                      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-                        handleDetectFile(e.dataTransfer.files[0]);
+                      if (isDetectLoading) return;
+                      const file = e.dataTransfer.files?.[0];
+                      if (file) {
+                        handleDetectFile(file);
+                      } else {
+                        const [url] = getDroppedImageUrls(e.dataTransfer);
+                        if (!url) {
+                          setDetectError('Không tìm thấy ảnh hoặc liên kết ảnh hợp lệ.');
+                          return;
+                        }
+                        setDetectFile(null);
+                        setDetectPreview(null);
+                        setDetectResult(null);
+                        setDetectError(null);
+                        setDetectFilterCategory(null);
+                        setDetectUrlInput(url);
+                        setDetectInputMode('url');
                       }
                     }}
                   >
@@ -1662,7 +1788,7 @@ export default function App() {
                                   setDetectViewMode('annotated');
                                 }}
                               >
-                                🔴 Ảnh Bounding Box
+                                🔴 Ảnh khoanh vùng
                               </button>
                               <button
                                 type="button"
@@ -1737,7 +1863,7 @@ export default function App() {
                                 className={`xai-tab-btn ${detectViewMode === 'annotated' ? 'active' : ''}`}
                                 onClick={() => setDetectViewMode('annotated')}
                               >
-                                🔴 Ảnh Bounding Box
+                                🔴 Ảnh khoanh vùng
                               </button>
                               <button
                                 type="button"
@@ -1855,8 +1981,11 @@ export default function App() {
                   {/* Cảnh báo phi rác nếu có người hoặc động vật */}
                   {detectResult.has_non_waste && (
                     <div className="alert alert-warning" style={{ marginBottom: '16px' }}>
-                      <strong>ℹ️ Lưu ý đối tượng phi rác:</strong> Phát hiện {detectResult.non_waste_objects.length} đối tượng không phải rác
-                      ({detectResult.non_waste_objects.map(o => o.class_name).join(', ')}). Hệ thống đã tự động lọc bỏ an toàn.
+                      <strong>Ảnh có nội dung ngoài phạm vi.</strong>
+                      {detectResult.non_waste_objects.length > 0 && (
+                        <span> Các vùng đã lọc: {detectResult.non_waste_objects.map(o =>
+                          CLASS_META[o.class_name]?.label || o.class_name).join(', ')}.</span>
+                      )}
                     </div>
                   )}
 
@@ -2309,7 +2438,11 @@ export default function App() {
         <div className="metrics-container">
           {modelMetrics && (
             <>
-              <p className="metrics-provenance">Số liệu từ báo cáo kiểm thử đã lưu trong dự án. Phiên bản trọng số tương ứng chưa được xác minh.</p>
+              <p className="metrics-provenance">
+                {modelMetrics.model_spec.matches_loaded_checkpoint
+                  ? 'Số liệu kiểm thử của mô hình đang chạy, gồm cả nhóm ảnh ngoài phạm vi.'
+                  : 'Số liệu từ báo cáo kiểm thử đã lưu. Chưa xác minh khớp với mô hình đang chạy.'}
+              </p>
               <div className="metrics-spec-card">
                 <div className="spec-item">
                   <span className="spec-label">Kiến Trúc AI</span>

@@ -213,7 +213,9 @@ class ResponsiveSmokeTests(unittest.TestCase):
         self.assertEqual(url_request.value.post_data_json["image_url"], remote_image)
         expect(page.get_by_text(PREDICTION["recommendation"]["guidance"], exact=True)).to_be_visible()
         page.get_by_role("button", name="Nhiều ảnh", exact=True).click()
-        page.locator("input[multiple]").set_input_files(IMAGE)
+        page.locator("input[multiple]").set_input_files([
+            {**IMAGE, "name": filename} for filename in ("valid.png", "outside.png", "bad.png")
+        ])
         page.get_by_role("button", name=re.compile("Phân Loại Cả")).click()
         expect(page.get_by_text("Chưa nhận diện được rác", exact=True)).to_be_visible()
         expect(page.get_by_text("Lỗi: Ảnh lỗi", exact=True)).to_be_visible()

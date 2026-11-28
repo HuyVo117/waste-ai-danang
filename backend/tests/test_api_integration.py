@@ -43,7 +43,7 @@ class TestApiIntegration(unittest.TestCase):
             self.assertEqual(data["model_architecture"], "mobilenet_v3_large")
             self.assertIn("uncertainty_threshold", data)
             self.assertAlmostEqual(data["uncertainty_threshold"], 0.65, delta=0.01)
-            self.assertEqual(len(data["target_classes"]), 6)
+            self.assertEqual(len(data["target_classes"]), 7)
 
     def test_predict_with_real_image(self):
         """Kiểm tra POST /api/predict với ảnh thật trả về Top-3 và phân bố xác suất chuẩn."""
@@ -83,8 +83,8 @@ class TestApiIntegration(unittest.TestCase):
         else:
             self.assertFalse(data["is_uncertain"])
 
-        # Kiểm tra tính tương thích ngược với 6 lớp
-        self.assertEqual(len(data["probabilities"]), 6)
+        # Kiểm tra 7 lớp rác
+        self.assertEqual(len(data["probabilities"]), 7)
         prob_sum = sum(data["probabilities"].values())
         self.assertAlmostEqual(prob_sum, 1.0, delta=0.01)
         self.assertIn("predicted_class", data)

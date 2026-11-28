@@ -6,7 +6,8 @@
     "glass",
     "organic",
     "other",
-    "medical"
+    "medical",
+    "unsupported_non_waste"
   ],
   "class_to_idx": {
     "plastic": 0,
@@ -15,7 +16,8 @@
     "glass": 3,
     "organic": 4,
     "other": 5,
-    "medical": 6
+    "medical": 6,
+    "unsupported_non_waste": 7
   },
   "idx_to_class": {
     "0": "plastic",
@@ -24,6 +26,7 @@
     "3": "glass",
     "4": "organic",
     "5": "other",
-    "6": "medical"
+    "6": "medical",
+    "7": "unsupported_non_waste"
   }
 }

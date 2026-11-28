@@ -16,6 +16,7 @@ Quy trình:
 import os
 import sys
 import csv
+import hashlib
 import json
 import time
 import random
@@ -309,11 +310,21 @@ def parse_arguments():
     parser.add_argument("--seed", type=int, default=42, help="Random seed (Mặc định: 42)")
     parser.add_argument("--device", type=str, default="auto", choices=["auto", "cuda", "cpu"], help="Thiết bị tính toán")
     parser.add_argument("--num-workers", type=int, default=0, help="Số workers nạp dữ liệu (Mặc định: 0 an toàn trên Windows)")
+    parser.add_argument("--manifest-dir", type=Path, default=PROCESSED_DATA_DIR)
+    parser.add_argument("--output-dir", type=Path, default=CHECKPOINT_DIR)
+    parser.add_argument("--init-checkpoint", type=Path)
+    parser.add_argument("--include-non-waste", action="store_true")
     return parser.parse_args()
 
 
 def run_training():
+    global TARGET_CLASSES, CLASS_TO_IDX, IDX_TO_CLASS
     args = parse_arguments()
+    if args.include_non_waste:
+        TARGET_CLASSES = [*TARGET_CLASSES, "unsupported_non_waste"]
+        CLASS_TO_IDX = {name: idx for idx, name in enumerate(TARGET_CLASSES)}
+        IDX_TO_CLASS = dict(enumerate(TARGET_CLASSES))
+    output_dir = args.output_dir
     set_seed(args.seed)
 
     # Xác định thiết bị tính toán
@@ -338,9 +349,9 @@ def run_training():
     print(f"Tham số          : Epochs={args.epochs}, Batch size={args.batch_size}, LR={args.lr}, Seed={args.seed}")
     print("--------------------------------------------------------------------------------")
 
-    train_csv = PROCESSED_DATA_DIR / "train.csv"
-    val_csv = PROCESSED_DATA_DIR / "val.csv"
-    test_csv = PROCESSED_DATA_DIR / "test.csv"
+    train_csv = args.manifest_dir / "train.csv"
+    val_csv = args.manifest_dir / "val.csv"
+    test_csv = args.manifest_dir / "test.csv"
 
     train_transform, eval_transform = get_transforms(input_size=224)
 
@@ -360,6 +371,19 @@ def run_training():
     test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False, num_workers=args.num_workers, pin_memory=(device.type == "cuda"))
 
     model = build_model(num_classes=len(TARGET_CLASSES))
+    if args.init_checkpoint:
+        initial = torch.load(args.init_checkpoint, map_location="cpu", weights_only=True)
+        state = dict(initial["state_dict"])
+        old_weight = state.pop("classifier.3.weight")
+        old_bias = state.pop("classifier.3.bias")
+        incompatible = model.load_state_dict(state, strict=False)
+        if set(incompatible.missing_keys) != {"classifier.3.weight", "classifier.3.bias"} or incompatible.unexpected_keys:
+            raise ValueError("Incompatible training checkpoint")
+        with torch.no_grad():
+            for i, name in enumerate(initial["target_classes"]):
+                if name in CLASS_TO_IDX:
+                    model.classifier[3].weight[CLASS_TO_IDX[name]].copy_(old_weight[i])
+                    model.classifier[3].bias[CLASS_TO_IDX[name]].copy_(old_bias[i])
     model = model.to(device)
 
     # Tính trọng số lớp (Class Weights) tự động để cân bằng gradient
@@ -375,15 +399,15 @@ def run_training():
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs, eta_min=1e-5)
 
-    CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
-    best_checkpoint_path = CHECKPOINT_DIR / "mobilenetv3_best.pth"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    best_checkpoint_path = output_dir / "mobilenetv3_best.pth"
 
     best_val_acc = 0.0
     best_val_loss = float("inf")
     best_epoch = 0
     training_history = []
 
-    print("\nBẮT ĐẦU HUẤN LUYỆN (10 EPOCHS):")
+    print(f"\nBẮT ĐẦU HUẤN LUYỆN ({args.epochs} EPOCHS):")
     print(f"{'Epoch':<8} | {'Train Loss':<12} | {'Train Acc':<12} | {'Val Loss':<12} | {'Val Acc':<12} | {'LR':<10} | {'Thời gian':<10}")
     print("-" * 85)
 
@@ -446,7 +470,7 @@ def run_training():
             }
             # Sao lưu checkpoint cũ nếu tồn tại trước khi ghi đè
             if best_checkpoint_path.exists():
-                backup_path = CHECKPOINT_DIR / "mobilenetv3_best_backup.pth"
+                backup_path = output_dir / "mobilenetv3_best_backup.pth"
                 try:
                     import shutil
                     shutil.copy2(best_checkpoint_path, backup_path)
@@ -476,13 +500,13 @@ def run_training():
     print(f"Checkpoint đã lưu tại: {best_checkpoint_path}")
 
     # 1. Lưu training history
-    history_path = CHECKPOINT_DIR / "training_history.json"
+    history_path = output_dir / "training_history.json"
     with open(history_path, "w", encoding="utf-8") as f:
         json.dump(training_history, f, indent=2, ensure_ascii=False)
     print(f"Lịch sử huấn luyện đã lưu tại: {history_path.name}")
 
     # 2. Lưu class mapping
-    mapping_path = CHECKPOINT_DIR / "class_mapping.json"
+    mapping_path = output_dir / "class_mapping.json"
     with open(mapping_path, "w", encoding="utf-8") as f:
         json.dump({
             "target_classes": TARGET_CLASSES,
@@ -501,9 +525,11 @@ def run_training():
     test_results["best_val_acc"] = round(best_val_acc, 4)
     test_results["best_val_loss"] = round(best_val_loss, 4)
     test_results["total_train_time_seconds"] = round(total_train_time, 2)
+    test_results["split_counts"] = {"train": len(train_dataset), "val": len(val_dataset), "test": len(test_dataset)}
+    test_results["checkpoint_sha256"] = hashlib.sha256(best_checkpoint_path.read_bytes()).hexdigest()
 
     # Lưu kết quả test evaluation
-    eval_path = CHECKPOINT_DIR / "test_evaluation.json"
+    eval_path = output_dir / "test_evaluation.json"
     with open(eval_path, "w", encoding="utf-8") as f:
         json.dump(test_results, f, indent=2, ensure_ascii=False)
     print(f"Kết quả kiểm thử đã lưu tại: {eval_path.name}")

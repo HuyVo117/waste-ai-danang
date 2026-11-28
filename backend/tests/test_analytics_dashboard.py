@@ -177,7 +177,7 @@ class TestApiAnalyticsIntegration(unittest.TestCase):
             self.assertIn("disclaimer", data)
 
             # Kiểm tra tuyên bố minh bạch
-            self.assertIn("KHÔNG đại diện", data["disclaimer"])
+            self.assertIn("không đồng nghĩa", data["disclaimer"])
 
     def test_api_dashboard_date_filter_query(self):
         """Kiểm tra truyền tham số start_date và end_date qua API."""

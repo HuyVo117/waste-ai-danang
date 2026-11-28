@@ -30,9 +30,10 @@ Dự án nhằm mục tiêu phát triển hệ thống hỗ trợ người dùng
 - **Xuất báo cáo CSV chuẩn UTF-8 BOM** hiển thị tiếng Việt hoàn hảo trên Microsoft Excel.
 
 ### 5. Bảng Điều Khiển Đánh Giá & Hiệu Suất Mô Hình (Model Evaluation Dashboard)
-- Hiển thị **Ma trận nhầm lẫn (Confusion Matrix 6x6)** của mô hình trên 713 ảnh tập kiểm thử độc lập.
-- Chỉ số chi tiết từng lớp: **Precision, Recall, F1-Score, Support** (Độ chính xác tổng đạt **95.98%**).
-- Đồ thị tiến trình huấn luyện qua 10 Epochs (Loss & Accuracy trên tập Train và Validation).
+- Hiển thị ma trận nhầm lẫn và các chỉ số từng lớp từ báo cáo kiểm thử đã lưu.
+- Checkpoint ngày 29/11/2026 đạt **94,34% accuracy** và **93,91% Macro-F1** khi chọn lớp có điểm cao nhất trên 1.201 ảnh kiểm thử. Tập này gồm 952 ảnh rác thuộc bảy nhóm và 249 ảnh ngoài phạm vi.
+- Khi áp dụng ngưỡng từ chối và cảnh báo, số ảnh ngoài phạm vi nhận hướng dẫn giảm từ 163 xuống 4. Số hướng dẫn sai trên ảnh rác tăng từ 23 lên 31 trong phép so sánh cùng tập. Đây là kết quả trên dữ liệu đã chọn, chưa đo trên ảnh người dùng chụp thực tế.
+- Biểu đồ hiển thị loss và accuracy trên tập train và validation của đợt huấn luyện gần nhất.
 
 ### 6. Danh Bạ Trạm Thu Gom & Tái Chế Xanh (Recycling Directory)
 - Cung cấp danh mục các điểm thu gom rác tái chế và rác nguy hại (pin cũ, thiết bị điện tử, vỏ hộp giấy, nhựa) tại các đô thị lớn: **Hà Nội, TP. Hồ Chí Minh, Đà Nẵng, Cần Thơ**.

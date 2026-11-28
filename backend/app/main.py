@@ -1,6 +1,7 @@
 from backend.app.knowledge_base import RECOMMENDATIONS_FROM_KB as RECOMMENDATIONS, get_disposal_guidance
 import base64
 import csv
+import hashlib
 import io
 import json
 import logging
@@ -42,6 +43,7 @@ from backend.app.database import (
     get_litter_reports_stats
 )
 from backend.app.gradcam import generate_gradcam_overlay
+from backend.app.recognition_policy import NON_WASTE_CLASS, classify_waste_logits
 from backend.app.non_waste_detector import detect_non_waste_or_ood
 from backend.app.detector import detect_and_classify_multiple_objects
 from backend.app.news_crawler import sync_litter_news_and_social
@@ -161,7 +163,7 @@ class PredictionResponse(BaseModel):
     predicted_class: str
     label_vi: str
     confidence: float
-    calibrated_confidence: Optional[float] = Field(default=None, description="Độ tin cậy sau hiệu chuẩn nhiệt độ (Temperature Scaling T=1.6366)")
+    calibrated_confidence: Optional[float] = Field(default=None, description="Độ tin cậy sau hiệu chuẩn nhiệt độ theo checkpoint")
     probabilities: Dict[str, float]
     top_predictions: List[TopPredictionItem] = Field(default_factory=list, description="Top-3 lớp có xác suất cao nhất")
     is_uncertain: bool = Field(default=False, description="Cảnh báo độ tin cậy thấp nếu confidence < ngưỡng cài đặt")
@@ -397,6 +399,13 @@ def load_model_from_checkpoint(ckpt_path: Path, device: torch.device):
 
     state_dict = checkpoint.get("state_dict", checkpoint)
     model.load_state_dict(state_dict)
+    policy = checkpoint.get("recognition_policy", {})
+    model.waste_reject_threshold = float(policy.get("reject_threshold", 0.5))
+    if not 0 < model.waste_reject_threshold <= 1:
+        raise ValueError("Checkpoint rejection threshold must be in (0, 1]")
+    model.waste_temperature = validate_calibration_temperature(
+        str(policy["temperature"]) if "temperature" in policy and not os.getenv("CALIBRATION_TEMPERATURE") else None
+    )
     model.to(device)
     model.eval()
 
@@ -422,6 +431,7 @@ async def lifespan(app: FastAPI):
     app.state.classes = ["plastic", "paper", "metal", "glass", "organic", "other", "medical"]
     app.state.model_loaded = False
     app.state.model_error = None
+    app.state.checkpoint_sha256 = None
 
     app.state.transform = transforms.Compose([
         transforms.Resize(256),
@@ -435,6 +445,7 @@ async def lifespan(app: FastAPI):
         model, classes = load_model_from_checkpoint(ckpt_path, device)
         app.state.model = model
         app.state.classes = classes
+        app.state.checkpoint_sha256 = hashlib.sha256(ckpt_path.read_bytes()).hexdigest()
         app.state.model_loaded = True
 
         dummy_input = torch.zeros(1, 3, 224, 224, device=device)
@@ -485,7 +496,7 @@ async def health_check():
         device=getattr(app.state, "device", "unknown"),
         model_architecture="mobilenet_v3_large",
         checkpoint_loaded=is_loaded,
-        target_classes=getattr(app.state, "classes", []),
+        target_classes=[name for name in getattr(app.state, "classes", []) if name != NON_WASTE_CLASS],
         uncertainty_threshold=UNCERTAINTY_THRESHOLD,
         error=getattr(app.state, "model_error", None)
     )
@@ -648,10 +659,32 @@ def process_waste_image_bytes(
     device = torch.device(app.state.device)
     tensor_input = tensor_input.to(device)
     model = app.state.model
-    classes = app.state.classes
+    model_classes = app.state.classes
+    classes = [name for name in model_classes if name != NON_WASTE_CLASS]
 
-    # Non-Waste & Out-of-Distribution (OOD) Semantic Gating
-    ood_info = detect_non_waste_or_ood(rgb_image, device)
+    def infer():
+        try:
+            with torch.inference_mode():
+                return model(tensor_input)
+        except Exception as error:
+            logger.error("Error during model inference: %s", error, exc_info=True)
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="Đã xảy ra lỗi trong quá trình suy luận mô hình AI."
+            ) from error
+
+    waste_logits = None
+    if NON_WASTE_CLASS in model_classes:
+        output = classify_waste_logits(infer(), model_classes, getattr(model, "waste_reject_threshold", 0.5))
+        ood_info = {
+            "is_waste_detected": output is not None,
+            "detection_status": "non_waste_detected",
+            "rejection_reason": "Ảnh có vẻ nằm ngoài các nhóm rác hệ thống hỗ trợ.",
+        }
+        if output is not None:
+            waste_logits, classes = output
+    else:
+        ood_info = detect_non_waste_or_ood(rgb_image, device)
     if not ood_info.get("is_waste_detected", True):
         det_status = ood_info.get("detection_status", "uncertain")
         rej_reason = ood_info.get("rejection_reason") or "Phát hiện đối tượng ngoại lai không phải rác thải sinh hoạt."
@@ -734,16 +767,8 @@ def process_waste_image_bytes(
         )
 
 
-    try:
-        with torch.inference_mode():
-            logits = model(tensor_input)
-            probs = torch.softmax(logits, dim=1)[0]
-    except Exception as e:
-        logger.error(f"Error during model inference: {e}", exc_info=True)
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Đã xảy ra lỗi trong quá trình suy luận mô hình AI."
-        )
+    logits = waste_logits if waste_logits is not None else infer()
+    probs = torch.softmax(logits, dim=1)[0]
 
     probs_list = probs.cpu().tolist()
     pred_idx = int(torch.argmax(probs).item())
@@ -751,8 +776,10 @@ def process_waste_image_bytes(
     confidence_raw_full = float(probs_list[pred_idx])
     confidence = round(confidence_raw_full, 4)
 
-    # Temperature Scaling (Calibrated on Validation Set T*=1.6366)
-    calibrated_logits = logits / CALIBRATION_TEMPERATURE
+    model_temp = getattr(model, "waste_temperature", CALIBRATION_TEMPERATURE)
+    if not isinstance(model_temp, (int, float)):
+        model_temp = CALIBRATION_TEMPERATURE
+    calibrated_logits = logits / model_temp
     calibrated_probs_t = torch.softmax(calibrated_logits, dim=1)[0]
     cal_probs_list = calibrated_probs_t.cpu().tolist()
     calibrated_confidence_full = float(cal_probs_list[pred_idx])
@@ -851,7 +878,7 @@ def process_waste_image_bytes(
             gradcam_overlay_b64, gradcam_heatmap_b64 = generate_gradcam_overlay(
                 model=model,
                 input_tensor=tensor_input,
-                class_idx=pred_idx,
+                class_idx=model_classes.index(predicted_class),
                 original_pil_img=rgb_image,
                 alpha=0.45
             )
@@ -1397,20 +1424,26 @@ def get_model_evaluation_metrics():
         except Exception as e:
             logger.warning(f"Failed to read training_history.json: {e}")
 
+    reported_classes = list(eval_data.get("per_class", {}))
+    split_counts = eval_data.get("split_counts", {})
+    checkpoint_sha256 = eval_data.get("checkpoint_sha256")
     model_spec = {
         "architecture": "MobileNetV3-Large",
         "pretrained_backbone": "ImageNet-1K (weights=None fine-tuned)",
-        "dataset": "RealWaste (4,752 images total)",
-        "train_split": 3327,
-        "val_split": 712,
-        "test_split": 713,
-        "num_classes": 6,
+        "dataset": eval_data.get("dataset", "Bộ dữ liệu đánh giá đã lưu"),
+        "train_split": split_counts.get("train", 3327),
+        "val_split": split_counts.get("val", 712),
+        "test_split": sum(item["support"] for item in eval_data.get("per_class", {}).values()),
+        "num_classes": len(reported_classes),
         "input_resolution": "224x224 RGB",
         "parameters_count": "5.48 Million Parameters",
         "model_file_size": "17.0 MB (.pth)",
         "hardware_used": "NVIDIA GeForce RTX 3050 Laptop GPU (4GB VRAM)",
         "average_inference_latency_ms": 14.5,
-        "classes_order": ["plastic", "paper", "metal", "glass", "organic", "other", "medical"]
+        "classes_order": reported_classes,
+        "checkpoint_sha256": checkpoint_sha256,
+        "matches_loaded_checkpoint": bool(checkpoint_sha256 and
+            checkpoint_sha256 == getattr(app.state, "checkpoint_sha256", None)),
     }
 
     return {
@@ -1776,24 +1809,22 @@ async def api_create_litter_report(
 
             # Tự động phân tích AI để xác định nhóm rác
             if app.state.model is not None and app.state.transform is not None:
+                model = app.state.model
                 tensor = app.state.transform(pil_img).unsqueeze(0).to(app.state.device)
                 with torch.inference_mode():
-                    logits = app.state.model(tensor)
-                    probs = torch.softmax(logits, dim=1)[0].cpu().numpy()
-                
-                target_classes = getattr(app.state, "classes", ["plastic", "paper", "metal", "glass", "organic", "other", "medical"])
-                pred_idx = int(probs.argmax())
-                pred_class = target_classes[pred_idx]
-                detected_classes.append(pred_class)
-
-                # Kiểm tra thêm các nhãn xác suất đáng kể (> 0.20)
-                for c_name, p in zip(target_classes, probs):
-                    if p >= 0.20 and c_name not in detected_classes:
-                        detected_classes.append(c_name)
-
-                # Nếu AI phát hiện có rác y tế, tự động nâng cấp lên 'critical'
-                if "medical" in detected_classes:
-                    severity = "critical"
+                    output = classify_waste_logits(
+                        model(tensor), app.state.classes, getattr(model, "waste_reject_threshold", 0.5)
+                    )
+                if output is not None:
+                    waste_logits, target_classes = output
+                    probs = torch.softmax(waste_logits, dim=1)[0].cpu().numpy()
+                    detected_classes.append(target_classes[int(probs.argmax())])
+                    detected_classes.extend(
+                        name for name, score in zip(target_classes, probs)
+                        if score >= 0.20 and name not in detected_classes
+                    )
+                    if "medical" in detected_classes:
+                        severity = "critical"
         except Exception as e:
             logger.warning(f"Error processing image for litter report: {e}")
 

@@ -9,7 +9,7 @@ giữ nguyên. Chín object groups phải khớp YAML hiện tại; không đổ
 ```mermaid
 flowchart LR
   A[Training pool + fingerprint] --> B[Pilot 150 ảnh]
-  B --> C[Teacher được phê duyệt - chưa chạy]
+  B --> C[Teacher local đã smoke 10 - Task 03C]
   C --> D[Import output + hash/version]
   B --> E[Nhãn gốc bất biến]
   D --> F[QA class / IoU / score / geometry]
@@ -26,14 +26,15 @@ flowchart LR
 Không có Teacher vẫn mở được review nhãn gốc; UI ghi rõ Teacher chưa có, không
 vẽ box/score giả. Toàn bộ real pilot hiện pending; không có dữ liệu mới đủ gate training.
 
-## Adapter Teacher local — đã viết, chưa smoke model thật
+## Adapter Teacher local — đã smoke 10 ảnh thật ở Task 03C
 
 `local_teacher.py` có adapter Grounding DINO HF. CLI `teacher-status` chỉ kiểm
 dependency; `propose-local` chỉ nạp thư mục local đã pin, `local_files_only=True`,
 `trust_remote_code=False`, safetensors-only. Chặn socket connection và bật offline
 environment trong process CLI; không có đường download, API cloud hoặc auto-install.
-CPU mặc định; CUDA phải chọn rõ. Cần smoke thật sau khi được duyệt artifact/env;
-unit tests không chứng minh adapter tương thích runtime/model chưa cài.
+CPU mặc định; CUDA phải chọn rõ. Task03C đã được duyệt và chạy DINO-T thật trong
+`experiments/teacher/.venv`, không cài vào backend/YOLO venv. Phép đo và giới hạn:
+`TASK03C_REPORT.md`. Unit tests không thay kết quả real-model smoke.
 
 Artifact tương lai phải là folder riêng chứa file thật (không symlink ra ngoài):
 `teacher_artifact.json` ghi model_id, revision và authorization_reference thực,
@@ -57,8 +58,23 @@ degenerate/outside hoàn toàn lưu riêng rejected_native_proposals, không dù
 training label. Lỗi model/output không biến thành kết quả không detection.
 Bundle ghi actual score, latency, versions, device và peak CUDA memory nếu dùng GPU;
 chưa import hay approve tự động. Output chỉ tạo sau khi mọi inference đã hoàn tất.
-Hiện `teacher-status` báo thiếu Transformers; preflight artifact thiếu trả exit2,
-không tạo output. **Không có Teacher inference thật trong Task 03A.**
+Task03A/03B khi thiếu artifact/deps đã bị chặn, không có inference thật. Task03C
+đã tạo artifact/runtime theo phê duyệt và smoke1 rồi10 ảnh train-only, import10
+chưa duyệt. `teacher-status` chỉ kiểm dependency của interpreter đang dùng; để
+xác minh artifact/runtime xem receipt/validate_artifact và raw smoke outputs,
+không suy readiness chỉ từ module spec hoặc flag mặc định của lệnh này.
+
+`propose-local --allowlist <JSON>` kiểm schema1,1–10 IDs duy nhất trong pilot,
+split train/fingerprint/hash selection, hash ảnh/nhãn, source/path/dimensions.
+Không dùng đồng thời `--limit`; prefix limit không thay batch đa nguồn03B.
+Task03C dùng `logs/task03b/validation_plan10.json` và smoke allowlist1 riêng;
+không sửa/reorder workspace150. Selection hashes và IDs nằm trong metadata.
+
+Adapterv2 ghi model/processor load time, warm-up riêng, CUDA sync quanh timing,
+latency/forward time và peak allocated/reserved từng ảnh. Cấu hình FP32/batch1/
+max-edge640/disable_custom_kernels/use_fast=false được lưu. OOM dừng, có failure
+record khi inference, không tự hạ resolution/đổi CPU hoặc xuất partial bundle.
+Đọc report trước diễn giải latency; không phải throughput toàn CLI/accuracy.
 
 ## Audit và split isolation
 
@@ -146,6 +162,41 @@ nhãn đã duyệt của pilot. Tool không có nút tạo Teacher giả.
   thay đổi chưa lưu. Không có auto-approval hoặc auto-export.
 - Workspace test riêng `logs/task03a/ui_smoke_workspace`, test_only=true: có thể
   sửa nháp để kiểm UI, **không thể approve hoặc export training**.
+
+## Task03D — Suggested và hợp đồng review mới
+
+`postprocess.suggest(record)` tạo view riêng từ raw Teacher đã xác minh;
+`teacher-suggestions-v1` lưu raw bundle/proposal hashes, alias rule, settings,
+group/candidate IDs và suggestions_sha256. Không ghi Suggested vào raw/dataset.
+Alias đầy đủ cùng object group mới được map; token fragments/cross-class phrase
+giữ unknown. Class-aware NMS chỉ ẩn candidate có thể khôi phục, không xóa raw.
+Xem `TASK03D_REPORT.md` về ngưỡng, kết quả99proposal và11tiny; không chạy Teacher mới.
+
+GET `/api/items` có qa_tags/summary; GET item có suggested/box_changes, không ghi
+workspace. UI có layer Suggested, filter ảnh/proposal/tags, Accept/Edit/Reject,
+restore và net count/client active time. Default draft vẫn từ original; không
+tự thay bằng Suggested. Restore chỉ hiển thị; người dùng phải chọn/lưu nếu dùng.
+
+POST review bổ sung `quality_review`:
+
+- `suggestions_sha256` đúng generation đang hiển thị.
+- `decisions`: map mọi raw proposal ID → action pending/accept/edit/reject và note.
+  Accept cần class rõ và box đúng Suggested; Reject cần lý do/không giữ linked box;
+  Edit trước approve phải có thay đổi thực +note. Kể cả box đang ẩn phải xử lý.
+- `active_review_ms`: thời gian client báo trong phiên save,0..1giờ/lần; CAS revision
+  ngăn replay cộng hai lần. Tổng thời gian và net delta từ original lưu riêng;
+  đây không phải audit thời gian người hoặc benchmark tiết kiệm công gán nhãn.
+- `human_confirmed=true` bắt buộc cho approve, cùng reviewer/checklist/rights/issues
+  như trước. UI không tự tick. Đây là xác nhận local, không phải xác minh danh tính.
+
+Draft/hold cũ có thể thiếu quality payload, nhưng approve cũ bị chặn có chủ đích;
+cần tải UI mới. MAC bao phủ quality metadata và export manifest giữ nó. Không
+thay contract/backend API sản phẩm. `test_only` luôn chặn approve/export training.
+
+`evaluate_reviewed`/GET `/api/items/{id}/evaluation?variant=raw|suggested` chỉ tính
+matching1–1/class-aware khi có Teacher thật, reference approved/human-confirmed và
+MAC hợp lệ. Matching fixed IoU không phải AP/accuracy; cần nêu scope prompt và bias
+Teacher-assisted reference khi báo P/R. Hiện0 approved nên không có metrics mới.
 
 ## Export và điều kiện train
 

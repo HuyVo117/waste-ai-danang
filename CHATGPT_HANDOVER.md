@@ -1,6 +1,6 @@
 # Báo cáo bàn giao cho ChatGPT — AI Waste Classification
 
-Cập nhật ngày **10/11/2026, sau Task 03A**. File này giúp một cuộc chat mới hiểu mục tiêu,
+Cập nhật ngày **11/11/2026, sau Task 03D Suggested/review**. File này giúp một cuộc chat mới hiểu mục tiêu,
 công việc đã thực hiện và điểm tiếp tục, không cần đọc lại toàn bộ hội thoại.
 
 Người dùng sau đó đã yêu cầu commit/push snapshot lên nhánh riêng
@@ -21,7 +21,104 @@ khỏi danh sách ưu tiên, tiếp tục hướng YOLO và sàng lọc pin. Bac
 và UI chính thử nghiệm đã tích hợp. Giữ code MobileNet/SSDLite legacy riêng, không khôi phục.
 Đừng tự diễn giải quyết định này thành lệnh xóa code hoặc checkpoint.
 
-### Mốc mới nhất: Task 03A đã chuẩn bị pipeline, chưa chạy Teacher/train
+### Mốc mới nhất: Task 03D đã nâng cấp hậu xử lý/review, chưa có nhãn được duyệt
+
+- Đọc `docs/TASK03D_REPORT.md`, `logs/task03d/PROGRESS.md`. Không rerun Teacher;
+  đúng99 proposal03C được giữ nguyên. `postprocess.py` tạo Suggested có provenance,
+  version/hash/rules, không ghi lại workspace khi GET.
+- 12/21 unknown được map bằng alias đầy đủ bottle jar→0 (11) và bag wrapper→5 (1);
+ 9 unknown còn lại không bị đoán/ép nhãn.9 nhóm NMS class-aware,10 candidate tạm
+ ẩn/89 hiện; tất cả raw/candidate vẫn còn, có restore và cần người quyết định.
+- Tiny11:6 cap_lid+1 cigarette trong prompt,4 other_litter ngoài prompt. Chỉ
+  phân tích; tiling/multi-scale là kế hoạch chưa chạy, không tải hoặc inference mới.
+- UI có4 layer Original/RawTeacher/Suggested/draft; tags/filters, từng proposal
+  Accept/Edit/Reject+notes, net box delta/client active time. Human confirmation,
+  xử lý mọi proposal kể cả box ẩn, checklist/rights/issues/hash/revision mới cho
+  approve. Code export tương lai giữ quality_review; không export nhãn thật.
+- Matching1–1 class-aware có gate reference approved/human-confirmed/MAC;0
+  approved nên chưa P/R/FP/FN thật. Agreement source/unknown/duplicate/coverage
+  là QA, không accuracy. Human-assisted reference không phải test độc lập.
+- Full262 PASS/0 FAIL/27 SKIP+4subtests (97pipeline/35mới), export cuối7 PASS,
+  JSgeometry2 PASS, build/staticJS PASS, lint45 warnings cũ. Browser clone test_only
+  verified decisions/save/reload/counts/filters/gates; real150 chỉ đọc/byte-identical.
+- 150 pending/10Teacher/0approved. Server8013 mớiPID8756 giữ cho user; test8014 đã
+  dọn. Raw03C/weights/artifact/source dataset không đổi, no train/inference/
+  download/cloud/commit/push. Giữ local02C/03B/03C. Cần human review10 trước train.
+
+### Mốc trước: Task 03C đã chạy Teacher thật, chưa approve/train
+
+- Đọc `docs/TASK03C_REPORT.md`, `logs/task03c/PROGRESS.md`. User đã duyệt env riêng,
+  đúng 4 pins và DINO-T pinned artifact ~690 MB, local smoke 1 rồi 10 ảnh đã chọn.
+  Không được suy thành quyền train, auto-approve, cloud hoặc chạy tiếp 150.
+- `experiments/teacher/.venv` chạy được CUDA. Torch/TorchVision dependency closure
+  sao chép file độc lập 4,31 GB, không link/tải thêm Torch; backend/YOLO không đổi.
+  Pip check/freeze/tree đã lưu; artifact revision/hash khớp, receipt duyệt thật.
+- CLI `--allowlist` kiểm hash/fingerprint/train/provenance/count≤10; dùng batch
+  Task03B chính xác, không --limit10. Có smoke allowlist 1 ảnh riêng. Inference
+  FP32/batch1/max-edge640/threshold0,25: 10 ảnh duy nhất, 99 proposal/21 unknown,
+  không OOM. Median 165,65 ms, peak allocated 1068,25 MiB/reserved 1142 MiB.
+- QA mean best-IoU 0,5471/median 0,7152, 30 mapped class disagreements,
+  31 duplicate pairs; 73/107 source box trong prompt và 11 tiny box chưa có chồng
+  IoU≥0,5. Không gán FP/FN/P/R hay tin Teacher hơn source tự động; source chưa
+  nghiệm thu, 72 other_litter ngoài prompt, hai Street negative chưa xác minh.
+- Bundle 10 đã import: 150 pending/10 Teacher/0 approved; giữ source/original/
+  draft và 140 item khác. Browser xác nhận Teacher overlay/table/layers, ảnh chưa
+  chạy vẫn không có Teacher; không save/approve. Review loopback8013 PID28404
+  giữ cho user. App8000/5173 không listen lúc chốt, không start/stop trong task.
+- Full suite 227 PASS/0 FAIL/27 SKIP +4 subtests; 62 pipeline tests gồm17 mới,
+  geometry2 PASS,3 warnings cũ. Source app, weights phục vụ, dataset fingerprint
+  và backend/YOLO freeze không đổi. No Student train/export/cloud/commit/push.
+- Next: human review10 trước; task riêng prompt/phrase mapping/duplicate/tiny QA,
+  đo công review rồi quyết định150. Không tự rerun smoke/train từ lệnh lịch sử.
+
+### Mốc trước: Task 03B mới preflight/chọn mẫu, chưa Teacher inference
+
+- Đọc `docs/TASK03B_REPORT.md` và `logs/task03b/PROGRESS.md`. Không coi03B validation
+  đã hoàn tất: Teacher thật0 ảnh; thiếu Transformers/safetensors/tokenizers/HFhub
+  và artifact DINO ở roots đã kiểm. CLI YOLO venv còn thiếu PyYAML.
+- CUDA available trên4050Laptop6141MiB, nhưng Teacher latency/VRAM/IoU/FP/miss
+  chưa đo. Artifact preflight exit2/outputfalse, không tự tải/cài.
+- Pilot150/source snapshot3980files vẫn khớp;150pending/0Teacher/0approved.
+  Chọn10train-only4TACO/4WaRP/2Street,179box/9class, có11tiny và1overlapcandidate;
+  `validation_plan10.json` và `human_review_queue.csv` nằm logs/task03b, không sửa
+  workspace150 hoặc label nguồn. CSV chỉ pending, không phải nhãn người duyệt.
+- Cần duyệt env riêng experiments/teacher/.venv,4package đề xuất và safetensors+
+  config/tokenizer DINO ~690,3MB theo revision/hash report. Nếu cần tải thêm bộ
+  PyTorch/CUDA lớn phải báo/dự toán riêng. Chưa có approval/cài/tải/model smoke.
+- CLI hiện chỉ prefix limitN, cần validated explicit IDs để chạy đúng batch10;
+  timing/VRAM cần bổ sung warm-up/reserved; QA bestIoU many-to-one không là P/R.
+  45pipeline+2geometry testsPASS/0FAIL/0SKIP,1warning cũ; source app/pipeline giữ nguyên.
+- Tiếp theo03C đề xuất: sau duyệt env/artifact, hoàn tất selection/measurement,
+  real smoke1 rồi10 ảnh, lưu predictions/provenance, QA và human review trước
+  quyết định mở rộng/train. Không tự suy là đã được phép install/download/train.
+  Mọi thay đổi02C local được giữ; không commit/push trong03B.
+
+### Mốc trước: Task 02C đã sửa Quét đa vật thể legacy
+
+- `detect` trước đây còn gọi `/api/detect` và `/api/detect/url`, gây503 legacy.
+  Hiện `predict` và `detect` render cùng một `YoloDetectionPanel`; chuyển hai tab
+  giữ ảnh/result/selection/khai báo, chỉ đổi tiêu đề. Giữ cả hai nút navigation.
+- Cùng GET `/api/yolo/capabilities` + `/api/readiness?capability=yolo_detector`,
+  POST `/api/yolo/detect`; không fallback legacy. Ctrl+V vào panel mới.
+  UI cũ/code vẫn giữ ở `legacy_predict`/`legacy_detect`, không có nút vào.
+- Tái sử dụng SVG box, WasteObjectCard, EXIF và cancellation. Không auto-map9→7,
+  không tự scan pin ảnh nhiều vật; hazardous guidance theo khai báo người dùng.
+- Real browser5173: 0/1/2 detections, EXIF6/mobile390, box/card, shared state,
+  Ctrl+V/manual guidance/pin route PASS; console không error/warning. Native fetch
+  response trace xác nhận YOLO POST200 (trace client, không phải HAR toàn browser).
+  Backend thật400/413/422; UI500/503/unavailable/retry/timeout30s/cancel/stale qua
+  fault harness riêng, không thay weights/runtime của backend chính.
+- Frontend21PASS/0FAIL/0SKIP; backend217PASS/0FAIL/20SKIP+4subtests (thiếulegacy).
+  Build PASS, lint exit0/45warnings cũ;3 backend deprecations. Không phải chứng cứ
+  accuracy/production-readiness. Chưa test Explorer drag-drop/allEXIF/Safari/Firefox.
+- Backend source/weights hashes giữ nguyên, DB counts0prediction/6litter reports.
+  Giữ8000/5173/8013; dọn harness8012/5174. HEAD441551f không đổi, không commit/push
+  trong02C. Đọc `docs/TASK02C_REPORT.md`, `logs/task02c/PROGRESS.md`.
+- Legacy file/URL/batch/webcam/Grad-CAM còn source; XAI/metrics/history/analytics
+  chưa chuyển sang YOLO. Đề xuất gộp hai nút nhận diện sau người dùng duyệt,
+  chưa tự xóa tab. Task riêng nếu muốn migrate history/XAI/URL/webcam.
+
+### Mốc trước: Task 03A đã chuẩn bị pipeline, chưa chạy Teacher/train
 
 - Audit read-only 1.988 ảnh, giữ 1.655/318/15 split; 1.988 labels/raw hashes khớp
   nguồn, không phát hiện lỗi cấu trúc/exact leakage. Bottle/paper lệch 47,88 lần;

@@ -230,10 +230,17 @@ Ba lỗi trước đã xử lý theo contract: health assertion dựa trạng th
 ảnh hỏng trả 400 trước readiness; disclaimer kiểm ý nghĩa hạn chế thay chữ hoa.
 Không thay đổi disclaimer sản phẩm để phục vụ một assertion nguyên văn.
 
-## Frontend consumer — Task 02B
+## Frontend consumer — Task 02B + 02C
 
-- Tab chính gọi GET `/api/yolo/capabilities`, POST `/api/yolo/detect` (multipart file).
+- Tab Phân Loại Rác và Quét đa vật thể dùng chung một `YoloDetectionPanel`;
+  chuyển qua lại giữ ảnh/kết quả/lựa chọn và khai báo, không tạo bản kết quả riêng.
+  Gọi GET `/api/yolo/capabilities`, GET `/api/readiness?capability=yolo_detector`,
+  POST `/api/yolo/detect` (multipart file).
   Không fallback sang `/api/predict` hoặc `/api/detect` khi lỗi YOLO.
+- Readiness503 được đọc như trạng thái model not-ready, không che bằng lỗi GET
+  chung. Capabilities/readiness mâu thuẫn hoặc transport error khóa phân tích;
+  explicit transient retry vẫn giữ cảnh báo not-ready như quy tắc bên dưới.
+  Đây là thay đổi consumer, không thay response/schema/status backend.
 - Client kiểm MIME/10 MB/64 px/20 MP, chuẩn hóa EXIF thành JPEG, preview và upload
   cùng bytes. Backend tiếp tục dùng validator chung; client không thay validation server.
 - Chỉ vẽ response inference completed, task detect/taxonomy object_groups, mapping
@@ -247,3 +254,5 @@ Không thay đổi disclaimer sản phẩm để phục vụ một assertion ngu
   `artifact_verified=true` và status `load_failed`/`inference_error`, cho phép
   POST retry với cảnh báo not-ready vì GET refresh không tự xóa lỗi runtime.
 - Chưa thêm history/URL/batch/webcam/feedback YOLO; giữ contract/backend legacy.
+  UI `legacy_predict`/`legacy_detect` giữ trong source nhưng không có navigation
+  từ hai tab nhận diện. Metrics/XAI legacy chưa đại diện model YOLO.

@@ -9,7 +9,11 @@
 - Sàng lọc pin thử nghiệm là luồng ảnh một vật riêng. Hướng dẫn nguy cơ dựa trên
   khai báo của người dùng, không chẩn đoán lây nhiễm hay đo phóng xạ từ ảnh.
 - Pipeline Teacher–Student đã có audit, pilot/review, adapter local offline và
-  export chỉ nhận nhãn đã duyệt. Teacher chưa chạy; chưa train Student mới.
+  export chỉ nhận nhãn đã duyệt. Task03C đã smoke Grounding DINO-T trên10 ảnh
+  train;150 ảnh vẫn pending,0 approved, chưa train Student mới. Xem
+  [báo cáo Teacher](docs/TASK03C_REPORT.md) trước khi mở rộng pilot.
+- Task03D thêm lớp Suggested và review từng proposal, giữ nguyên raw Teacher.
+  Xem [hậu xử lý/review](docs/TASK03D_REPORT.md); chưa có nhãn được người duyệt.
 - Model weights, dataset, database, review workspace và log không nằm trong Git.
   Clone code không đồng nghĩa inference sẵn sàng; kiểm readiness từng capability.
 

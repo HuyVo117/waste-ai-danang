@@ -218,3 +218,29 @@ vào API sản phẩm 8000/Vite5173 hoặc public endpoint. Không có nút gọ
 train; Teacher output được import JSON có provenance, chưa duyệt thì không export.
 Kiểm process/cổng trước khởi động, không dừng process lạ. Teacher/env/weights mới
 cần được người dùng duyệt trước khi cài/tải; Task 03A chưa thực hiện bước đó.
+
+### Cập nhật Task03C — runtime Teacher đã được duyệt và smoke thật
+
+Đã có `experiments/teacher/.venv`, Grounding DINO-T local đã pin và output10 ảnh.
+Không cài lại backend/YOLO venv hoặc tải thêm bộ Torch/CUDA. Freeze/dependency
+tree tại `logs/task03c/`; artifact `data/teacher_student/teacher_artifacts/grounding_dino_tiny`.
+Đọc `TASK03C_REPORT.md`: smoke đã hoàn tất, không tự rerun hoặc mở rộng150.
+Inference phải dùng Teacher venv, `--allowlist` hợp lệ và output JSON mới;
+backend venv vẫn dùng cho tests/review server, không suy Teacher readiness từ nó.
+150 pending/10 Teacher/0 approved, source và draft giữ nguyên; cần human review.
+
+### Task03D — hậu xử lý và review, không cần Teacher runtime
+
+Backend venv phục vụ review đã có module `postprocess.py` và API Suggested.
+Không cài thêm dependency hoặc chạy model để xem hậu xử lý. Raw99 proposal giữ
+nguyên; UI thật8013, metadata150 không đổi khi GET. Tất cả vẫn pending/0approved.
+Đọc `TASK03D_REPORT.md` và hợp đồng review mới trong protocol trước khi approve.
+
+```powershell
+backend/.venv/Scripts/python.exe -m pytest tests/test_teacher_student.py tests/test_teacher_postprocess.py -q
+node --test tests/teacher_review_ui.test.mjs
+```
+
+Browser automation phải dùng clone test_only riêng; không tạo approval hoặc sửa
+draft trên workspace thật thay người kiểm duyệt. Clone03D ở logs/task03d, không
+export được training data. Các đề xuất tiling/multi-scale chỉ là kế hoạch.

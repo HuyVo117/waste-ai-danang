@@ -1,5 +1,9 @@
 # Lựa chọn Teacher — khảo sát ngày 10/11/2026
 
+Ghi chú sau khảo sát: Task03C đã được duyệt và smoke DINO-T thật trên10 ảnh.
+Các mô tả thiếu dependency/chưa đo bên dưới là mốc nghiên cứu trước đó; kết quả
+runtime, tài nguyên và QA thực tế nằm trong `TASK03C_REPORT.md`. Chưa train Student.
+
 Đây là lựa chọn để thử nghiệm sau phê duyệt, không phải kết quả inference tại máy.
 Không có Teacher/dependency trong hai venv đã kiểm (`transformers`, `groundingdino`,
 `sam2`, `qwen_vl_utils`, `llama_cpp` đều absent); không tìm thấy weights tương ứng

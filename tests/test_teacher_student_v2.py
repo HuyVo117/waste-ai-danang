@@ -192,3 +192,15 @@ def test_exif_rotated_image_uses_oriented_size_and_export_bakes_rotation(repo, t
     exported = next((tmp_path / 'rot_export/images/train').iterdir())
     with Image.open(exported) as out:
         assert out.size == (40, 80) and out.getexif().get(0x0112, 1) == 1
+
+
+def test_workspace_postprocess_settings_are_validated_and_persisted(repo):
+    from scripts.teacher_student.postprocess import set_workspace_settings, workspace_settings
+    workspace = make(repo)
+    set_workspace_settings(workspace, {'hide_oversized': True})
+    assert workspace_settings(read_json(workspace / 'workspace.json')) == {'hide_oversized': True}
+    for bad in ({'label_priority': ['medical']}, {'min_score': {'battery': .5}}, ['hide_oversized']):
+        with pytest.raises(ValueError):
+            set_workspace_settings(workspace, bad)
+    assert workspace_settings(read_json(workspace / 'workspace.json')) == {'hide_oversized': True}
+    get_item(workspace, read_json(workspace / 'workspace.json')['image_ids'][0])  # still a valid workspace

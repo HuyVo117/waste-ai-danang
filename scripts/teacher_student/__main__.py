@@ -37,6 +37,9 @@ def main():
     compare.add_argument('--workspace', type=Path, required=True)
     compare.add_argument('--bundle', type=Path, required=True)
     compare.add_argument('--variants', type=Path, help='JSON {label: overrides}; default: 03D rules + optional hides')
+    setpp = commands.add_parser('set-postprocess', help='persist validated Suggested overrides for one workspace')
+    setpp.add_argument('--workspace', type=Path, required=True)
+    setpp.add_argument('--settings', required=True, help='JSON, e.g. {"hide_oversized": true}')
     pool_cmd = commands.add_parser('queue-pool', help='schema-2 workspace (taxonomy v2) from an image manifest')
     pool_cmd.add_argument('--manifest', type=Path, required=True)
     pool_cmd.add_argument('--workspace', type=Path, required=True)
@@ -72,10 +75,14 @@ def main():
         elif args.command == 'suggest-compare':
             from .postprocess import compare_bundle
             from .review import config
+            from .postprocess import workspace_settings
+            cfg = config(args.workspace)
             variants = read_json(args.variants) if args.variants else {
-                'suggested_03D_default': {}, 'plus_hide_tiny': {'hide_tiny': True},
-                'plus_hide_oversized': {'hide_oversized': True}}
-            print(json.dumps(compare_bundle(read_json(args.bundle), config(args.workspace)['taxonomy'], variants), ensure_ascii=False, indent=1))
+                'suggested_03D_default': {}, 'workspace_settings': workspace_settings(cfg)}
+            print(json.dumps(compare_bundle(read_json(args.bundle), cfg['taxonomy'], variants), ensure_ascii=False, indent=1))
+        elif args.command == 'set-postprocess':
+            from .postprocess import set_workspace_settings
+            print(json.dumps(set_workspace_settings(args.workspace, json.loads(args.settings)), ensure_ascii=False))
         elif args.command == 'queue-pool':
             from .pool import prepare_pool
             print(json.dumps(prepare_pool(args.manifest, args.workspace, args.purpose, name=args.name), ensure_ascii=False))

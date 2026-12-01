@@ -303,3 +303,15 @@ $T -m scripts.teacher_student suggest-compare --workspace <ws> --bundle <bundle>
 ```
 
 Đợt thử 30 ảnh medical (`manifests/medical_train_sample300_seed42.json`, offset 0, 10/lớp, RTX 4050, 01/12): 13 giây cả nạp model, ~190 ms/ảnh, VRAM đỉnh 1,2 GB. Raw 189 box (6,3/ảnh) → Suggested 176 (13 nghi trùng); thêm `hide_oversized` → 141; không ảnh nào về 0 box. Ảnh có ≥ 1 box `medical`: găng tay 8/10, khẩu trang 4/10, bơm/kim tiêm 9/10; 133/176 box hiển thị mang nhãn không phải y tế trên ảnh chỉ có một vật y tế, tức lỗi chính là **sai lớp**, hậu xử lý không sửa được. Chưa chạy 300 ảnh, chờ duyệt ngưỡng.
+
+### Đủ 300 ảnh medical (01/12/2026)
+
+Thiết lập workspace `medical_train_s300_v1`: `{"hide_oversized": true}` (lệnh `set-postprocess`, lưu trong `workspace.json`, có kiểm tra khóa hợp lệ). Alias đơn từ `bag`/`foam`/`##m` không thêm (giữ unknown theo 03D). UI không đổi. Teacher ~200 ms/ảnh (p50 193 ms) trên RTX 4050; 300/300 ảnh đã import, 0 duyệt.
+
+| Biến thể | Box | Box/ảnh | Ảnh 0 box | Ảnh tụt về 0 |
+|---|---:|---:|---:|---:|
+| Raw Teacher | 2.027 | 6,76 | 0 | — |
+| Quy tắc 03D | 1.826 | 6,09 | 0 | 0 |
+| 03D + `hide_oversized` (đang dùng) | 1.457 | 4,86 | 2 | 2 |
+
+Ảnh có ≥ 1 box `medical` (sau thiết lập workspace): găng tay 68/100 (raw 69), khẩu trang 42/100, bơm/kim tiêm 94/100. `hide_oversized` ẩn **6/402 box y tế**; kiểm bằng mắt cả 6 đều là box đúng (vật chiếm 90–100% khung ảnh cận cảnh). 2 ảnh tụt về 0 box đều là ảnh găng tay mà box duy nhất (nhãn `plastic film`/`plastic bag`) bị ẩn vì quá to.

@@ -172,6 +172,30 @@ def suggest(proposals, width, height, names, draft_boxes=(), overrides=None, raw
     return result
 
 
+def set_workspace_settings(workspace, overrides):
+    """Persist validated per-workspace overrides in workspace.json['postprocess']."""
+    from pathlib import Path
+    from .common import read_json, write_json
+    from .review import config, workspace_lock
+    if not isinstance(overrides, dict):
+        raise ValueError('Thiết lập hậu xử lý phải là object JSON')
+    settings_with(overrides)  # reject unknown keys before writing
+    with workspace_lock(workspace):
+        cfg = config(workspace)
+        for name in overrides.get('min_score', {}):
+            if name not in cfg['taxonomy']:
+                raise ValueError('min_score cho nhóm không có trong taxonomy: ' + name)
+        path = Path(workspace) / 'workspace.json'
+        data = read_json(path)
+        data['postprocess'] = overrides
+        write_json(path, data)
+    return {'workspace': str(workspace), 'postprocess': overrides, 'effective': settings_with(overrides)}
+
+
+def workspace_settings(cfg):
+    return dict(cfg.get('postprocess') or {})
+
+
 def suggest_record(record, names, overrides=None):
     """Suggested view for a review item (schema 1 or 2); raw Teacher block untouched."""
     teacher = record.get('teacher')

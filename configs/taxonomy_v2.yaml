@@ -75,11 +75,14 @@ groups:
     material: {default: null}
     route: HAZARD                      # never ACCEPT; below threshold -> REVIEW
     taco: ["Plastic glooves"]
-    external_source: "Roboflow periysami/medical-waste v2 (CC BY 4.0), drop class 'medicine'"
-    external_source_note: "CLASSIFICATION project (no boxes); boxes must come from Teacher proposals + human review.
-                           Contains augmented copies (.rf.* suffix): group by original stem before splitting.
-                           Clean-background domain: recall must be measured on outdoor field photos (ADR D7)."
-    counts: {licensed_taco: 2, v3_train: 0, roboflow_images_by_class: {gloves: 870, masks: 1480, syringe: 895}}
+    external_source: "Roboflow periysami/medical-waste v1 (CC BY 4.0, color), drop class 'medicine'"
+    external_source_note: "CLASSIFICATION project (no boxes): boxes come from Teacher proposals + human review.
+                           v2 is NOT used: it was exported grayscale (shortcut risk 'gray = medical').
+                           v1 is still stretched to 640x640, contrast-stretched and 90-degree-rotated by Roboflow;
+                           many mask/glove photos are underwater stock images.
+                           Deduplicated by scripts/dedupe_roboflow_medical.py (stem + rotation-aware dHash)."
+    counts: {licensed_taco: 2, v3_train: 0,
+             roboflow_v1_unique_images: {gloves: 564, masks: 961, syringes_needles: 571, gloves_and_masks: 2}}
   - id: 8
     name: styrofoam
     label_vi: "Hộp / cốc / mảnh xốp"

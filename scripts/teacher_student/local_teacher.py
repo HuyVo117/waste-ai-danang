@@ -9,9 +9,9 @@ import time
 from unittest.mock import patch
 import uuid
 
-from PIL import Image
+from PIL import Image, ImageOps
 
-from .common import CLASSES, contained, content_hash, load_dataset, read_json, sha256, snapshot, valid_box, write_json
+from .common import CLASSES, REPO_ROOT, contained, content_hash, load_dataset, read_json, sha256, snapshot, valid_box, write_json
 from .review import config, get_item, now
 
 MODEL_ID = 'IDEA-Research/grounding-dino-tiny'
@@ -19,6 +19,13 @@ REVISION = 'a2bb814dd30d776dcf7e30523b00659f4f141c71'
 WEIGHTS_SHA256 = '1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3'
 PHRASES = {'bottle': 0, 'jar': 0, 'can': 1, 'cup': 2, 'carton': 3, 'bottle cap': 4,
            'lid': 4, 'bag': 5, 'film': 5, 'wrapper': 5, 'paper': 6, 'cigarette': 7}
+# Taxonomy v2 prompt -> group name (resolved to IDs from configs/taxonomy_v2.yaml at run time).
+# Medical phrases follow the three kept Roboflow classes; 'medicine' is deliberately absent.
+PHRASES_V2 = {'bottle': 'bottle', 'jar': 'bottle', 'can': 'can', 'cup': 'cup', 'paper': 'paper',
+              'cigarette': 'cigarette', 'bottle cap': 'cap_lid', 'lid': 'cap_lid', 'plastic bag': 'bag_film',
+              'plastic film': 'bag_film', 'wrapper': 'bag_film', 'face mask': 'medical', 'glove': 'medical',
+              'syringe': 'medical', 'styrofoam': 'styrofoam', 'foam container': 'styrofoam',
+              'cardboard box': 'carton', 'carton': 'carton'}
 
 
 def teacher_status():
@@ -69,8 +76,11 @@ def offline_guard():
             else: os.environ[key] = value
 
 
-def normalize_proposals(boxes, scores, phrases, width, height):
-    """Pure coordinate conversion of real producer arrays; unit fixtures are not inference."""
+def normalize_proposals(boxes, scores, phrases, width, height, mapping=None, names=None):
+    """Pure coordinate conversion of real producer arrays; unit fixtures are not inference.
+    mapping/names default to the v1 9-group prompt; schema-2 workspaces pass v2 ones."""
+    mapping = PHRASES if mapping is None else mapping
+    names = CLASSES if names is None else names
     if not len(boxes) == len(scores) == len(phrases):
         raise ValueError('Teacher output array lengths không khớp')
     proposals, rejected = [], []
@@ -81,31 +91,41 @@ def normalize_proposals(boxes, scores, phrases, width, height):
         if not valid_box(box, width, height):
             rejected.append({'raw_box': raw, 'raw_label': phrase, 'confidence': score, 'reason': 'degenerate_or_outside_image'})
             continue
-        cls = PHRASES.get(phrase.strip().lower().rstrip('.'))
+        cls = mapping.get(phrase.strip().lower().rstrip('.'))
         proposals.append({'proposal_id': f'dino-{index}', 'class_id': cls,
-                          'class_name': CLASSES[cls] if cls is not None else None, 'raw_label': phrase,
+                          'class_name': names[cls] if cls is not None else None, 'raw_label': phrase,
                           'box': box, 'raw_box': raw, 'box_adjustment': 'clipped_to_image' if box != raw else 'none',
                           'confidence': float(score), 'confidence_kind': 'detector_score'})
     return proposals, rejected
 
 
-def propose_local(workspace, artifact, output, limit=5, device='cpu', threshold=.25, text_threshold=.25):
+def propose_local(workspace, artifact, output, limit=5, device='cpu', threshold=.25, text_threshold=.25, offset=0):
     cfg = config(workspace)
+    v2 = cfg['schema_version'] == 2
     artifact, receipt = validate_artifact(artifact)
     output = Path(output).resolve()
-    roots = [Path(cfg['dataset_root']).resolve(), Path(workspace).resolve(), artifact]
+    roots = [Path(workspace).resolve(), artifact] + ([] if v2 else [Path(cfg['dataset_root']).resolve()])
     if output.exists() or output.suffix != '.json' or any(output.is_relative_to(root) for root in roots):
         raise ValueError('Teacher output phải là JSON mới, ngoài source/artifact/review workspace')
     if not 1 <= limit <= 200 or device not in ('cpu', 'cuda') or not all(math.isfinite(v) and 0 < v <= 1 for v in (threshold, text_threshold)):
         raise ValueError('Teacher limit/device/threshold không hợp lệ')
     if not teacher_status()['dependencies_available']:
         raise ValueError('Thiếu dependency Teacher; cần duyệt env/Transformers, không tự cài.')
-    root, rows = load_dataset(cfg['dataset_root'])
-    frozen = read_json(Path(workspace) / 'source_snapshot.json')
-    if snapshot(root, rows) != frozen:
-        raise ValueError('Source dataset đổi trước Teacher inference')
+    if v2:
+        names = cfg['taxonomy']
+        mapping = {phrase: names.index(group) for phrase, group in PHRASES_V2.items()}
+        split = cfg['purpose']
+    else:
+        names, mapping, split = CLASSES, PHRASES, 'train'
+        root, rows = load_dataset(cfg['dataset_root'])
+        frozen = read_json(Path(workspace) / 'source_snapshot.json')
+        if snapshot(root, rows) != frozen:
+            raise ValueError('Source dataset đổi trước Teacher inference')
     entries = []
-    settings = {'phrases': PHRASES, 'input_max_edge': 640, 'box_threshold': threshold, 'text_threshold': text_threshold}
+    settings = {'phrases': PHRASES_V2 if v2 else PHRASES, 'input_max_edge': 640, 'box_threshold': threshold,
+                'text_threshold': text_threshold}
+    if v2:
+        settings['taxonomy_sha256'] = cfg['taxonomy_sha256']
     with offline_guard():
         import torch
         import transformers
@@ -117,19 +137,23 @@ def propose_local(workspace, artifact, output, limit=5, device='cpu', threshold=
         processor.image_processor.size = {'shortest_edge': 640, 'longest_edge': 640}
         model = AutoModelForZeroShotObjectDetection.from_pretrained(str(artifact), local_files_only=True,
                                                                    trust_remote_code=False, use_safetensors=True).to(device).eval()
-        for image_id in cfg['image_ids'][:limit]:
+        if type(offset) is not int or not 0 <= offset < len(cfg['image_ids']):
+            raise ValueError('Teacher offset ngoài hàng đợi')
+        for image_id in cfg['image_ids'][offset:offset + limit]:
             record = get_item(workspace, image_id)
             source = record['source']
             started = time.perf_counter()
-            with Image.open(contained(root, source['image_file'])) as image:
-                inputs = processor(images=image.convert('RGB'), text=[list(PHRASES)], return_tensors='pt').to(device)
+            path = contained(REPO_ROOT, source['image']) if v2 else contained(root, source['image_file'])
+            with Image.open(path) as image:  # v2 boxes live in EXIF-oriented pixels
+                image = ImageOps.exif_transpose(image) if v2 else image
+                inputs = processor(images=image.convert('RGB'), text=[list(settings['phrases'])], return_tensors='pt').to(device)
             with torch.inference_mode():
                 predictions = model(**inputs)
             result = processor.post_process_grounded_object_detection(predictions, threshold=threshold,
                          text_threshold=text_threshold, target_sizes=[(source['height'], source['width'])])[0]
             proposals, rejected = normalize_proposals(result['boxes'].cpu().tolist(), result['scores'].cpu().tolist(),
-                                                       result['text_labels'], source['width'], source['height'])
-            entries.append({'image_id': image_id, 'image_sha256': source['image_sha256'], 'split': 'train',
+                                                       result['text_labels'], source['width'], source['height'], mapping, names)
+            entries.append({'image_id': image_id, 'image_sha256': source['image_sha256'], 'split': split,
                             'width': source['width'], 'height': source['height'], 'proposals': proposals,
                             'rejected_native_proposals': rejected, 'inference_status': 'completed',
                             'processing_time_ms': (time.perf_counter() - started) * 1000})
@@ -143,7 +167,7 @@ def propose_local(workspace, artifact, output, limit=5, device='cpu', threshold=
                     'peak_allocated_vram_mib': torch.cuda.max_memory_allocated() / 2**20 if device == 'cuda' else None}
         del model, processor
         if device == 'cuda': torch.cuda.empty_cache()
-    if snapshot(root, rows) != frozen:
+    if not v2 and snapshot(root, rows) != frozen:
         raise ValueError('Source đổi trong inference; không xuất bundle')
     bundle = {'schema_version': 1, 'teacher': metadata, 'images': entries}
     write_json(output, bundle)

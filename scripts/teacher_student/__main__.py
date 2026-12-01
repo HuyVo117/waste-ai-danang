@@ -32,6 +32,12 @@ def main():
     propose.add_argument('--output', type=Path, required=True)
     propose.add_argument('--limit', type=int, default=5)
     propose.add_argument('--device', choices=['cpu', 'cuda'], default='cpu')
+    propose.add_argument('--offset', type=int, default=0, help='start index in the workspace queue (batching)')
+    pool_cmd = commands.add_parser('queue-pool', help='schema-2 workspace (taxonomy v2) from an image manifest')
+    pool_cmd.add_argument('--manifest', type=Path, required=True)
+    pool_cmd.add_argument('--workspace', type=Path, required=True)
+    pool_cmd.add_argument('--purpose', choices=['train', 'test'], required=True)
+    pool_cmd.add_argument('--name')
     export = commands.add_parser('export')
     export.add_argument('--workspace', type=Path, required=True)
     export.add_argument('--output', type=Path, required=True)
@@ -58,7 +64,10 @@ def main():
             print(json.dumps(teacher_status(), ensure_ascii=False))
         elif args.command == 'propose-local':
             from .local_teacher import propose_local
-            print(json.dumps(propose_local(args.workspace, args.artifact, args.output, args.limit, args.device)))
+            print(json.dumps(propose_local(args.workspace, args.artifact, args.output, args.limit, args.device, offset=args.offset)))
+        elif args.command == 'queue-pool':
+            from .pool import prepare_pool
+            print(json.dumps(prepare_pool(args.manifest, args.workspace, args.purpose, name=args.name), ensure_ascii=False))
         elif args.command == 'export':
             print(json.dumps(export_approved(args.workspace, args.output)))
         elif args.command == 'serve':

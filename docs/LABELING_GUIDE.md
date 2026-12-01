@@ -48,7 +48,7 @@ Thiếu nhãn `material` thì không làm được RQ1 (bảng ánh xạ so vớ
 
 - **Pin** không phải lớp của detector. Gán box `other_litter` và bật cờ `battery_visible`. Ảnh có cờ này được dùng cho `test_hazard_v1`.
 - **Rác y tế:** chỉ gán `medical` khi nhìn rõ hình dạng khẩu trang, găng tay hoặc bơm/kim tiêm. Không suy ra rác y tế từ bối cảnh (ví dụ ảnh chụp gần bệnh viện). **Không chạm, không thu gom, không dàn dựng** rác y tế đã dùng để chụp ảnh.
-- **Ảnh Roboflow medical-waste** là ảnh phân loại, không có box: box do Teacher gợi ý, người duyệt sửa. Các ảnh augmentation cùng ảnh gốc (hậu tố `.rf.*`) luôn nằm chung một split.
+- **Ảnh Roboflow medical-waste (v1, ảnh màu)** là ảnh phân loại, không có box: box do Teacher gợi ý, người duyệt sửa. Đã khử trùng lặp còn 1 ảnh mỗi ảnh gốc; ảnh bị Roboflow kéo giãn về 640×640 nên tỉ lệ vật có thể méo — vẫn ôm sát vật như nhìn thấy.
 - **Vật phản chiếu hoặc trong suốt** (chai nhựa trong, lon bóng): ôm theo đường viền vật, không ôm vệt phản chiếu.
 
 ## 5. Quy trình duyệt (Teacher gợi ý, người quyết)
@@ -67,4 +67,4 @@ Thiếu nhãn `material` thì không làm được RQ1 (bảng ánh xạ so vớ
 ## 6. Việc còn thiếu trong guide
 
 - Ảnh ví dụ đúng/sai cho từng nhóm: bổ sung từ 50 ảnh duyệt đầu tiên (chưa có ảnh nào được duyệt lúc viết bản 1.0).
-- Giao diện duyệt hiện tại (pipeline Teacher Task 03A) mới có 9 nhóm cũ và chưa có trường `material`, `food_residue`, `ignore`, `battery_visible`; cần nâng cấp trước khi duyệt theo guide này.
+- ~~Giao diện duyệt chưa có 11 nhóm và các trường mới~~: đã nâng cấp 01/12 (workspace schema 2, xem `docs/TEACHER_STUDENT_PIPELINE.md`).

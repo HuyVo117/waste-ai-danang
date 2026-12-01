@@ -6,7 +6,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .common import read_json
+from .common import FOOD_RESIDUE, FOOD_RESIDUE_REQUIRED, LABELS_V1, MATERIALS, read_json
 from .review import config, get_item, item_path, save_review, verify_item
 
 WEB = Path(__file__).parent / 'web'
@@ -45,21 +45,29 @@ def create_app(workspace):
 
     @app.get('/assets/{name}')
     def asset(name: str):
-        if name not in ('review.js', 'review.css', 'geometry.mjs'):
+        if name not in ('review.js', 'review.css', 'geometry.mjs', 'attributes.mjs'):
             raise HTTPException(404)
         return FileResponse(WEB / name, media_type='text/javascript' if name.endswith(('.js', '.mjs')) else 'text/css')
 
+    v2 = cfg['schema_version'] == 2
+
     @app.get('/api/session')
     def session():
-        return {'csrf_token': token, 'taxonomy': cfg['taxonomy'], 'test_only': cfg['test_only'],
-                'dataset_fingerprint': cfg['dataset_fingerprint'], 'teacher_execution': 'import_only_no_inference',
-                'workspace': str(workspace)}
+        base = {'csrf_token': token, 'schema_version': cfg['schema_version'], 'taxonomy': cfg['taxonomy'],
+                'test_only': cfg['test_only'], 'teacher_execution': 'import_only_no_inference', 'workspace': str(workspace)}
+        if not v2:
+            return {**base, 'labels_vi': LABELS_V1, 'purpose': 'train', 'dataset_fingerprint': cfg['dataset_fingerprint']}
+        return {**base, 'labels_vi': cfg['taxonomy_labels_vi'], 'purpose': cfg['purpose'],
+                'dataset_fingerprint': cfg['pool_manifest_sha256'], 'taxonomy_sha256': cfg['taxonomy_sha256'],
+                'materials': list(MATERIALS), 'food_residue': list(FOOD_RESIDUE),
+                'food_residue_required': list(FOOD_RESIDUE_REQUIRED)}
 
     @app.get('/api/items')
     def items():
         records = [read_json(item_path(workspace, key)) for key in cfg['image_ids']]
-        return [{'image_id': r['image_id'], 'source': r['source']['source'], 'file': r['source']['image_file'],
-                 'status': r['status'], 'revision': r['revision'], 'flags': r['source']['flags'],
+        return [{'image_id': r['image_id'], 'source': r['source']['source'],
+                 'file': r['source']['image' if v2 else 'image_file'],
+                 'status': r['status'], 'revision': r['revision'], 'flags': r['source'].get('flags', []),
                  'teacher_available': r['teacher'] is not None} for r in records]
 
     @app.get('/api/items/{image_id}')
@@ -76,7 +84,8 @@ def create_app(workspace):
             _, path = verify_item(workspace, record)
         except (ValueError, OSError, KeyError) as exc:
             raise HTTPException(400, str(exc)) from exc
-        return FileResponse(path, media_type='image/jpeg')
+        media = {'.png': 'image/png', '.webp': 'image/webp'}.get(path.suffix.lower(), 'image/jpeg')
+        return FileResponse(path, media_type=media)
 
     @app.post('/api/items/{image_id}/review')
     def review(image_id: str, payload: dict):

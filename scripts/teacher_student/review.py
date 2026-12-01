@@ -14,7 +14,9 @@ import shutil
 import yaml
 from PIL import Image
 
-from .common import CLASSES, contained, content_hash, iou, load_dataset, read_json, read_yolo, sha256, snapshot, valid_box, write_json
+from .common import (BOX_KINDS, CLASSES, FOOD_RESIDUE, FOOD_RESIDUE_REQUIRED, MATERIALS, contained, content_hash, iou,
+                     load_dataset, read_json, read_yolo, sha256, snapshot, valid_box, write_json)
+from . import pool
 
 
 def now():
@@ -38,6 +40,9 @@ def workspace_lock(workspace):
 
 def config(workspace):
     data = read_json(Path(workspace) / 'workspace.json')
+    if data['schema_version'] == 2:
+        pool.verify_pool_config(workspace, data)
+        return data
     if data['schema_version'] != 1 or data['taxonomy'] != CLASSES:
         raise ValueError('Workspace schema/taxonomy không phù hợp')
     return data
@@ -50,8 +55,23 @@ def item_path(workspace, image_id):
     return contained(Path(workspace) / 'items', image_id + '.json')
 
 
+def verify_teacher(workspace, record):
+    if record.get('teacher'):
+        teacher = record['teacher']
+        bundle = read_json(contained(Path(workspace) / 'teacher_runs', teacher['bundle_sha256'] + '.json'))
+        entry = next((i for i in bundle['images'] if i['image_id'] == record['image_id']), None)
+        if content_hash(bundle) != teacher['bundle_sha256'] or bundle['teacher'] != teacher['metadata'] or not entry or entry['proposals'] != teacher['proposals']:
+            raise ValueError('Teacher provenance/output đã bị sửa')
+
+
 def verify_item(workspace, record):
     cfg = config(workspace)
+    if cfg['schema_version'] == 2:
+        if record.get('schema_version') != 2:
+            raise ValueError('Item schema không khớp workspace')
+        path = pool.verify_pool_item(workspace, cfg, record)
+        verify_teacher(workspace, record)
+        return cfg, path
     pinned = read_json(Path(workspace) / 'source_snapshot.json')
     if content_hash(pinned) != cfg['dataset_fingerprint']:
         raise ValueError('Source snapshot bị sửa')
@@ -75,12 +95,7 @@ def verify_item(workspace, record):
     actual_original = read_yolo(contained(root, source['label_file']), source['width'], source['height'])
     if actual_original != record['original_boxes']:
         raise ValueError('Box gốc trong review đã bị sửa; chỉ được sửa draft')
-    if record.get('teacher'):
-        teacher = record['teacher']
-        bundle = read_json(contained(Path(workspace) / 'teacher_runs', teacher['bundle_sha256'] + '.json'))
-        entry = next((i for i in bundle['images'] if i['image_id'] == record['image_id']), None)
-        if content_hash(bundle) != teacher['bundle_sha256'] or bundle['teacher'] != teacher['metadata'] or not entry or entry['proposals'] != teacher['proposals']:
-            raise ValueError('Teacher provenance/output đã bị sửa')
+    verify_teacher(workspace, record)
     return cfg, contained(root, source['image_file'])
 
 
@@ -195,7 +210,48 @@ def compare_proposals(original, proposals):
             'note': 'Chỉ là đối chiếu QA; đồng ý hay bất đồng với Teacher không xác định ground truth.'}
 
 
-def validate_draft(boxes, width, height, allow_unknown=False):
+def validate_draft_v2(boxes, width, height, names, strict):
+    """LABELING_GUIDE v1.0: object boxes carry group + material (+ food_residue where required);
+    ignore regions carry geometry only. strict=True is the approval gate."""
+    if not isinstance(boxes, list) or len(boxes) > 1000:
+        raise ValueError('Danh sách box không hợp lệ')
+    result = []
+    for box in boxes:
+        if not isinstance(box, dict) or not valid_box(box.get('box'), width, height):
+            raise ValueError('Box không hợp lệ hoặc ngoài ảnh')
+        kind = box.get('kind', 'object')
+        origin = box.get('origin', 'human')
+        if kind not in BOX_KINDS or origin not in ('original', 'teacher', 'human'):
+            raise ValueError('Loại box/nguồn box không hợp lệ')
+        common = {'kind': kind, 'box': list(box['box']), 'confidence': None, 'origin': origin,
+                  'proposal_id': box.get('proposal_id'), 'original_index': box.get('original_index'),
+                  'raw_label': str(box.get('raw_label', ''))[:1000]}
+        if kind == 'ignore':
+            result.append({**common, 'class_id': None, 'class_name': None, 'material': None,
+                           'food_residue': None, 'battery_visible': False})
+            continue
+        cls, material, residue = box.get('class_id'), box.get('material'), box.get('food_residue')
+        battery = box.get('battery_visible', False)
+        if not ((cls is None and not strict) or (type(cls) is int and 0 <= cls < len(names))):
+            raise ValueError('Class không hợp lệ hoặc chưa chọn; không ép sang other_litter')
+        if material is not None and material not in MATERIALS or residue is not None and residue not in FOOD_RESIDUE:
+            raise ValueError('Giá trị vật liệu / dính thức ăn không hợp lệ')
+        if type(battery) is not bool:
+            raise ValueError('battery_visible phải là true/false')
+        name = names[cls] if cls is not None else None
+        if strict:
+            if material is None:
+                raise ValueError('Mỗi box vật thể cần nhãn vật liệu (ghi unknown nếu không nhìn chắc)')
+            if name in FOOD_RESIDUE_REQUIRED and residue is None:
+                raise ValueError(f'Box nhóm {name} cần trả lời "dính thức ăn" (yes/no/unknown)')
+        result.append({**common, 'class_id': cls, 'class_name': name, 'material': material,
+                       'food_residue': residue, 'battery_visible': battery})
+    return result
+
+
+def validate_draft(boxes, width, height, allow_unknown=False, cfg=None):
+    if cfg is not None and cfg.get('schema_version') == 2:
+        return validate_draft_v2(boxes, width, height, cfg['taxonomy'], strict=not allow_unknown)
     if not isinstance(boxes, list) or len(boxes) > 1000:
         raise ValueError('Danh sách box không hợp lệ')
     result = []
@@ -228,7 +284,8 @@ def save_review(workspace, image_id, payload):
         state = payload.get('status')
         if state not in ('draft', 'approved', 'hold', 'rejected'):
             raise ValueError('Trạng thái duyệt không hợp lệ')
-        boxes = validate_draft(payload.get('boxes'), source['width'], source['height'], allow_unknown=state != 'approved')
+        boxes = validate_draft(payload.get('boxes'), source['width'], source['height'], allow_unknown=state != 'approved',
+                               cfg=config(workspace))
         proposals = {i['proposal_id']: i for i in (record.get('teacher') or {}).get('proposals', [])}
         for box in boxes:
             original_index, proposal_id = box.get('original_index'), box.get('proposal_id')
@@ -306,13 +363,16 @@ def import_teacher(workspace, bundle):
     entries = bundle.get('images')
     if not isinstance(entries, list) or not entries or len({i['image_id'] for i in entries}) != len(entries):
         raise ValueError('Teacher batch rỗng hoặc image ID lặp')
+    cfg = config(workspace)
+    names = cfg['taxonomy']
+    expected_split = cfg['purpose'] if cfg['schema_version'] == 2 else 'train'
     with workspace_lock(workspace):
         changes = []
         for entry in entries:
             record = get_item(workspace, entry['image_id'])
             source = record['source']
-            if entry.get('split') != 'train' or entry.get('image_sha256') != source['image_sha256'] or [entry.get('width'), entry.get('height')] != [source['width'], source['height']]:
-                raise ValueError('Teacher hash/split/kích thước không khớp training image')
+            if entry.get('split') != expected_split or entry.get('image_sha256') != source['image_sha256'] or [entry.get('width'), entry.get('height')] != [source['width'], source['height']]:
+                raise ValueError('Teacher hash/split/kích thước không khớp ảnh trong workspace')
             proposals = entry.get('proposals')
             if not isinstance(proposals, list) or len(proposals) > 1000:
                 raise ValueError('Teacher proposals không hợp lệ')
@@ -320,7 +380,7 @@ def import_teacher(workspace, bundle):
             for proposal in proposals:
                 cls = proposal.get('class_id')
                 score = proposal.get('confidence')
-                if cls is not None and (type(cls) is not int or not 0 <= cls < 9 or proposal.get('class_name') != CLASSES[cls]):
+                if cls is not None and (type(cls) is not int or not 0 <= cls < len(names) or proposal.get('class_name') != names[cls]):
                     raise ValueError('Teacher class mapping sai; giữ raw_label và class_id=null nếu chưa ánh xạ')
                 if not valid_box(proposal.get('box'), source['width'], source['height']):
                     raise ValueError('Teacher box sai hoặc ngoài ảnh')
@@ -355,6 +415,8 @@ def import_teacher(workspace, bundle):
 def export_approved(workspace, output):
     output = Path(output).resolve()
     cfg = config(workspace)
+    if cfg['schema_version'] == 2:
+        return pool.export_pool(workspace, output, signature, get_item)
     dataset = Path(cfg['dataset_root']).resolve()
     if output.exists() or output.is_relative_to(dataset) or dataset.is_relative_to(output) or output.is_relative_to(Path(workspace).resolve()):
         raise ValueError('Export phải là thư mục mới, tách khỏi source/review workspace')

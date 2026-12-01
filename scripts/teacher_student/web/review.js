@@ -1,8 +1,13 @@
 import { boxFromPoints, toImagePoint } from './geometry.mjs';
+import { missingForApproval, newIgnoreRegion, newObjectBox } from './attributes.mjs';
 
 const $ = (id) => document.getElementById(id);
-const LABELS = ['Chai / lọ', 'Lon', 'Cốc', 'Hộp carton', 'Nắp', 'Túi / màng / vỏ gói', 'Giấy', 'Đầu lọc thuốc lá', 'Vật thể rác khác'];
+const LABELS_FALLBACK = ['Chai / lọ', 'Lon', 'Cốc', 'Hộp carton', 'Nắp', 'Túi / màng / vỏ gói', 'Giấy', 'Đầu lọc thuốc lá', 'Vật thể rác khác'];
 const FLAG_LABELS = { tiny_boxes: 'Box rất nhỏ', extreme_boxes: 'Box có hình học cực đoan', overlapping_duplicate_or_conflicting_boxes: 'Nghi box trùng / class xung đột', missing_image_license_reference: 'Thiếu tham chiếu license ảnh', unverified_negative: 'Ảnh nhãn trống chưa xác minh', scene_group_unknown: 'Chưa có scene ID', source_annotation_mismatch: 'Khác nhãn nguồn' };
+const label = (index) => (session?.labels_vi || LABELS_FALLBACK)[index];
+const isV2 = () => session?.schema_version === 2;
+const MATERIAL_VI = { plastic: 'Nhựa', paper: 'Giấy & bìa', metal: 'Kim loại', glass: 'Thủy tinh', food: 'Thực phẩm', residual: 'Còn lại', unknown: 'Không chắc' };
+const RESIDUE_VI = { yes: 'Có', no: 'Không', unknown: 'Không rõ' };
 let session, queue = [], current, boxes = [], issues = [], selected = -1, dirty = false, busy = false;
 let sequence = 0, loadController, drawing = false, startPoint = null, endPoint = null;
 
@@ -38,7 +43,7 @@ async function api(path, options = {}) {
 function classOptions(select, value) {
   select.replaceChildren();
   const unknown = node('option', 'Chưa ánh xạ — chọn thủ công'); unknown.value = ''; select.append(unknown);
-  session.taxonomy.forEach((name, index) => { const option = node('option', `${index} · ${LABELS[index]} (${name})`); option.value = String(index); select.append(option); });
+  session.taxonomy.forEach((name, index) => { const option = node('option', `${index} · ${label(index)} (${name})`); option.value = String(index); select.append(option); });
   select.value = value === null || value === undefined ? '' : String(value);
 }
 
@@ -52,13 +57,13 @@ function drawBox(box, index, layer) {
   const [x1, y1, x2, y2] = box.box;
   if (![x1,y1,x2,y2].every(Number.isFinite) || x2 <= x1 || y2 <= y1) return;
   const group = svgNode('g', {});
-  const className = layer === 'draft' && selected === index ? 'box-selected' : `box-${layer}`;
+  const className = layer === 'draft' && selected === index ? 'box-selected' : box.kind === 'ignore' ? 'box-ignore' : `box-${layer}`;
   group.append(svgNode('rect', { x: x1, y: y1, width: x2 - x1, height: y2 - y1, class: className, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' }));
   const width = $('overlay').getBoundingClientRect().width || 640;
   const size = 12 * current.source.width / width;
   const text = svgNode('text', { x: x1, y: Math.max(size, y1 - size * .2), 'font-size': size,
     fill: layer === 'original' ? '#38bdf8' : layer === 'teacher' ? '#fb923c' : '#4ade80', 'paint-order': 'stroke', stroke: '#07111c', 'stroke-width': size * .13 });
-  text.textContent = `${layer === 'original' ? 'G' : layer === 'teacher' ? 'T' : 'N'}${index + 1}: ${box.class_id === null ? (box.raw_label || 'Chưa ánh xạ') : LABELS[box.class_id]}`;
+  text.textContent = `${layer === 'original' ? 'G' : layer === 'teacher' ? 'T' : 'N'}${index + 1}: ${box.kind === 'ignore' ? 'Vùng bỏ qua' : box.class_id === null ? (box.raw_label || 'Chưa ánh xạ') : label(box.class_id)}`;
   group.append(text);
   if (layer === 'draft') {
     group.setAttribute('role', 'button'); group.setAttribute('tabindex', '0');
@@ -88,7 +93,7 @@ function renderComparison() {
   $('comparison').replaceChildren();
   current.original_boxes.forEach((box, index) => {
     const row = node('tr');
-    [ `Gốc ${index + 1}`, `${LABELS[box.class_id]} (${box.class_name})`, '— nhãn gốc không có score', '—', box.box.map(v => v.toFixed(1)).join(', ') ].forEach(text => row.append(node('td', text)));
+    [ `Gốc ${index + 1}`, box.class_id === null ? `Chưa gán nhóm: ${box.raw_label || 'box nguồn'}` : `${label(box.class_id)} (${box.class_name})`, '— nhãn gốc không có score', '—', box.box.map(v => v.toFixed(1)).join(', ') ].forEach(text => row.append(node('td', text)));
     $('comparison').append(row);
   });
   $('teacher-state').textContent = current.teacher ? `Teacher: ${current.teacher.metadata.model_id} · ${current.teacher.metadata.version} · import chưa duyệt; ${current.teacher.proposals.length} đề xuất.` : 'Chưa có kết quả Teacher. Không có box/score Teacher để so sánh; nhãn gốc không được giả thành Teacher.';
@@ -97,12 +102,38 @@ function renderComparison() {
     const comparison = current.teacher.comparison.proposals[index];
     const row = node('tr');
     const score = box.confidence === null ? '—' : `${box.confidence.toFixed(3)} (${box.confidence_kind})`;
-    [`Teacher ${index + 1}`, box.class_id === null ? `Chưa ánh xạ: ${box.raw_label}` : `${LABELS[box.class_id]} (${box.class_name})`, score,
+    [`Teacher ${index + 1}`, box.class_id === null ? `Chưa ánh xạ: ${box.raw_label}` : `${label(box.class_id)} (${box.class_name})`, score,
       comparison.iou.toFixed(3)].forEach(text => row.append(node('td', text)));
     const action = node('td', comparison.flag + ' '); const use = node('button', 'Thêm đề xuất vào nháp'); use.type = 'button';
-    use.addEventListener('click', () => { boxes.push({ class_id: box.class_id, box: [...box.box], origin: 'teacher', proposal_id: box.proposal_id }); selected = boxes.length - 1; changed(); renderDraft(); renderOverlay(); });
+    use.addEventListener('click', () => { boxes.push(isV2() ? newObjectBox(box.class_id, [...box.box], 'teacher', { proposal_id: box.proposal_id }) : { class_id: box.class_id, box: [...box.box], origin: 'teacher', proposal_id: box.proposal_id }); selected = boxes.length - 1; changed(); renderDraft(); renderOverlay(); });
     action.append(use); row.append(action); $('comparison').append(row);
   });
+}
+
+function choiceSelect(values, labels, value, aria, onChange) {
+  const select = node('select'); select.setAttribute('aria-label', aria);
+  const empty = node('option', '— chọn —'); empty.value = ''; select.append(empty);
+  values.forEach(v => { const option = node('option', labels[v] || v); option.value = v; select.append(option); });
+  select.value = value || ''; select.addEventListener('change', () => onChange(select.value || null)); return select;
+}
+
+function attributeCells(box, index) {
+  const cells = [node('td'), node('td'), node('td')];
+  if (box.kind === 'ignore') { cells.forEach(c => c.textContent = '—'); return cells; }
+  const missing = missingForApproval(box, session);
+  cells[0].append(choiceSelect(session.materials, MATERIAL_VI, box.material, `Vật liệu box ${index + 1}`, v => { box.material = v; changed(); renderDraft(); }));
+  const name = session.taxonomy[box.class_id];
+  if ((session.food_residue_required || []).includes(name)) cells[1].append(choiceSelect(session.food_residue, RESIDUE_VI, box.food_residue, `Dính thức ăn box ${index + 1}`, v => { box.food_residue = v; changed(); renderDraft(); }));
+  else cells[1].textContent = box.food_residue ? RESIDUE_VI[box.food_residue] : 'không bắt buộc';
+  const battery = node('input'); battery.type = 'checkbox'; battery.checked = box.battery_visible === true; battery.setAttribute('aria-label', `Box ${index + 1} có pin nhìn thấy`);
+  battery.addEventListener('change', () => { box.battery_visible = battery.checked; changed(); }); cells[2].append(battery);
+  for (const [cell, field] of [[cells[0], 'material'], [cells[1], 'food_residue']]) if (missing.includes(field)) cell.classList.add('missing');
+  return cells;
+}
+
+function renderDraftHeader() {
+  const names = ['Chọn', 'Class', ...(isV2() ? ['Vật liệu', 'Dính thức ăn', 'Có pin'] : []), 'x1', 'y1', 'x2', 'y2', 'Nguồn'];
+  const row = node('tr'); names.forEach(n => row.append(node('th', n))); $('draft-head').replaceChildren(row);
 }
 
 function renderDraft() {
@@ -110,8 +141,12 @@ function renderDraft() {
   boxes.forEach((box, index) => {
     const row = node('tr', undefined, selected === index ? 'selected' : ''); const chooseCell = node('td'); const choose = node('button', `Box ${index + 1}`); choose.type = 'button';
     choose.addEventListener('click', () => { selected = index; renderDraft(); renderOverlay(); }); chooseCell.append(choose); row.append(chooseCell);
-    const classCell = node('td'); const select = node('select'); select.setAttribute('aria-label', `Class box nháp ${index + 1}`); classOptions(select, box.class_id);
-    select.addEventListener('change', () => { box.class_id = select.value === '' ? null : Number(select.value); box.origin = 'human'; row.lastElementChild.textContent = 'human'; changed(); renderOverlay(); }); classCell.append(select); row.append(classCell);
+    const classCell = node('td');
+    if (box.kind === 'ignore') classCell.textContent = 'Vùng bỏ qua (không nhận ra vật)';
+    else { const select = node('select'); select.setAttribute('aria-label', `Class box nháp ${index + 1}`); classOptions(select, box.class_id);
+      select.addEventListener('change', () => { box.class_id = select.value === '' ? null : Number(select.value); box.origin = 'human'; row.lastElementChild.textContent = 'human'; changed(); renderOverlay(); renderDraft(); }); classCell.append(select); }
+    row.append(classCell);
+    if (isV2()) row.append(...attributeCells(box, index));
     ['x1', 'y1', 'x2', 'y2'].forEach((name, axis) => {
       const cell = node('td'); const input = node('input'); input.type = 'number'; input.step = '0.1'; input.value = String(box.box[axis]); input.setAttribute('aria-label', `${name} box nháp ${index + 1}`);
       input.addEventListener('input', () => { box.box[axis] = input.value === '' ? null : Number(input.value); box.origin = 'human'; row.lastElementChild.textContent = 'human'; changed(); renderOverlay(); }); cell.append(input); row.append(cell);
@@ -140,8 +175,10 @@ async function loadItem(imageId) {
     if (request !== sequence) return;
     current = data; boxes = structuredClone(data.draft_boxes); issues = structuredClone(data.issues); selected = -1; drawing = false; startPoint = null; endPoint = null;
     $('item').value = imageId; $('image').src = `/api/image/${imageId}`;
-    $('source').textContent = `${data.source.image_file} · ${data.source.source} · TRAIN · ${data.source.width}×${data.source.height}px · SHA-256 ${data.source.image_sha256}`;
-    $('flags').textContent = 'Dấu hiệu QA (chưa xác nhận sai): ' + (data.source.flags.map(flag => FLAG_LABELS[flag] || flag).join('; ') || 'Không có dấu hiệu hình học tự động. Vẫn cần xem toàn ảnh.');
+    $('source').textContent = isV2()
+      ? `${data.source.image} · ${data.source.source} · ${session.purpose.toUpperCase()} · license ${data.source.license || 'chưa rõ'} · ${data.source.width}×${data.source.height}px · SHA-256 ${data.source.image_sha256}`
+      : `${data.source.image_file} · ${data.source.source} · TRAIN · ${data.source.width}×${data.source.height}px · SHA-256 ${data.source.image_sha256}`;
+    $('flags').textContent = 'Dấu hiệu QA (chưa xác nhận sai): ' + (data.source.flags.map(flag => FLAG_label(flag) || flag).join('; ') || 'Không có dấu hiệu hình học tự động. Vẫn cần xem toàn ảnh.');
     $('review-state').textContent = `Trạng thái: ${data.status} · revision ${data.revision}`;
     $('reviewer').value = data.review?.reviewer || $('reviewer').value;
     $('notes').value = data.review?.notes || ''; $('rights').value = data.review?.rights_evidence || '';
@@ -155,6 +192,10 @@ async function loadItem(imageId) {
 
 async function save(status) {
   if (!current || busy) return;
+  if (status === 'approved' && isV2()) {
+    const gaps = boxes.map((box, i) => [i, missingForApproval(box, session)]).filter(([, m]) => m.length);
+    if (gaps.length) { error('Chưa đủ nhãn để duyệt: ' + gaps.map(([i, m]) => `box ${i + 1} thiếu ${m.join(', ')}`).join('; ')); return; }
+  }
   setBusy(true); error();
   const payload = { expected_revision: current.revision, boxes, issues, status, reviewer: $('reviewer').value,
     notes: $('notes').value, rights_evidence: $('rights').value, checks: {
@@ -173,7 +214,7 @@ function updateQueue() {
   $('item').replaceChildren();
   queue.forEach((item, index) => { const option = node('option', `${index + 1}. ${item.file.split('/').pop()} · ${item.source} · ${item.status}`); option.value = item.image_id; $('item').append(option); });
   if (current) $('item').value = current.image_id;
-  $('progress').textContent = `${queue.length} ảnh train · ${queue.filter(i => i.status === 'approved').length} đã duyệt`;
+  $('progress').textContent = `${queue.length} ảnh ${isV2() ? session.purpose : 'train'} · ${queue.filter(i => i.status === 'approved').length} đã duyệt`;
 }
 
 function point(event) { return toImagePoint(event.clientX, event.clientY, $('overlay').getBoundingClientRect(), current.source.width, current.source.height); }
@@ -186,7 +227,11 @@ $('overlay').addEventListener('pointermove', event => { if (startPoint) { endPoi
 $('overlay').addEventListener('pointerup', event => {
   if (!startPoint) return;
   const box = boxFromPoints(startPoint, point(event)); startPoint = null; endPoint = null;
-  if (box[2] - box[0] >= 1 && box[3] - box[1] >= 1) { boxes.push({ class_id: Number($('new-class').value), box, origin: 'human' }); selected = boxes.length - 1; changed(); }
+  if (box[2] - box[0] >= 1 && box[3] - box[1] >= 1) {
+    const value = $('new-class').value;
+    boxes.push(!isV2() ? { class_id: Number(value), box, origin: 'human' } : value === 'ignore' ? newIgnoreRegion(box) : newObjectBox(Number(value), box));
+    selected = boxes.length - 1; changed();
+  }
   drawing = false; $('draw').setAttribute('aria-pressed', 'false'); renderDraft(); renderOverlay();
 });
 $('overlay').addEventListener('pointercancel', () => { startPoint = null; endPoint = null; renderOverlay(); });
@@ -205,7 +250,9 @@ for (const [id, state] of [['save-draft','draft'],['hold','hold'],['reject','rej
 
 try {
   session = await api('/api/session'); queue = await api('/api/items');
-  $('session').textContent = `${session.test_only ? 'WORKSPACE KIỂM THỬ — không được duyệt/export training. ' : 'Workspace review thật — cần người kiểm duyệt. '}${session.workspace} · fingerprint ${session.dataset_fingerprint}`;
-  classOptions($('new-class'), null); updateQueue();
+  $('session').textContent = `${session.test_only ? 'WORKSPACE KIỂM THỬ — không được duyệt/export training. ' : isV2() ? `Taxonomy v2 · mục đích ${session.purpose === 'test' ? 'TẬP TEST (chỉ báo cáo, không train)' : 'train'} · ` : 'Workspace review thật — cần người kiểm duyệt. '}${session.workspace} · fingerprint ${session.dataset_fingerprint}`;
+  classOptions($('new-class'), null);
+  if (isV2()) { const option = node('option', 'Vùng bỏ qua (ignore) — vật không nhận ra / quá nhỏ'); option.value = 'ignore'; $('new-class').append(option); }
+  renderDraftHeader(); updateQueue();
   if (queue.length) await loadItem(queue[0].image_id); else message('Pilot chưa có ảnh.');
 } catch (err) { error(err.message); }

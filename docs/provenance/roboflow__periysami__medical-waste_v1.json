@@ -1,0 +1,25 @@
+{
+  "source": "Roboflow Universe",
+  "project": "periysami/medical-waste",
+  "version": 1,
+  "format": "folder",
+  "project_name": "Medical Waste",
+  "license_declared": "CC BY 4.0",
+  "classes": {
+    "syringe": 579,
+    "gloves": 575,
+    "medicine": 566,
+    "masks": 986
+  },
+  "images_declared": 4102,
+  "splits_declared": {
+    "valid": 548,
+    "test": 278,
+    "train": 3276
+  },
+  "archive": "folder.zip",
+  "archive_sha256": "8cf1538d290fb72136634430f09d7809a27f2b2e4da2c5e27d935c7232b0c1ed",
+  "archive_members": 4119,
+  "downloaded_at": "2026-12-01T16:23:56+00:00",
+  "url": "https://universe.roboflow.com/periysami/medical-waste/dataset/1"
+}

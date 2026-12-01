@@ -1,0 +1,55 @@
+{
+  "created_at": "2026-12-01T16:27:29+00:00",
+  "source": {
+    "project": "periysami/medical-waste",
+    "version": 1,
+    "license_declared": "CC BY 4.0",
+    "archive_sha256": "8cf1538d290fb72136634430f09d7809a27f2b2e4da2c5e27d935c7232b0c1ed",
+    "url": "https://universe.roboflow.com/periysami/medical-waste/dataset/1"
+  },
+  "rule": "group by (class, stem before '_<ext>.rf.'), then union dHash<= 4 across all files; drop cross-class groups; representative = sharpest copy",
+  "files_in": {
+    "gloves": 885,
+    "masks": 1468,
+    "syringes_needles": 897
+  },
+  "excluded_classes": {
+    "medicine": 852
+  },
+  "unique_images": {
+    "gloves": 564,
+    "masks": 961,
+    "multiple": 2,
+    "syringes_needles": 571
+  },
+  "unique_total": 2098,
+  "stems_in_several_splits": 0,
+  "near_duplicate_merges_across_stems": 42,
+  "groups_spanning_roboflow_splits": 18,
+  "multi_class_groups_kept_as_multiple": 2,
+  "multi_class_groups": [
+    {
+      "stems": [
+        "Mask_347",
+        "gloves_214"
+      ],
+      "classes": [
+        "gloves",
+        "masks"
+      ],
+      "files": 4
+    },
+    {
+      "stems": [
+        "Mask_1056",
+        "gloves_208"
+      ],
+      "classes": [
+        "gloves",
+        "masks"
+      ],
+      "files": 2
+    }
+  ],
+  "note": "Roboflow re-encodes every exported image; the kept copy may itself be augmented. Clean-background domain: not evidence of outdoor recall (ADR D7)."
+}

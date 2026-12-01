@@ -264,3 +264,28 @@ khi thêm detector/head hay model mới. Các trục độc lập:
   phép đo chất phóng xạ và không được đặt class “ảnh an toàn”.
 
 Chưa sửa mapping/checkpoint/backend/API production từ đề xuất này.
+
+## Workspace schema 2 — taxonomy v2 (01/12/2026)
+
+Schema 1 (Task 03A, 9 nhóm, chỉ ảnh train của `waste_multisource_v3`) giữ nguyên. Schema 2 phục vụ kế hoạch v2: nhận ảnh từ manifest bất kỳ (PlastOPol, Roboflow medical, TACO có license), 11 nhóm đọc từ `configs/taxonomy_v2.yaml` và được ghim bằng hash của **hợp đồng nhãn** (id, tên, nhãn tiếng Việt, vật liệu, luồng). Sửa ghi chú/số đếm trong file taxonomy không khóa workspace; đổi nhóm thì khóa.
+
+- Mỗi box: `kind` (`object` / `ignore`), `class_id`, `material` (`plastic`, `paper`, `metal`, `glass`, `food`, `residual`, `unknown`), `food_residue` (`yes`/`no`/`unknown`, bắt buộc với `cup`, `paper`, `carton`, `bag_film`), `battery_visible`. Luật duyệt theo `docs/LABELING_GUIDE.md`; nháp được phép thiếu trường, duyệt thì không.
+- `purpose` cố định theo workspace: `train` (export để train) hoặc `test` (export rồi khóa bằng `eval/run_eval.py lock`, `training_allowed=false`).
+- Box có sẵn của nguồn (vd. box "litter" của PlastOPol) vào làm box gốc **chưa có nhóm**; người duyệt phải gán nhóm.
+- Tọa độ theo pixel ảnh sau EXIF; export xoay sẵn ảnh có EXIF, ảnh thẳng thì copy nguyên byte.
+
+```bash
+T=experiments/teacher/.venv/bin/python          # venv Linux, khớp freeze Task 03C
+$T -m scripts.teacher_student queue-pool --manifest <pool.json> --workspace data/teacher_student/<tên> --purpose train|test
+$T -m scripts.teacher_student propose-local --workspace <ws> --artifact data/teacher_student/teacher_artifacts/grounding_dino_tiny \
+    --output <ngoài-ws>.json --limit 200 --offset 0 --device cuda
+$T -m scripts.teacher_student import-teacher --workspace <ws> --bundle <bundle>.json
+$T -m scripts.teacher_student serve --workspace <ws> --port 8013
+$T -m scripts.teacher_student export --workspace <ws> --output <thư-mục-mới>
+```
+
+Prompt Teacher v2 (`PHRASES_V2`): bottle, jar, can, cup, paper, cigarette, bottle cap, lid, plastic bag, plastic film, wrapper, face mask, glove, syringe, styrofoam, foam container, cardboard box, carton. Không có "medicine".
+
+Workspace đã tạo: `data/teacher_student/medical_train_v1` (2.098 ảnh Roboflow v1 đã khử trùng lặp, mục đích train, chưa chạy Teacher).
+
+Lưu ý: mã hậu xử lý Suggested và UI 4 lớp mô tả trong `docs/TASK03D_REPORT.md` không có trong repo hay bản sao nào trên máy; UI hiện tại là bản Task 03A cộng các trường schema 2.

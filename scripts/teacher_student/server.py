@@ -12,15 +12,21 @@ from .review import config, get_item, item_path, save_review, verify_item
 WEB = Path(__file__).parent / 'web'
 
 
-def create_app(workspace):
+def create_app(workspace, access_code=None):
+    """access_code=None: loopback only. With an access code (LAN serving), every request
+    needs it once via ?access=<code> (then a same-site cookie); without it nothing is
+    served, so other machines on the network cannot read or edit labels."""
     workspace = Path(workspace).resolve()
     cfg = config(workspace)
     token = secrets.token_urlsafe(32)
     app = FastAPI(title='Local Teacher–Student Review', docs_url=None, redoc_url=None, openapi_url=None)
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=['127.0.0.1', 'localhost'])
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=['*'] if access_code else ['127.0.0.1', 'localhost'])
 
     @app.middleware('http')
     async def protect(request: Request, call_next):
+        from_query = access_code is not None and secrets.compare_digest(request.query_params.get('access', ''), access_code)
+        if access_code is not None and not from_query and not secrets.compare_digest(request.cookies.get('review_access', ''), access_code):
+            return JSONResponse({'detail': 'Cần mã truy cập (?access=...) do người chạy server cung cấp'}, status_code=401)
         if request.method == 'POST':
             if request.headers.get('X-Review-Token') != token:
                 return JSONResponse({'detail': 'Thiếu token review cùng phiên'}, status_code=403)
@@ -34,6 +40,8 @@ def create_app(workspace):
             if too_large:
                 return JSONResponse({'detail': 'Request review quá lớn'}, status_code=413)
         response = await call_next(request)
+        if from_query:
+            response.set_cookie('review_access', access_code, httponly=True, samesite='strict')
         response.headers['Cache-Control'] = 'no-store'
         response.headers['Content-Security-Policy'] = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; object-src 'none'"
         response.headers['X-Content-Type-Options'] = 'nosniff'

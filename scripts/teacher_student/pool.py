@@ -37,7 +37,7 @@ def prepare_pool(manifest_path, workspace, purpose, taxonomy_path=None, name=Non
     workspace = Path(workspace).resolve()
     if workspace.exists() or workspace.is_relative_to(REPO_ROOT / 'configs'):
         raise ValueError('Chọn workspace mới')
-    taxonomy = load_taxonomy(taxonomy_path) if taxonomy_path else load_taxonomy()
+    taxonomy = load_taxonomy(taxonomy_path or REPO_ROOT / 'configs/taxonomy_v2.yaml')
     manifest_path = Path(manifest_path).resolve()
     rows = read_json(manifest_path)
     if not isinstance(rows, list) or not rows or len(rows) > 5000:

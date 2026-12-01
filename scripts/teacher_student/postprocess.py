@@ -17,7 +17,8 @@ Not documented in 03D, added as OPTIONS (default: tag only, never hide):
   * per-class minimum score (min_score) — hides only when explicitly configured;
   * oversized: area >= oversized_area_ratio of the image (Grounding DINO often emits a
     whole-frame box; but close-up medical photos legitimately fill the frame);
-  * hide_tiny / hide_oversized switches;
+  * hide_tiny / hide_oversized switches; hide_oversized never hides a `medical` box and
+    never empties an image (the most confident oversized box is kept and tagged);
   * cross-class overlaps are tagged, never resolved by "label priority": 03D forbids
     cross-class merging, and a medical box must never be hidden by another class.
 Schema 2: suggestions carry kind/material/food_residue/battery_visible defaults so a
@@ -31,7 +32,10 @@ from collections import Counter
 from .common import content_hash, iou
 from .local_teacher import PHRASES_V2
 
-VERSION = 'teacher-suggestions-v2'
+VERSION = 'teacher-suggestions-v2.1'
+# ADR D7: close-up hazard photos legitimately fill the frame; a medical box is never hidden
+# by the oversized rule (300-image run: all 6 hidden medical boxes were correct).
+NEVER_HIDE_OVERSIZED = frozenset({'medical'})
 DEFAULTS = {'nms_iou': 0.85, 'nms_area_ratio': 0.8, 'nms_center_offset': 0.15, 'pair_iou': 0.8,
             'tiny_side_px': 3.0, 'tiny_area_px': 16.0, 'oversized_area_ratio': 0.9, 'inside_ignore_ioa': 0.5,
             'min_score': {}, 'hide_tiny': False, 'hide_oversized': False}
@@ -128,8 +132,16 @@ def suggest(proposals, width, height, names, draft_boxes=(), overrides=None, raw
             o.update(visible=False, hidden_reason='below_class_min_score')
         elif s['hide_tiny'] and 'tiny' in o['tags']:
             o.update(visible=False, hidden_reason='tiny')
-        elif s['hide_oversized'] and 'oversized' in o['tags']:
+        elif s['hide_oversized'] and 'oversized' in o['tags'] and o['class_name'] not in NEVER_HIDE_OVERSIZED:
             o.update(visible=False, hidden_reason='oversized')
+    # Guard: hide_oversized must not empty an image that had boxes; keep the most confident
+    # oversized box so the reviewer re-classes it instead of redrawing (300-image run: 2 cases).
+    if out and not any(o['visible'] for o in out):
+        oversized = [o for o in out if o['hidden_reason'] == 'oversized']
+        if oversized:
+            best = min(oversized, key=lambda o: (-(o['confidence'] if o['confidence'] is not None else -1.), o['proposal_id']))
+            best.update(visible=True, hidden_reason=None)
+            best['tags'].append('kept_to_avoid_empty_image')
 
     # Documented duplicate hiding: keeper-direct, same known class, no chains.
     order = sorted((o for o in out if o['visible'] and o['class_id'] is not None),

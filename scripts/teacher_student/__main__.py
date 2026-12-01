@@ -51,6 +51,8 @@ def main():
     serve = commands.add_parser('serve')
     serve.add_argument('--workspace', type=Path, required=True)
     serve.add_argument('--port', type=int, default=8013)
+    serve.add_argument('--host', default='127.0.0.1', help='0.0.0.0 serves the LAN and then requires an access code')
+    serve.add_argument('--access-code', help='LAN only; default: random, printed at start')
     args = parser.parse_args()
     try:
         if args.command == 'audit':
@@ -93,7 +95,13 @@ def main():
                 raise ValueError('Dùng cổng riêng, không thay server ứng dụng')
             import uvicorn
             from .server import create_app
-            uvicorn.run(create_app(args.workspace), host='127.0.0.1', port=args.port, access_log=True)
+            loopback = args.host in ('127.0.0.1', 'localhost', '::1')
+            if not loopback and args.access_code is not None and len(args.access_code) < 12:
+                raise ValueError('Mã truy cập LAN cần ít nhất 12 ký tự')
+            code = None if loopback else (args.access_code or __import__('secrets').token_urlsafe(12))
+            if code:
+                print(f'Review LAN: http://<IP-máy-này>:{args.port}/?access={code}  (chỉ gửi mã cho người duyệt)', flush=True)
+            uvicorn.run(create_app(args.workspace, access_code=code), host=args.host, port=args.port, access_log=True)
     except (ValueError, OSError, KeyError, ImportError, RuntimeError, TypeError) as exc:
         parser.exit(2, str(exc) + '\n')
 

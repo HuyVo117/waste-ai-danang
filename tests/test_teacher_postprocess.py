@@ -69,12 +69,13 @@ def test_tie_break_uses_proposal_id():
 
 
 def test_tiny_and_oversized_are_tagged_not_hidden_by_default():
-    props = [p('t', ID['cigarette'], (10, 10, 12, 30), .4), p('o', ID['medical'], (0, 0, 640, 480), .6)]
+    props = [p('t', ID['cigarette'], (10, 10, 12, 30), .4), p('o', ID['bag_film'], (0, 0, 640, 480), .6),
+             p('k', ID['can'], (100, 100, 200, 200), .5)]  # keeps the image non-empty
     r = suggest(props, 640, 480, NAMES)
     by = {s['proposal_id']: s for s in r['suggestions']}
     assert 'tiny' in by['t']['tags'] and 'oversized' in by['o']['tags'] and all(s['visible'] for s in r['suggestions'])
     r2 = suggest(props, 640, 480, NAMES, overrides={'hide_tiny': True, 'hide_oversized': True})
-    assert {s['hidden_reason'] for s in r2['suggestions']} == {'tiny', 'oversized'}
+    assert {s['proposal_id']: s['hidden_reason'] for s in r2['suggestions']} == {'t': 'tiny', 'o': 'oversized', 'k': None}
 
 
 def test_per_class_min_score_only_when_configured_and_validated():
@@ -119,4 +120,24 @@ def test_record_and_bundle_helpers():
     rows = compare_bundle(bundle, NAMES, {'default': {}, 'hide_oversized': {'hide_oversized': True}})
     assert rows['raw'] == {'boxes': 3, 'mean_per_image': 1.0, 'images_zero': 1, 'images_dropped_to_zero': 0, 'hidden_by_reason': {}}
     assert rows['default']['boxes'] == 2 and rows['default']['images_dropped_to_zero'] == 0
-    assert rows['hide_oversized']['boxes'] == 1 and rows['hide_oversized']['images_dropped_to_zero'] == 1
+    # image 2 holds a single oversized box: the non-empty guard keeps it
+    assert rows['hide_oversized']['boxes'] == 2 and rows['hide_oversized']['images_dropped_to_zero'] == 0
+
+
+def test_hide_oversized_never_hides_medical():
+    props = [p('m', ID['medical'], (0, 0, 640, 480), .3), p('b', ID['bag_film'], (0, 0, 630, 470), .4),
+             p('s', ID['can'], (10, 10, 50, 50), .5)]
+    r = suggest(props, 640, 480, NAMES, overrides={'hide_oversized': True})
+    by = {x['proposal_id']: x for x in r['suggestions']}
+    assert by['m']['visible'] and 'oversized' in by['m']['tags']
+    assert by['b']['visible'] is False and by['b']['hidden_reason'] == 'oversized'
+
+
+def test_hide_oversized_never_empties_an_image():
+    props = [p('a', ID['bag_film'], (0, 0, 640, 480), .3), p('b', None, (5, 5, 635, 475), .45, raw='plastic film styrofoam')]
+    r = suggest(props, 640, 480, NAMES, overrides={'hide_oversized': True})
+    shown = [x for x in r['suggestions'] if x['visible']]
+    assert [x['proposal_id'] for x in shown] == ['b'] and 'kept_to_avoid_empty_image' in shown[0]['tags']
+    assert suggest([], 640, 480, NAMES, overrides={'hide_oversized': True})['summary']['visible'] == 0
+    # Without the oversized rule nothing is restored (the guard only undoes that rule).
+    assert all(x['visible'] for x in suggest(props, 640, 480, NAMES)['suggestions'])

@@ -315,3 +315,11 @@ Thiết lập workspace `medical_train_s300_v1`: `{"hide_oversized": true}` (l�
 | 03D + `hide_oversized` (đang dùng) | 1.457 | 4,86 | 2 | 2 |
 
 Ảnh có ≥ 1 box `medical` (sau thiết lập workspace): găng tay 68/100 (raw 69), khẩu trang 42/100, bơm/kim tiêm 94/100. `hide_oversized` ẩn **6/402 box y tế**; kiểm bằng mắt cả 6 đều là box đúng (vật chiếm 90–100% khung ảnh cận cảnh). 2 ảnh tụt về 0 box đều là ảnh găng tay mà box duy nhất (nhãn `plastic film`/`plastic bag`) bị ẩn vì quá to.
+
+### Quy tắc bảo vệ `hide_oversized` (v2.1) và chia duyệt 3 người (02/12/2026)
+
+- `postprocess.py` v2.1: `hide_oversized` **không bao giờ ẩn box `medical`** (ADR D7) và **không để ảnh về 0 box** (giữ box quá to có confidence cao nhất, gắn `kept_to_avoid_empty_image`). Trên `medical_train_s300_v1`: 0/402 box y tế bị ẩn, 0 ảnh tụt về 0 box (2 box được giữ), 1.465 box hiển thị (4,88/ảnh); ảnh có ≥ 1 box y tế: găng tay 69, khẩu trang 42, bơm/kim tiêm 94 /100.
+- `experiments/teacher/split_workspace.py`: tách `medical_train_s300_v1` thành `medical_s300_p1..p3`, mỗi người 120 ảnh = 30 ảnh chung (10/lớp, seed 42) + 90 ảnh riêng (30/lớp, không trùng). Chép Teacher kèm bundle gốc, chép thiết lập hậu xử lý, **điền sẵn draft bằng box Suggested hiển thị** (người duyệt sửa lớp thay vì vẽ lại). Từ chối tách nếu workspace nguồn đã có review.
+- `experiments/teacher/compute_kappa.py`: trên 30 ảnh chung đã duyệt, gom box 3 người (IoU ≥ 0,5; thiếu box = `absent`), in Fleiss' kappa và Cohen's kappa từng cặp cho nhóm và vật liệu, tỉ lệ đồng thuận, danh sách `image_id` bất đồng. κ < 0,6 → sửa guide rồi duyệt lại.
+- `experiments/teacher/merge_workspaces.py`: gộp 30 ảnh Gold (`gold.json`: `{image_id: "medical_s300_p1"|...}`, bắt buộc cho ảnh bất đồng) + 270 ảnh riêng vào `medical_train_s300_approved`. Dừng ngay khi thiếu/thừa ảnh, trùng `image_id`, ảnh chưa duyệt, issue chưa giải quyết, dấu duyệt sai hoặc box thiếu trường schema 2; ký lại bằng khóa workspace gộp, giữ chữ ký gốc trong history.
+- `serve --host 0.0.0.0` (LAN) bắt buộc **mã truy cập**: server in URL `http://<IP>:<cổng>/?access=<mã>` khi khởi động; thiếu mã trả 401. Chỉ gửi mã cho người duyệt.

@@ -199,3 +199,9 @@ Desktop.ini
 *.swo
 *~
 scratch/
+
+# Sprint 1 S1.3 embedding PoC: derived vectors, reports and env stay local
+experiments/embedding/.venv/
+experiments/embedding/galleries/
+experiments/embedding/reports/
+data/quarantine/

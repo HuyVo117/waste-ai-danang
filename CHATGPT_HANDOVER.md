@@ -21,7 +21,18 @@ khỏi danh sách ưu tiên, tiếp tục hướng YOLO và sàng lọc pin. Bac
 và UI chính thử nghiệm đã tích hợp. Giữ code MobileNet/SSDLite legacy riêng, không khôi phục.
 Đừng tự diễn giải quyết định này thành lệnh xóa code hoặc checkpoint.
 
-### Mốc mới nhất: Task 03D đã nâng cấp hậu xử lý/review, chưa có nhãn được duyệt
+### Mốc mới nhất: PoC embedding pin trên GPU (01/12/2026), chưa tích hợp API
+
+- Đọc `docs/EMBEDDING_POC_BATTERY.md`. Repo chuyển sang ext4 Ubuntu; GPU RTX 4050
+  chạy sau khi enroll MOK cho module nvidia (Secure Boot vẫn bật).
+- `scripts/quarantine_missing_license.py` tạo
+  `data/quarantine/license_missing_v1/exclusions.json` (không commit); mọi script
+  PoC bắt buộc áp nó.
+- Gallery chỉ train, ngưỡng chọn trên val. DINOv2-small kNN: test P 99,83% /
+  R 98,13%, Kaggle recall 100% nhưng RecyBat recall 97,63%. Development holdout,
+  không phải kiểm định độc lập. `--task waste` chưa làm.
+
+### Mốc trước: Task 03D đã nâng cấp hậu xử lý/review, chưa có nhãn được duyệt
 
 - Đọc `docs/TASK03D_REPORT.md`, `logs/task03d/PROGRESS.md`. Không rerun Teacher;
   đúng99 proposal03C được giữ nguyên. `postprocess.py` tạo Suggested có provenance,

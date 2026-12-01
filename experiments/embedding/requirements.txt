@@ -1,0 +1,9 @@
+# Embedding PoC env. Install torch first:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+transformers
+timm
+scikit-learn
+pillow
+ultralytics
+sentencepiece
+protobuf

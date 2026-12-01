@@ -58,7 +58,7 @@ for name, n in cnt.most_common():
 
 - [x] *(01/12)* Chuyển `docs/handover/*` (trừ `AGENT_RULES.md`) sang `docs/archive/mobilenet-v0/`; giữ nguyên `CHATGPT_HANDOVER.md`; cập nhật tham chiếu trong `AGENTS.md`.
 - [x] *(01/12; lock lưu ở `eval/locks/` vì `data/` bị ignore)* Dựng `eval/run_eval.py`: kiểm tra hash file `.lock`, chạy val, xuất `scorecard.json`. Chạy thử trên model hiện tại.
-- [ ] *(01/12: đang tải, zip 7,7 GB, Zenodo không hỗ trợ tải từng phần)* Tải PlastOPol, chọn ngẫu nhiên 200 ảnh với seed cố định, ghi danh sách vào manifest, đưa vào hàng đợi Teacher.
+- [x] *(02/12; MD5 khớp Zenodo, CC BY 4.0; 200 ảnh từ split test chính thức, seed 42, 477 box gốc; 0 ảnh gần trùng với 19.111 ảnh khác trên máy; `manifests/plastopol_test_cross_sample200_seed42.json`, `docs/provenance/plastopol_test_cross_v1_selection.json`; workspace `plastopol_test_cross_v1` purpose test, chưa chạy Teacher)* Tải PlastOPol, chọn ngẫu nhiên 200 ảnh với seed cố định, ghi danh sách vào manifest, đưa vào hàng đợi Teacher.
 - [x] *(01/12, `docs/LABELING_GUIDE.md` bản 1.0)* Viết `LABELING_GUIDE.md` cho 11 nhóm và 6 vật liệu.
 
 ```python

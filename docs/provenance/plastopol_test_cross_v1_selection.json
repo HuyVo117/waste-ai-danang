@@ -1,0 +1,38 @@
+{
+ "dataset": "PlastOPol v1.0",
+ "record": "https://zenodo.org/records/5829156",
+ "doi": "10.5281/zenodo.5829156",
+ "license": "CC BY 4.0",
+ "archive": {
+  "name": "PlastOpol_oneclass.zip",
+  "bytes": 7709841780,
+  "md5": "b5648f444ae79a9566adf23f0786e402",
+  "md5_verified": true
+ },
+ "images_total": 2418,
+ "official_test_images": 484,
+ "category": "Trash (single class)",
+ "exif_orientation": "all 1 (checked)",
+ "purpose": "test_cross_v1 candidates (report only, never training)",
+ "selection": {
+  "candidates": "plastopol_test.json",
+  "seed": 42,
+  "n": 200,
+  "rng": "random.Random(seed).shuffle(sorted(file_names))",
+  "near_duplicate_rule": "dual dHash, 4 rotations, Hamming <= 4",
+  "reference_dirs_checked": [
+   "data/processed",
+   "data/raw",
+   "data/quarantine"
+  ],
+  "excluded_from_reference": "data/raw/plastopol",
+  "reference_images_checked": 19111
+ },
+ "selected": 200,
+ "hint_boxes": 477,
+ "skipped": [],
+ "exclude_from_training": [],
+ "manifest": "manifests/plastopol_test_cross_sample200_seed42.json",
+ "manifest_sha256": "191dfffdbc59054e72ca62dd41871aec9523f85fe40248bfa2b18e0b7eae181e",
+ "created_at": "2026-12-01T21:30:21+00:00"
+}

@@ -1,5 +1,10 @@
 # Working on AI Waste Classification
 
+**Active plan (from 2026-12-01):** `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hình AI phân loại rác (v2).md`
+and ADR D1–D7 in `docs/DECISIONS.md` (YOLO detector + material layer + Decision
+Engine, taxonomy v2 in `configs/taxonomy_v2.yaml`, defense ~2026-12-26). Follow its
+milestones: test sets frozen by 12-07, model freeze 12-18, code freeze 12-22.
+
 The multisource training runs completed on 2026-11-10. Read
 `CHATGPT_HANDOVER.md`, `PROJECT_STATUS.md` and `docs/RESUME_MULTISOURCE.md`
 for the saved state; do not restart historical training/download commands.
@@ -10,6 +15,8 @@ this decision does not itself request deleting code or checkpoint binaries.
 Read `docs/handover/AGENT_RULES.md` before changing this project. Use Vietnamese
 for user-facing text and English for identifiers. Treat handover status reports as
 historical context; verify claims against the current code and Git state.
+The October MobileNet-era handover set (START_HERE, CURRENT_STATE, KNOWN_ISSUES,
+TASK_BACKLOG, ...) moved to `docs/archive/mobilenet-v0/`: history only, not instructions.
 
 ## Repository map
 
@@ -63,13 +70,17 @@ does not establish inference readiness: check `checkpoint_loaded` and
 ## Development and verification
 
 Use the repo-local `.agents/skills/ai-waste-dev/SKILL.md` for setup, AI integration,
-dataset, calibration or prediction changes. Run commands from the repository root
-using `backend\.venv\Scripts\python.exe`, not the global Python installation.
+dataset, calibration or prediction changes. The project now runs on Ubuntu. Run
+commands from the repository root using `backend/.venv-linux/bin/python`, not the
+global Python. (`backend/.venv` is the old Windows venv: do not use or delete it.)
+Node lives in `~/.local/node/bin` (prepend it to `PATH`).
 
-- Environment: `backend\.venv\Scripts\python.exe scripts\check_setup.py`
-- Backend changes: `backend\.venv\Scripts\python.exe -m pytest backend\tests -v`
-- Frontend changes: `npm.cmd --prefix frontend run build` and
-  `npm.cmd --prefix frontend run lint`.
+- Environment: `backend/.venv-linux/bin/python scripts/check_setup.py`
+- Backend changes: `backend/.venv-linux/bin/python -m pytest backend/tests -v`
+- Frontend changes: `npm --prefix frontend run build` and `npm --prefix frontend run lint`.
+- Model evaluation: `backend/.venv-linux/bin/python eval/run_eval.py` (refuses unlocked/changed test sets).
+- Artifact backup: `scripts/backup_artifacts.sh <dest>...` (re-hashes every copy).
+- Secrets: `.env` (gitignored) holds keys such as `ROBOFLOW_API_KEY`; never print or commit them.
 
 Task 01 standardized the API contract; read `docs/API_CONTRACT.md`. Pytest now
 starts an isolated local API/temporary database for marked integration cases.

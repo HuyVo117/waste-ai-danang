@@ -142,6 +142,8 @@ realwaste/
 Garbage classification/
 garbage_classification/
 archive/
+!docs/archive/
+!docs/archive/**
 uploads/
 
 # Archive files

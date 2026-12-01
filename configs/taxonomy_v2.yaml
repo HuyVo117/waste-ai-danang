@@ -1,0 +1,118 @@
+# Taxonomy v2 — 11 object groups -> 6 materials -> bin (plan v2, section 3).
+# STATUS: APPROVED 2026-12-01 by project owner (4 mapping fixes + full 785 licensed TACO for train_v2).
+# Changing groups after test labelling means relabelling every test set.
+#
+# Counts (objects) measured 2026-12-01 from data/raw/taco/annotations.json:
+#   licensed_taco = 785 TACO images with a license field (ODbL 466, CC 319);
+#   715 TACO images have no license and stay excluded (license_missing_v1 rule).
+#   v3_train      = current waste_multisource_v3 train after quarantine
+#                   (309 TACO + 1000 WaRP + 55 negative images).
+# Plan rule: a group with < ~50 train objects is merged into other_litter or dropped.
+version: 2
+status: approved
+approved_at: 2026-12-01
+materials:            # plan section 3; labels follow 9368/BTNMT-KSONMT sub-groups
+  plastic:  {label_vi: "Nhựa",          law_group: 1, sub: "1.2"}
+  paper:    {label_vi: "Giấy & bìa",    law_group: 1, sub: "1.1"}
+  metal:    {label_vi: "Kim loại",      law_group: 1, sub: "1.3"}
+  glass:    {label_vi: "Thủy tinh",     law_group: 1, sub: "1.4"}
+  food:     {label_vi: "Thực phẩm",     law_group: 2, sub: "2.1-2.2"}
+  residual: {label_vi: "Còn lại",       law_group: 3, sub: "3.3"}
+
+groups:
+  - id: 0
+    name: bottle
+    label_vi: "Chai / lọ"
+    material: {default: plastic, alternatives: [glass]}
+    confirm_when: "material layer leans glass or is undecided"
+    taco: ["Clear plastic bottle", "Other plastic bottle", "Glass bottle", "Glass jar"]
+    counts: {licensed_taco: 218, v3_train: 2757}   # v3_train dominated by WaRP
+  - id: 1
+    name: can
+    label_vi: "Lon"
+    material: {default: metal}
+    confirm_when: "low detector confidence"
+    taco: ["Drink can", "Food Can"]
+    counts: {licensed_taco: 103, v3_train: 269}
+  - id: 2
+    name: cup
+    label_vi: "Cốc / ly"
+    material: {default: null, alternatives: [paper, plastic, glass]}
+    confirm_when: "always, unless the material layer is confident"
+    taco: ["Paper cup", "Disposable plastic cup", "Glass cup", "Other plastic cup"]
+    counts: {licensed_taco: 85, v3_train: 36}       # below 50 in v3 -> needs full licensed TACO
+  - id: 3
+    name: paper
+    label_vi: "Giấy"
+    material: {default: paper}
+    confirm_when: "ask 'food residue?' -> yes moves to residual"
+    taco: ["Normal paper", "Magazine paper", "Wrapping paper", "Paper bag"]   # Paper bag moved here (was bag_film_wrapper)
+    counts: {licensed_taco: 63, v3_train: 26}       # below 50 in v3
+  - id: 4
+    name: cigarette
+    label_vi: "Đầu lọc thuốc lá"
+    material: {default: residual}
+    taco: ["Cigarette"]
+    counts: {licensed_taco: 342, v3_train: 123}
+  - id: 5
+    name: cap_lid
+    label_vi: "Nắp"
+    material: {default: plastic, alternatives: [metal]}
+    confirm_when: "material layer leans metal"
+    taco: ["Plastic bottle cap", "Metal bottle cap", "Plastic lid", "Metal lid"]
+    counts: {licensed_taco: 200, v3_train: 74}
+  - id: 6
+    name: bag_film
+    label_vi: "Túi & màng nhựa"
+    material: {default: plastic}
+    confirm_when: "ask 'food residue?'"
+    taco: ["Plastic film", "Other plastic wrapper", "Single-use carrier bag", "Crisp packet",
+           "Garbage bag", "Polypropylene bag", "Plastified paper bag"]
+    counts: {licensed_taco: 548, v3_train: 212}
+  - id: 7
+    name: medical
+    label_vi: "Rác y tế (khẩu trang, găng tay, bơm/kim tiêm)"
+    material: {default: null}
+    route: HAZARD                      # never ACCEPT; below threshold -> REVIEW
+    taco: ["Plastic glooves"]
+    external_source: "Roboflow periysami/medical-waste v2 (CC BY 4.0), drop class 'medicine'"
+    external_source_note: "CLASSIFICATION project (no boxes); boxes must come from Teacher proposals + human review.
+                           Contains augmented copies (.rf.* suffix): group by original stem before splitting.
+                           Clean-background domain: recall must be measured on outdoor field photos (ADR D7)."
+    counts: {licensed_taco: 2, v3_train: 0, roboflow_images_by_class: {gloves: 870, masks: 1480, syringe: 895}}
+  - id: 8
+    name: styrofoam
+    label_vi: "Hộp / cốc / mảnh xốp"
+    material: {default: residual}
+    taco: ["Styrofoam piece", "Foam food container", "Foam cup"]   # Foam cup moved from cup
+    counts: {licensed_taco: 80, v3_train: 38}
+  - id: 9
+    name: carton
+    label_vi: "Hộp & thùng carton"
+    material: {default: paper}
+    confirm_when: "ask 'food residue?'"
+    taco: ["Other carton", "Corrugated carton", "Drink carton", "Meal carton", "Egg carton",
+           "Pizza box", "Toilet tube"]
+    counts: {licensed_taco: 123, v3_train: 348}
+  - id: 10
+    name: other_litter
+    label_vi: "Rác khác, không rõ loại"
+    material: {default: null}
+    route: REVIEW                      # always
+    taco: "every remaining TACO category, incl. Tissues (moved from paper), Unlabeled litter,
+           Other plastic, Broken glass, Straw, Pop tab, Aluminium foil, Battery"
+    external_source: "PlastOPol single-class 'litter' boxes"
+    counts: {licensed_taco: 868, v3_train: 760}
+
+# Separate branch, not a detector class.
+battery: {model: models/registry/battery/v2.0, route: HAZARD, law_sub: "3.1.3"}
+# Not a detector class: UI button "Tôi nghi vật này có phóng xạ" -> knowledge-base guidance only.
+radiation: {route: knowledge_base_only}
+
+changes_from_v1:
+  - "Paper bag: bag_film_wrapper -> paper (v1 would send a paper bag to the plastic bin)"
+  - "Tissues: paper -> other_litter (used tissue is residual per plan section 3)"
+  - "Foam cup: cup -> styrofoam (foam is residual, cup defaults to paper/plastic)"
+  - "Toilet tube: other_litter -> carton"
+  - "Plastic glooves: other_litter -> medical"
+  - "new groups: medical, styrofoam; ids renumbered (v1 checkpoint is NOT compatible)"

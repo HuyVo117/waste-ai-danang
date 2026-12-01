@@ -1,5 +1,31 @@
 # Thiết lập máy phát triển
 
+## Ubuntu (hiện tại, từ 01/12/2026)
+
+Đã kiểm trên Ubuntu, kernel 7.0, RTX 4050 Laptop, driver NVIDIA 595.99.02 (Secure Boot bật, module ký bằng MOK đã enroll).
+
+```bash
+cd ~/Projects/ai-waste-classification
+# Backend: venv Linux riêng; backend/.venv là venv Windows cũ, không dùng
+python3.14 -m venv backend/.venv-linux
+backend/.venv-linux/bin/python -m pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+backend/.venv-linux/bin/python -m pip install -r backend/requirements-safety.txt -r backend/requirements-dev.txt pyyaml
+# Frontend: Node trong ~/.local/node
+export PATH=$HOME/.local/node/bin:$PATH
+npm --prefix frontend ci --no-audit --no-fund
+# Chạy
+backend/.venv-linux/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173
+```
+
+- Weights không nằm trong Git. Bản chuẩn ở `models/registry/<task>/<version>/` (kèm `sha256.txt`); backend đọc `runs/waste_pilot/yolo26n_multisource30_v1` và `runs/battery_screen/yolo26n_cls_multisource_v2` (cùng hash). Backup: `scripts/backup_artifacts.sh <đích>`.
+- Đánh giá model: `backend/.venv-linux/bin/python eval/run_eval.py run --model models/registry/detector/v1.0 --lock eval/locks/<tập>.lock`.
+- Khóa API (vd. `ROBOFLOW_API_KEY`) để trong `.env` ở gốc repo (đã ignore); không in, không commit.
+
+Các mục bên dưới là hướng dẫn Windows cũ, giữ để tra cứu.
+
+## Windows (lịch sử)
+
 Repo được clone tại `D:\ai-waste-classification`, nhánh `main`, commit nguồn
 `00d9524`. Các thay đổi thiết lập nằm ở máy cục bộ, chưa commit hoặc push.
 

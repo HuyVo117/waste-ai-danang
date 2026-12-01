@@ -18,7 +18,9 @@ Tài liệu này lưu trữ các Quyết định Kiến trúc & Kỹ thuật qua
 
 ---
 
-### ADR-002: Lựa chọn phiên bản Python 3.13 cho AI & Backend
+### ADR-002: Lựa chọn phiên bản Python 3.13 cho AI & Backend — *Superseded (01/12/2026)*
+> Dự án đã chuyển sang Ubuntu; backend dùng `backend/.venv-linux` (Python 3.14, PyTorch 2.14.1+cu126). Xem `docs/LOCAL_SETUP.md`.
+
 - **Bối cảnh**: Máy tính đã cài đặt sẵn cả Python 3.13.16 và Python 3.14.4.
 - **Quyết định**: Sử dụng Python 3.13.16 để tạo môi trường ảo `.venv` cho backend và AI.
 - **Lý do**:
@@ -42,6 +44,7 @@ Tài liệu này lưu trữ các Quyết định Kiến trúc & Kỹ thuật qua
 - **Lý do**:
   - Giữ cho repository nhẹ, thời gian clone/pull nhanh chóng.
   - Trọng số mô hình và dataset sẽ được chia sẻ nội bộ qua Google Drive hoặc lưu trữ đám mây chuyên dụng khi cần.
+- **Sửa đổi 01/12/2026 (theo thực tế)**: trước ngày này weights chỉ còn 1 bản, không có bản trên Google Drive. Từ nay model nằm trong `models/registry/<task>/<version>/` kèm `sha256.txt`; `scripts/backup_artifacts.sh` sao chép ra từng đích rồi kiểm tra lại SHA-256 tại đích. Đã có: SSD thứ 2 (ổ D:). Còn thiếu: Google Drive qua `rclone` và ổ ngoài (quy tắc 3-2-1).
 
 ---
 
@@ -51,3 +54,40 @@ Tài liệu này lưu trữ các Quyết định Kiến trúc & Kỹ thuật qua
   - Không sửa `git config --global` bừa bãi. Khi đổi ca, thành viên cấu hình tên tác giả cục bộ trong repo:
     `git config user.name "Tên Tác Giả"` và `git config user.email "email@example.com"`.
   - Phân định rõ: `user.name` chỉ là chữ ký commit; quyền push lên GitHub dựa trên tài khoản đã được mời làm Collaborator trong repository settings.
+
+---
+
+## Kế hoạch v2 (01/12/2026)
+
+Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hình AI phân loại rác (v2).md`.
+
+### D1: YOLO là model phát hiện chính; MobileNet 6 lớp ngừng phát triển
+- **Ngày giảng viên đồng ý**: TBD (nhóm điền sau).
+- **Bối cảnh**: ảnh rác thực tế thường có nhiều vật, nhiều vật liệu; một nhãn cho cả ảnh không chỉ ra vật nào vào thùng nào. Checkpoint `mobilenetv3_best.pth` đã mất.
+- **Quyết định**: Ultralytics YOLO (baseline YOLO26n) phát hiện từng vật thể. Code MobileNet/SSDLite giữ ở dạng legacy, không khôi phục, không xóa.
+- **Thay cho**: phần mô hình MobileNet trong `PROJECT_SPEC` bản tháng 10 (repo không có ADR MobileNet riêng).
+
+### D2: Đầu ra cuối vẫn là 6 vật liệu + thùng rác
+- **Quyết định**: giữ yêu cầu cốt lõi của đề tài (*ảnh → vật liệu → thùng*), đạt được qua tầng vật liệu và Decision Engine thay vì classifier toàn ảnh. 6 vật liệu: nhựa, giấy & bìa, kim loại, thủy tinh, thực phẩm, còn lại; pin là luồng nguy hại riêng. Bám theo Khoản 1 Điều 75 Luật BVMT 2020 và hướng dẫn 9368/BTNMT-KSONMT.
+
+### D3: Không train lại trước khi các tập test được đóng băng
+- **Quyết định**: chỉ train v2 khi `test_cross_v1`, `test_local_v1`, `test_negative_v1`, `test_hazard_v1` đã có file `.lock` (SHA-256) được commit. `eval/run_eval.py` từ chối chạy nếu hash lệch. Hạn đóng băng: 07/12/2026.
+
+### D4: Hệ thống được phép trả lời "chưa chắc"
+- **Quyết định**: mọi vật kết thúc ở `ACCEPT`, `CONFIRM`, `REVIEW` hoặc `HAZARD`. `CONFIRM`/`REVIEW` là tính năng, chấm theo coverage–accuracy và tỉ lệ lỗi nghiêm trọng, không chấm bằng một accuracy duy nhất. Ngưỡng chọn trên `val_dev`.
+
+### D5: Bỏ mục tiêu chung mAP50 ≥ 0,80
+- **Quyết định**: thay bằng các cổng G0–G6 (mục 6 của kế hoạch v2) và mục tiêu theo từng lớp, có thể chỉnh **một lần** sau baseline chính thức 08–10/12, trước khi train v2. Thay cho mục tiêu trong `AI_IMPROVEMENT_PLAN`.
+
+### D6: Model phải qua scorecard và review trước khi lên demo
+- **Quyết định**: mỗi ứng viên chạy `eval/run_eval.py` trên mọi test đã khóa, xuất `scorecard.json`, review theo mục 7 của kế hoạch; kết quả ghi thành mục `MLR-xxx` trong file này.
+
+### D7: Taxonomy v2 — 11 nhóm vật thể
+- **Ngày chốt**: 01/12/2026. File: `configs/taxonomy_v2.yaml`.
+- **Quyết định**: giữ 9 nhóm cũ (điều chỉnh) và thêm đúng 2 nhóm mới: `medical`, `styrofoam`. Pin không phải lớp detector (classifier riêng); phóng xạ không phải lớp detector (chỉ hướng dẫn trong knowledge base).
+- **Sửa ánh xạ so với v1**: `Paper bag` → giấy; `Tissues` → rác khác; `Foam cup` → xốp; `Toilet tube` → carton. Với ánh xạ v1, túi giấy sẽ được hướng dẫn bỏ thùng nhựa và giấy ăn đã dùng bỏ thùng giấy.
+- **Dữ liệu train**: dùng toàn bộ 785 ảnh TACO có license (715 ảnh không có license vẫn bị loại). Với 309 ảnh TACO đang có trong train v3, cốc (36), giấy (26), xốp (38) dưới ngưỡng 50 vật thể; với 785 ảnh là 85, 63, 80. ID lớp đánh lại: checkpoint v1 không tương thích taxonomy v2.
+- **Rác y tế, rủi ro đã biết**:
+  - TACO chỉ có 2 găng tay có license. Nguồn chính là Roboflow `periysami/medical-waste` v2 (CC BY 4.0), nhưng đó là **bộ classification, không có bounding box**: box phải do Teacher gợi ý và người duyệt, không tạo box giả bao trọn ảnh. Bỏ lớp `medicine`. Bộ có ảnh augmentation (hậu tố `.rf.*`), phải gom theo ảnh gốc trước khi chia split.
+  - **Domain gap**: ảnh Roboflow chụp trên nền sạch, khác rác ngoài đường. Kết quả trên ảnh Roboflow không được dùng để kết luận năng lực thực địa.
+  - **Yêu cầu bắt buộc**: `test_hazard_v1` phải có ≥ 30 ảnh rác y tế **thực địa ngoài trời**, từ nguồn khác mọi nguồn train. Thiếu thì báo cáo ghi rõ "chưa đánh giá được rác y tế ngoài trời" và lớp `medical` không bao giờ dẫn tới `ACCEPT`.

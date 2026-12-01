@@ -1,0 +1,5406 @@
+[
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_218_jpg.rf.a1966c2167ba3463074671d6d2b4e802.jpg",
+  "sha256": "2ffa39c371f05493469574a6072b5ba464933feea02ca8b883a6ed5032038994",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_218",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_218"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_94_jpg.rf.88d4107027ec8f84d897f6c9268c7dc5.jpg",
+  "sha256": "c4c071774e656380ccc2b2eb32b2b71c3a8110b4b3b7aa779917722cbcaef289",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_94",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_94"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/syringe/Sryngis12_jpg.rf.2911ab404bf7b746dd5404ebefd1fd93.jpg",
+  "sha256": "12bf767d863051df459ec1d7dda5344e80d60155b68e07bc63ae0a8ab47e6d1e",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis12",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Sryngis12"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_128_jpg.rf.da1815e85ea3284318f0e1221cee87b5.jpg",
+  "sha256": "0b78e9c666919555552654ac1e0fb100c82fdbe135b06e453a4671e721b82d39",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_128",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_128"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_69_jpg.rf.cca166a7ab10bcd6465f19d698f73192.jpg",
+  "sha256": "58804028b849c97f196d8ce84d039f18b8da6e72b5ce37e72d05ca4d276d3ca8",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_69",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_69"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis387_jpg.rf.7d4c2ff13587a23781c1a0e4d1a83bdb.jpg",
+  "sha256": "7117df15effe3232933598a456274e6e08233f4b439e516b4a5da084459d05f9",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis387",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis387"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/gloves/gloves_473_jpg.rf.aab3a6105d74a8132ae009a54a0e0742.jpg",
+  "sha256": "821cb82e07b3c0bbb33f6cb20a15381190b45a30ba53cf6f0d8b8e7498967c1d",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_473",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "gloves_473"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1208_jpg.rf.204888ec4d74e4954ae7d4bc90f9ffab.jpg",
+  "sha256": "390b85bd8e86d97181ee60d53ab6f949ab6a0ea2aab99608ac70ee6fa0679c36",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1208",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1208"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis210_jpg.rf.cace1c75dbf1b013f1987404f5126bb1.jpg",
+  "sha256": "1ef8364268938b03a950537600f0a032b421fd045fe9e82f4f9a78f71e17f441",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis210",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis210"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_795_jpg.rf.9a6474fa9b8d7eaad279785ff1223e5d.jpg",
+  "sha256": "751bf23974a902dbf50507c88cb93f08a7d45ed4f49fe49e8ae4218292e59bc1",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_795",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_795"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_448_JPG.rf.5a6f24cfa0ba609ec867305a423d8241.jpg",
+  "sha256": "b34e8d20ff7dd4b3351838b1c2b26f6644797c142f3c22cc2debaa66a338799b",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_448",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_448"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis249_jpg.rf.c01ea4609cb53d7aee3c1634d3f80145.jpg",
+  "sha256": "23d0f9ec25068e356ebf40d8fb76d4b3d8548d9c333b0adc7adf37d53ae058a7",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis249",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis249"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_287_jpg.rf.cf73eb0c26bf9ad8f2aee3bddb9c59cd.jpg",
+  "sha256": "6b4c6b76a9584df9813231153f7236290f4c963afa9a0d3d0dbce9a6981b38d4",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_287",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_287"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/masks/Mask_175_jpg.rf.ed36fd0350dd37481f379f8f2f636cfb.jpg",
+  "sha256": "8904461dca03be2b1227638be6f2fed692d34e26068a28c6439cc4bd21896190",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_175",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Mask_175"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis427_jpg.rf.2e77f6871c95d4894343ff35ad2afe93.jpg",
+  "sha256": "e0eb0fffc567d9af198ff0b9a25e7407203a969dddad3112d8d9618cb40c8158",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis427",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis427"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_90_JPG.rf.23994edd69f2f09ed33eca3c32432280.jpg",
+  "sha256": "3d939af610fd0034cb8c0daeb725eed23fb715d5f646fb02cf38f8e5762074b2",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_90",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_90"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_951_jpg.rf.575ac30193b106338e0f70b027c5a656.jpg",
+  "sha256": "6e1072b0555e44727bc2410a0b4505a954b8042ce9b99a2d7e3d002b523297f8",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_951",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_951"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/syringe/Sryngis163_jpg.rf.c78c3185c2d5f8ee50182b0398bc818e.jpg",
+  "sha256": "196c61d40a25109bef0f5ffb3db7d1c02eba81d604a5d8dfcd11da47fca5a1ef",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis163",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Sryngis163"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_311_jpg.rf.88ed84f2b8f0f1efb1fedb7960610372.jpg",
+  "sha256": "2c04c2ca7698f63d3602639d419ef50d4c0b564b8c08992bb177b7bb5fe54654",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_311",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_311"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_113_jpg.rf.86f39f2b3c30ebf02936afaf0d6de5c1.jpg",
+  "sha256": "f090de158f69440f9f7c1e35a0ee9c93a88956ba16a5b6f2e6138c7f4f7e43d2",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_113",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_113"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/syringe/Sryngis56_JPG.rf.e1d01b7f6f9ee8316559f388b6e35467.jpg",
+  "sha256": "f548b1df40e6097a5095505da1a6873cf412197c5b8768fd763ec2c1e331bfef",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis56",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Sryngis56"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_467_jpg.rf.34e6a271c99660ecff513aae457bf57b.jpg",
+  "sha256": "2532a778256780c42e835ae187b0f9beb3ba7bfc9d85b32b7c7ddac0ed14224f",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_467",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_467"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_357_jpg.rf.9b1b28466492b27a28aabdbc32a2c983.jpg",
+  "sha256": "f9c5eeb962eda98c49d9c7198495e9049a8144ba1beaa01610779a0ebea5bdd1",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_357",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_357"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis417_jpg.rf.e61b8136dca994e04303b4a55181e53b.jpg",
+  "sha256": "396ddf0c43d49c8423498aafc8a475b597956c4067404bcb9fe39051f8343e57",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis417",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis417"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_162_jpg.rf.fac37fc621fef4ce5d1b62eeb072fd9a.jpg",
+  "sha256": "c124c87776ad6846a6cfda5a50666050070c9f4d4778f916b4797a3e69fe1086",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_162",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_162"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_638_jpg.rf.5a5780ee98374870bcf6387cb4b90574.jpg",
+  "sha256": "b12bf533aeef236de79b41844cdd6fb4b6a2f74b329bb3288b9da89f7a073e55",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_638",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_638"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis359_jpg.rf.6f1e6f27c0e8f525972ab3704a879915.jpg",
+  "sha256": "3b344eb8dd1b15ef044b788d7cbf06bf92c23e89f33341c4ccd81122a3a3412d",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis359",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis359"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_407_jpg.rf.aecb8dcaf18c55835e971a2d4ef5a6e8.jpg",
+  "sha256": "0dff1909328549ab444062fcb6d2d6129f53981c06400cf3310480bcd75bd4b1",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_407",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_407"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_477_jpg.rf.44e8594a0562598af411ba16f780a260.jpg",
+  "sha256": "812847b0a6b4bb7e4b6dfd25db5946ca3aede8fef91808d8db76878788fca76d",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_477",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_477"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis453_jpg.rf.0aa030b101b26201156c9c7fd5616e79.jpg",
+  "sha256": "dabd02bb8f23541e385ca64d61087cbc82e40eb56b73151c681be32981c0117d",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis453",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis453"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_297_jpg.rf.d418460cf06de0e1f034d110984a0638.jpg",
+  "sha256": "0d6155c55780016445afdbbbe5d7cbcd1ab4e2dad2ac487426f169de2ca7b66d",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_297",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_297"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_66_jpg.rf.30bc7263b6f22599cb58c4baa46bdc5c.jpg",
+  "sha256": "27d47f493dca35e3a1e7ac217d4c5e554f6032f7c1ff080090a0949af540036c",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_66",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_66"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis379_jpg.rf.b19dd548ff9380e6612c6aecfa448bb0.jpg",
+  "sha256": "4bbdfda4ed7bb8415eb882779efe976c5354085007cae9920fe9e54ee9f787d8",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis379",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis379"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_790_jpg.rf.3f56e18d17ae05a865b13c6cf79e8719.jpg",
+  "sha256": "280ad80bd888e9342c15a59f8bb6c4c0e02c3084304bdbd58f3c16ba4ab8bd14",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_790",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_790"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/masks/Mask_470_jpg.rf.c542fe1830e70b2c6b06fbebf9c7e179.jpg",
+  "sha256": "495097450d4b456caafcb6998d3983df58aea604a0fe2a605766607dd48fa202",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_470",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Mask_470"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis226_jpg.rf.c6285a26fdd755c8136692de35f2d936.jpg",
+  "sha256": "7e442b9fdd8c8b7aac0db9987c9c820ba982ca8e9acc850599484460cb991d6f",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis226",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis226"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_144_jpg.rf.b731520b21b7d94a203da1e59087bbcc.jpg",
+  "sha256": "6a01d8f00e867761ff74c2e7ea8872794db913709f538ba8cc1e5d22692bd4da",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_144",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_144"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1057_jpg.rf.c33bb0d43ac1bf2c4079421fa34e6ad7.jpg",
+  "sha256": "26917ac3d07e9b3111fb5baf427dfdfd9cc20ddf81d9d3e69bce50fd10ee6cf2",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1057",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1057"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis264_jpg.rf.f90a7941fa58cc7ea96ae13a1812d856.jpg",
+  "sha256": "f36b455a87a9d890942ed73e2e6c4b9fc3bf7a9508da607490edc4eb9e2e14cd",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis264",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis264"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_459_jpg.rf.2431f336a1722463e9999267a5b255e3.jpg",
+  "sha256": "6eef1801e627c37ef25410144dd6ac663af938d5d848c92b577ad4618e5b6a0a",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_459",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_459"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_537_jpg.rf.6627e9ef3dc8b2d25ff430d54a1119d3.jpg",
+  "sha256": "44a1ef973c1c9c9ebac76cdcf6a81576875ed5d966fe13d7142b9ffe2e54a8f9",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_537",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_537"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis194_jpg.rf.336aa352035ba21a5c3c9ff7742f5892.jpg",
+  "sha256": "c76bd477e53f1872f2e0158face21505bd0f815cfa2b0ccd550bcaf8a9c3b316",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis194",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis194"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_321_jpg.rf.eed803145850be6aa79d544502146efe.jpg",
+  "sha256": "e8644198daa12b03cc170e209c7690bea71315e35927cb1d02ff479f1065fab3",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_321",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_321"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_224_jpg.rf.f1ec210dc75c16b0aa0ecf2146186bce.jpg",
+  "sha256": "cbfab7c6652ba205a45dc25c2e73209836460561ad9afa74b5173f58f461e466",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_224",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_224"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis209_jpg.rf.8c067ac16c833525f96e536f716c3cd0.jpg",
+  "sha256": "615ec44b2ce27be6dfb3e7394987e9910c09b335293328a3b050d9937203691b",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis209",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis209"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_216_jpg.rf.30b760839a4e29840a42fbf980b9d0e7.jpg",
+  "sha256": "0c7f64da24bbd8ffa163086a2ae3f7c4594c962ec26cd7faa7b1b97c98f2d62f",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_216",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_216"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_1229_jpg.rf.bb0e2c2450b0c81bd9e555ac0dcc3218.jpg",
+  "sha256": "992fbf339517eb9e7c4efe0102b3d31586001db95ca2e1dfdd00a6e33ce72a50",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1229",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_1229"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis95_jpg.rf.34778eb40dd55bfc9f2d06a64f281e3d.jpg",
+  "sha256": "f80699ca88e259f1b95ff9ce4462738bf84560de18bc68de5498da1f327e7f38",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis95",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis95"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_725_jpg.rf.288da61299b1b1056b4803a8f3af1d7c.jpg",
+  "sha256": "5deec86e96dd5015106f0d88ca43414b0cabb03d21cb720178c5d5bd2bdc6621",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_725",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_725"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/masks/Mask_75_jpg.rf.a2d008317f8104273fe0e761e56c3cbd.jpg",
+  "sha256": "94428dacc93a45568e442b42636a1ec00570d7a17321390c0857bf52b6a329ce",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_75",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Mask_75"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis156_jpg.rf.03a0284e03e4d66129e021de077246a5.jpg",
+  "sha256": "5cc65fe946606677029835bef77de7e6af8bad365255aad46e302d2c83ff2a38",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis156",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis156"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_206_jpg.rf.ec2eac652d9325f99cd8b178f90c70c7.jpg",
+  "sha256": "bf65d8f097c9a80dcda9b6c32c9de835a85c78b40871b5564eab1d919350aab0",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_206",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_206"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_655_jpg.rf.c4e058f920cfbf65ac64548a2deb61e3.jpg",
+  "sha256": "493d23eb30a9d6c6a6e1a5f32a870298abec09aa40f29031a00f24a061ea6955",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_655",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_655"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis124_jpg.rf.9963a5694c51dc1fb01d5751dedc6b71.jpg",
+  "sha256": "968ce9e67f87a1ed33d0a9392da8c303807e90187ee4454d72deca6cb73b1eee",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis124",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis124"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/gloves/gloves_450_jpg.rf.c4314bb610aedd40a7d8147bfa160dc9.jpg",
+  "sha256": "6a28ddcc159072cff2bcbe2cfdf395a7726ddc1a5341ed81b603e3b1a0764e51",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_450",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "gloves_450"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_602_jpg.rf.80ab43473a8f43f4593a2b5fb6e130a6.jpg",
+  "sha256": "ccbc446875b1efd2d389ce31cd744e86b26c9dace15ec8560bf1bb0566257db0",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_602",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_602"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis258_jpg.rf.c7a78a6ea2832c44bedde3d1e350fc04.jpg",
+  "sha256": "bd23d80dc79b8145bd657b5db4cf12a5f70b9837c029f4459c49398d930598ec",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis258",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis258"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_590_jpg.rf.af53f0893101315adf703f5cba6407a8.jpg",
+  "sha256": "ce38815f8252c126e29c42165b3a631599616c6c71d92ae93ca4490e1111ec6a",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_590",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_590"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1059_jpg.rf.8ef24924f0a0f6c285b3ccf011af11a5.jpg",
+  "sha256": "9f7297dd1c6aabbb645bd7d3d55b65895ce2522a4c4bc70d1f27a1ed6b3442f6",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1059",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1059"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/syringe/Sryngis377_jpg.rf.b8a2c9c7a9c2ff2e1b0209a33f404e37.jpg",
+  "sha256": "b08b2a0d854fff05d28f8636d92f3f55459b56c1ba9d9be1dd266e9d911fdf0a",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis377",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Sryngis377"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_191_jpg.rf.a176daabc4a2312b49199ec0c15dda44.jpg",
+  "sha256": "828dfe462a217fe99676070fdc06dc2865c90b2144a8a877f17144200c84e02b",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_191",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_191"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_579_jpg.rf.163125e03d115c5f0e1fc8c6f0e80c42.jpg",
+  "sha256": "78201fbedfb5d96a850f4f00359eabc26d0e329a26319a19b4fe2d89df2d67c3",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_579",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_579"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/syringe/Sryngis112_jpg.rf.b0cda96b4437741494f09fa3c7c6902b.jpg",
+  "sha256": "cc21c0d5556860f339a90f7e40bd3e8acc15c7ecdb8ee95249d5c3fde7df9550",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis112",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Sryngis112"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_77_JPG.rf.c0a12a0801084e924f250f9c03f7fba4.jpg",
+  "sha256": "0477c1d91a61cf2832476cdc3c553dc41019c3f1c83f316774533d92c5263d2f",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_77",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_77"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_329_jpg.rf.76c19a510fed70c9d0944e579a0ffff8.jpg",
+  "sha256": "f3b479d5189e26a071ae5f58d45788106162ea4d931d962ce5507335e058827f",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_329",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_329"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis101_jpg.rf.00724099cfb990dfb905c05f44b61677.jpg",
+  "sha256": "eda705d913a78d32cdaecf22cde5c5f4933e355bb7e82033c5529958285a0144",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis101",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis101"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_88_JPG.rf.f3d3f6df08d825fe718e9298e87d08ed.jpg",
+  "sha256": "486ceb5cd4e2e62bc85f065b40fc14d44d83207dd0d156747ca1ecf7ca8c0405",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_88",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_88"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_24_jpg.rf.d9b0a8313203db56ea804ecf2b6bcccd.jpg",
+  "sha256": "9f624c4b93bcb8abe7da26600df65589d0239785e8be5eb7fbe8686e15b73297",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_24",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_24"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis603_jpg.rf.b6e491da5e1076f3b2077b230568823f.jpg",
+  "sha256": "d10a3bf191b9d345116237ff9ceff2ae88ae9b9baf7ec60e687392b129fd6615",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis603",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis603"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_324_jpg.rf.2824b2bd9373f000e158747bbfea64fe.jpg",
+  "sha256": "f8e69441be5c90f8dfbc7411dfcc6dfb21862d186ee8d0502288492db073e160",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_324",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_324"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_607_jpg.rf.6b05c1e6c69f30683c7d61c75b285d3a.jpg",
+  "sha256": "6f9117f9975a7097dc22996452f10ba267356e84ed0ee4e9e716ad90a23fc70b",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_607",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_607"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis208_jpg.rf.3c682affbf09b131bd8bbc1f30484e45.jpg",
+  "sha256": "35f8e6382e6ba749668f098af142d394e72db170455d5f4b02c4d828fab2900c",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis208",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis208"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_500_jpg.rf.b7091c9be8e07f6973328369933b0c5c.jpg",
+  "sha256": "9be802341b4e92e1549e89f0e7128cdd7d57959d8011e0c4c171f22f9691a714",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_500",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_500"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1143_jpg.rf.037428c00b3cc22e36c69ba9bb48b24c.jpg",
+  "sha256": "64ee45e83255e9b85b4dd35bce757a88c42e6f8f4d26d0d111d9e77a448a64c0",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1143",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1143"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis265_jpg.rf.3763407f34d1a32829e97808770f597c.jpg",
+  "sha256": "747871c5f4d2e47c191b8393e5cbad9a48ee09cb812b8e4dcebf5be262d1f30c",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis265",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis265"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/gloves/gloves_319_jpg.rf.225f21615420caf0a715a8fe63231937.jpg",
+  "sha256": "f5b565afba3abada2b23a65fd24bda55e06fe03dadcb21d80c33df47e400fffa",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_319",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "gloves_319"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_149_jpg.rf.15cf0742e0baccf86dd7fdad2a48087b.jpg",
+  "sha256": "3b65ef8bd12eecf1860d115d076ad9f1254778494bfff5a68aac768d2195a793",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_149",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_149"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/syringe/Sryngis178_jpg.rf.3eec91e93a0ca44f26e2dc76361d1545.jpg",
+  "sha256": "6864c972ead2d5bebe9f4fb15f9b8c3410f5594e605111810978229f0ce42500",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis178",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Sryngis178"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_102_jpg.rf.b370a49afa23c93d8e8f07d3502490ce.jpg",
+  "sha256": "474ffe6c7923f87ab6f478e85732f5f7fb82994db7dbc247c67390baf850e118",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_102",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_102"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1278_jpg.rf.d34466525dcdf26cb956faeb8a3d25b8.jpg",
+  "sha256": "266e036a48eac0f128387a9233c3b4b701f0a38ba99eb3f0c534f8311a102354",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1278",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1278"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis347_jpg.rf.2477ce364420ff2a01d0e8c621a5ae6b.jpg",
+  "sha256": "168cf24a79bded8700bf406afe5d9f6fe98d45d2693cb169e64a374eaf18c0af",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis347",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis347"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_403_jpg.rf.ce1e1f74114ca4632c9f82723fb84bc3.jpg",
+  "sha256": "684e18dd8a04d85acc02013669d807549da25c6c37b66a039e14a1150b760a39",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_251+gloves_403",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_251",
+    "gloves_403"
+   ],
+   "copies": 4
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_464_JPG.rf.ee33c2415dec42f4573bd19627cbcfe5.jpg",
+  "sha256": "8d6495447016e4fe637cc590b6606c6767d9aab3defe56f10925ba1d924c0490",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_464",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_464"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis436_jpg.rf.ac8bb03d7f16a0c270d80249fe2507ee.jpg",
+  "sha256": "a0fe10ec6c7d8ff22c37b4592596e59c2ebed6d3456335942bf8c94ac534de7b",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis436",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis436"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_135_jpg.rf.ca4afa85a86eb5a76a556562ab0a2003.jpg",
+  "sha256": "989a00774b25d00f7070397e57c9bfa7353844b002247b369e45210ea6869da5",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_135",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_135"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1117_jpg.rf.a50002ebb940c8abe76f0f79f742b285.jpg",
+  "sha256": "8769076322f06e41406e8dec41abb781afd37a4b47650bd80e731f498e02ca09",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1117",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1117"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis837_jpg.rf.57a8956de4ea7ebedd56363d217af2a8.jpg",
+  "sha256": "0638283d99c82c70aeb7810f04a34512eabab487163d6d1ccf279503cbf2322f",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis837",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis837"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_177_jpg.rf.b83522905ac05a0fbf2e2af652774f0c.jpg",
+  "sha256": "fae1ad5ed5e18b37b033b0fb2e881c50b746c5134dac5056e6409ab9c7755676",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_177",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_177"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_945_jpg.rf.c4cc48ebd88f5f39259dc06d47812dd1.jpg",
+  "sha256": "15c23c7176d9493ff3365629c656331882ceeff109aeddcea2c30ede8a0516ef",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_945",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_945"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/syringe/Sryngis333_jpg.rf.30ecf2b5eb8c780a2fd6c3acb0e35127.jpg",
+  "sha256": "6b68059728e62981ebd53a4b7712bf8c987ade7d9da947aaee3f2b4db15781ac",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis333",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Sryngis333"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_346_jpg.rf.41ae8c7e6091b69379150870fd061a05.jpg",
+  "sha256": "26b188f1cf2ca77332b8f63950d529ae88453a5aa97e525d168ee6f0265c8b01",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_346",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_346"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_242_jpg.rf.aef3e81d7e6e92837fbb89ed0de1277f.jpg",
+  "sha256": "cec496f2217cfeac6233ba5575ccce5dcc57148971f5ec10180d3138950a69da",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_242",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_242"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis323_jpg.rf.adf80c549a6176015854d86764595f0a.jpg",
+  "sha256": "65bf23790923a1481d85fe01edae30a75027c19934627ad89ba4180143898baf",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis323",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis323"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_271_jpg.rf.1dfaa7e775e6e734c5a63229b8237f9d.jpg",
+  "sha256": "b106fecf65f0568d1fcc726267530b176cf55512488f907fcbf94801335f1872",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_271",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_271"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_554_jpg.rf.f21380d820278665d23eed481f8bb6d6.jpg",
+  "sha256": "0c0fb8181505000f97444856a91bceb46d39be1b4073552c26afb748ad79f043",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_554",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_554"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/syringe/Sryngis485_jpg.rf.89af91edf6d1cf7481f72f97b3a1dee3.jpg",
+  "sha256": "0298381486781a9831abbc80e259a0388c0f7e384cc9e42bca618ab327cb365f",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis485",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Sryngis485"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_32_JPG.rf.7cc4abfbc16c6b52a2a743953f8156d1.jpg",
+  "sha256": "28c4e611819f5ade15b59110395fa018c23ef7c19a286f52f0a9938383c8f378",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_32",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_32"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_223_jpg.rf.d65df917c503fdd397355554070780ba.jpg",
+  "sha256": "e9e8ec14a05f0b99b87a78dba5914076795adfe46f17c1639d4ee884718c3077",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_223",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_223"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis86_jpg.rf.69355b97dbe8e9c2c3f6ff08ea6a2c6b.jpg",
+  "sha256": "19c8b20466bac37e8f91b3e91eefb3e052ca2a53892003eb8d84657a7a5adacd",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis86",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis86"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_188_jpg.rf.316a1143d928b460d454ec976bb2f9df.jpg",
+  "sha256": "a63e2db1fde2897662976c6d8b474860d69c35de6c15d13e4f2a59896f3b85fe",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_188",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_188"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_1267_jpg.rf.8c97d52bc466a03485c719adb6afaad9.jpg",
+  "sha256": "1d5c28ec6655babd79866b9499a1339c65da9930a1395985f9953604cfeec649",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1267",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_1267"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis274_jpg.rf.7b8cad94346acefd6947cef8d8b756d5.jpg",
+  "sha256": "13659b59dce6372cbc21f91ea3399fa8c2cf55497a534e497bff52f57b5d13f0",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis274",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis274"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_227_jpg.rf.6a4d4e40cd86580caa335c8a4448305d.jpg",
+  "sha256": "9eb84bd7999a32a21834869fba555ac89fa2d5505fb95b5af5362fb35f446f98",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_227",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_227"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_365_jpg.rf.251546ad636c3e361d5214f9dd3efa02.jpg",
+  "sha256": "2a8b0a04ac3ccb6e7f18083c78bf3f5983cdcbe306133f7b0114e50583775c88",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_365",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_365"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis88_jpg.rf.f2785c3b23d1ef2b8f85b20874feff0b.jpg",
+  "sha256": "6b2d41e53a90c1123ffac57b7a31d12e991797cae1162b9f7f1dda5fc3757094",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis88",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis88"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_22_JPG.rf.e747dfc650a51a1b7108c9d830aad536.jpg",
+  "sha256": "7def7b30e532356c477a5c538bd78421945400d1075357a463ba4189f8631de9",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_22",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_22"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_1163_jpg.rf.5d2c413ab0ac6f8223d476e09cb55ffc.jpg",
+  "sha256": "aa8d26cf8b8b08433619022a77677ac97c064ffaae8ae7e49ec3e1714abd6c7c",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1163",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_1163"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis345_jpg.rf.2094b92f02d5d864d43d60b0205abaf0.jpg",
+  "sha256": "188b61a9d77db46129a258fae9c26df08bdd515741f7686e3ac9b9c9e5f068e6",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis345",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis345"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_401_jpg.rf.b30d15d3670e610a2a7e3bb9b30e888f.jpg",
+  "sha256": "11a61648e2a9505b76c18cca48e0e075f8fa6d4452c7bbe29dba66157f44958c",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_401",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_401"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/masks/Mask_1077_jpg.rf.8197a9f608ec835de8ede6b8b8efc9c4.jpg",
+  "sha256": "2cf241c0fc3593b8addb1ca1308fcd5aa91f09774f11681059d79a69ab5acad6",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1077",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Mask_1077"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis196_jpg.rf.2043e5cc6a7cc51b58f3005aaff4c881.jpg",
+  "sha256": "09f26f3c23d952461bd7ab6a9142f650235d7968fb32b92eeb936d735c9c6028",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis196",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis196"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_224_jpg.rf.18e9a402de15b13c27599b0088ff0b06.jpg",
+  "sha256": "d1dccb2227b972bddf7c9dabcb37f0ba461c761693cbdbdc3578d8fd207b0929",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_224",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_224"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1006_jpg.rf.1377d9814c693cdab345bb543ee1675e.jpg",
+  "sha256": "d9729f2a1afc931e53db85464b2225bdb7f28ac0304ca33eb6f241e0ff96f342",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1006",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1006"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis480_jpg.rf.d8115073d87526bc70269b1bfa6fbd7b.jpg",
+  "sha256": "9c8ab64b2b54137f5732d3df70a2e0a7e3de294573d5f46c9dcfd134e56e1746",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis480",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis480"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/gloves/gloves_413_jpg.rf.6765bba70ea35130215db3f71402c2d6.jpg",
+  "sha256": "356a77e5239bae20fc37782516ff610b3da1036dced7bf27305a158b95d1a5af",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_413",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "gloves_413"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_11_jpg.rf.0611d025fb66abc071b17483e93ad7e3.jpg",
+  "sha256": "bb590cbb93eb054558a8334b2f1f4f4b201ff75046a4670e6e75e3f0a09626b8",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_11",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_11"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/syringe/Sryngis441_jpg.rf.a0cded37979cf06e373229b3f5af3f1a.jpg",
+  "sha256": "f223e8da88d9fa1b431089d6a4bccf5b5461e72103d63d6966cbaeafef178eda",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis441",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Sryngis441"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_314_jpg.rf.06b16bbc7db883183f4f3f665e6c9ccd.jpg",
+  "sha256": "b0500e159dbd7ba07b3369219cc70486ff6eceac4521e6aae15ba9b7eab5d211",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_314",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_314"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1183_jpg.rf.e131ed84afed688ed7d52f33a4965b77.jpg",
+  "sha256": "75862baef8ad779905b87dfc6977533557b8f44cf9704ff5f3a26cb02f56c75e",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1183",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1183"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis363_jpg.rf.18110d359a30b06069f7a8947f937fe6.jpg",
+  "sha256": "ed53dea27ec28ba5d4e926ad7b5c6b62ea417dd7c19b462526c850ed1915bbd3",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis363",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis363"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_145_jpg.rf.039e4fbf6ffac18408e0f98fce0569ce.jpg",
+  "sha256": "22b25c34debc53b50219956f3242e4f9f6b7b2adccd4329ca16541411fa42bf5",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_145",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_145"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_399_jpg.rf.8a84e6d0bcfff7add4467593ff47d2f7.jpg",
+  "sha256": "a32f6318ea5956939421615a5dd0fcad425073f11c6b267b77b8e7f88445a84f",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_399",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_399"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/syringe/Sryngis408_jpg.rf.8200c4ab483e22f04b333f98c2dba6a5.jpg",
+  "sha256": "6ead09b966c1a7e20579c01c458b894eb28e50c2d21cb3bff250efb0e8d7314d",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis408",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Sryngis408"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_17_jpg.rf.b7beb1210e53eed719ab02bdeb1f5fc1.jpg",
+  "sha256": "880102222f8ca38d6c831a51836983b2a1e31d1b14daf7c9ae1dc12d48e18919",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_17",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_17"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1252_jpg.rf.b5b2645f428123982f10bdb790f5d920.jpg",
+  "sha256": "104ebd451aa95ce34243e8e3f8e293888f6cd4bb4429735b93b2b701db207ea0",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1252",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1252"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis490_jpg.rf.6317d6a1d0c642a4173e0f79cfadaa5b.jpg",
+  "sha256": "8487abb1020a42914f9cc95b3bd5142b7474c49151abb94aa56c5fe77b89001b",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis490",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis490"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_323_jpg.rf.f2daab0117057cf067feb5f055763b72.jpg",
+  "sha256": "a72b98eed75b4be9a2a1120711590798ae369015f8f5219f88cb6443ad942788",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_323",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_323"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_111_jpg.rf.ab80f6a92aac506bd7f62f269d84f7d3.jpg",
+  "sha256": "6ab5302eff57aef86baa1d5938822a34d71f1d3302041ece3e873d0fe8100446",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_111",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_111"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis167_jpg.rf.3a4d5d35942f8b62458978a678f8f941.jpg",
+  "sha256": "fec9e07f51ffaece46c70a1bb2f3d26611d250463f7d799b1d669ff1723863a6",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis167",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis167"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_200_jpg.rf.2a32a5cb923533fe91104f4c3f6f4d68.jpg",
+  "sha256": "5ac1c4f72802b0aa978dee9487326021a7a78d987f8c2a0cd2d3367db5f8b548",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_200",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_200"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_343_jpg.rf.023f230b87444db8f6561fc9910e7ca0.jpg",
+  "sha256": "69d67988cc83973cfe74363a4e23ffe4a8ccc5e74f0a4ea1a0045fb5175c68ef",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_343",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_343"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis48_JPG.rf.e3dc3eddac0af19ed740b5264a4a76e3.jpg",
+  "sha256": "62e77db0b1883d86146ada7afaabfeb6a2893f80a0e297b7c31d566b2843c1ae",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis47+Sryngis48",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train",
+    "valid"
+   ],
+   "stems": [
+    "Sryngis47",
+    "Sryngis48"
+   ],
+   "copies": 3
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_443_jpg.rf.51a8fd3450f1dbc6d8842c49aa383022.jpg",
+  "sha256": "1f0e03283cfb91b383a1f3921141de129dfe0466361dd41ec90dc74c3dbbe2e2",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_443",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_443"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/masks/Mask_480_jpg.rf.99a84f18729120c50d69aba1cc911a6e.jpg",
+  "sha256": "f3e74be227deca22086381c41d3947145c7fab2eca69c48a7cd97e9ebd0eed55",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_480",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Mask_480"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis583_jpg.rf.73f1e5c6031cab6150f1c39afa6333e2.jpg",
+  "sha256": "3cfa16d412725b3f83be5e6e3eb16dadec9ad7668596661f532d4b6ffb4836e9",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis583",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis583"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_460_jpg.rf.8c83c20fba22bff1823d771bc5198f13.jpg",
+  "sha256": "1239d3ff5ee2115bd20633fc1a2a1129ff91300acee8b56eca65870670c61cdd",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_460",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_460"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/masks/Mask_504_jpg.rf.d4f9e60eacdcb20a6a151c18177a9c56.jpg",
+  "sha256": "82e8da86dbfe3d7f1061e824c8970fe6e7dc7a99b882df9dc610b2461a47a82e",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_504",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Mask_504"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/syringe/Sryngis248_jpg.rf.e3ede58c0aa3562185576319fd5b5b59.jpg",
+  "sha256": "d87840747cb8587f536982b78e9ad90bc9fcfc46f5fda3bffb1531402bdab8a2",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis248",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Sryngis248"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_266_jpg.rf.8a41e342cf544d35a46180ee46c3e51c.jpg",
+  "sha256": "6cfb59f50fe78304d2c90295b9bcf08a2bbad0f030ac3f9a7b69d6c4ac1264f0",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_266",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_266"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/masks/Mask_73_jpg.rf.92816d01193cfa12e4c934866d773dfc.jpg",
+  "sha256": "929e2d7d898a7fdfe9a3a34fa736d87bf39c96b581cb9b91ba082cea830acf1c",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_73",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Mask_73"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis629_jpg.rf.f82f2491952f62f88099291af9e0f60c.jpg",
+  "sha256": "71d8d94f84a39cf206c83c852be454461bd8590e7a7f9c2ccfadf50e0024c8a9",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis629",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis629"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_126_jpg.rf.53c2181e73cff154fd56b8ec564d3db0.jpg",
+  "sha256": "876d334d01a8aec875944b0b013ad9611140c7eda7c141f29518af15775493d6",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_126",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_126"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_58_jpg.rf.1f459870fcdcc73cf39393a0401a6d4e.jpg",
+  "sha256": "46be7893bfa20978b0d6c296e156f0d11c4edd45d83569a8b5f4d73dbdd66e18",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_58",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_58"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis409_jpg.rf.067eaf8cb66ec699d12313461b4b4354.jpg",
+  "sha256": "ed24485fec5519bed8c452898e8688d0c7ae24201857001e4430de53b984cbf9",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis409",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis409"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/gloves/gloves_431_jpg.rf.af9895b1ba0dce086915b288ac926107.jpg",
+  "sha256": "232b378fc3290104c7d320877cd93b418822dfe1ee10aebd23d26e1b6c71d976",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_431",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "gloves_431"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/masks/Mask_605_jpg.rf.0e5228b48a02480b49c95fc07a434790.jpg",
+  "sha256": "97e3bc1d0035fb557eb6e925f0ab395faae930dbf1f98a37fe804d8d7d43a7f4",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_605",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Mask_605"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/syringe/Sryngis75_jpg.rf.2b2ac2ff364822105743a965f8e490bc.jpg",
+  "sha256": "bf11c649e12e3cdca718f1f915b14919764e9f48caab2828ffe18a2a15f830ea",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis75",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Sryngis75"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_268_jpg.rf.50ba2bfb775fb960943e5ad8f15e58ed.jpg",
+  "sha256": "f6fb87a432c61112f0a700cc2e5acb8e81ee629cfc893c3d1664dc1fb02ab4d4",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_268",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_268"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_547_jpg.rf.fb5e38c7509045ea4f99869f4cb16763.jpg",
+  "sha256": "f80a6952c3b8cc76c2aeaec05e8feaeb67660e813518d7a125f1c833e0ae1805",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_547",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_547"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis52_JPG.rf.cdd80e4b6a4da504ce5d6bb032643f5e.jpg",
+  "sha256": "584fb21be8fce2710c626d5d0e2a757354c3b08f121332276bea1982ae2e684b",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis52",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis52"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_70_JPG.rf.0fa7c2ef9ec4d17e9768ac1cde1a1344.jpg",
+  "sha256": "2b7198e1e6d3291bddff057ae3af17e7a603e30efbc5dd1681ffdb4591938aa1",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_70",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_70"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_218_jpg.rf.d98891304f5779eb2b253b41acdeb4d7.jpg",
+  "sha256": "01c83ce1ae36f24ebfc54aa223fae22a61ee6e1205f01084f7d1c1abcd5cb7c7",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_218",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_218"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/syringe/Sryngis42_JPG.rf.486eb1a91fbcdfe4bba4824154e847f5.jpg",
+  "sha256": "288d04545510a1c34d3f9d211c46c3d09e03bce80b47e33aba24e16a1a371f62",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis42",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Sryngis42"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_383_jpg.rf.0bda6569e6f32f9a4818a721cf0134f8.jpg",
+  "sha256": "ef3b7c2ae46df34d1f34406e73cb05292240010e4e9d45003e6e0a57720c8ca0",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_383",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_383"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/masks/Mask_53_jpg.rf.bc699d0c036ff1e19d26041730892a12.jpg",
+  "sha256": "f49c8749490867c322848197b8b5a1ae0642fae5e423231e8972a0c02d6cfa21",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_53",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Mask_53"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis373_jpg.rf.b932626f4f6daa42d5c469261599490e.jpg",
+  "sha256": "2b4581ab66a42efd3af92b8db8f64e817e4f0960d6042a5a955c155e6bcc1870",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis373",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis373"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_11_JPG.rf.181906ee39a18d4c01347748b269c9d5.jpg",
+  "sha256": "f3ad705fab2f07c10c86ea89e21c57888730768106d317320fcd0e1ac959a2cd",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_11",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_11"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/masks/Mask_393_jpg.rf.f050fbfca9cf396d8e73c8d5b6ca5d25.jpg",
+  "sha256": "c51b5814b308c65e902ec6d678051582e497dbab264938be6ba1ab499b9d35c6",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_393",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Mask_393"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis401_jpg.rf.68e38c5f75e01b453a10448cfb32d21f.jpg",
+  "sha256": "c93c01afa31b1e55441eaef6ef6ac93649d39c29ff954c3c1dfd3d8b93acab58",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis401",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis401"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_485_jpg.rf.b088cbfdfffb56bb91d2f0885f058195.jpg",
+  "sha256": "6ce1c4d1cde2e94099105980c09a86594a8ff611cea111c41482951914ee9042",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_485",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_485"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_326_jpg.rf.f664dbbaf0be2d93d3c538e86eeb3e64.jpg",
+  "sha256": "20756b812b53141ae7ca42fca19fe8ba99aa287e8749a1c203bfc74d29d6ba07",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_326",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_326"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis108_jpg.rf.f90e50db599a3c1fba4f1a01cacca4de.jpg",
+  "sha256": "a6007be9391cf0041e9b1478e1c8296089a17d6e22ec2040a0e64ff4dfbde7b4",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis108",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis108"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_382_jpg.rf.e4c0403b2a2213485e698f6010153562.jpg",
+  "sha256": "9288ec5e137461538ed7bed1c8c012f57302aacae9701f04e9c2640ab0371eeb",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_382",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_382"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/masks/Mask_89_jpg.rf.b44f0bdb5fc0dd9dd4b26cbacbea7528.jpg",
+  "sha256": "bbdb4765d85147ece68e26a0e31aaae5051e91fe38570f35122663b59d84bb54",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_89",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Mask_89"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis195_jpg.rf.1cf675089cf58befa8db366bfce36f8b.jpg",
+  "sha256": "fa13f3ab5b3ffd37e2b803faaa86f97385be9e1b1ffbec5f2569d0ccec82c6e4",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis195",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis195"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_210_jpg.rf.c8841010e30a79611419b5f03935f3cb.jpg",
+  "sha256": "be0459e81aa627234948e64c878c8013b91cfcf2ef8b98f8992fc56aef44eada",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_210",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_210"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_279_jpg.rf.f8ef942def2e1475cb615df8c2c80c7c.jpg",
+  "sha256": "94215386ba48b09817399755b7b52e6efa9ccbb2a18d62d45f8f80b9aafca17f",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_279",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_279"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/syringe/Sryngis315_jpg.rf.57fe1a70a41670250cff74d9e0ac431b.jpg",
+  "sha256": "bff9b44a6ba444f349dab4be5f889eadadaf79e266574768704f728a347879be",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis315",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Sryngis315"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_231_jpg.rf.1e869d24040c1fdce08c8e395e660fbe.jpg",
+  "sha256": "54df952605807a24db7af1113a05a49153cc783ebbca1b77a4a4a0b8b90b78be",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_231",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_231"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_567_jpg.rf.4453a6463ef38a0c441a24d2cdafd68c.jpg",
+  "sha256": "cdd6ef7b168973e3fb1b0ee714f2477cd1f527c37ab0f3699f45eefa28ef02d3",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_567",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_567"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis278_jpg.rf.d2feebb945ca2b546ca0d9a0664c7346.jpg",
+  "sha256": "d701786d4ca927e95e33be69ac62c02f7c3fffcd0aff1c33a3a1f85457372990",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis278",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis278"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_74_JPG.rf.b062b782d4a897f890f988b5890f8ba6.jpg",
+  "sha256": "237c0d2ee47e4298046e849f94bdf13149fb5a8d5441eb4326c540e5386da0e9",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_74",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_74"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_447_JPG.rf.ebf82498b5b6a091d4195184462d2771.jpg",
+  "sha256": "499b3c4fb51fb2e4b09d364bdc681bb93b8fb6b90b133be5451dd4c50eb37cd7",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_447",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_447"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/syringe/Sryngis495_jpg.rf.362867a42685dcd8095fbf5de9c1dda5.jpg",
+  "sha256": "101f4978b8ca1c0f36012f89bee54c5bcfbc69e395b1fa551a23faf2dfb32349",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis495",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Sryngis495"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_152_jpg.rf.9facbfe4fcc5c8af0612bc8623062a82.jpg",
+  "sha256": "555130e409dc92f9a9e5b0ae4d6558e70ae29e47cd11de9e85162537d43df316",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_152",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_152"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_1094_jpg.rf.976077d697a2a96744efbf6da83965bc.jpg",
+  "sha256": "d282b083d58bda33af4662ad3460559a47dc1e667c9dc3321de56d5d3fb5774c",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1094",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_1094"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis494_jpg.rf.66223f121c854ea0fbb9c942e74cdeeb.jpg",
+  "sha256": "2bc6da7c09ceae304cec7d1f9193af38fb3ae4d4a45241e810002939e3569505",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis494",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis494"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_260_jpg.rf.aedb564f52b640132b6d271d2ee90820.jpg",
+  "sha256": "527a1418574250167bbbb165d7ed66a137fbf8c24dcbb88c3da7446c3ba76f4f",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_260",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_260"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1008_jpg.rf.8c4fa5a13896c92a8154cbff7082945a.jpg",
+  "sha256": "b032b4f3d1d6ff1736ef9ff11c705010d45d0618a89d31e4304e8151cca215d8",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1008",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1008"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/syringe/Sryngis403_jpg.rf.1c59f9716f67819753a68a81e5444ac7.jpg",
+  "sha256": "1490eb42eaa204e987d869b19c14980cfb5c021943f5b112bdfe8989bbb6f869",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis403",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Sryngis403"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_452_jpg.rf.1f2deb6c397bfbfa978909e061b89718.jpg",
+  "sha256": "2d54ebceefbbf2268c510edc2a7fb28e7b768f12b66faae7584d6c3b4b0f58eb",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_452",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_452"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/masks/Mask_400_jpg.rf.74d3fa108f7f5f24b1d712eac5b56b2d.jpg",
+  "sha256": "6086da337b4186f888be2c81a846a7ce294d7f3626e60e2fb4c5e414800fdd2b",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_400",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Mask_400"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis53_JPG.rf.b2b79ed69fb67236ad0a8b10bb60515d.jpg",
+  "sha256": "5d3770163eba3eeb57adc7b7ba6fc9822d3f48f410a8d0844432bf4f7e401b04",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis53",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis53"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_446_jpg.rf.00849f6b4904ea5eefc9bb166cbd6497.jpg",
+  "sha256": "9889bcb0f49dc0ad92c850a6eafdc3e6f8356a4cf13b8e6b129ad5890bf6cebc",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_446",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_446"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_117_jpg.rf.f2da1174fb77c388b7ad1036b54bab88.jpg",
+  "sha256": "1e62c66b25332716ea91c6541c99826de27342c1e103a302127d8f05286118e5",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_117",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_117"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/syringe/Sryngis355_jpg.rf.878e86367f23502528fb0c2a2def36f8.jpg",
+  "sha256": "aad1a5dafba096a49b61239061a263b1b5dad9ba48890c0886e9e12bb2ba1ad6",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis355",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Sryngis355"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_303_jpg.rf.c969a62e7da1a6d51ee7fbab51318307.jpg",
+  "sha256": "3af6c22544d178067448c7c8c79383d5ce09a7fc61c96314b5921c1d9e640f8f",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_303",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_303"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1289_jpg.rf.a215f443ccd845811ea2b17b117ef680.jpg",
+  "sha256": "524aab3a4ae9cbf555da87bb0bc430a99f504f9f71161f0e0bc5f810967db236",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1289",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1289"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis185_jpg.rf.dfb01a22de59ec5d9ae4802f1911c1cc.jpg",
+  "sha256": "4ce635ba68aaf967b941e988050255361e8edf766bf627d437d795f4e92668f7",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis185",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis185"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_376_jpg.rf.b55361196435409c153e3dd30057a942.jpg",
+  "sha256": "a21f7bf5082a099aca8c4b003ab3631b5c20dc69159ac396312d1e94d115d328",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_376",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_376"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_140_jpg.rf.17cf39a0d9e3dcb0b455c72f50f9d737.jpg",
+  "sha256": "79343cf34ed549a4e8bfca6a7c1aaa5d4dabd172c6e90343c8620d16007fd861",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_140",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_140"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis79_jpg.rf.488e92b18cb7ab79133020f8560b17bf.jpg",
+  "sha256": "bd2be446e851514d64e5f53bfbd134ce9a676de18a68b5bb648601018ceb933e",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis79",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis79"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_393_jpg.rf.19b385b057e0e064e47d3f82847881c1.jpg",
+  "sha256": "d50f925728a591a2fbe6d7bff059a62113fc5c98ed58bb34769311ce3083169d",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_393",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_393"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1293_jpg.rf.3a8cce9987eb0fb371425015e852d835.jpg",
+  "sha256": "2c992470e726a018ffb64f201eab2732b14a5b60f281506e3a4c50d48ec904f9",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1293",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1293"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis546_jpg.rf.846f090c5b549ab0e998f2f671c4b510.jpg",
+  "sha256": "eac26aeb39fe2c8b65a83f8073daf716016b205ac780a2a8c4eeba2bed0cf003",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis546",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis546"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_25_jpg.rf.e28797b0e1fe0ad1085dafef03c2aa00.jpg",
+  "sha256": "9c7d0452a25678bb1779bd19328942cd9a16685eb3b9092d8415b92a98538c7d",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_25",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_25"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_384_jpg.rf.2fd262bfcc7b40cc177599eb5023cf5d.jpg",
+  "sha256": "8080f781a46b81652afcaee7e189848dcffcd4fc542c63dbfa9b0a914288bdef",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_384",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_384"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis250_jpg.rf.c77a498ff8dd44d8578cc13f45ad1722.jpg",
+  "sha256": "e7c7f155b920c0b02965a76328d17900bac74a3e6c9e51cc60969c42f1e41105",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis250",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis250"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_183_jpg.rf.6a9150abd9051282a853c59007f2b7ca.jpg",
+  "sha256": "943eb621dc32cd4dd9d626c05fb35e95fb97fbe52f52b31ba131353aaafe4f74",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_183",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_183"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1288_jpg.rf.0fc74e6a1b96b4a4c88b96590ddd2c34.jpg",
+  "sha256": "0067eca162f630d6cff5a6356ab30ffb4f675f34946800d77ef0fdb551411b01",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1288",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1288"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/syringe/Sryngis197_jpg.rf.51d3721cea34d9fc92957576fb2eca2f.jpg",
+  "sha256": "395b8cc7a4860587238cc21bd7ff26eb7e1c829b688ab2393ff9d48006a9d345",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis197",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Sryngis197"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_10_JPG.rf.00a77f49db90459264b6559da2da8427.jpg",
+  "sha256": "0f584c310d9aec28ffd8040517d4f1e017b0027c7f7a95ae2a5db72aaac7aa16",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_10",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_10"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_278_jpg.rf.6aa6151a6f64698db986d4a1b3529a66.jpg",
+  "sha256": "c51c9591f8c6066c52c87c17b22e1dece6dece3254d5626a2d8cda037d12cbd1",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_278",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_278"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis449_jpg.rf.4596aaa5c3e77bd685f1a882afd5de4a.jpg",
+  "sha256": "2af56229a994c12728120e6ef234bac9fee1c16d9059843809481a7baf4e265b",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis449",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis449"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_466_jpg.rf.aadadf5b3b706e96efe9472d57967b3a.jpg",
+  "sha256": "8e4c0576e5e50c6e68e81502de5b77d0d4699de850e945af02bfbe3d3ccf271e",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_466",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_466"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1185_jpg.rf.34492e5ce99bbea666db76379917a9f6.jpg",
+  "sha256": "c4d5b8f14629204a0dc3b7311582a0a39fe9363a19fdb804f568f354b12f31fe",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1185",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1185"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis312_jpg.rf.d3ed7b33b45b1523cf62678ccd37f237.jpg",
+  "sha256": "29fabf7659d85250b22f09bf89db06e0e4329768e3a7fa99deb0f6d2d746f502",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis312",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis312"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_445_jpg.rf.f899b131c484474859756126c7069002.jpg",
+  "sha256": "e4662579650ff6293110f8e983f5033eda663edf298060f7fcae317d7add5af4",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_445",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_445"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_1030_jpg.rf.bc0b5351d953f11cddbf09125c301117.jpg",
+  "sha256": "fb0c258c66b954d32366b3609b1803d55a1ce2025e59e324e693c1a1b0a28abb",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1030",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_1030"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis319_jpg.rf.359ebc3b57556ef294ba7cc05154d51b.jpg",
+  "sha256": "7f3eed6ef29323e8f6571868540acd9bd06fdf41d453d7b4306936d58501f9ab",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis319",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis319"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/gloves/gloves_704_jpg.rf.6b065a85ca7feefd7aa73485bca8e10c.jpg",
+  "sha256": "243b65b9d40c82dbe2fae092dfaf36a0ad99330ef4c4719b913711737ffe8060",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_704",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "gloves_704"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_598_jpg.rf.20ca8084e660f48dcb8c94c09bcc4574.jpg",
+  "sha256": "89a73a74161ea4337ed00348e972af91951d2fa087aa3bf5ff5a47a7bc3f624d",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_598",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_598"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis314_jpg.rf.2f414f0217ce3669a3cba9c8d1a50742.jpg",
+  "sha256": "677691700235c63542d84fcba80878f31a93c05bd0ccd065254c08d7d25ecb0c",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis314",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis314"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_64_JPG.rf.3bbd4ddab3ff2fed3c7d0f987d413655.jpg",
+  "sha256": "7f2b423b53abdb34e2d6d4efce4736b77417484673b6386b2849dd90501ec660",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_64",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_64"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_637_jpg.rf.e1a2872adaf9d41d84cc667549e259d4.jpg",
+  "sha256": "d0a40f5da491db32f75036883d7c09b989818b2cd2ad2bec64c83a2fd9492ef9",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_637",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_637"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis54_JPG.rf.a7dced0d342e92aa69d557f6f3bdbc5b.jpg",
+  "sha256": "19bc46d6943641276ae22a07d4390f466d5a1f883acf33468bf91535dbad7f05",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis54+Sryngis55",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis54",
+    "Sryngis55"
+   ],
+   "copies": 4
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_396_jpg.rf.9d388d0ea423205cb41c5ef58573a78c.jpg",
+  "sha256": "a9627e476f82e0bc99b0ea25e336beb1c93a8b39b93ea09bd652071025aaea0c",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_396",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_396"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_611_jpg.rf.54e526f6b972ebfd871f2f0af3b9b705.jpg",
+  "sha256": "301a5d620cb836631f7ee2b27c5cd8407cd4b4905def3ee6ddf9d645b3b0fe85",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_611",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_611"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis214_jpg.rf.de0b82ee74d40eb52766edf4963cd334.jpg",
+  "sha256": "f9ddff2f33baee9ee9b7d4f91c395859219c01d9c97e36b508e27d2f32b1bfc6",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis214",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis214"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_161_jpg.rf.e59b47d691d7dcda21a9ca2a82b45141.jpg",
+  "sha256": "3518d16a5e7900ca0a4f28a00ce81407acb853e9ca147070e8c7fa679137fac6",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_161",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_161"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1281_jpg.rf.1d3d0bde97bdefd58688621892bf77ee.jpg",
+  "sha256": "8d01fda0441e9f05fbb99435a777f6525bf8ff71e2c5eed4ec9dd5dcd90a07a1",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1281",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1281"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis221_jpg.rf.5a18cbb2825a9d2882c5e5aecd3b06b7.jpg",
+  "sha256": "27af571467f452678c6894c7833060762d6d965739647a0f993082dcbb58dfb0",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis221",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis221"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_272_jpg.rf.afcc25b280f81f3ef02682f0d52b2c75.jpg",
+  "sha256": "e23c74d0daa8a8aaa41ed640aecc20ad540c274e272771c47f6fcae578d6c5d1",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_272",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_272"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_92_jpg.rf.3fba0bfda3e87421bec00407dfdd22e8.jpg",
+  "sha256": "1c5476c7980253260ad887c6d5303c619cd4abb514a4f3bcbbf040ea8c71df10",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_92",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_92"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/syringe/Sryngis563_jpg.rf.bb72dfbf273d57260ab728457c5bee9c.jpg",
+  "sha256": "3fc69186842a7f72d04c3ef72e1acea76415aa1baf9c728c02d334e1c79bf987",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis563",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Sryngis563"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_426_jpg.rf.309c9fbd3ee2d008b86c234255e59fb3.jpg",
+  "sha256": "6e7ccc36b4c8f89b227007eb6a1e26abe1918f43a92fa9b6c84baab3115ee176",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_426",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_426"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_766_jpg.rf.7aa6faddca6872866f03d3754e0159b9.jpg",
+  "sha256": "a9f27b5dddb405f70f79b23870d3d4a280da6ff506bad6bece99a7271686e0fc",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_766",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_766"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis778_jpg.rf.8b3703ee08fbf93a72fd38ffc6db9e6b.jpg",
+  "sha256": "6c6e958ea2d71f1837b0f4434dd5a5e4352423a4d280796e0439d100230f276e",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis778",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis778"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_138_jpg.rf.c6a0c10176e715892f06f3a488b94831.jpg",
+  "sha256": "59b0dd3f4e979962083dd6573d887dc95d1cc2fc39a81dfe57b34bfc21f1843c",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_138",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_138"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/masks/Mask_1112_jpg.rf.675072f054fc1780cba3d0c0cf8cc0cb.jpg",
+  "sha256": "551652a1d099d220124c6055ef2531cbce5ed84d99f2919914b50aba3eb5cb09",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1112",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Mask_1112"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/syringe/Sryngis491_jpg.rf.8dd8e1b83da57b0f9ba2f7f68a2638dc.jpg",
+  "sha256": "e2ae5b729ed84667e49ea4268a40973591c6614e938c12f5e32372559d940cff",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis491",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Sryngis491"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_519_jpg.rf.9b75080265276bef9eb00ef144c21846.jpg",
+  "sha256": "3c2434a7d3b4a1e46af8bae28a563373b08db8595094748d23898a54c02acd14",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_519",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_519"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_268_jpg.rf.6891106e169d5f4aded3e5842ed0f725.jpg",
+  "sha256": "e5ecec471e265775c7e85116e9b2d94bec03577ff2647cdc22309945e54661e7",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_268",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_268"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis263_jpg.rf.8d384d80fe2ad892f5cd4605df50a747.jpg",
+  "sha256": "cbd912e95497423a6d9bec42f2dd3bf877a9307fa971480ade670cfd1d822d43",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis263",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis263"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_742_jpg.rf.9af9cb5f5296b5f40e168d0911947208.jpg",
+  "sha256": "d331627852821148abba1ea7abd69027145db8aedddb808a652115f18882e0ba",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_742",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_742"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_1002_jpg.rf.3fcc847fb4dc7f2217617414d4eabd2b.jpg",
+  "sha256": "b01eeaf41794a295d3e11c5300c68ae787fd4718f2aee4d451e6ac214115581c",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1002",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_1002"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis512_jpg.rf.2906f7d39fb7c8244938455cdea99a4c.jpg",
+  "sha256": "d3b167d88a7c095458e58c25be963647f72030f9c8004f1ae0e9958c9a49e3eb",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis512",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis512"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_50_JPG.rf.1b47c7c57aaed453165699f1e25a9844.jpg",
+  "sha256": "92c1eff139d1013bfa5c973fc0403a4f5ff66e494ceb795809040fec9f309f47",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_50",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_50"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_536_jpg.rf.fec580e96d4e6dc4c5ca36a8e54b7d19.jpg",
+  "sha256": "eabcd89a64f626ba3bd7d16376ab1d24b40f3df9d202a5743661a75c3a7ca414",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_536",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_536"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis365_jpg.rf.951a356956d5f393c68ea7744f44e691.jpg",
+  "sha256": "0b1d64aaa2b3a3bf8808fab119364d7c9c6d5c2dc86bc7815935a83d0cfc53cb",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis365",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis365"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_264_jpg.rf.91ebe3a3877e4615a0f1bab5f70213f6.jpg",
+  "sha256": "ed1517071a4f15e8711497f21976ff3796ae56d710de4c6b069e738e53f58759",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_264",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_264"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_795_jpg.rf.8165376f02c2ee6fd058d20d7f56116d.jpg",
+  "sha256": "a5a3c1c9f5f71aa97d45fbdf7a8ce42d30227c209302986a6e094b86777403ae",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_795",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_795"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis143_jpg.rf.6cf75b769eb8d16e31ae61a87094b128.jpg",
+  "sha256": "65fdd7abcc5d07d34c262a5816ed9c99dd3d069c4e7ec22fe6fc7d104afc5340",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis143",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis143"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_835_jpg.rf.1c3399a583d2e215a32c201d5f53b667.jpg",
+  "sha256": "830e020766f93ff52010d7ebb7713b305fe2c637173c3b60cf43dbae4d112f85",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_835",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_835"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_993_jpg.rf.7632e7f7b6e58ebc4cd4f9d268679f80.jpg",
+  "sha256": "34ecf807b0afd278e1a0a3c250113e5ee8ae66a9e3b34fc2d2ad0844f941f8a1",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_993",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_993"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis150_jpg.rf.355b747fad78b56f9783e4590f7c761c.jpg",
+  "sha256": "bebccb6781f46b51a97625e9868855b4e10f1f1946fc6589208242cf7f0c97fd",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis150",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis150"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_842_jpg.rf.6480e262a4c633a235239a9b7b0a6118.jpg",
+  "sha256": "2f0159461019c53fe11bcd0e50fc9789e9afaebe48e40d4c27a57b185c8281c2",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_842",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_842"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1214_jpg.rf.844aa2a2f2813eb18ef0b953932a729d.jpg",
+  "sha256": "f68f4ee77f4e4b86fdd3f3501c167745553aba1c77a9a87e5464ad9a94331e83",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1214",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1214"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis217_jpg.rf.eaf9190f919fb2a4fa286960d2e5b972.jpg",
+  "sha256": "e3ffdf63c4b9ca4432713be6216af3a6dd744d83111afaec2b90974aae3adbdc",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis217",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis217"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_3_jpg.rf.05af22dda0502f6a9c10cc56a8e3676f.jpg",
+  "sha256": "9cd33f2a68d2f7dde1bfbc4be6b95d7d91e819b60cbd634d3cf18abdfe6d6c2e",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_3",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_3"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_27_jpg.rf.12c69486913ceecc171188d807037bdd.jpg",
+  "sha256": "676ebda390cf87390b716baa46224c40c5502f922d3b8826bd3459af692784d9",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_27",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_27"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis294_jpg.rf.bd0944cffb0675451d89c929c0aad94a.jpg",
+  "sha256": "c936262bf38c1ebbef0bbeef14e66bb77753e1eb7d4575c01eaa73fb2fce107b",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis294",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis294"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_261_jpg.rf.4020a0703b6098e5384f3aa6195e2813.jpg",
+  "sha256": "48dd3ec731b628857090b3fe21c1a3e09fe59c765752ce536d7d2576f6fa2385",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_261",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_261"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_392_jpg.rf.b0a4ed7b0ade643d84e366cfe12ea525.jpg",
+  "sha256": "eb10d9bad9652fff4d27c03a758dccc2721057cf496d1cdc860cbc81959573b1",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_392",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_392"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis724_jpg.rf.8d3f764978b4f32001e486e650cd8920.jpg",
+  "sha256": "83a9bad167d47505ff44965dfc054e5691e59ab357d2540734c69e36e60c0260",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis724",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis724"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_63_jpg.rf.9cc163b1e7195b451be1c002f7afc7af.jpg",
+  "sha256": "bfae734527a44219b67f8a325cad7d6bd815c074d4922b3181340d5b9d4b65a0",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_63",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_63"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_652_jpg.rf.1cdb60e0b9ed322b93c726c6389bdaa9.jpg",
+  "sha256": "2d5b410157327c7b7c60c3717a5c1b59517e07e4e3fb82c8c21c0a5836cd3a61",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_652",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_652"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis233_jpg.rf.b24f86c2fc9c077d491645aa3321b3ac.jpg",
+  "sha256": "0f12163b5ed4f1a3abc6ca9ef75827f1761e183dcbe1712a0077c206cc93a817",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis233",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis233"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/gloves/gloves_402_jpg.rf.6b476da48557c75478fd973d98babad2.jpg",
+  "sha256": "b3522b4f7713823a15f37376676b6767599b59ccae1b3a8b8077be1830e5b822",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_402",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "gloves_402"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_511_jpg.rf.daedea8a663dc9c4a16924b03086de5e.jpg",
+  "sha256": "9465c0787847bccdd96efb98ef6c4b16a83ee6ad5d117bd3a0138d1c7d77a520",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_511",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_511"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis40_JPG.rf.f834bdc5a2cae3905d85534cb3212a6a.jpg",
+  "sha256": "07a76791c4cee6978adc717db3342d5d14bbd69b6f297101b101dc03ef5ea4e1",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis40",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis40"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_165_jpg.rf.e5db9a9230cfd2ae103c0730d1558c92.jpg",
+  "sha256": "b393c21b390adbc0ec8041af111f769851e572d88552455039d93632ab183803",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_165",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_165"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_258_jpg.rf.730e63f34cc40a75b0fe92b0f7d2fecf.jpg",
+  "sha256": "d5720bc45f4b59629e66439484de2b5da8a4035ae1956182984d540bed828672",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_258",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_258"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/syringe/Sryngis301_jpg.rf.6a8b0814240f18d57486462684d19b28.jpg",
+  "sha256": "9a678e446dfa06ddc739aa0f2673563fc3ace2bd0502687a80757fd062a2f9cf",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis301",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Sryngis301"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_612_jpg.rf.55fb5bd7c79b6e31b81bc60a0bc86fd8.jpg",
+  "sha256": "0cc5d4c4faae55cfececd8508913891af194a7537e991c07c388c7b45c2427b6",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_612",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_612"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/masks/Mask_152_jpg.rf.de43f48e0c9770bc8059a2d8000c44e5.jpg",
+  "sha256": "92cc04f49d606e32019a84e917252035127d6af459003d698cb93b249a08d18e",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_152",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Mask_152"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis134_jpg.rf.feb7d34ffe19fc22493c95d7b3acea6b.jpg",
+  "sha256": "8273a5843bff3486e9bd0e199ecb748a0c7385fbeefacf12b4260f12281fe095",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis134",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis134"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_572_jpg.rf.0798410206e6e852cb113fa493cda44f.jpg",
+  "sha256": "315b15cdf238b7c436d31dc6b5faabea58f5a738a7bec4caf16080c0a510acca",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_572",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_572"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_93_jpg.rf.a380e6749b692ab08751b18448a934c8.jpg",
+  "sha256": "000a4df16d53a8e8602df4ad90973242c3474521e1d8574aa647be6c61756506",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_93",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_93"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis66_JPG.rf.f9abc0551b66ee304719c2e9a721210a.jpg",
+  "sha256": "c61bbf1970d9cefc85b13ba125a97c53dde928a2c66cad8179b32b6d6ecaac28",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis66",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis66"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_682_jpg.rf.7e01377de98ea6e58b587dc67e6cb7a7.jpg",
+  "sha256": "bc2b10fdd3c33717adb457ce6e04fd280e34844472c9a6216097629090be3cee",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_682",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_682"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1264_jpg.rf.5af549b4c58c1555c2d6bd8934c2beb8.jpg",
+  "sha256": "a3cd1336dbe599e5cf8b9a428b9da8e2794e20a0393e475b259aa74be2529399",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1264",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1264"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis15_jpg.rf.a20ff24a9cadab05858cd4fe38b2ac29.jpg",
+  "sha256": "f300b161c7107da235dd1ed9de5714d00174b3e8e2b4f964dbc5e44e17bd37f9",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis15",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis15"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_154_jpg.rf.31df37c366d595b8bcd4c24e7f16a3bf.jpg",
+  "sha256": "08e1c55cd50d29706acc4ef47e15c40ef0943425771265576f2c84092a62f359",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_154",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_154"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1044_jpg.rf.74a7c18f21138d01a58deddcfa9147de.jpg",
+  "sha256": "5ba6fa91749337d48bae0f6d63817ca0939d3d527a5de07a1da21211fa1c6df8",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1044",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1044"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis829_jpg.rf.c1adc2ce7f4a9bb4edb9afc1d4c71037.jpg",
+  "sha256": "0dda43f770b13563e5c5a53215c241a81a519012a7c345d860bf5ef51eb9ae45",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis829",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis829"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_745_jpg.rf.a176eff902af69678390a472a1ed3095.jpg",
+  "sha256": "b88d77c2687566c2471d109039f70e007bcabea54d2dc3d2f9d17b7551eadb31",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_745",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_745"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_381_jpg.rf.dd08275ec9abc093bc336f2fb38e0d26.jpg",
+  "sha256": "86a1554d10061a8846dda8306762a86f8f52a9fbe3605309815cfc87f8f422e8",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_381",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_381"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis77_jpg.rf.b76ce899a2a564f73d8a5872ced23f7a.jpg",
+  "sha256": "d4b9ee211e6137738ced48d78e3dd86bbbac11677bfc2d2658cfd65d9a7d3c49",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis77",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis77"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_157_jpg.rf.474d337867be3a7a84c5c0c003293464.jpg",
+  "sha256": "47ee81d1d3ae095293e7aed58d952b4951b36ecbe150b96f072a580d9713f954",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_157",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_157"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_295_jpg.rf.283d1af18c7cdc3b08f187aa4a65a047.jpg",
+  "sha256": "0522890979d5c3786276734bc9aa16690d4aee01b5ac7df5a38e26fac04c7bb3",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_295",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_295"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis461_jpg.rf.57fe5c70c41f4fde395b04de8e07b9e0.jpg",
+  "sha256": "b166d53796cd676e4063647b4d2fb0649c81df29ea515b2a1daf64e9c4b7c30f",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis461",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis461"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_449_jpg.rf.0d91ec07d999d3f9bf2f48cb50481cf3.jpg",
+  "sha256": "5fbcd31baa872abb47d0b487ee6aef211f5c64d5ee9591a605e24cb0ab1c87c7",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_449",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_449"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_1181_jpg.rf.6516d89ea5f76a7dc159b7cb6bbd5cd9.jpg",
+  "sha256": "ee737ebaaa013405adc86278ca2fbf1115868998914f531288b2eff9c8c542fb",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1181",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_1181"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis331_jpg.rf.b310854f936c03f69e28eabd1ed3a05a.jpg",
+  "sha256": "c784e6e43dd236c5dca9d5fdea18069cae8b3f35c885d1c102739c1fcc9dc51c",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis331",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis331"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/gloves/gloves_295_jpg.rf.509f8fba3aa186874db3fbd714b19cc3.jpg",
+  "sha256": "3c13f7f96e29679687a3d602250737dfd89865952721e4e5864f96fb9abcadb6",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_295",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "gloves_295"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/masks/Mask_1199_jpg.rf.ac765ac8087578ce13e1ff42856e87e3.jpg",
+  "sha256": "65578e8b4a615154ba39c3105c5355930e39095b935cedc8ea2c1dc5483bbc8d",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1199",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Mask_1199"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis157_jpg.rf.5b1a6e19cafc7629d74884323907e13d.jpg",
+  "sha256": "35087141979caf93ff3c4e602a34624ddf76c678fccde73f48771a8c405d27ef",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis157",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis157"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_335_jpg.rf.ba17b8b14fb2d7068fa852ee0f2bda47.jpg",
+  "sha256": "0e10d77b9a8a3b6bf5787cd5eff019f883cec7ab8d3efeb1bc10ac1217cee401",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_335",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_335"
+   ],
+   "copies": 2
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_512_jpg.rf.7226fd656cdb3fcbb9da1d4ceb030bf6.jpg",
+  "sha256": "e2dd2c5bc7fa3733f1df24093df6b605a9eec33ba907125afba8900460422fa8",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_512",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_512"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/syringe/Sryngis269_jpg.rf.eb5733edac03632cfe10c325c07670a2.jpg",
+  "sha256": "22aaf8ae2a0b889c89bbdc6eb639217bc2251c6fa3d30535a6ce87cf3558e05f",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis269",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Sryngis269"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/gloves/gloves_408_jpg.rf.11cd972d7a6202ff12b5a13f60f8df17.jpg",
+  "sha256": "2d5e967a5e1f124a34652e423d7f89db31b123eb057f9ca531569045809a6601",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_408",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "gloves_408"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/test/masks/Mask_1206_jpg.rf.4bc690d79730f5468a06dc70feb2d7e2.jpg",
+  "sha256": "dbc5d1dd1bcb3a5eed4f9501a5e36011e00ad6729425ab4b5e5e5ad9918b7b9b",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_1206",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "test"
+   ],
+   "stems": [
+    "Mask_1206"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/syringe/Sryngis61_JPG.rf.af9fc3aada53ced23e05be87b94dbec7.jpg",
+  "sha256": "5d9ede943fac1bbf058a0dee100e3876160461d799a9474a7f493b5665a5bf75",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis61",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Sryngis61"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/gloves/gloves_354_jpg.rf.85ffcd48c73b66b4ee7f1f9641dd23b7.jpg",
+  "sha256": "84a31c803f0e38091d09fa3f885327aaeb23f250f0a77c0b8fede658e0eab32d",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_354",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "gloves_354"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/masks/Mask_852_jpg.rf.e3ef2893ca5835f0b7ec954b0ede3e47.jpg",
+  "sha256": "56b8918124c00d97a00292b1b0222c4b914ee2062808dba387cd5086cffbca22",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_852",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Mask_852"
+   ],
+   "copies": 1
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/syringe/Sryngis7_jpg.rf.3e09fc81aa3525f74ef36501a143b5ca.jpg",
+  "sha256": "ec8ebfaa6d326681a109dca468c7c514307445df1171aa9e0c15b33075b9d6d1",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis7",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "Sryngis7"
+   ],
+   "copies": 1
+  },
+  "sample_class": "syringes_needles"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/valid/gloves/gloves_405_jpg.rf.3de5d947d776099eddb89a0a6ad9c402.jpg",
+  "sha256": "ca2a75adf95e9da4f48729183cec463b2b1871da91572cd03d2d1b161d051a5e",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "gloves_405",
+  "provenance": {
+   "roboflow_class": "gloves",
+   "roboflow_splits": [
+    "valid"
+   ],
+   "stems": [
+    "gloves_405"
+   ],
+   "copies": 1
+  },
+  "sample_class": "gloves"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/masks/Mask_261_jpg.rf.ead31fc658bc440208c4be36b41f88e9.jpg",
+  "sha256": "42e0860b9fdf129e8fa798206111fc5b955d5bd437717f43f2c6684888807603",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Mask_261",
+  "provenance": {
+   "roboflow_class": "masks",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Mask_261"
+   ],
+   "copies": 2
+  },
+  "sample_class": "masks"
+ },
+ {
+  "image": "data/raw/roboflow/periysami__medical-waste/v1/extracted/train/syringe/Sryngis337_jpg.rf.b542c1ec880228ad6fbfb78c31d0b17b.jpg",
+  "sha256": "ff54889e98d486d63112d879042d19aa5094cf4a89069f004cf064bbd2ac1d69",
+  "source": "roboflow_medical_waste_v1",
+  "license": "CC BY 4.0",
+  "session_id": "Sryngis337",
+  "provenance": {
+   "roboflow_class": "syringe",
+   "roboflow_splits": [
+    "train"
+   ],
+   "stems": [
+    "Sryngis337"
+   ],
+   "copies": 2
+  },
+  "sample_class": "syringes_needles"
+ }
+]

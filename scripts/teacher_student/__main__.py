@@ -33,6 +33,10 @@ def main():
     propose.add_argument('--limit', type=int, default=5)
     propose.add_argument('--device', choices=['cpu', 'cuda'], default='cpu')
     propose.add_argument('--offset', type=int, default=0, help='start index in the workspace queue (batching)')
+    compare = commands.add_parser('suggest-compare', help='before/after table of Suggested post-processing on a raw bundle')
+    compare.add_argument('--workspace', type=Path, required=True)
+    compare.add_argument('--bundle', type=Path, required=True)
+    compare.add_argument('--variants', type=Path, help='JSON {label: overrides}; default: 03D rules + optional hides')
     pool_cmd = commands.add_parser('queue-pool', help='schema-2 workspace (taxonomy v2) from an image manifest')
     pool_cmd.add_argument('--manifest', type=Path, required=True)
     pool_cmd.add_argument('--workspace', type=Path, required=True)
@@ -65,6 +69,13 @@ def main():
         elif args.command == 'propose-local':
             from .local_teacher import propose_local
             print(json.dumps(propose_local(args.workspace, args.artifact, args.output, args.limit, args.device, offset=args.offset)))
+        elif args.command == 'suggest-compare':
+            from .postprocess import compare_bundle
+            from .review import config
+            variants = read_json(args.variants) if args.variants else {
+                'suggested_03D_default': {}, 'plus_hide_tiny': {'hide_tiny': True},
+                'plus_hide_oversized': {'hide_oversized': True}}
+            print(json.dumps(compare_bundle(read_json(args.bundle), config(args.workspace)['taxonomy'], variants), ensure_ascii=False, indent=1))
         elif args.command == 'queue-pool':
             from .pool import prepare_pool
             print(json.dumps(prepare_pool(args.manifest, args.workspace, args.purpose, name=args.name), ensure_ascii=False))

@@ -289,3 +289,17 @@ Prompt Teacher v2 (`PHRASES_V2`): bottle, jar, can, cup, paper, cigarette, bottl
 Workspace đã tạo: `data/teacher_student/medical_train_v1` (2.098 ảnh Roboflow v1 đã khử trùng lặp, mục đích train, chưa chạy Teacher).
 
 Lưu ý: mã hậu xử lý Suggested và UI 4 lớp mô tả trong `docs/TASK03D_REPORT.md` không có trong repo hay bản sao nào trên máy; UI hiện tại là bản Task 03A cộng các trường schema 2.
+
+## `postprocess.py` dựng lại (01/12/2026, `teacher-suggestions-v2`)
+
+Mã Task 03D đã mất; module được viết lại từ quy tắc ghi trong `TASK03D_REPORT.md`, cho schema 1 và 2. Suggested là **view**: không ghi workspace, không sửa raw proposal/score/box; box ẩn luôn còn kèm lý do.
+
+- Theo 03D: alias chỉ map cụm cùng một nhóm (`bottle jar` → bottle; `##per`, `cup bottle cap` giữ unknown); ẩn nghi trùng khi cùng lớp đã biết, IoU ≥ 0,85, tỉ lệ diện tích ≥ 0,8, lệch tâm ≤ 0,15 cạnh ngắn của box nhỏ, keeper theo score rồi proposal ID, không gộp dây chuyền/khác lớp/unknown; liệt kê mọi cặp IoU ≥ 0,8; tiny (cạnh < 3 px hoặc < 16 px²) chỉ gắn nhãn.
+- Không có trong 03D, là **tùy chọn** (mặc định chỉ gắn nhãn): `min_score` theo nhóm, `hide_tiny`, `hide_oversized` (box ≥ 90% khung). Không có "ưu tiên nhãn": chồng lấn khác lớp chỉ gắn `cross_class_overlap`, box `medical` không bao giờ bị lớp khác ẩn.
+- Schema 2: gợi ý mang sẵn `kind/material/food_residue/battery_visible` để đưa vào draft; vùng `ignore` của draft chỉ được đọc để gắn `inside_ignore_region`.
+
+```bash
+$T -m scripts.teacher_student suggest-compare --workspace <ws> --bundle <bundle>.json [--variants v.json]
+```
+
+Đợt thử 30 ảnh medical (`manifests/medical_train_sample300_seed42.json`, offset 0, 10/lớp, RTX 4050, 01/12): 13 giây cả nạp model, ~190 ms/ảnh, VRAM đỉnh 1,2 GB. Raw 189 box (6,3/ảnh) → Suggested 176 (13 nghi trùng); thêm `hide_oversized` → 141; không ảnh nào về 0 box. Ảnh có ≥ 1 box `medical`: găng tay 8/10, khẩu trang 4/10, bơm/kim tiêm 9/10; 133/176 box hiển thị mang nhãn không phải y tế trên ảnh chỉ có một vật y tế, tức lỗi chính là **sai lớp**, hậu xử lý không sửa được. Chưa chạy 300 ảnh, chờ duyệt ngưỡng.

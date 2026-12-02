@@ -201,3 +201,63 @@ def test_lan_server_requires_access_code(parent):
         assert client.get('/api/session').status_code == 200  # cookie set by the first visit
     with TestClient(create_app(ws), base_url='http://192.168.1.5:8001') as client:
         assert client.get('/api/session').status_code == 400  # loopback-only mode rejects LAN host
+
+
+def test_plan_split_unstratified_counts_like_plastopol():
+    rows = [{'sha256': f'{k:020x}' + '0' * 44} for k in range(200)]  # no sample_class
+    common, private = split_mod.plan_split(rows, 3, seed=42, common_total=30)
+    assert len(common) == 30 and sorted(len(v) for v in private.values()) == [56, 57, 57]
+    ids = [r['sha256'][:20] for r in rows]
+    assert set(common).isdisjoint(set().union(*private.values())) and sorted(common + sum(private.values(), [])) == sorted(ids)
+    assert split_mod.plan_split(rows, 3, seed=42, common_total=30) == (common, private)  # fixed seed
+    with pytest.raises(ValueError, match='sample_class'):
+        split_mod.plan_split(rows, 3, common_per_class=10, seed=42)
+    with pytest.raises(ValueError, match='đúng một'):
+        split_mod.plan_split(rows, 3, common_per_class=10, seed=42, common_total=30)
+
+
+@pytest.fixture
+def test_parent(tmp_path, monkeypatch):
+    """Test-purpose pool without sample_class, with source hint boxes (PlastOPol-like)."""
+    root = tmp_path / 'repo'
+    (root / 'configs').mkdir(parents=True)
+    shutil.copy(TAXONOMY_V2, root / 'configs/taxonomy_v2.yaml')
+    monkeypatch.setattr(pool_mod, 'REPO_ROOT', root)
+    rng = random.Random(5)
+    rows = []
+    for i in range(10):
+        image = root / f'data/raw/pl/{i}.jpg'
+        image.parent.mkdir(parents=True, exist_ok=True)
+        Image.frombytes('RGB', (100, 80), rng.randbytes(100 * 80 * 3)).save(image)
+        rows.append({'image': image.relative_to(root).as_posix(), 'sha256': sha256(image), 'source': 'plastopol',
+                     'license': 'UNIT_FIXTURE_ONLY', 'hint_boxes': [{'box': [10, 10, 40, 40], 'raw_label': 'Trash'}]})
+    write_json(root / 'pool.json', rows)
+    ws = root / 'ws_test'
+    pool_mod.prepare_pool(root / 'pool.json', ws, 'test', taxonomy_path=root / 'configs/taxonomy_v2.yaml', name='test_ws')
+    cfg = read_json(ws / 'workspace.json')
+    entries = []
+    for image_id in cfg['image_ids']:
+        rec = get_item(ws, image_id)
+        entries.append({'image_id': image_id, 'image_sha256': rec['source']['image_sha256'], 'split': 'test', 'width': 100, 'height': 80,
+                        'proposals': [{'proposal_id': 'on', 'class_id': ID['medical'], 'class_name': 'medical', 'raw_label': 'syringe',
+                                       'box': [11, 11, 40, 40], 'confidence': .5, 'confidence_kind': 'detector_score'},
+                                      {'proposal_id': 'off', 'class_id': ID['cup'], 'class_name': 'cup', 'raw_label': 'cup',
+                                       'box': [60, 40, 90, 70], 'confidence': .5, 'confidence_kind': 'detector_score'}]})
+    import_teacher(ws, {'schema_version': 1, 'teacher': {'kind': 'grounding_dino', 'execution_mode': 'local', 'model_id': 'm', 'version': 'v',
+                        'run_id': 'r', 'generated_at': 'now', 'producer': 'unit', 'adapter_version': 'a', 'prompt_sha256': '0' * 64,
+                        'artifact_sha256': '1' * 64, 'coordinate_space': 'xyxy_pixels_exif_oriented', 'is_simulated': False},
+                        'images': entries})
+    return root, ws
+
+
+def test_split_unstratified_keeps_source_boxes_unlabeled(test_parent):
+    root, ws = test_parent
+    out = split_mod.split(ws, root, 'pt', reviewers=3, common_total=4, seed=42)
+    cfgs = [read_json(root / f'pt_p{k}' / 'workspace.json') for k in (1, 2, 3)]
+    assert out['common_ids'] == 4 and sorted(len(c['image_ids']) for c in cfgs) == [6, 6, 6]  # 4 + 2 private each
+    assert all(c['purpose'] == 'test' and c['split']['stratified'] is False and c['split']['common_total'] == 4 for c in cfgs)
+    rec = get_item(root / 'pt_p1', cfgs[0]['image_ids'][0])
+    # source box kept, still unlabeled (no Teacher class copied); overlapping 'syringe' dropped; outside 'cup' added
+    assert [(b['origin'], b['class_id'], b['box']) for b in rec['draft_boxes']] == [
+        ('original', None, [10.0, 10.0, 40.0, 40.0]), ('teacher', ID['cup'], [60, 40, 90, 70])]
+    assert rec['history'][-1]['kept_existing_boxes'] == 1 and rec['history'][-1]['added_teacher_boxes'] == 1

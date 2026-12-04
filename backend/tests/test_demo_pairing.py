@@ -113,3 +113,47 @@ def test_spa_serving_never_shadows_api(api_client, monkeypatch, tmp_path):  # no
     assert api_client.get('/api/does-not-exist').status_code == 404
     assert api_client.get('/../backend/app/main.py').status_code in (200, 404) and 'import' not in api_client.get('/../backend/app/main.py').text
     assert api_client.get('/api/decision/info').status_code == 200
+
+
+@pytest.fixture
+def demo_dir(tmp_path, monkeypatch):
+    (tmp_path / 'images').mkdir(); (tmp_path / 'replay').mkdir()
+    (tmp_path / 'images/d1.jpg').write_bytes(sharp_jpeg())
+    models = {'detector_checkpoint_sha256': 'a', 'battery_checkpoint_sha256': 'b', 'decision_engine_config_sha256': 'c'}
+    (tmp_path / 'manifest.json').write_text(json.dumps({'note_vi': 'chọn để minh họa', 'models': models, 'items': [
+        {'id': 'd1', 'scenario': 1, 'title_vi': 'Chai', 'image': str(tmp_path / 'images/d1.jpg')}]}))
+    (tmp_path / 'replay/d1.json').write_text(json.dumps({'demo_id': 'd1', 'models': models,
+                                                          'result': {'objects': [], 'image_hazard': False, 'state_counts': {}}}))
+    monkeypatch.setattr(demo_routes, 'DEMO_DIR', tmp_path)
+    monkeypatch.setattr(demo_routes, 'ROOT', tmp_path)   # manifest image paths resolve here (absolute in the fixture)
+    monkeypatch.setattr(demo_routes, 'current_models', lambda: models)
+    monkeypatch.delenv('WASTE_DEMO_REPLAY', raising=False)
+    return tmp_path
+
+
+def test_demo_set_live_replay_and_fallback(api_client, fake_models, demo_dir, monkeypatch):  # noqa: F811
+    listing = api_client.get('/api/demo/set').json()
+    assert listing['items'][0]['id'] == 'd1' and listing['replay_forced'] is False
+    assert api_client.get('/api/demo/set/d1/image.jpg').status_code == 200
+    assert api_client.get('/api/demo/set/nope/image.jpg').status_code == 404
+    live = api_client.post('/api/demo/set/d1/analyze').json()
+    assert 'replay' not in live and live['demo_id'] == 'd1' and live['objects'][0]['decision']['state'] == 'CONFIRM'
+    monkeypatch.setenv('WASTE_DEMO_REPLAY', '1')
+    forced = api_client.post('/api/demo/set/d1/analyze').json()
+    assert forced['replay'] == {'reason': 'forced_by_config', 'stale': False, 'computed_with': forced['replay']['computed_with']}
+    monkeypatch.delenv('WASTE_DEMO_REPLAY')
+
+    def broken(image, q):
+        raise yolo.YoloServiceError('yolo_model_unavailable', 'unavailable', 'Thiếu checkpoint')
+    monkeypatch.setattr(yolo, 'detect', broken)
+    monkeypatch.setattr(demo_routes, 'current_models', lambda: {'detector_checkpoint_sha256': 'other'})
+    fallback = api_client.post('/api/demo/set/d1/analyze').json()
+    assert fallback['replay']['reason'] == 'live_model_unavailable' and fallback['replay']['stale'] is True
+
+
+def test_demo_into_pair_session(api_client, fake_models, demo_dir):  # noqa: F811
+    sid = api_client.post('/api/pair/sessions').json()['session_id']
+    entry = api_client.post(f'/api/pair/sessions/{sid}/demo/d1').json()
+    assert entry['source'] == 'demo' and entry['seq'] == 1
+    assert api_client.get(f'/api/pair/sessions/{sid}').json()['latest']['source'] == 'demo'
+    assert api_client.post(f'/api/pair/sessions/{sid}/demo/nope').status_code == 404

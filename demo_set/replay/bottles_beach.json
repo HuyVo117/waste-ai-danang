@@ -1,0 +1,318 @@
+{
+ "demo_id": "bottles_beach",
+ "models": {
+  "detector_checkpoint_sha256": "dc8f481be1668c960b78264db70c5f48c44d42b8fcb2fab93d23625532225efc",
+  "battery_checkpoint_sha256": "d49244d539b00f3f6c9265be66963925b2b0a7d4f05f0b3fb09d5f46b9688b4e",
+  "decision_engine_config_sha256": "a2df0b73c67790309c15f0ac8e93e9f8bf5a5eb0dc31e2f935a55cd778f82665"
+ },
+ "result": {
+  "engine": {
+   "engine_version": "decision-engine-v1",
+   "config_sha256": "a2df0b73c67790309c15f0ac8e93e9f8bf5a5eb0dc31e2f935a55cd778f82665",
+   "thresholds": {
+    "status": "provisional_not_tuned_on_val_dev",
+    "accept_confidence": 0.5,
+    "hazard_confidence": 0.5,
+    "min_box_side_px": 32,
+    "max_battery_crops": 20,
+    "crop_padding": 0.1
+   },
+   "groups": [
+    "bottle",
+    "can",
+    "cup",
+    "paper",
+    "cigarette",
+    "cap_lid",
+    "bag_film",
+    "medical",
+    "styrofoam",
+    "carton",
+    "other_litter"
+   ],
+   "materials": [
+    "plastic",
+    "paper",
+    "metal",
+    "glass",
+    "food",
+    "residual"
+   ],
+   "detector_adapters": {
+    "object_groups_v1": {
+     "missing_v2_groups": [
+      "medical",
+      "styrofoam"
+     ]
+    }
+   },
+   "bin_colours": "not_specified: no Da Nang bin-colour regulation found",
+   "detector_adapter": "object_groups_v1"
+  },
+  "image_width": 1280,
+  "image_height": 960,
+  "quality_assessment": {
+   "is_acceptable": true,
+   "has_warnings": false,
+   "brightness_score": 113.7,
+   "sharpness_score": 5126.5,
+   "warnings": []
+  },
+  "objects": [
+   {
+    "index": 0,
+    "detection": {
+     "class_id": 0,
+     "class_name": "bottle_jar",
+     "label_vi": "Chai / lọ",
+     "confidence": 0.9203174710273743,
+     "bounding_box": [
+      629.4473876953125,
+      476.1033630371094,
+      802.5751953125,
+      738.5831298828125
+     ],
+     "is_uncertain": false,
+     "uncertainty_note": null
+    },
+    "decision": {
+     "engine_version": "decision-engine-v1",
+     "state": "ACCEPT",
+     "reasons": [
+      "mapping_table"
+     ],
+     "group": "bottle",
+     "group_label_vi": "Chai / lọ",
+     "material": "plastic",
+     "material_label_vi": "Nhựa",
+     "material_alternatives": [
+      "glass"
+     ],
+     "bin": {
+      "id": "recyclable",
+      "law_group": 1,
+      "label_vi": "Chất thải có khả năng tái sử dụng, tái chế"
+     },
+     "instruction_vi": "Tháo nắp, đổ hết nước, nén gọn.",
+     "questions": [],
+     "message_vi": "Chai / lọ → Nhựa. Nếu thực ra là thủy tinh, hãy sửa vật liệu.",
+     "thresholds_provisional": true
+    },
+    "knowledge_base": {
+     "material_id": "plastic",
+     "label_vi": "Nhựa (Plastic)",
+     "guidance": "Tráng sạch cặn chất lỏng hoặc dầu mỡ thừa, bóp xẹp chai/hộp nhựa để tiết kiệm thể tích trước khi bỏ vào thùng rác tái chế. Tháo rời nắp và nhãn mác nếu có thể.",
+     "special_destination": null,
+     "tips": [
+      "Đổ hết nước và chất lỏng còn đọng lại bên trong",
+      "Tráng sơ qua nước sạch nếu còn dính dầu mỡ/thức ăn",
+      "Bóp xẹp chai hoặc cán phẳng hộp để giảm 70% thể tích chứa",
+      "Phân loại riêng nắp chai (nhựa HDPE) và thân chai (nhựa PET)"
+     ]
+    },
+    "battery": {
+     "battery_suspected": false,
+     "battery_score": 1.4551484461833297e-09
+    }
+   },
+   {
+    "index": 1,
+    "detection": {
+     "class_id": 0,
+     "class_name": "bottle_jar",
+     "label_vi": "Chai / lọ",
+     "confidence": 0.8888874053955078,
+     "bounding_box": [
+      526.34814453125,
+      111.67022705078125,
+      954.314453125,
+      542.2451171875
+     ],
+     "is_uncertain": false,
+     "uncertainty_note": null
+    },
+    "decision": {
+     "engine_version": "decision-engine-v1",
+     "state": "ACCEPT",
+     "reasons": [
+      "mapping_table"
+     ],
+     "group": "bottle",
+     "group_label_vi": "Chai / lọ",
+     "material": "plastic",
+     "material_label_vi": "Nhựa",
+     "material_alternatives": [
+      "glass"
+     ],
+     "bin": {
+      "id": "recyclable",
+      "law_group": 1,
+      "label_vi": "Chất thải có khả năng tái sử dụng, tái chế"
+     },
+     "instruction_vi": "Tháo nắp, đổ hết nước, nén gọn.",
+     "questions": [],
+     "message_vi": "Chai / lọ → Nhựa. Nếu thực ra là thủy tinh, hãy sửa vật liệu.",
+     "thresholds_provisional": true
+    },
+    "knowledge_base": {
+     "material_id": "plastic",
+     "label_vi": "Nhựa (Plastic)",
+     "guidance": "Tráng sạch cặn chất lỏng hoặc dầu mỡ thừa, bóp xẹp chai/hộp nhựa để tiết kiệm thể tích trước khi bỏ vào thùng rác tái chế. Tháo rời nắp và nhãn mác nếu có thể.",
+     "special_destination": null,
+     "tips": [
+      "Đổ hết nước và chất lỏng còn đọng lại bên trong",
+      "Tráng sơ qua nước sạch nếu còn dính dầu mỡ/thức ăn",
+      "Bóp xẹp chai hoặc cán phẳng hộp để giảm 70% thể tích chứa",
+      "Phân loại riêng nắp chai (nhựa HDPE) và thân chai (nhựa PET)"
+     ]
+    },
+    "battery": {
+     "battery_suspected": false,
+     "battery_score": 2.6697794965002686e-05
+    }
+   },
+   {
+    "index": 2,
+    "detection": {
+     "class_id": 8,
+     "class_name": "other_litter",
+     "label_vi": "Vật thể rác khác",
+     "confidence": 0.8212960958480835,
+     "bounding_box": [
+      1011.6378173828125,
+      539.9722900390625,
+      1233.5299072265625,
+      752.430419921875
+     ],
+     "is_uncertain": false,
+     "uncertainty_note": null
+    },
+    "decision": {
+     "engine_version": "decision-engine-v1",
+     "state": "REVIEW",
+     "reasons": [
+      "other_litter_group"
+     ],
+     "group": "other_litter",
+     "group_label_vi": "Rác khác, không rõ loại",
+     "material": null,
+     "material_label_vi": null,
+     "material_alternatives": [],
+     "bin": null,
+     "instruction_vi": null,
+     "questions": [],
+     "message_vi": "Hệ thống không tự quyết: vật thuộc nhóm \"rác khác\".",
+     "thresholds_provisional": true
+    },
+    "knowledge_base": null,
+    "battery": {
+     "battery_suspected": false,
+     "battery_score": 7.43821928494981e-08
+    }
+   }
+  ],
+  "state_counts": {
+   "ACCEPT": 2,
+   "CONFIRM": 0,
+   "REVIEW": 1,
+   "HAZARD": 0
+  },
+  "image_hazard": false,
+  "battery_branch": {
+   "status": "completed",
+   "threshold": 0.95,
+   "screened_objects": 3,
+   "skipped_objects": 0,
+   "image": {
+    "battery_suspected": false,
+    "battery_score": 2.2032303093055816e-07
+   },
+   "objects": {
+    "0": {
+     "battery_suspected": false,
+     "battery_score": 1.4551484461833297e-09
+    },
+    "1": {
+     "battery_suspected": false,
+     "battery_score": 2.6697794965002686e-05
+    },
+    "2": {
+     "battery_suspected": false,
+     "battery_score": 7.43821928494981e-08
+    }
+   },
+   "score_is_calibrated_probability": false,
+   "note": "Classifier pin thử nghiệm, huấn luyện trên ảnh cận cảnh; điểm thấp không xác nhận an toàn."
+  },
+  "detector": {
+   "model": {
+    "model_id": "yolo26n_multisource30_v1",
+    "architecture": "YOLO26n",
+    "model_version": "yolo26n_multisource30_v1@dc8f481be166",
+    "task": "detect",
+    "taxonomy": "object_groups",
+    "checkpoint_sha256": "dc8f481be1668c960b78264db70c5f48c44d42b8fcb2fab93d23625532225efc",
+    "training_ultralytics_version": "8.4.208",
+    "runtime_ultralytics_version": "8.4.208",
+    "input_size": 640,
+    "class_mapping": [
+     {
+      "class_id": 0,
+      "class_name": "bottle_jar",
+      "label_vi": "Chai / lọ"
+     },
+     {
+      "class_id": 1,
+      "class_name": "can",
+      "label_vi": "Lon"
+     },
+     {
+      "class_id": 2,
+      "class_name": "cup",
+      "label_vi": "Cốc"
+     },
+     {
+      "class_id": 3,
+      "class_name": "carton",
+      "label_vi": "Hộp carton"
+     },
+     {
+      "class_id": 4,
+      "class_name": "cap_lid",
+      "label_vi": "Nắp"
+     },
+     {
+      "class_id": 5,
+      "class_name": "bag_film_wrapper",
+      "label_vi": "Túi / màng / vỏ gói"
+     },
+     {
+      "class_id": 6,
+      "class_name": "paper",
+      "label_vi": "Giấy"
+     },
+     {
+      "class_id": 7,
+      "class_name": "cigarette",
+      "label_vi": "Đầu lọc thuốc lá"
+     },
+     {
+      "class_id": 8,
+      "class_name": "other_litter",
+      "label_vi": "Vật thể rác khác"
+     }
+    ]
+   },
+   "confidence_threshold": 0.25,
+   "processing_time_ms": 51.452
+  },
+  "limitations": [
+   "Detector hiện tại (taxonomy v1) chưa có nhóm: medical, styrofoam.",
+   "Ngưỡng là tạm thời, chưa chỉnh trên val_dev; chưa kiểm định tại Đà Nẵng.",
+   "Màu thùng không hiển thị vì chưa tìm thấy quy định màu thùng của Đà Nẵng."
+  ],
+  "notes": [],
+  "experimental": true,
+  "confirmed_safe": false
+ }
+}

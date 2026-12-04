@@ -1,0 +1,330 @@
+{
+ "built_at": "2026-12-04T19:05:03+00:00",
+ "models": {
+  "detector_checkpoint_sha256": "dc8f481be1668c960b78264db70c5f48c44d42b8fcb2fab93d23625532225efc",
+  "battery_checkpoint_sha256": "d49244d539b00f3f6c9265be66963925b2b0a7d4f05f0b3fb09d5f46b9688b4e",
+  "decision_engine_config_sha256": "a2df0b73c67790309c15f0ac8e93e9f8bf5a5eb0dc31e2f935a55cd778f82665"
+ },
+ "note_vi": "Ảnh được chọn để minh họa; số liệu đại diện nằm ở trang Đánh giá.",
+ "items": [
+  {
+   "id": "bottle_clear",
+   "scenario": 1,
+   "title_vi": "Chai nhựa rõ nét",
+   "note_vi": null,
+   "image": "demo_set/images/bottle_clear.jpg",
+   "sha256": "3be94f2b3a2954c76b56e52b122ae61d56473b283bfcf25485b2bdfde5ff516f",
+   "source": {
+    "path": "data/raw/plastopol/extracted/images/135183.jpg",
+    "dataset": "PlastOPol (Zenodo 5829156), split train_val",
+    "license": "CC BY 4.0",
+    "author": "Córdova et al. 2022"
+   },
+   "transform": null,
+   "expected": {
+    "objects": [
+     {
+      "bottle": "ACCEPT"
+     }
+    ]
+   },
+   "actual": [
+    [
+     "bottle",
+     "ACCEPT",
+     0.92
+    ]
+   ],
+   "image_hazard": false,
+   "check": "pass"
+  },
+  {
+   "id": "bottles_beach",
+   "scenario": 1,
+   "title_vi": "Hai chai nhựa trên bãi biển",
+   "note_vi": null,
+   "image": "demo_set/images/bottles_beach.jpg",
+   "sha256": "b19dfa514fe256cc17f366314f809557e0b1c6cb62814f740844b6ef9dac2c6e",
+   "source": {
+    "path": "data/raw/plastopol/extracted/images/297323.jpg",
+    "dataset": "PlastOPol (Zenodo 5829156), split train_val",
+    "license": "CC BY 4.0",
+    "author": "Córdova et al. 2022"
+   },
+   "transform": null,
+   "expected": {
+    "objects": [
+     {
+      "bottle": "ACCEPT"
+     }
+    ]
+   },
+   "actual": [
+    [
+     "bottle",
+     "ACCEPT",
+     0.92
+    ],
+    [
+     "bottle",
+     "ACCEPT",
+     0.89
+    ],
+    [
+     "other_litter",
+     "REVIEW",
+     0.82
+    ]
+   ],
+   "image_hazard": false,
+   "check": "pass"
+  },
+  {
+   "id": "cup_unclear",
+   "scenario": 2,
+   "title_vi": "Cốc dùng một lần — giấy hay nhựa?",
+   "note_vi": null,
+   "image": "demo_set/images/cup_unclear.jpg",
+   "sha256": "19179ecb66df77efabbb2344e0738f559b4b26ee72bc3abc5471c5dfecf8b929",
+   "source": {
+    "path": "data/raw/plastopol/extracted/images/133996.jpg",
+    "dataset": "PlastOPol (Zenodo 5829156), split train_val",
+    "license": "CC BY 4.0",
+    "author": "Córdova et al. 2022"
+   },
+   "transform": null,
+   "expected": {
+    "objects": [
+     {
+      "cup": "CONFIRM"
+     }
+    ]
+   },
+   "actual": [
+    [
+     "cup",
+     "CONFIRM",
+     0.67
+    ]
+   ],
+   "image_hazard": false,
+   "check": "pass"
+  },
+  {
+   "id": "battery_cells",
+   "scenario": 3,
+   "title_vi": "Pin đại (D)",
+   "note_vi": null,
+   "image": "demo_set/images/battery_cells.jpg",
+   "sha256": "e697e02d1615b55ef4b86c3dad895abd10e5ee71735715677b354321ec079e9c",
+   "source": {
+    "path": "data/raw/openimages/demo_pool/8110c58c9dcfba36.jpg",
+    "dataset": "Open Images V7 validation",
+    "license": "CC BY 2.0",
+    "author": "Eric.Ray",
+    "url": "https://www.flickr.com/photos/12707238@N00/16420108385/"
+   },
+   "transform": null,
+   "expected": {
+    "image_hazard": true
+   },
+   "actual": [],
+   "image_hazard": true,
+   "check": "pass"
+  },
+  {
+   "id": "battery_device",
+   "scenario": 3,
+   "title_vi": "Pin AA lắp trong thiết bị",
+   "note_vi": null,
+   "image": "demo_set/images/battery_device.jpg",
+   "sha256": "5eef83aa6cb784eea2e31e944c737e9c7970951e7d1fdf5a3b21bc9f0c2872a2",
+   "source": {
+    "path": "data/raw/openimages/demo_pool/3e49bcc3a5c190f6.jpg",
+    "dataset": "Open Images V7 test",
+    "license": "CC BY 2.0",
+    "author": "makelessnoise",
+    "url": "https://www.flickr.com/photos/makelessnoise/2037089402"
+   },
+   "transform": null,
+   "expected": {
+    "objects": [
+     {
+      "any": "HAZARD"
+     }
+    ]
+   },
+   "actual": [
+    [
+     "other_litter",
+     "HAZARD",
+     0.6
+    ],
+    [
+     "bottle",
+     "HAZARD",
+     0.38
+    ],
+    [
+     "carton",
+     "HAZARD",
+     0.32
+    ],
+    [
+     "other_litter",
+     "HAZARD",
+     0.29
+    ],
+    [
+     "carton",
+     "REVIEW",
+     0.27
+    ]
+   ],
+   "image_hazard": true,
+   "check": "pass"
+  },
+  {
+   "id": "battery_laptop",
+   "scenario": 3,
+   "title_vi": "Pin laptop",
+   "note_vi": null,
+   "image": "demo_set/images/battery_laptop.jpg",
+   "sha256": "9aa53ec8a2a2fafc9375f9522148b601bdfa097ed20e20c79938d52624fc9294",
+   "source": {
+    "path": "data/raw/openimages/demo_pool/5cd7fe5bbb174524.jpg",
+    "dataset": "Open Images V7 test",
+    "license": "CC BY 2.0",
+    "author": "Shop Xtreme",
+    "url": "https://www.flickr.com/photos/shopxtreme/4565404314"
+   },
+   "transform": null,
+   "expected": {
+    "objects": [
+     {
+      "any": "HAZARD"
+     }
+    ]
+   },
+   "actual": [
+    [
+     "carton",
+     "HAZARD",
+     0.26
+    ]
+   ],
+   "image_hazard": true,
+   "check": "pass"
+  },
+  {
+   "id": "clean_lawn",
+   "scenario": 4,
+   "title_vi": "Bãi cỏ, không có rác",
+   "note_vi": null,
+   "image": "demo_set/images/clean_lawn.jpg",
+   "sha256": "cf8b0b96b9d197337b1df8f0bdd5afeb5df469e94abcbb9eeafce292d20a6586",
+   "source": {
+    "path": "data/raw/openimages/demo_pool/0dd09cf15ce15412.jpg",
+    "dataset": "Open Images V7 validation",
+    "license": "CC BY 2.0",
+    "author": "EvelynGiggles",
+    "url": "https://www.flickr.com/photos/evelynishere/3642041101"
+   },
+   "transform": null,
+   "expected": {
+    "objects": []
+   },
+   "actual": [],
+   "image_hazard": false,
+   "check": "pass"
+  },
+  {
+   "id": "clean_cafe",
+   "scenario": 4,
+   "title_vi": "Sàn quán cà phê sạch",
+   "note_vi": null,
+   "image": "demo_set/images/clean_cafe.jpg",
+   "sha256": "0e819184ddfd0962ec88c0c3950754583c7dfc7ea30e34af6b88e52cba0a4a6c",
+   "source": {
+    "path": "data/raw/openimages/demo_pool/8181e1fa3f23418f.jpg",
+    "dataset": "Open Images V7 validation",
+    "license": "CC BY 2.0",
+    "author": "scottjacksonx",
+    "url": "https://www.flickr.com/photos/scottjacksonx/3835915189"
+   },
+   "transform": null,
+   "expected": {
+    "objects": []
+   },
+   "actual": [],
+   "image_hazard": false,
+   "check": "pass"
+  },
+  {
+   "id": "bottle_blurred",
+   "scenario": 5,
+   "title_vi": "Cùng chai nhựa, ảnh bị mờ (làm mờ nhân tạo)",
+   "note_vi": null,
+   "image": "demo_set/images/bottle_blurred.jpg",
+   "sha256": "1bcba1f600c0b16abab37e816b43c5a629b8be42f64fe9ef8463a1e2a38a9774",
+   "source": {
+    "path": "data/raw/plastopol/extracted/images/135183.jpg",
+    "dataset": "PlastOPol (Zenodo 5829156), split train_val",
+    "license": "CC BY 4.0 (modified: blurred)",
+    "author": "Córdova et al. 2022"
+   },
+   "transform": {
+    "gaussian_blur": 4
+   },
+   "expected": {
+    "objects": [
+     {
+      "bottle": "REVIEW"
+     }
+    ]
+   },
+   "actual": [
+    [
+     "bottle",
+     "REVIEW",
+     0.81
+    ]
+   ],
+   "image_hazard": false,
+   "check": "pass"
+  },
+  {
+   "id": "mask_limitation",
+   "scenario": "limitation",
+   "title_vi": "Khẩu trang vứt ngoài đường — giới hạn của detector v1",
+   "note_vi": "Detector v1 chưa có nhóm rác y tế; kết quả được ghi nguyên trạng. Dùng nút 'Tôi nghi đây là rác y tế'.",
+   "image": "demo_set/images/mask_limitation.jpg",
+   "sha256": "0eb91d93a2ef06fd74ed7a8ac6365ffcc18d37ff4a720dd0388e382a23aac541",
+   "source": {
+    "path": "data/raw/masknet/repo/Resized/MaskNet - Resized (1).jpg",
+    "dataset": "MaskNet (Peyvandi et al. 2022)",
+    "license": "MIT",
+    "author": "Peyvandi et al. 2022",
+    "url": "https://github.com/Tenebris97/MaskNet"
+   },
+   "transform": null,
+   "expected": {
+    "record_actual": true
+   },
+   "actual": [
+    [
+     "other_litter",
+     "REVIEW",
+     0.53
+    ],
+    [
+     "carton",
+     "REVIEW",
+     0.3
+    ]
+   ],
+   "image_hazard": false,
+   "check": "pass"
+  }
+ ]
+}

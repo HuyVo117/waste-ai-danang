@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import DemoGallery from './DemoGallery.jsx';
 import ResultView from './ResultView.jsx';
 import { api, prepareImage } from './api.js';
 import { phoneUrl, phoneUrlReachable } from './logic.mjs';
@@ -64,6 +65,14 @@ export default function DisplayPage() {
     seen.current = `${updated.seq}:${updated.version}`; setEntry(updated);
   }
 
+  async function showDemo(item) {
+    setError('');
+    try {
+      const updated = await api(`/api/pair/sessions/${encodeURIComponent(session.session_id)}/demo/${item.id}`, { method: 'POST' });
+      seen.current = `${updated.seq}:${updated.version}`; setEntry(updated); setShowQr(false);
+    } catch (err) { setError(err.message); }
+  }
+
   async function uploadHere(file) {
     if (!file) return;
     setError('');
@@ -89,6 +98,7 @@ export default function DisplayPage() {
       </div>
     </div>
     {error && <p role="alert" className="error">{error}</p>}
+    {session && <DemoGallery onPick={showDemo} busy={false} />}
     {session && showQr && <div className="qr-panel">
       <img className="qr" src={`/api/pair/qr.svg?data=${encodeURIComponent(link)}`} alt="Mã QR để mở trang chụp ảnh trên điện thoại" />
       <div>
@@ -104,7 +114,7 @@ export default function DisplayPage() {
     </div>}
     {!entry && session && <p className="status waiting">Đang chờ ảnh từ điện thoại…</p>}
     {entry && <>
-      <p className="small">Ảnh #{entry.seq} · từ {entry.source === 'phone' ? 'điện thoại' : 'máy này'} · {new Date(entry.received_at * 1000).toLocaleTimeString('vi-VN')}</p>
+      <p className="small">Ảnh #{entry.seq} · từ {entry.source === 'phone' ? 'điện thoại' : entry.source === 'demo' ? 'ảnh mẫu demo' : 'máy này'} · {new Date(entry.received_at * 1000).toLocaleTimeString('vi-VN')}</p>
       <ResultView large imageUrl={entry.image_url} result={entry.result} onResolve={resolve} />
     </>}
   </section>;

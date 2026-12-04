@@ -1,0 +1,436 @@
+{
+ "demo_id": "battery_device",
+ "models": {
+  "detector_checkpoint_sha256": "dc8f481be1668c960b78264db70c5f48c44d42b8fcb2fab93d23625532225efc",
+  "battery_checkpoint_sha256": "d49244d539b00f3f6c9265be66963925b2b0a7d4f05f0b3fb09d5f46b9688b4e",
+  "decision_engine_config_sha256": "a2df0b73c67790309c15f0ac8e93e9f8bf5a5eb0dc31e2f935a55cd778f82665"
+ },
+ "result": {
+  "engine": {
+   "engine_version": "decision-engine-v1",
+   "config_sha256": "a2df0b73c67790309c15f0ac8e93e9f8bf5a5eb0dc31e2f935a55cd778f82665",
+   "thresholds": {
+    "status": "provisional_not_tuned_on_val_dev",
+    "accept_confidence": 0.5,
+    "hazard_confidence": 0.5,
+    "min_box_side_px": 32,
+    "max_battery_crops": 20,
+    "crop_padding": 0.1
+   },
+   "groups": [
+    "bottle",
+    "can",
+    "cup",
+    "paper",
+    "cigarette",
+    "cap_lid",
+    "bag_film",
+    "medical",
+    "styrofoam",
+    "carton",
+    "other_litter"
+   ],
+   "materials": [
+    "plastic",
+    "paper",
+    "metal",
+    "glass",
+    "food",
+    "residual"
+   ],
+   "detector_adapters": {
+    "object_groups_v1": {
+     "missing_v2_groups": [
+      "medical",
+      "styrofoam"
+     ]
+    }
+   },
+   "bin_colours": "not_specified: no Da Nang bin-colour regulation found",
+   "detector_adapter": "object_groups_v1"
+  },
+  "image_width": 1024,
+  "image_height": 683,
+  "quality_assessment": {
+   "is_acceptable": true,
+   "has_warnings": false,
+   "brightness_score": 201.0,
+   "sharpness_score": 119.3,
+   "warnings": []
+  },
+  "objects": [
+   {
+    "index": 0,
+    "detection": {
+     "class_id": 8,
+     "class_name": "other_litter",
+     "label_vi": "Vật thể rác khác",
+     "confidence": 0.5993344783782959,
+     "bounding_box": [
+      581.4528198242188,
+      89.2920150756836,
+      918.8367919921875,
+      353.5285949707031
+     ],
+     "is_uncertain": false,
+     "uncertainty_note": null
+    },
+    "decision": {
+     "engine_version": "decision-engine-v1",
+     "state": "HAZARD",
+     "reasons": [
+      "battery_branch_positive"
+     ],
+     "group": "other_litter",
+     "group_label_vi": "Rác khác, không rõ loại",
+     "material": null,
+     "material_label_vi": null,
+     "material_alternatives": [],
+     "bin": {
+      "id": "hazardous",
+      "law_group": 3,
+      "sub": "3.1",
+      "label_vi": "Chất thải nguy hại (giữ riêng, mang tới điểm thu gom)"
+     },
+     "instruction_vi": "Giữ nguyên hình dạng, không tháo rời, không đục/ép/đốt; mang tới điểm thu gom pin.",
+     "questions": [],
+     "message_vi": "Nghi có pin: không bỏ vào thùng thường.",
+     "thresholds_provisional": true
+    },
+    "knowledge_base": {
+     "material_id": "battery",
+     "label_vi": "Pin & Ắc quy (Chất thải nguy hại)",
+     "guidance": "CẢNH BÁO NGUY HIỂM: Tuyệt đối KHÔNG vứt pin vào thùng rác sinh hoạt hoặc thùng tái chế kim loại thông thường! Pin chứa hóa chất độc hại và có nguy cơ phát nổ, rò rỉ kim loại nặng gây ô nhiễm nguồn nước.",
+     "special_destination": "Điểm thu gom pin cũ tại Siêu thị, UBND Phường, Trường học hoặc Hệ thống thu hồi pin chuyên dụng",
+     "tips": [
+      "Dán băng dính 2 cực pin để tránh chập mạch phát hỏa",
+      "Gom pin cũ vào hộp nhựa riêng tại nhà",
+      "Gửi pin đến trạm thu gom pin nguy hại của phường hoặc siêu thị",
+      "TUYỆT ĐỐI KHÔNG đốt pin hoặc vứt lẫn vào thùng rác tái chế kim loại"
+     ]
+    },
+    "battery": {
+     "battery_suspected": true,
+     "battery_score": 0.9950321912765503
+    }
+   },
+   {
+    "index": 1,
+    "detection": {
+     "class_id": 0,
+     "class_name": "bottle_jar",
+     "label_vi": "Chai / lọ",
+     "confidence": 0.37677639722824097,
+     "bounding_box": [
+      105.0658187866211,
+      232.19395446777344,
+      611.9212036132812,
+      605.2260131835938
+     ],
+     "is_uncertain": true,
+     "uncertainty_note": "Score thấp hơn ngưỡng cần người kiểm tra."
+    },
+    "decision": {
+     "engine_version": "decision-engine-v1",
+     "state": "HAZARD",
+     "reasons": [
+      "battery_branch_positive"
+     ],
+     "group": "bottle",
+     "group_label_vi": "Chai / lọ",
+     "material": null,
+     "material_label_vi": null,
+     "material_alternatives": [],
+     "bin": {
+      "id": "hazardous",
+      "law_group": 3,
+      "sub": "3.1",
+      "label_vi": "Chất thải nguy hại (giữ riêng, mang tới điểm thu gom)"
+     },
+     "instruction_vi": "Giữ nguyên hình dạng, không tháo rời, không đục/ép/đốt; mang tới điểm thu gom pin.",
+     "questions": [],
+     "message_vi": "Nghi có pin: không bỏ vào thùng thường.",
+     "thresholds_provisional": true
+    },
+    "knowledge_base": {
+     "material_id": "battery",
+     "label_vi": "Pin & Ắc quy (Chất thải nguy hại)",
+     "guidance": "CẢNH BÁO NGUY HIỂM: Tuyệt đối KHÔNG vứt pin vào thùng rác sinh hoạt hoặc thùng tái chế kim loại thông thường! Pin chứa hóa chất độc hại và có nguy cơ phát nổ, rò rỉ kim loại nặng gây ô nhiễm nguồn nước.",
+     "special_destination": "Điểm thu gom pin cũ tại Siêu thị, UBND Phường, Trường học hoặc Hệ thống thu hồi pin chuyên dụng",
+     "tips": [
+      "Dán băng dính 2 cực pin để tránh chập mạch phát hỏa",
+      "Gom pin cũ vào hộp nhựa riêng tại nhà",
+      "Gửi pin đến trạm thu gom pin nguy hại của phường hoặc siêu thị",
+      "TUYỆT ĐỐI KHÔNG đốt pin hoặc vứt lẫn vào thùng rác tái chế kim loại"
+     ]
+    },
+    "battery": {
+     "battery_suspected": true,
+     "battery_score": 0.975897490978241
+    }
+   },
+   {
+    "index": 2,
+    "detection": {
+     "class_id": 3,
+     "class_name": "carton",
+     "label_vi": "Hộp carton",
+     "confidence": 0.3249410390853882,
+     "bounding_box": [
+      178.2173309326172,
+      243.1501007080078,
+      610.1331787109375,
+      590.448974609375
+     ],
+     "is_uncertain": true,
+     "uncertainty_note": "Score thấp hơn ngưỡng cần người kiểm tra."
+    },
+    "decision": {
+     "engine_version": "decision-engine-v1",
+     "state": "HAZARD",
+     "reasons": [
+      "battery_branch_positive"
+     ],
+     "group": "carton",
+     "group_label_vi": "Hộp & thùng carton",
+     "material": null,
+     "material_label_vi": null,
+     "material_alternatives": [],
+     "bin": {
+      "id": "hazardous",
+      "law_group": 3,
+      "sub": "3.1",
+      "label_vi": "Chất thải nguy hại (giữ riêng, mang tới điểm thu gom)"
+     },
+     "instruction_vi": "Giữ nguyên hình dạng, không tháo rời, không đục/ép/đốt; mang tới điểm thu gom pin.",
+     "questions": [],
+     "message_vi": "Nghi có pin: không bỏ vào thùng thường.",
+     "thresholds_provisional": true
+    },
+    "knowledge_base": {
+     "material_id": "battery",
+     "label_vi": "Pin & Ắc quy (Chất thải nguy hại)",
+     "guidance": "CẢNH BÁO NGUY HIỂM: Tuyệt đối KHÔNG vứt pin vào thùng rác sinh hoạt hoặc thùng tái chế kim loại thông thường! Pin chứa hóa chất độc hại và có nguy cơ phát nổ, rò rỉ kim loại nặng gây ô nhiễm nguồn nước.",
+     "special_destination": "Điểm thu gom pin cũ tại Siêu thị, UBND Phường, Trường học hoặc Hệ thống thu hồi pin chuyên dụng",
+     "tips": [
+      "Dán băng dính 2 cực pin để tránh chập mạch phát hỏa",
+      "Gom pin cũ vào hộp nhựa riêng tại nhà",
+      "Gửi pin đến trạm thu gom pin nguy hại của phường hoặc siêu thị",
+      "TUYỆT ĐỐI KHÔNG đốt pin hoặc vứt lẫn vào thùng rác tái chế kim loại"
+     ]
+    },
+    "battery": {
+     "battery_suspected": true,
+     "battery_score": 0.9921883344650269
+    }
+   },
+   {
+    "index": 3,
+    "detection": {
+     "class_id": 8,
+     "class_name": "other_litter",
+     "label_vi": "Vật thể rác khác",
+     "confidence": 0.29277724027633667,
+     "bounding_box": [
+      165.59521484375,
+      244.22512817382812,
+      606.1007690429688,
+      597.0011596679688
+     ],
+     "is_uncertain": true,
+     "uncertainty_note": "Score thấp hơn ngưỡng cần người kiểm tra."
+    },
+    "decision": {
+     "engine_version": "decision-engine-v1",
+     "state": "HAZARD",
+     "reasons": [
+      "battery_branch_positive"
+     ],
+     "group": "other_litter",
+     "group_label_vi": "Rác khác, không rõ loại",
+     "material": null,
+     "material_label_vi": null,
+     "material_alternatives": [],
+     "bin": {
+      "id": "hazardous",
+      "law_group": 3,
+      "sub": "3.1",
+      "label_vi": "Chất thải nguy hại (giữ riêng, mang tới điểm thu gom)"
+     },
+     "instruction_vi": "Giữ nguyên hình dạng, không tháo rời, không đục/ép/đốt; mang tới điểm thu gom pin.",
+     "questions": [],
+     "message_vi": "Nghi có pin: không bỏ vào thùng thường.",
+     "thresholds_provisional": true
+    },
+    "knowledge_base": {
+     "material_id": "battery",
+     "label_vi": "Pin & Ắc quy (Chất thải nguy hại)",
+     "guidance": "CẢNH BÁO NGUY HIỂM: Tuyệt đối KHÔNG vứt pin vào thùng rác sinh hoạt hoặc thùng tái chế kim loại thông thường! Pin chứa hóa chất độc hại và có nguy cơ phát nổ, rò rỉ kim loại nặng gây ô nhiễm nguồn nước.",
+     "special_destination": "Điểm thu gom pin cũ tại Siêu thị, UBND Phường, Trường học hoặc Hệ thống thu hồi pin chuyên dụng",
+     "tips": [
+      "Dán băng dính 2 cực pin để tránh chập mạch phát hỏa",
+      "Gom pin cũ vào hộp nhựa riêng tại nhà",
+      "Gửi pin đến trạm thu gom pin nguy hại của phường hoặc siêu thị",
+      "TUYỆT ĐỐI KHÔNG đốt pin hoặc vứt lẫn vào thùng rác tái chế kim loại"
+     ]
+    },
+    "battery": {
+     "battery_suspected": true,
+     "battery_score": 0.9890790581703186
+    }
+   },
+   {
+    "index": 4,
+    "detection": {
+     "class_id": 3,
+     "class_name": "carton",
+     "label_vi": "Hộp carton",
+     "confidence": 0.26772943139076233,
+     "bounding_box": [
+      87.70899200439453,
+      208.27943420410156,
+      277.599853515625,
+      612.8875122070312
+     ],
+     "is_uncertain": true,
+     "uncertainty_note": "Score thấp hơn ngưỡng cần người kiểm tra."
+    },
+    "decision": {
+     "engine_version": "decision-engine-v1",
+     "state": "REVIEW",
+     "reasons": [
+      "low_confidence"
+     ],
+     "group": "carton",
+     "group_label_vi": "Hộp & thùng carton",
+     "material": null,
+     "material_label_vi": null,
+     "material_alternatives": [],
+     "bin": null,
+     "instruction_vi": null,
+     "questions": [],
+     "message_vi": "Hệ thống không tự quyết: độ tin cậy thấp.",
+     "thresholds_provisional": true
+    },
+    "knowledge_base": null,
+    "battery": {
+     "battery_suspected": false,
+     "battery_score": 0.0009938618168234825
+    }
+   }
+  ],
+  "state_counts": {
+   "ACCEPT": 0,
+   "CONFIRM": 0,
+   "REVIEW": 1,
+   "HAZARD": 4
+  },
+  "image_hazard": true,
+  "battery_branch": {
+   "status": "completed",
+   "threshold": 0.95,
+   "screened_objects": 5,
+   "skipped_objects": 0,
+   "image": {
+    "battery_suspected": true,
+    "battery_score": 0.9994471669197083
+   },
+   "objects": {
+    "0": {
+     "battery_suspected": true,
+     "battery_score": 0.9950321912765503
+    },
+    "1": {
+     "battery_suspected": true,
+     "battery_score": 0.975897490978241
+    },
+    "2": {
+     "battery_suspected": true,
+     "battery_score": 0.9921883344650269
+    },
+    "3": {
+     "battery_suspected": true,
+     "battery_score": 0.9890790581703186
+    },
+    "4": {
+     "battery_suspected": false,
+     "battery_score": 0.0009938618168234825
+    }
+   },
+   "score_is_calibrated_probability": false,
+   "note": "Classifier pin thử nghiệm, huấn luyện trên ảnh cận cảnh; điểm thấp không xác nhận an toàn."
+  },
+  "detector": {
+   "model": {
+    "model_id": "yolo26n_multisource30_v1",
+    "architecture": "YOLO26n",
+    "model_version": "yolo26n_multisource30_v1@dc8f481be166",
+    "task": "detect",
+    "taxonomy": "object_groups",
+    "checkpoint_sha256": "dc8f481be1668c960b78264db70c5f48c44d42b8fcb2fab93d23625532225efc",
+    "training_ultralytics_version": "8.4.208",
+    "runtime_ultralytics_version": "8.4.208",
+    "input_size": 640,
+    "class_mapping": [
+     {
+      "class_id": 0,
+      "class_name": "bottle_jar",
+      "label_vi": "Chai / lọ"
+     },
+     {
+      "class_id": 1,
+      "class_name": "can",
+      "label_vi": "Lon"
+     },
+     {
+      "class_id": 2,
+      "class_name": "cup",
+      "label_vi": "Cốc"
+     },
+     {
+      "class_id": 3,
+      "class_name": "carton",
+      "label_vi": "Hộp carton"
+     },
+     {
+      "class_id": 4,
+      "class_name": "cap_lid",
+      "label_vi": "Nắp"
+     },
+     {
+      "class_id": 5,
+      "class_name": "bag_film_wrapper",
+      "label_vi": "Túi / màng / vỏ gói"
+     },
+     {
+      "class_id": 6,
+      "class_name": "paper",
+      "label_vi": "Giấy"
+     },
+     {
+      "class_id": 7,
+      "class_name": "cigarette",
+      "label_vi": "Đầu lọc thuốc lá"
+     },
+     {
+      "class_id": 8,
+      "class_name": "other_litter",
+      "label_vi": "Vật thể rác khác"
+     }
+    ]
+   },
+   "confidence_threshold": 0.25,
+   "processing_time_ms": 45.418
+  },
+  "limitations": [
+   "Detector hiện tại (taxonomy v1) chưa có nhóm: medical, styrofoam.",
+   "Ngưỡng là tạm thời, chưa chỉnh trên val_dev; chưa kiểm định tại Đà Nẵng.",
+   "Màu thùng không hiển thị vì chưa tìm thấy quy định màu thùng của Đà Nẵng."
+  ],
+  "notes": [
+   "Nhánh pin nghi có pin trong ảnh: tách riêng, không bỏ vào thùng thường."
+  ],
+  "experimental": true,
+  "confirmed_safe": false
+ }
+}

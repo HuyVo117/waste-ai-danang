@@ -148,3 +148,11 @@ button.option.selected { background: var(--confirm-bg); border-color: var(--conf
   .topbar nav { order: 3; flex-basis: 100%; }
   .topbar nav a { padding: 6px 8px; font-size: .92rem; }
 }
+
+.demo-gallery { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 12px; }
+.demo-gallery summary { cursor: pointer; font-weight: 600; }
+.demo-gallery ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.demo-gallery button { width: 100%; display: flex; flex-direction: column; gap: 2px; text-align: left; background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 10px; padding: 6px; color: var(--text); cursor: pointer; font-size: .85rem; }
+.demo-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+.suspicion-row { display: flex; flex-wrap: wrap; gap: 8px; }

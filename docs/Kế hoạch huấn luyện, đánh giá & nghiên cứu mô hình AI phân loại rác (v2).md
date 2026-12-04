@@ -390,7 +390,7 @@ Demo chạy offline trên laptop, có 4 trang và một kịch bản khoảng 6 
 ### Phương án dự phòng
 
 - Chạy local trên GPU RTX 4050, có cờ chuyển sang CPU; không phụ thuộc Internet.
-- Chế độ *replay*: kết quả đã tính sẵn dạng JSON cho `demo_set`, bật bằng một cờ cấu hình nếu model lỗi.
+- Chế độ *replay*: kết quả đã tính sẵn dạng JSON cho `demo_set`, bật bằng một cờ cấu hình nếu model lỗi. *(05/12: xong — `demo_set/` 10 ảnh, `WASTE_DEMO_REPLAY=1`, tự chuyển replay khi model lỗi.)*
 - Video quay màn hình 2 phút chạy đủ 5 tình huống.
 - Chép bản replay và video vào USB và Google Drive, để mở được trên máy phòng bảo vệ nếu laptop gặp sự cố.
 - Đóng băng model ngày 18/12 và code ngày 22/12. Sau mốc này chỉ sửa lỗi chặn demo.
@@ -449,7 +449,7 @@ Hai mốc không được trễ: **07/12** các tập test đóng băng và **18
 
 - [x] Chốt taxonomy v2 (11 nhóm, mục 3): chốt 01/12 sau khi đếm số vật thể mỗi lớp (`configs/taxonomy_v2.yaml`).
 - [ ] Có tự chụp được ≥ 60 ảnh tại Đà Nẵng trước 07/12 không. Nếu không, bỏ mọi kết luận "tại Đà Nẵng" khỏi báo cáo.
-- [ ] Nguồn ảnh pin và ảnh rác y tế ngoài trời cho `test_hazard_v1`, khác nguồn đã dùng để train. *(05/12: đã có ứng viên, `manifests/test_hazard_v1_candidates.json`: 307 ảnh pin + 275 ảnh không pin (132 người xác nhận không có pin, 143 đồng xu/cúc áo/nắp chai) từ Open Images V7 (nhãn người kiểm, CC BY 2.0); 100 ảnh khẩu trang vứt ngoài trời từ MaskNet (MIT, Steyr/Tehran). 0 ảnh trùng với 21.529 ảnh khác trên máy. Còn: người lướt loại ảnh nhập nhằng (điện thoại, khoang máy ô tô) rồi khóa; MaskNet chỉ có khẩu trang, chưa có găng tay/kim tiêm ngoài trời.)* **Trước 05/12 chưa có.** Nguồn độc lập dự kiến: ảnh tự chụp thực địa, hoặc một bộ mở thứ ba không phải Kaggle Garbage Classification, RecyBat24 hay Roboflow medical-waste (các bộ này đã dùng cho train hoặc phát triển).
+- [ ] Nguồn ảnh pin và ảnh rác y tế ngoài trời cho `test_hazard_v1`, khác nguồn đã dùng để train. *(05/12: đã có ứng viên, `manifests/test_hazard_v1_candidates.json`: 307 ảnh pin + 275 ảnh không pin (132 người xác nhận không có pin, 143 đồng xu/cúc áo/nắp chai) từ Open Images V7 (nhãn người kiểm, CC BY 2.0); 100 ảnh khẩu trang vứt ngoài trời từ MaskNet (MIT, Steyr/Tehran). 0 ảnh trùng với 21.529 ảnh khác trên máy. Còn: người lướt loại ảnh nhập nhằng (điện thoại, khoang máy ô tô) bằng `scripts/review_image_labels.py` rồi khóa bằng `eval/run_hazard_eval.py lock`; MaskNet chỉ có khẩu trang, chưa có găng tay/kim tiêm ngoài trời.)* **Trước 05/12 chưa có.** Nguồn độc lập dự kiến: ảnh tự chụp thực địa, hoặc một bộ mở thứ ba không phải Kaggle Garbage Classification, RecyBat24 hay Roboflow medical-waste (các bộ này đã dùng cho train hoặc phát triển).
 - [ ] Màu thùng/túi Đà Nẵng đang dùng ngoài thực tế (chưa tìm thấy văn bản quy định riêng).
 
 ## 13. Phụ lục

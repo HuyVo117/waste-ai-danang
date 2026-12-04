@@ -40,6 +40,28 @@ scripts/run_demo.sh          # build giao diện nếu cần, chạy app + API t
 - **Firewall:** nếu điện thoại không mở được, cho phép cổng: `sudo ufw allow 8000/tcp` (khi ufw đang bật).
 - Chế độ phát triển (`npm run dev`, cổng 5173) vẫn dùng được, nhưng qua proxy Vite mọi request đều là localhost nên **không có mã truy cập**: chỉ dùng trong mạng tin cậy.
 
+### Ảnh mẫu demo và chế độ replay
+
+- `demo_set/` (10 ảnh, 5 tình huống + 1 giới hạn; nguồn/license trong `demo_set/ATTRIBUTION.md`) dựng bằng
+  `backend/.venv-linux/bin/python scripts/build_demo_set.py`: kiểm tra không trùng train/test, chạy model thật, đối chiếu kết quả mong đợi, lưu `demo_set/replay/`.
+- Trên giao diện: mục **Ảnh mẫu cho buổi demo** (trang Phân loại và Màn hình lớn), một chạm là chạy.
+- Model lỗi khi demo → ảnh mẫu tự chuyển sang kết quả tính sẵn (có nhãn "replay"). Ép replay: `WASTE_DEMO_REPLAY=1 scripts/run_demo.sh`.
+  Train/đổi model thì chạy lại `build_demo_set.py`; replay cũ sẽ bị đánh dấu "khác phiên bản model".
+
+### Duyệt và đóng băng `test_hazard_v1` (trước 07/12)
+
+```bash
+# 1. Duyệt nhanh 682 ảnh ứng viên (3 người song song: --part 1/3, 2/3, 3/3 và --host 0.0.0.0, mỗi người 1 cổng)
+backend/.venv-linux/bin/python scripts/review_image_labels.py --manifest manifests/test_hazard_v1_candidates.json \
+    --review data/review/test_hazard_v1.json --part 1/3 --host 0.0.0.0 --port 8021
+# 2. Đóng băng (chỉ khi mọi ảnh đã duyệt; đủ ≥50 pin, ≥100 không pin, ≥30 y tế)
+backend/.venv-linux/bin/python eval/run_hazard_eval.py lock --name test_hazard_v1 \
+    --candidates manifests/test_hazard_v1_candidates.json --review data/review/test_hazard_v1.json
+# 3. Đánh giá (08–10/12, một lần cho mỗi model ứng viên)
+backend/.venv-linux/bin/python eval/run_hazard_eval.py run --lock eval/locks/test_hazard_v1_battery.lock eval/locks/test_hazard_v1_medical.lock
+```
+Ba người dùng **cùng một file** `--review` (mỗi người một phần `--part`), vì lệnh lock cần mọi ảnh có quyết định.
+
 Các mục bên dưới là hướng dẫn Windows cũ, giữ để tra cứu.
 
 ## Windows (lịch sử)

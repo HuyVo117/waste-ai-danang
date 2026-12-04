@@ -1,0 +1,68 @@
+# demo_set (plan v2, section 9): images chosen to ILLUSTRATE the five demo scenarios.
+# Tell the committee they were selected; representative numbers are on the Evaluation page.
+# None of these images is in any training set or test set (checked by scripts/build_demo_set.py).
+version: 1
+max_side: 1280
+items:
+  - id: bottle_clear
+    scenario: 1
+    title_vi: "Chai nhựa rõ nét"
+    expect: {objects: [bottle: ACCEPT]}
+    source: {path: data/raw/plastopol/extracted/images/135183.jpg, dataset: "PlastOPol (Zenodo 5829156), split train_val",
+             license: "CC BY 4.0", author: "Córdova et al. 2022"}
+  - id: bottles_beach
+    scenario: 1
+    title_vi: "Hai chai nhựa trên bãi biển"
+    expect: {objects: [bottle: ACCEPT]}
+    source: {path: data/raw/plastopol/extracted/images/297323.jpg, dataset: "PlastOPol (Zenodo 5829156), split train_val",
+             license: "CC BY 4.0", author: "Córdova et al. 2022"}
+  - id: cup_unclear
+    scenario: 2
+    title_vi: "Cốc dùng một lần — giấy hay nhựa?"
+    expect: {objects: [cup: CONFIRM]}
+    source: {path: data/raw/plastopol/extracted/images/133996.jpg, dataset: "PlastOPol (Zenodo 5829156), split train_val",
+             license: "CC BY 4.0", author: "Córdova et al. 2022"}
+  - id: battery_cells
+    scenario: 3
+    title_vi: "Pin đại (D)"
+    expect: {image_hazard: true}
+    source: {path: data/raw/openimages/demo_pool/8110c58c9dcfba36.jpg, dataset: "Open Images V7 validation",
+             license: "CC BY 2.0", author: "Eric.Ray", url: "https://www.flickr.com/photos/12707238@N00/16420108385/"}
+  - id: battery_device
+    scenario: 3
+    title_vi: "Pin AA lắp trong thiết bị"
+    expect: {objects: [any: HAZARD]}
+    source: {path: data/raw/openimages/demo_pool/3e49bcc3a5c190f6.jpg, dataset: "Open Images V7 test",
+             license: "CC BY 2.0", author: "makelessnoise", url: "https://www.flickr.com/photos/makelessnoise/2037089402"}
+  - id: battery_laptop
+    scenario: 3
+    title_vi: "Pin laptop"
+    expect: {objects: [any: HAZARD]}
+    source: {path: data/raw/openimages/demo_pool/5cd7fe5bbb174524.jpg, dataset: "Open Images V7 test",
+             license: "CC BY 2.0", author: "Shop Xtreme", url: "https://www.flickr.com/photos/shopxtreme/4565404314"}
+  - id: clean_lawn
+    scenario: 4
+    title_vi: "Bãi cỏ, không có rác"
+    expect: {objects: []}
+    source: {path: data/raw/openimages/demo_pool/0dd09cf15ce15412.jpg, dataset: "Open Images V7 validation",
+             license: "CC BY 2.0", author: "EvelynGiggles", url: "https://www.flickr.com/photos/evelynishere/3642041101"}
+  - id: clean_cafe
+    scenario: 4
+    title_vi: "Sàn quán cà phê sạch"
+    expect: {objects: []}
+    source: {path: data/raw/openimages/demo_pool/8181e1fa3f23418f.jpg, dataset: "Open Images V7 validation",
+             license: "CC BY 2.0", author: "scottjacksonx", url: "https://www.flickr.com/photos/scottjacksonx/3835915189"}
+  - id: bottle_blurred
+    scenario: 5
+    title_vi: "Cùng chai nhựa, ảnh bị mờ (làm mờ nhân tạo)"
+    transform: {gaussian_blur: 4}
+    expect: {objects: [bottle: REVIEW]}
+    source: {path: data/raw/plastopol/extracted/images/135183.jpg, dataset: "PlastOPol (Zenodo 5829156), split train_val",
+             license: "CC BY 4.0 (modified: blurred)", author: "Córdova et al. 2022"}
+  - id: mask_limitation
+    scenario: limitation
+    title_vi: "Khẩu trang vứt ngoài đường — giới hạn của detector v1"
+    expect: {record_actual: true}
+    note_vi: "Detector v1 chưa có nhóm rác y tế; kết quả được ghi nguyên trạng. Dùng nút 'Tôi nghi đây là rác y tế'."
+    source: {path: "masknet:first_not_in_test", dataset: "MaskNet (Peyvandi et al. 2022)", license: "MIT",
+             author: "Peyvandi et al. 2022", url: "https://github.com/Tenebris97/MaskNet"}

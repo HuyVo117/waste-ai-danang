@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { STATE_META, STATE_ORDER, answersComplete, binText, objectTitle, resolveRequest } from './logic.mjs';
 
 function StateSummary({ counts }) {
@@ -54,11 +54,21 @@ function ObjectCard({ object, index, selected, onSelect, onResolve }) {
 
 export default function ResultView({ imageUrl, result, onResolve, large = false }) {
   const [selected, setSelected] = useState(null);
+  const top = useRef(null);
+  // a new result (not an answered question) scrolls into view: on a phone it is below the buttons
+  useEffect(() => { top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, [imageUrl]);
   const width = result.image_width;
   const height = result.image_height;
   const font = Math.max(14, Math.round(Math.max(width, height) / 32));
   const ordered = result.objects.map((o, i) => [o, i]);
-  return <div className={`result${large ? ' result-large' : ''}`}>
+  return <div ref={top} className={`result${large ? ' result-large' : ''}`}>
+    {result.replay && <div className={`banner ${result.replay.stale ? 'tone-hazard' : 'tone-review'}`}>
+      <b>Kết quả tính sẵn (replay).</b> {result.replay.reason === 'live_model_unavailable' ? 'Model đang không chạy được nên hiển thị kết quả đã tính trước cho ảnh mẫu này.' : 'Chế độ replay đang bật.'}
+      {result.replay.stale && ' Kết quả này tính bằng phiên bản model khác với bản đang cài.'}
+    </div>}
+    {result.quality_assessment?.warnings?.length > 0 && <div className="banner tone-confirm">
+      <b>Chất lượng ảnh:</b> {result.quality_assessment.warnings.join(' ')} Hệ thống không tự quyết trên ảnh này; hãy chụp lại.
+    </div>}
     {result.image_hazard && <div className="banner tone-hazard" role="alert"><b>Ảnh có dấu hiệu pin.</b> Tách riêng mọi vật nghi là pin, không bỏ vào thùng thường; mang tới điểm thu gom pin.</div>}
     {result.objects.some((o) => o.decision.state === 'HAZARD' && o.decision.reasons.includes('medical_group')) &&
       <div className="banner tone-hazard" role="alert"><b>Nghi rác y tế.</b> Không chạm tay trần, không bỏ vào thùng thường.</div>}

@@ -103,25 +103,38 @@ def session_state(sid: str):
     return {'session_id': sid, 'seq': session['seq'], 'latest': _public(latest, sid) if latest else None}
 
 
-@router.post('/sessions/{sid}/analyze')
-def analyze_into_session(sid: str, file: UploadFile = File(...), source: str = Query('phone', max_length=20)):
-    _session(sid)
-    try:
-        contents = read_upload(file)
-        result = analyze_bytes(contents, file.filename)
-        image, width, height = _display_jpeg(contents)
-    finally:
-        file.file.close()
+def _store(sid: str, result: dict, contents: bytes, source: str):
+    image, width, height = _display_jpeg(contents)
     with _LOCK:
         session = _SESSIONS.get(sid)
         if session is None:
             raise HTTPException(404, 'Phiên ghép đôi đã hết hạn trong lúc xử lý.')
         session['seq'] += 1
         entry = {'seq': session['seq'], 'version': 1, 'received_at': _now(), 'result': result, 'image': image,
-                 'source': source if source in ('phone', 'display') else 'phone', 'size': (width, height)}
+                 'source': source if source in ('phone', 'display', 'demo') else 'phone', 'size': (width, height)}
         session['results'].append(entry)
         session['last'] = _now()
         return _public(entry, sid)
+
+
+@router.post('/sessions/{sid}/analyze')
+def analyze_into_session(sid: str, file: UploadFile = File(...), source: str = Query('phone', max_length=20)):
+    _session(sid)
+    try:
+        contents = read_upload(file)
+        result = analyze_bytes(contents, file.filename)
+    finally:
+        file.file.close()
+    return _store(sid, result, contents, source)
+
+
+@router.post('/sessions/{sid}/demo/{demo_id}')
+def demo_into_session(sid: str, demo_id: str):
+    """Show a demo_set image on the big screen (live model, or replay if it fails / is forced)."""
+    from .demo_routes import analyze_demo
+    _session(sid)
+    result, image = analyze_demo(demo_id)
+    return _store(sid, result, image, 'demo')
 
 
 def _entry(session, seq):

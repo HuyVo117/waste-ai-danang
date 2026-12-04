@@ -1602,6 +1602,7 @@ class LitterReportItem(BaseModel):
     source_url: Optional[str] = None
     title: Optional[str] = None
     distance_km: Optional[float] = None
+    is_sample: bool = Field(default=False, description='Dữ liệu mẫu nạp sẵn hoặc tin chưa xác minh; không phải phản ánh thật')
 
 class LitterReportsStatsResponse(BaseModel):
     total_reports: int
@@ -1624,7 +1625,7 @@ def api_get_litter_reports(
     limit: int = Query(default=150, ge=1, le=500, description="Giới hạn số bản ghi")
 ):
     """Lấy danh sách các điểm nóng rác thải đô thị theo bộ lọc trạng thái, nguồn tin tức hoặc bán kính GPS."""
-    return get_litter_reports(
+    reports = get_litter_reports(
         status=status,
         severity=severity,
         source_type=source_type,
@@ -1634,6 +1635,17 @@ def api_get_litter_reports(
         sort_by=sort_by,
         limit=limit
     )
+    return [{**r, 'is_sample': is_sample_report(r)} for r in reports]
+
+
+def is_sample_report(report: Dict[str, Any]) -> bool:
+    """Seeded demo hotspots and the hard-coded 'curated news' items are not real, verified events."""
+    from backend.app.database import INITIAL_LITTER_REPORTS_SEED
+    from backend.app.news_crawler import CURATED_VERIFIED_NEWS_REPORTS
+    seeds = {(round(i['latitude'], 5), round(i['longitude'], 5), i['address']) for i in INITIAL_LITTER_REPORTS_SEED}
+    curated = {i['source_url'] for i in CURATED_VERIFIED_NEWS_REPORTS}
+    key = (round(report['latitude'], 5), round(report['longitude'], 5), report.get('address'))
+    return key in seeds or report.get('source_url') in curated
 
 
 @app.get("/api/litter-reports/nearby", summary="Get Nearest Litter Hotspots around User GPS")
@@ -1684,7 +1696,9 @@ async def api_create_litter_report(
     description: Optional[str] = Form(default=None, description="Mô tả bãi rác hoặc tình trạng"),
     severity: Optional[str] = Form(default="medium", description="Mức độ nghiêm trọng ('low', 'medium', 'high', 'critical')"),
     reported_by: Optional[str] = Form(default="Người dân", description="Tên người báo cáo"),
-    file: Optional[UploadFile] = File(default=None, description="Ảnh hiện trường bãi rác")
+    file: Optional[UploadFile] = File(default=None, description="Ảnh hiện trường bãi rác"),
+    detected_groups: Optional[str] = Form(default=None, max_length=300,
+                                          description="Nhóm vật (taxonomy v2) do Decision Engine phát hiện, cách nhau bởi dấu phẩy"),
 ):
     """
     Tiếp nhận báo cáo điểm nóng rác thải tự phát từ người dân:
@@ -1730,6 +1744,14 @@ async def api_create_litter_report(
         except Exception as e:
             logger.warning(f"Error processing image for litter report: {e}")
 
+    if not detected_classes and detected_groups:
+        # Legacy classifier absent: accept the groups the Decision Engine already found (validated).
+        from backend.app.decision_engine import engine as decision_engine
+        known = set(decision_engine()['groups'])
+        detected_classes = [g for g in dict.fromkeys(x.strip() for x in detected_groups.split(',')) if g in known][:11]
+        if 'medical' in detected_classes:
+            severity = "critical"
+
     report_payload = {
         "latitude": latitude,
         "longitude": longitude,
@@ -1749,7 +1771,7 @@ async def api_create_litter_report(
         "report_id": report_id,
         "severity": severity,
         "detected_waste_classes": detected_classes,
-        "message": "Báo cáo điểm nóng rác thải đã được ghi nhận thành công! Bạn nhận được +50 Điểm Sinh Thái."
+        "message": "Đã ghi nhận phản ánh điểm rác."
     }
 
 

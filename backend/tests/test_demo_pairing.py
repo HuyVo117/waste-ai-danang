@@ -157,3 +157,13 @@ def test_demo_into_pair_session(api_client, fake_models, demo_dir):  # noqa: F81
     assert entry['source'] == 'demo' and entry['seq'] == 1
     assert api_client.get(f'/api/pair/sessions/{sid}').json()['latest']['source'] == 'demo'
     assert api_client.post(f'/api/pair/sessions/{sid}/demo/nope').status_code == 404
+
+
+def test_litter_reports_mark_samples_and_accept_detected_groups(api_client):  # noqa: F811
+    reports = api_client.get('/api/litter-reports', params={'source_type': 'citizen'}).json()
+    assert reports and all(r['is_sample'] for r in reports)          # seeded demo hotspots
+    created = api_client.post('/api/litter-reports', data={'latitude': 16.06, 'longitude': 108.22, 'description': 'thử',
+                                                            'detected_groups': 'bottle, medical, not_a_group, bottle'}).json()
+    assert created['detected_waste_classes'] == ['bottle', 'medical'] and created['severity'] == 'critical'
+    mine = [r for r in api_client.get('/api/litter-reports').json() if r['id'] == created['report_id']]
+    assert mine and mine[0]['is_sample'] is False

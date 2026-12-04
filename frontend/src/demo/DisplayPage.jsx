@@ -87,35 +87,35 @@ export default function DisplayPage() {
 
   const link = session ? phoneUrl(window.location, session) : '';
   const reachable = session ? phoneUrlReachable(window.location, session) : false;
-  return <section className="page display">
+  return <div className="page display">
     <div className="display-bar">
-      <h2>Màn hình lớn</h2>
+      <h1>Màn hình lớn</h1>
       <div className="display-actions">
-        <button type="button" className="ghost" onClick={() => setShowQr((v) => !v)}>{showQr ? 'Ẩn mã QR' : 'Hiện mã QR'}</button>
-        <button type="button" className="ghost" onClick={() => upload.current?.click()}>Tải ảnh từ máy này</button>
-        <button type="button" className="ghost" onClick={newSession}>Phiên mới</button>
+        <button type="button" className="btn btn-line" onClick={() => setShowQr((v) => !v)}>{showQr ? 'Ẩn mã QR' : 'Hiện mã QR'}</button>
+        <button type="button" className="btn btn-line" onClick={() => upload.current?.click()}>Tải ảnh từ máy này</button>
+        <button type="button" className="btn btn-line" onClick={newSession}>Phiên mới</button>
         <input ref={upload} hidden type="file" accept="image/*" onChange={(e) => { uploadHere(e.target.files?.[0]); e.target.value = ''; }} />
       </div>
     </div>
     {error && <p role="alert" className="error">{error}</p>}
     {session && <DemoGallery onPick={showDemo} busy={false} />}
-    {session && showQr && <div className="qr-panel">
+    {session && showQr && <div className="qr-panel panel">
       <img className="qr" src={`/api/pair/qr.svg?data=${encodeURIComponent(link)}`} alt="Mã QR để mở trang chụp ảnh trên điện thoại" />
       <div>
-        <h3>Quét bằng điện thoại để chụp rác</h3>
+        <h2>Quét mã bằng điện thoại để chụp rác</h2>
         <ol>
-          <li>Điện thoại và máy này cùng Wi-Fi (hoặc bắt hotspot của máy).</li>
+          <li>Điện thoại và máy này dùng chung Wi-Fi, hoặc điện thoại bắt hotspot của máy này.</li>
           <li>Mở camera điện thoại, quét mã QR.</li>
-          <li>Bấm <b>Chụp ảnh</b>: kết quả hiện cả trên điện thoại và ở đây.</li>
+          <li>Bấm <b>Chụp ảnh</b>. Kết quả hiện trên điện thoại và trên màn hình này.</li>
         </ol>
-        <p className="small mono">{link}</p>
-        {!reachable && <p className="error small">Không tìm thấy địa chỉ mạng LAN của máy; điện thoại sẽ không mở được link này. Kiểm tra Wi-Fi/hotspot rồi bấm Phiên mới.</p>}
+        <p className="small link-text">{link}</p>
+        {!reachable && <p className="error small">Máy này chưa có địa chỉ trong mạng nội bộ nên điện thoại không mở được link. Bật Wi-Fi hoặc hotspot rồi bấm Phiên mới.</p>}
       </div>
     </div>}
-    {!entry && session && <p className="status waiting">Đang chờ ảnh từ điện thoại…</p>}
+    {!entry && session && <p className="status waiting">Đang chờ ảnh từ điện thoại.</p>}
     {entry && <>
-      <p className="small">Ảnh #{entry.seq} · từ {entry.source === 'phone' ? 'điện thoại' : entry.source === 'demo' ? 'ảnh mẫu demo' : 'máy này'} · {new Date(entry.received_at * 1000).toLocaleTimeString('vi-VN')}</p>
+      <p className="muted small">Ảnh số {entry.seq}, gửi từ {entry.source === 'phone' ? 'điện thoại' : entry.source === 'demo' ? 'bộ ảnh mẫu' : 'máy này'} lúc {new Date(entry.received_at * 1000).toLocaleTimeString('vi-VN')}</p>
       <ResultView large imageUrl={entry.image_url} result={entry.result} onResolve={resolve} />
     </>}
-  </section>;
+  </div>;
 }

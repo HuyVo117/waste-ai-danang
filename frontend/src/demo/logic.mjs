@@ -4,7 +4,7 @@ export const STATE_META = {
   ACCEPT: { label: 'Bỏ được ngay', short: 'Bỏ ngay', tone: 'accept' },
   CONFIRM: { label: 'Cần bạn trả lời', short: 'Hỏi thêm', tone: 'confirm' },
   REVIEW: { label: 'Cần người kiểm tra', short: 'Kiểm tra', tone: 'review' },
-  HAZARD: { label: 'Nguy hại — giữ riêng', short: 'Nguy hại', tone: 'hazard' },
+  HAZARD: { label: 'Nguy hại, giữ riêng', short: 'Nguy hại', tone: 'hazard' },
 };
 export const STATE_ORDER = ['HAZARD', 'CONFIRM', 'ACCEPT', 'REVIEW'];
 
@@ -56,15 +56,17 @@ export function replaceDecision(result, index, decision, answers) {
 
 export function binText(bin) {
   if (!bin) return null;
-  const sub = bin.sub ? ` (${bin.sub})` : '';
-  return `Nhóm ${bin.law_group}${sub} · ${bin.label_vi}`;
+  const sub = bin.sub ? `, mục ${bin.sub}` : '';
+  return `${bin.label_vi} (nhóm ${bin.law_group}${sub})`;
 }
+
+export const PAGES = ['classify', 'display', 'history', 'map', 'collect', 'eval', 'model', 'legacy'];
 
 export function hashRoute(hash) {
   const parts = (hash || '').replace(/^#\/?/, '').split('/').filter(Boolean);
   const page = parts[0] || 'classify';
   if (page === 'phone') return { page: 'phone', pairId: parts[1] ? decodeURIComponent(parts[1]) : null };
-  return { page: ['classify', 'display', 'eval', 'model', 'legacy'].includes(page) ? page : 'classify', pairId: null };
+  return { page: PAGES.includes(page) ? page : 'classify', pairId: null };
 }
 
 /** API error body -> readable Vietnamese message. */
@@ -76,4 +78,50 @@ export function errorMessage(status, body) {
   if (status === 401) return 'Cần mã truy cập: quét lại mã QR trên màn hình demo.';
   if (status === 413) return 'Ảnh quá lớn.';
   return `Máy chủ trả lỗi ${status}.`;
+}
+
+export const BIN_ORDER = ['recyclable', 'food', 'other', 'hazardous'];
+export const BIN_META = {
+  recyclable: { name: 'Tái chế', law: 'Nhóm 1', hint: 'Giấy, nhựa, kim loại, thủy tinh sạch' },
+  food: { name: 'Thực phẩm', law: 'Nhóm 2', hint: 'Thức ăn thừa, vỏ trái cây' },
+  other: { name: 'Còn lại', law: 'Nhóm 3', hint: 'Đầu lọc, xốp, đồ dính bẩn' },
+  hazardous: { name: 'Nguy hại', law: 'Nhóm 3.1', hint: 'Pin, rác y tế: giữ riêng' },
+};
+
+/** Where the objects of one result go: counts per legal bin, plus objects still waiting (CONFIRM/REVIEW). */
+export function binTally(result) {
+  const tally = { recyclable: 0, food: 0, other: 0, hazardous: 0, pending: 0, review: 0 };
+  for (const o of result?.objects || []) {
+    const d = o.decision;
+    if (d.state === 'HAZARD') tally.hazardous += 1;
+    else if (d.state === 'ACCEPT' && d.bin?.id in tally) tally[d.bin.id] += 1;
+    else if (d.state === 'CONFIRM') tally.pending += 1;
+    else tally.review += 1;
+  }
+  if (result?.image_hazard && tally.hazardous === 0) tally.hazardous = 1;
+  return tally;
+}
+
+/** Compact summary kept in this browser's history (thumbnail stays on the device). */
+export function historyEntry(result, { id, at, thumb, source }) {
+  return {
+    id, at, thumb: thumb || null, source,
+    imageHazard: Boolean(result.image_hazard),
+    objects: (result.objects || []).map((o) => ({
+      group: o.decision.group_label_vi || o.detection?.label_vi || 'Vật thể',
+      state: o.decision.state,
+      bin: o.decision.bin?.id || null,
+      material: o.decision.material_label_vi || null,
+    })),
+    tally: binTally(result),
+  };
+}
+
+export function historyStats(entries) {
+  const stats = { photos: entries.length, objects: 0, recyclable: 0, food: 0, other: 0, hazardous: 0, pending: 0, review: 0 };
+  for (const e of entries) {
+    stats.objects += e.objects.length;
+    for (const k of ['recyclable', 'food', 'other', 'hazardous', 'pending', 'review']) stats[k] += e.tally?.[k] || 0;
+  }
+  return stats;
 }

@@ -38,9 +38,24 @@ test('replaceDecision recounts states', () => {
 });
 
 test('texts', () => {
-  assert.equal(binText({ law_group: 1, label_vi: 'Tái chế' }), 'Nhóm 1 · Tái chế');
-  assert.equal(binText({ law_group: 3, sub: '3.1', label_vi: 'Nguy hại' }), 'Nhóm 3 (3.1) · Nguy hại');
+  assert.equal(binText({ law_group: 1, label_vi: 'Tái chế' }), 'Tái chế (nhóm 1)');
+  assert.equal(binText({ law_group: 3, sub: '3.1', label_vi: 'Nguy hại' }), 'Nguy hại (nhóm 3, mục 3.1)');
   assert.equal(errorMessage(400, { detail: 'Ảnh hỏng' }), 'Ảnh hỏng');
   assert.equal(errorMessage(503, { detail: { message: 'Model chưa sẵn sàng' } }), 'Model chưa sẵn sàng');
   assert.match(errorMessage(401, null), /mã truy cập/);
+});
+
+import { binTally, historyEntry, historyStats } from '../src/demo/logic.mjs';
+
+test('bin tally and local history summary', () => {
+  const result = { image_hazard: false, objects: [
+    { decision: { state: 'ACCEPT', bin: { id: 'recyclable' }, group_label_vi: 'Lon', material_label_vi: 'Kim loại' } },
+    { decision: { state: 'HAZARD', bin: { id: 'hazardous' } } },
+    { decision: { state: 'CONFIRM', bin: null } }, { decision: { state: 'REVIEW', bin: null } }] };
+  assert.deepEqual(binTally(result), { recyclable: 1, food: 0, other: 0, hazardous: 1, pending: 1, review: 1 });
+  assert.equal(binTally({ image_hazard: true, objects: [] }).hazardous, 1);
+  const entry = historyEntry(result, { id: 'a', at: 1, source: 'camera' });
+  assert.equal(entry.objects[0].group, 'Lon') ;
+  assert.equal(entry.thumb, null);
+  assert.deepEqual(historyStats([entry, entry]), { photos: 2, objects: 8, recyclable: 2, food: 0, other: 0, hazardous: 2, pending: 2, review: 2 });
 });

@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
+import BinStrip from './BinStrip.jsx';
 import DemoGallery from './DemoGallery.jsx';
 import ResultView from './ResultView.jsx';
 import { api, prepareImage } from './api.js';
+import { thumbnail, upsertHistory } from './history.js';
+import { CameraIcon, PhotoIcon } from './icons.jsx';
 import { replaceDecision } from './logic.mjs';
 
 const SUSPICIONS = [
-  ['medical_suspected', 'Tôi nghi đây là rác y tế (khẩu trang, găng tay, kim tiêm)'],
+  ['medical_suspected', 'Tôi nghi đây là rác y tế'],
   ['radiation_suspected', 'Tôi nghi vật này có phóng xạ'],
 ];
 
@@ -18,22 +21,25 @@ function SuspicionHelp() {
     try { setGuide(await api('/api/safety/assess', { method: 'POST', json: { item_type: itemType } })); }
     catch (err) { setError(err.message); }
   }
-  return <section className="radiation">
-    {!guide && <div className="suspicion-row">{SUSPICIONS.map(([type, text]) =>
-      <button key={type} type="button" className="ghost danger-text" onClick={() => open(type)}>{text}</button>)}</div>}
+  return <section className="suspicion" aria-label="Báo nghi ngờ nguy hại">
+    {!guide && <>
+      <p className="muted">Camera không nhận ra được kim tiêm, găng tay hay vật phóng xạ một cách đáng tin. Nếu bạn nghi ngờ:</p>
+      <div className="suspicion-row">{SUSPICIONS.map(([type, text]) =>
+        <button key={type} type="button" className="btn btn-danger-line" onClick={() => open(type)}>{text}</button>)}</div>
+    </>}
     {error && <p role="alert" className="error">{error}</p>}
-    {guide && <div className="banner tone-hazard">
-      <b>{guide.title}</b>
+    {guide && <div className="notice tone-hazard">
+      <h3>{guide.title}</h3>
       <ol>{guide.steps.map((s) => <li key={s}>{s}</li>)}</ol>
       {guide.avoid?.length > 0 && <ul>{guide.avoid.map((s) => <li key={s}>{s}</li>)}</ul>}
-      <p className="small">{guide.limitations?.[0]}</p>
-      <button type="button" className="ghost" onClick={() => setGuide(null)}>Đóng</button>
+      <p className="muted">{guide.limitations?.[0]}</p>
+      <button type="button" className="btn btn-line" onClick={() => setGuide(null)}>Đóng hướng dẫn</button>
     </div>}
   </section>;
 }
 
 export default function ClassifyPage({ pairId = null }) {
-  const [photo, setPhoto] = useState(null);       // {file, url, width, height}
+  const [photo, setPhoto] = useState(null);       // {file, url, width, height} of a camera/gallery photo
   const [result, setResult] = useState(null);
   const [seq, setSeq] = useState(null);
   const [imageUrl, setImageUrl] = useState('');
@@ -43,8 +49,14 @@ export default function ClassifyPage({ pairId = null }) {
   const camera = useRef(null);
   const gallery = useRef(null);
   const job = useRef(0);
+  const entry = useRef({ id: '', thumb: null, source: '' });
 
   useEffect(() => () => { if (photo?.url) URL.revokeObjectURL(photo.url); }, [photo]);
+
+  async function remember(body, url, source) {
+    entry.current = { id: `${Date.now()}`, at: Date.now(), thumb: await thumbnail(url), source };
+    upsertHistory(body, entry.current);
+  }
 
   async function choose(file) {
     if (!file) return;
@@ -55,16 +67,17 @@ export default function ClassifyPage({ pairId = null }) {
       if (my !== job.current) return;
       setPhoto(prepared); setImageUrl(prepared.url); setStatus('analysing');
       const form = new FormData(); form.append('file', prepared.file);
+      let body;
       if (pairId) {
-        const entry = await api(`/api/pair/sessions/${encodeURIComponent(pairId)}/analyze?source=phone`, { method: 'POST', form });
+        const e = await api(`/api/pair/sessions/${encodeURIComponent(pairId)}/analyze?source=phone`, { method: 'POST', form });
         if (my !== job.current) return;
-        setSeq(entry.seq); setResult(entry.result);
+        setSeq(e.seq); body = e.result;
       } else {
-        const body = await api('/api/decision/analyze', { method: 'POST', form });
+        body = await api('/api/decision/analyze', { method: 'POST', form });
         if (my !== job.current) return;
-        setResult(body);
       }
-      setStatus('done');
+      setResult(body); setStatus('done');
+      remember(body, prepared.url, 'photo');
     } catch (err) {
       if (my === job.current) { setError(err.message); setStatus('error'); }
     }
@@ -77,21 +90,26 @@ export default function ClassifyPage({ pairId = null }) {
       const path = pairId ? `/api/pair/sessions/${encodeURIComponent(pairId)}/demo/${item.id}` : `/api/demo/set/${item.id}/analyze`;
       const body = await api(path, { method: 'POST' });
       if (my !== job.current) return;
-      if (pairId) { setSeq(body.seq); setResult(body.result); } else setResult(body);
-      setStatus('done');
+      const shown = pairId ? body.result : body;
+      if (pairId) setSeq(body.seq);
+      setResult(shown); setStatus('done');
+      remember(shown, item.image_url, 'demo');
     } catch (err) {
       if (my === job.current) { setError(err.message); setStatus('error'); }
     }
   }
 
   async function resolve(index, request) {
+    let next;
     if (pairId) {
-      const entry = await api(`/api/pair/sessions/${encodeURIComponent(pairId)}/results/${seq}/objects/${index}/resolve`, { method: 'POST', json: request });
-      setResult(entry.result);
+      const e = await api(`/api/pair/sessions/${encodeURIComponent(pairId)}/results/${seq}/objects/${index}/resolve`, { method: 'POST', json: request });
+      next = e.result;
     } else {
       const decision = await api('/api/decision/resolve', { method: 'POST', json: request });
-      setResult((r) => replaceDecision(r, index, decision, request));
+      next = replaceDecision(result, index, decision, request);
     }
+    setResult(next);
+    if (entry.current.id) upsertHistory(next, entry.current);
   }
 
   async function contribute() {
@@ -108,34 +126,42 @@ export default function ClassifyPage({ pairId = null }) {
   }
 
   const busy = status === 'preparing' || status === 'analysing';
-  return <section className="page classify">
-    {pairId && <p className="pair-note">Đã ghép với màn hình lớn — ảnh bạn chụp sẽ hiện ở đó.</p>}
-    <div className="capture-row">
-      <button type="button" className="primary big" disabled={busy} onClick={() => camera.current?.click()}>📷 Chụp ảnh</button>
-      <button type="button" className="secondary big" disabled={busy} onClick={() => gallery.current?.click()}>🖼️ Chọn ảnh có sẵn</button>
+  return <div className="page classify">
+    {pairId && <p className="notice tone-accept">Điện thoại đã nối với màn hình lớn. Ảnh bạn chụp sẽ hiện ở cả hai nơi.</p>}
+
+    {!result && !busy && <header className="intro">
+      <h1>Rác này bỏ vào thùng nào?</h1>
+      <p className="lead">Chụp một vài vật rác, đủ sáng, vật chiếm phần lớn khung hình. Hệ thống chỉ ra nhóm thùng theo Luật Bảo vệ môi trường 2020, hỏi lại khi camera không nhìn chắc được.</p>
+      <BinStrip />
+    </header>}
+
+    <div className="capture">
+      <button type="button" className="btn btn-ink btn-big" disabled={busy} onClick={() => camera.current?.click()}><CameraIcon /> Chụp ảnh</button>
+      <button type="button" className="btn btn-line btn-big" disabled={busy} onClick={() => gallery.current?.click()}><PhotoIcon /> Chọn ảnh</button>
       <input ref={camera} hidden type="file" accept="image/*" capture="environment" onChange={(e) => { choose(e.target.files?.[0]); e.target.value = ''; }} />
       <input ref={gallery} hidden type="file" accept="image/*" onChange={(e) => { choose(e.target.files?.[0]); e.target.value = ''; }} />
     </div>
+
     <DemoGallery onPick={pickDemo} busy={busy} />
     {status === 'preparing' && <p role="status" className="status">Đang chuẩn bị ảnh…</p>}
-    {status === 'analysing' && <p role="status" className="status">Đang phân tích… (thường dưới 1 giây)</p>}
+    {status === 'analysing' && <p role="status" className="status">Đang phân tích ảnh…</p>}
     {error && <p role="alert" className="error">{error}</p>}
-    {!result && !busy && photo && imageUrl && <img className="preview" src={imageUrl} alt="Ảnh vừa chọn" />}
-    {!photo && !result && !busy && <div className="hint">
-      <p>Chụp một hoặc vài vật rác, đủ sáng, vật chiếm phần lớn khung hình.</p>
-      <p className="small">Ảnh chỉ được xử lý rồi bỏ; không lưu lại trừ khi bạn bấm đồng ý gửi.</p>
-    </div>}
+    {!result && busy && imageUrl && <img className="preview" src={imageUrl} alt="Ảnh đang được phân tích" />}
+
     {result && <ResultView imageUrl={imageUrl} result={result} onResolve={resolve} />}
-    {result && photo && <div className="consent">
-      {consent === 'none' && <button type="button" className="ghost" onClick={() => setConsent('asking')}>Gửi ảnh này để nhóm cải thiện model</button>}
+
+    {result && photo && <section className="consent" aria-label="Gửi ảnh cho nhóm">
+      {consent === 'none' && <button type="button" className="btn btn-line" onClick={() => setConsent('asking')}>Gửi ảnh này cho nhóm phát triển</button>}
       {consent === 'asking' && <div className="consent-box">
-        <p>Ảnh và câu trả lời của bạn sẽ được lưu trên máy chủ của nhóm, chỉ để người duyệt gán nhãn và có thể dùng để huấn luyện lại. Ảnh <b>không</b> dùng làm tập test. Tránh chụp mặt người, biển số hay giấy tờ.</p>
-        <button type="button" className="primary" onClick={contribute}>Đồng ý gửi</button>
-        <button type="button" className="ghost" onClick={() => setConsent('none')}>Không gửi</button>
+        <p>Ảnh và câu trả lời của bạn sẽ được lưu trên máy chủ của nhóm để người duyệt gán nhãn, và có thể được dùng để huấn luyện lại model. Ảnh không dùng làm tập kiểm thử. Đừng gửi ảnh có mặt người, biển số xe hay giấy tờ.</p>
+        <button type="button" className="btn btn-ink" onClick={contribute}>Đồng ý gửi</button>
+        <button type="button" className="btn btn-line" onClick={() => setConsent('none')}>Không gửi</button>
       </div>}
-      {consent === 'sending' && <p role="status">Đang gửi…</p>}
-      {consent === 'sent' && <p className="ok">Đã gửi. Cảm ơn bạn!</p>}
-    </div>}
+      {consent === 'sending' && <p role="status">Đang gửi ảnh…</p>}
+      {consent === 'sent' && <p className="ok">Đã gửi ảnh cho nhóm.</p>}
+    </section>}
+    {!result && !busy && <p className="muted small">Ảnh chỉ được phân tích rồi bỏ; máy chủ không lưu ảnh trừ khi bạn bấm gửi.</p>}
+
     <SuspicionHelp />
-  </section>;
+  </div>;
 }

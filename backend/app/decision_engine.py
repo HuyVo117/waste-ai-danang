@@ -179,7 +179,7 @@ def _accept(group, material, alternatives, reasons):
     return Decision(state='ACCEPT', reasons=reasons, group=group['name'], group_label_vi=group['label_vi'],
                     material=material, material_label_vi=_material_label(material), material_alternatives=alternatives,
                     bin=_bin(material), instruction_vi=e['cfg']['instructions_vi'][material],
-                    message_vi=f"{group['label_vi']} → {_material_label(material)}." + note)
+                    message_vi=f"Vật liệu: {_material_label(material).lower()}." + note)
 
 
 def resolve(request: ResolveRequest) -> Decision:

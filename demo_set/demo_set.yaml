@@ -18,7 +18,7 @@ items:
              license: "CC BY 4.0", author: "Córdova et al. 2022"}
   - id: cup_unclear
     scenario: 2
-    title_vi: "Cốc dùng một lần — giấy hay nhựa?"
+    title_vi: "Cốc dùng một lần, giấy hay nhựa?"
     expect: {objects: [cup: CONFIRM]}
     source: {path: data/raw/plastopol/extracted/images/133996.jpg, dataset: "PlastOPol (Zenodo 5829156), split train_val",
              license: "CC BY 4.0", author: "Córdova et al. 2022"}
@@ -61,7 +61,7 @@ items:
              license: "CC BY 4.0 (modified: blurred)", author: "Córdova et al. 2022"}
   - id: mask_limitation
     scenario: limitation
-    title_vi: "Khẩu trang vứt ngoài đường — giới hạn của detector v1"
+    title_vi: "Khẩu trang vứt ngoài đường, model v1 chưa nhận ra"
     expect: {record_actual: true}
     note_vi: "Detector v1 chưa có nhóm rác y tế; kết quả được ghi nguyên trạng. Dùng nút 'Tôi nghi đây là rác y tế'."
     source: {path: "masknet:first_not_in_test", dataset: "MaskNet (Peyvandi et al. 2022)", license: "MIT",

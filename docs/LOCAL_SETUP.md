@@ -36,7 +36,8 @@ scripts/run_demo.sh          # build giao diện nếu cần, chạy app + API t
 - **Mã truy cập:** script tạo mã ngẫu nhiên (hoặc đặt `WASTE_ACCESS_CODE`, ≥ 12 ký tự). Thiết bị khác trong mạng cần mã (QR đã kèm); laptop (`localhost`) được miễn. Không có mã → 401.
 - **Ảnh:** phiên ghép đôi và ảnh chỉ nằm trong RAM, tự hết hạn sau 3 giờ. Ảnh chỉ được lưu khi người dùng bấm **Đồng ý gửi**
   (`data/contributions/<ngày>/`, `never_test: true`, chỉ vào hàng đợi duyệt).
-- **Giao diện:** `frontend/src/demo/` (Phân loại, Màn hình lớn, Đánh giá, Về model). Giao diện MobileNet cũ ở `#/legacy`, không xóa.
+- **Giao diện** (`frontend/src/demo/`, thiết kế "Biển báo đô thị", font Be Vietnam Pro đóng gói offline): Phân loại, Màn hình lớn, Lịch sử (lưu trong trình duyệt, không gửi máy chủ), Bản đồ rác (chỉ phản ánh thật; 6 điểm nạp sẵn đánh dấu `is_sample` và ẩn mặc định; bản đồ nền cần Internet), Thu gom và nguy hại (chỉ điểm có nguồn), Đánh giá, Về model. Giao diện MobileNet cũ ở `#/legacy`, không xóa.
+- Dữ liệu cũ **không hiển thị**: danh sách 11 điểm tái chế chưa xác minh (`RECYCLING_CENTERS`) và các "tin báo chí" `CURATED_VERIFIED_NEWS_REPORTS` trong `news_crawler.py` (link không kiểm chứng được, gắn tên báo thật). Cần nhóm quyết định xóa hay xác minh.
 - **Firewall:** nếu điện thoại không mở được, cho phép cổng: `sudo ufw allow 8000/tcp` (khi ufw đang bật).
 - Chế độ phát triển (`npm run dev`, cổng 5173) vẫn dùng được, nhưng qua proxy Vite mọi request đều là localhost nên **không có mã truy cập**: chỉ dùng trong mạng tin cậy.
 

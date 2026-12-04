@@ -3,12 +3,12 @@
  "models": {
   "detector_checkpoint_sha256": "dc8f481be1668c960b78264db70c5f48c44d42b8fcb2fab93d23625532225efc",
   "battery_checkpoint_sha256": "d49244d539b00f3f6c9265be66963925b2b0a7d4f05f0b3fb09d5f46b9688b4e",
-  "decision_engine_config_sha256": "a2df0b73c67790309c15f0ac8e93e9f8bf5a5eb0dc31e2f935a55cd778f82665"
+  "decision_engine_config_sha256": "e95739da36e619d7a9c46dc093bf6587146d4d2d7e5a124ce70623f601652158"
  },
  "result": {
   "engine": {
    "engine_version": "decision-engine-v1",
-   "config_sha256": "a2df0b73c67790309c15f0ac8e93e9f8bf5a5eb0dc31e2f935a55cd778f82665",
+   "config_sha256": "e95739da36e619d7a9c46dc093bf6587146d4d2d7e5a124ce70623f601652158",
    "thresholds": {
     "status": "provisional_not_tuned_on_val_dev",
     "accept_confidence": 0.5,
@@ -188,7 +188,7 @@
     ]
    },
    "confidence_threshold": 0.25,
-   "processing_time_ms": 37.662
+   "processing_time_ms": 40.18
   },
   "limitations": [
    "Detector hiện tại (taxonomy v1) chưa có nhóm: medical, styrofoam.",

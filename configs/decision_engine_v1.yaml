@@ -39,7 +39,7 @@ bins:
   recyclable: {law_group: 1, label_vi: "Chất thải có khả năng tái sử dụng, tái chế"}
   food:       {law_group: 2, label_vi: "Chất thải thực phẩm"}
   other:      {law_group: 3, label_vi: "Chất thải rắn sinh hoạt khác"}
-  hazardous:  {law_group: 3, sub: "3.1", label_vi: "Chất thải nguy hại (giữ riêng, mang tới điểm thu gom)"}
+  hazardous:  {law_group: 3, sub: "3.1", label_vi: "Chất thải nguy hại, giữ riêng"}
 
 material_to_bin:
   plastic: recyclable

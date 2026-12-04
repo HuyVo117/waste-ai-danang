@@ -103,3 +103,10 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
   Thuộc tính model chưa xuất được (`is_packaging`, `is_clean`, loại giấy…) được **hỏi người dùng**; train model ra các thuộc tính này là hướng phát triển.
 - **Kiểm thử:** toàn bộ bảng xung đột giữa hai thành phố (mục 3 của tờ quy tắc) là test bắt buộc trong `backend/tests/test_city_rules.py`.
 - **Giới hạn:** detector hiện chỉ nhận rác nhỏ (9 nhóm v1); vật cồng kềnh, đồ điện, bình xịt, bóng đèn… chỉ tra được theo tên. Tên Yokkaichi và các mục `[?]` cần đối chiếu bản gốc.
+
+### D9: Nhánh nhận diện mở rộng (Grounding DINO) chạy kèm YOLO (05/12/2026)
+
+- **Bối cảnh:** ảnh thật của người dùng (đống nệm, tủ, xe đạp) không ra vật nào vì detector chỉ học 9 nhóm rác nhỏ. Người dùng chọn chạy model mở rộng **kèm YOLO cho mọi ảnh**.
+- **Quyết định:** Grounding DINO tiny (cùng artifact đã ghim hash của Teacher, chỉ đọc file trên máy) chỉ được hỏi 18 khái niệm **ngoài** 9 nhóm (`configs/open_vocab_v1.yaml`); bỏ khung trùng hoặc nằm trong khung YOLO. Mỗi vật nó tìm ra là **gợi ý**: khung nét đứt, hỏi "Có phải X không?", chỉ chỉ thùng sau khi người dùng xác nhận (Đà Nẵng: hướng dẫn chung cho đồ cồng kềnh, điện tử, nguy hại; Nagasaki, Yokkaichi: vật trong tờ hướng dẫn hoặc "chưa rõ").
+- **Không** dùng nhánh này để tính điểm detector, chọn ngưỡng hay thay detector; chưa được đánh giá trên tập test nào. Lỗi hoặc thiếu artifact thì không thêm vật nào và ghi rõ trạng thái; tắt bằng `WASTE_OPEN_VOCAB=0`.
+- **Chi phí:** khoảng 0,4–0,5 s/ảnh trên RTX 4050 (lần đầu ~3 s để nạp), khoảng 5 s trên CPU; cần `backend/requirements-openvocab.txt` (transformers 4.57.1, cùng phiên bản với Teacher).

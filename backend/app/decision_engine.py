@@ -189,6 +189,9 @@ def _accept(group, material, alternatives, reasons):
 
 def resolve(request: ResolveRequest) -> Decision:
     """Apply the user's CONFIRM answers. Hazard/review groups cannot be resolved into a bin here."""
+    if request.group.startswith('open:'):
+        from .city_rules import resolve_open
+        return resolve_open(request.city or 'danang', request.group[5:], request.answer)
     if request.city and request.city != 'danang':
         from .city_rules import resolve_city
         return resolve_city(request.city, request.group, request.answer)

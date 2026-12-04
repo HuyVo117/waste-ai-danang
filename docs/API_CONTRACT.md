@@ -303,3 +303,9 @@ Mã truy cập LAN: `WASTE_ACCESS_CODE` (≥ 12 ký tự) bật middleware `lan_
 - `POST /api/decision/resolve` với `{group, city, answer}` cho thành phố Nhật; pin dùng `group: "battery"`.
 - `GET /api/decision/lookup?city=&q=` → tra danh mục vật của thành phố theo tên Việt, bí danh hoặc tên Nhật (không phân biệt dấu).
 - Phiên ghép đôi nhớ thành phố: `POST /api/pair/sessions?city=`; ảnh mẫu: `POST /api/demo/set/{id}/analyze?city=` (replay ánh xạ lại từ quyết định đã lưu).
+
+## Nhánh mở rộng (05/12/2026, ADR D9)
+
+`/api/decision/analyze` thêm vật do Grounding DINO gợi ý: `detection.source = "open_vocab"`, `detection.class_name = "open:<khái niệm>"`, `class_id = -1`;
+quyết định luôn `CONFIRM` với câu hỏi `kind` (`yes` / `no`). Trả lời bằng `POST /api/decision/resolve {group: "open:<khái niệm>", answer, city}`.
+Kết quả có `open_vocab: {status, device, ms, objects}`; `GET /api/decision/info` có `open_vocab` (trạng thái nạp). `status = failed/disabled` thì không có vật mở rộng nào.

@@ -1,0 +1,113 @@
+# Open-vocabulary branch (ADR D9): Grounding DINO tiny, the same pinned local artifact as the Teacher,
+# looks ONLY for things outside the YOLO detector's groups (furniture, bedding, appliances, spray cans...).
+# Every object it finds is a suggestion: the user must confirm it ("Có phải là X?") before any bin is shown.
+# Not evaluated on a test set; never used to tune or replace the detector.
+version: 1
+artifact: data/teacher_student/teacher_artifacts/grounding_dino_tiny
+thresholds: {box: 0.25, text: 0.20, nms_iou: 0.5, overlap_yolo_iou: 0.5, inside_yolo_ioa: 0.8, max_area_ratio: 0.9, max_objects: 15}
+allow_cpu: true          # ~5 s per photo on CPU, ~0.4 s on the RTX 4050
+
+# concept: phrases (prompt words; the first phrase found in a returned label wins, longest first)
+#   label_vi: what the user is asked to confirm
+#   cities: item id in configs/cities/<city>.yaml (null = the sheet has no such entry -> unknown)
+#   danang: how the Vietnamese layer answers (no catalogue there): bulky | e_waste | hazard | recyclable | other | review
+concepts:
+  bedding:
+    phrases: [mattress, futon, bedding, blanket, pillow, cushion]
+    label_vi: "Chăn, nệm, gối"
+    cities: {nagasaki: futon, yokkaichi: futon}
+    danang: bulky
+  furniture:
+    phrases: [furniture, chair, table, cabinet, shelf, drawer, sofa, desk]
+    label_vi: "Đồ nội thất (tủ, kệ, bàn ghế)"
+    cities: {nagasaki: furniture, yokkaichi: furniture}
+    danang: bulky
+  bicycle:
+    phrases: [bicycle]
+    label_vi: "Xe đạp"
+    cities: {nagasaki: bicycle, yokkaichi: bicycle}
+    danang: bulky
+  suitcase:
+    phrases: [suitcase]
+    label_vi: "Vali"
+    cities: {nagasaki: null, yokkaichi: suitcase}
+    danang: bulky
+  umbrella:
+    phrases: [umbrella]
+    label_vi: "Ô, dù"
+    cities: {nagasaki: null, yokkaichi: umbrella}
+    danang: review
+  small_appliance:
+    phrases: [electric fan, rice cooker, vacuum cleaner, electric kettle, hair dryer, heater]
+    label_vi: "Đồ điện nhỏ"
+    cities: {nagasaki: small_appliance, yokkaichi: small_appliance}
+    danang: e_waste
+  microwave:
+    phrases: [microwave]
+    label_vi: "Lò vi sóng"
+    cities: {nagasaki: large_appliance_misc, yokkaichi: microwave}
+    danang: e_waste
+  big_appliance:
+    phrases: [television, refrigerator, washing machine, air conditioner]
+    label_vi: "TV, tủ lạnh, máy giặt, điều hòa"
+    cities: {nagasaki: big_four_appliance, yokkaichi: big_four_appliance}
+    danang: e_waste
+  computer:
+    phrases: [laptop, computer, monitor]
+    label_vi: "Máy tính, laptop"
+    cities: {nagasaki: personal_computer, yokkaichi: phone_computer}
+    danang: e_waste
+  phone:
+    phrases: [mobile phone]
+    label_vi: "Điện thoại di động"
+    cities: {nagasaki: small_appliance, yokkaichi: phone_computer}
+    danang: e_waste
+  spray_can:
+    phrases: [spray can]
+    label_vi: "Bình xịt"
+    cities: {nagasaki: spray_can, yokkaichi: spray_can}
+    danang: hazard
+  fluorescent:
+    phrases: [fluorescent tube, light bulb]
+    label_vi: "Bóng đèn huỳnh quang"
+    cities: {nagasaki: fluorescent_tube, yokkaichi: fluorescent_tube}
+    danang: hazard
+  bucket:
+    phrases: [bucket]
+    label_vi: "Xô nhựa"
+    cities: {nagasaki: plastic_bucket, yokkaichi: plastic_bucket}
+    danang: recyclable
+  cookware:
+    phrases: [cooking pot, frying pan]
+    label_vi: "Nồi, chảo kim loại"
+    cities: {nagasaki: metal_cookware, yokkaichi: knives_pots}
+    danang: recyclable
+  ceramics:
+    phrases: [plate, bowl, mug]
+    label_vi: "Bát, đĩa, cốc gốm sứ"
+    cities: {nagasaki: ceramics, yokkaichi: ceramics}
+    danang: other
+  clothes:
+    phrases: [clothes, shirt, jacket]
+    label_vi: "Quần áo"
+    cities: {nagasaki: null, yokkaichi: clothes}
+    danang: review
+  stuffed_toy:
+    phrases: [stuffed toy, teddy bear]
+    label_vi: "Thú bông"
+    cities: {nagasaki: null, yokkaichi: stuffed_toy}
+    danang: review
+  tire:
+    phrases: [tire]
+    label_vi: "Lốp xe"
+    cities: {nagasaki: null, yokkaichi: vehicle_parts}
+    danang: review
+
+# Vietnamese layer (Danang): guidance only where the material table of plan section 3 decides it.
+danang_answers:
+  bulky: {state: REVIEW, message_vi: "Đồ cồng kềnh: không bỏ chung thùng rác sinh hoạt. Hỏi đơn vị thu gom hoặc UBND phường để hẹn thu gom riêng."}
+  e_waste: {state: REVIEW, message_vi: "Rác điện tử: không bỏ thùng thường, không tự tháo. Mang tới điểm nhận đồ điện tử cũ hoặc hỏi nơi bán."}
+  hazard: {state: HAZARD, bin: hazardous, message_vi: "Vật có thể nguy hại: giữ riêng, không đục, không đốt; mang tới điểm thu gom chất thải nguy hại."}
+  recyclable: {state: ACCEPT, bin: recyclable, message_vi: "Vật liệu nhựa hoặc kim loại: nhóm tái chế. Làm sạch trước khi bỏ."}
+  other: {state: ACCEPT, bin: other, message_vi: "Gốm sứ: nhóm rác còn lại. Vỡ thì gói kỹ, ghi chữ để người thu gom biết."}
+  review: {state: REVIEW, message_vi: "Chưa có quy tắc rõ cho vật này; hỏi đơn vị thu gom."}

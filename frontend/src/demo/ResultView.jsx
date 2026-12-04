@@ -5,18 +5,24 @@ import { STATE_META, answersComplete, binTally, binText, resolveRequest } from '
 function Questions({ decision, onSubmit, busy, city }) {
   const [answers, setAnswers] = useState({});
   const ready = answersComplete(decision.questions, answers);
+  const single = decision.questions.length === 1;
   return <div className="questions">
     {decision.questions.map((q) => <fieldset key={q.id}>
       <legend>{q.text_vi}</legend>
       <div className="choices">
         {q.options.map((o) => <button key={o.value} type="button" aria-pressed={answers[q.id] === o.value}
           className={answers[q.id] === o.value ? 'choice picked' : 'choice'}
-          onClick={() => setAnswers((a) => ({ ...a, [q.id]: o.value }))}>{o.label_vi}</button>)}
+          onClick={() => {
+            const next = { ...answers, [q.id]: o.value };
+            setAnswers(next);
+            if (single && !busy) onSubmit(resolveRequest(decision, next, city));   // one question: one tap
+          }}>{o.label_vi}</button>)}
       </div>
     </fieldset>)}
-    <button type="button" className="btn btn-ink" disabled={!ready || busy} onClick={() => onSubmit(resolveRequest(decision, answers, city))}>
+    {!single && <button type="button" className="btn btn-ink" disabled={!ready || busy} onClick={() => onSubmit(resolveRequest(decision, answers, city))}>
       {busy ? 'Đang tính…' : 'Xem thùng phù hợp'}
-    </button>
+    </button>}
+    {single && busy && <p className="status">Đang tính…</p>}
   </div>;
 }
 
@@ -30,7 +36,8 @@ function Tag({ object, index, selected, onSelect, onResolve, city }) {
     setBusy(true); setError('');
     try { await onResolve(index, request); } catch (err) { setError(err.message); } finally { setBusy(false); }
   }
-  return <li className={`tag tone-${meta.tone}${selected ? ' selected' : ''}`}>
+  const suggestion = object.detection.source === 'open_vocab';
+  return <li className={`tag tone-${meta.tone}${selected ? ' selected' : ''}${suggestion ? ' tag-open' : ''}`}>
     <button type="button" className="tag-head" onClick={() => onSelect(index)} aria-pressed={selected}>
       <span className="tag-num">{index + 1}</span>
       <span className="tag-title">{d.group_label_vi || object.detection.label_vi}</span>
@@ -47,7 +54,7 @@ function Tag({ object, index, selected, onSelect, onResolve, city }) {
       {d.questions?.length > 0 && <Questions decision={d} onSubmit={submit} busy={busy} city={city} />}
       {error && <p role="alert" className="error">{error}</p>}
       {tips.length > 0 && <details className="more"><summary>Cách bỏ chi tiết</summary><ul>{tips.map((t) => <li key={t}>{t}</li>)}</ul></details>}
-      <p className="tag-meta">Model nhận ra: {object.detection.label_vi}, độ tin cậy {(object.detection.confidence * 100).toFixed(0)}%
+      <p className="tag-meta">{suggestion ? 'Model mở rộng đoán' : 'Model nhận ra'}: {object.detection.label_vi}, độ tin cậy {(object.detection.confidence * 100).toFixed(0)}%
         {object.battery ? `; điểm nghi pin ${(object.battery.battery_score * 100).toFixed(0)}%` : ''}</p>
     </div>
   </li>;
@@ -109,7 +116,7 @@ export default function ResultView({ imageUrl, result, onResolve, large = false 
             {result.objects.map((o, i) => {
               const [x1, y1, x2, y2] = o.detection.bounding_box;
               const labelY = y1 > font * 1.5 ? y1 - font * 1.5 : y1;
-              return <g key={i} className={`box tone-${STATE_META[o.decision.state].tone}${selected === i ? ' selected' : ''}`} onClick={() => setSelected(i)}>
+              return <g key={i} className={`box tone-${STATE_META[o.decision.state].tone}${selected === i ? ' selected' : ''}${o.detection.source === 'open_vocab' ? ' open' : ''}`} onClick={() => setSelected(i)}>
                 <rect x={x1} y={y1} width={x2 - x1} height={y2 - y1} vectorEffect="non-scaling-stroke" />
                 <rect className="box-tab" x={x1} y={labelY} width={font * (String(i + 1).length * 0.68 + 0.9)} height={font * 1.5} />
                 <text x={x1 + font * 0.45} y={labelY + font * 1.12} fontSize={font}>{i + 1}</text>

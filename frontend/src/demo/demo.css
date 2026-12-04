@@ -161,6 +161,8 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16
 .box { pointer-events: all; cursor: pointer; }
 .box rect:first-child { fill: transparent; stroke: var(--tone); stroke-width: 3; }
 .box.selected rect:first-child { stroke-width: 6; }
+.box.open rect:first-child { stroke-dasharray: 10 6; }
+.tag-open { border-left-style: dashed; }
 .box .box-tab { fill: var(--tone); }
 .box text { fill: #fff; font-weight: 700; font-family: var(--font); }
 .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }

@@ -178,3 +178,47 @@ def lookup(city_id: str, query: str, limit: int = 12) -> list[dict]:
             continue
         scored.append((score, item['name_vi'], item_id))
     return [item_decision(cfg, i, None, None).model_dump() for _, _, i in sorted(scored)[:limit]]
+
+
+# ----------------------------------------------------------------------------- open-vocabulary suggestions (ADR D9)
+
+def _open_concept(concept: str) -> dict:
+    from .open_vocab import config as open_config
+    c = open_config()['concepts'].get(concept)
+    if c is None:
+        raise ValueError('Khái niệm không hợp lệ')
+    return c
+
+
+def open_decision(city_id: str, concept: str, score: float) -> Decision:
+    """A suggestion of the open-vocabulary model: always asks the user to confirm first."""
+    c = _open_concept(concept)
+    return Decision(state='CONFIRM', reasons=['open_vocab_suggestion', 'ask_kind'], group=f'open:{concept}',
+                    group_label_vi=c['label_vi'], city=city_id,
+                    questions=[Question(id='kind', text_vi=f"Có phải {c['label_vi'].lower()} không?",
+                                        options=[{'value': 'yes', 'label_vi': 'Đúng'}, {'value': 'no', 'label_vi': 'Không phải'}])],
+                    message_vi='Model mở rộng chỉ gợi ý, chưa chắc chắn.')
+
+
+def resolve_open(city_id: str, concept: str, answer: str | None) -> Decision:
+    from .open_vocab import config as open_config
+    c = _open_concept(concept)
+    group, label = f'open:{concept}', c['label_vi']
+    if answer not in ('yes', 'no'):
+        raise ValueError("Câu trả lời phải là 'yes' hoặc 'no'")
+    if answer == 'no':
+        return Decision(state='REVIEW', reasons=['user_rejected_suggestion'], group=group, group_label_vi=label, city=city_id,
+                        message_vi='Bạn xác nhận không phải vật này. Hãy tìm theo tên vật hoặc chụp gần hơn.')
+    if city_id == DEFAULT_CITY:
+        ans = open_config()['danang_answers'][c['danang']]
+        e = engine()['cfg']
+        b = {'id': ans['bin'], **e['bins'][ans['bin']]} if ans.get('bin') else None
+        return Decision(state=ans['state'], reasons=['user_confirmed_suggestion', f"danang_{c['danang']}"], group=group,
+                        group_label_vi=label, city=city_id, bin=b, message_vi=ans['message_vi'])
+    item = c['cities'].get(city_id)
+    if item is None:
+        return Decision(state='REVIEW', reasons=['user_confirmed_suggestion', 'city_rule_unknown'], group=group, group_label_vi=label,
+                        city=city_id, message_vi=f"{label}: tờ hướng dẫn của {city(city_id)['name_vi']} không có mục này; hỏi thành phố.")
+    if item not in city(city_id)['items']:
+        raise ValueError(f'open_vocab config maps {concept} to unknown item {item} for {city_id}')
+    return item_decision(city(city_id), item, group, label, hazard=c['danang'] == 'hazard', reasons=['user_confirmed_suggestion'])

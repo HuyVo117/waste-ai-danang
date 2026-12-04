@@ -41,6 +41,10 @@ scripts/run_demo.sh          # build giao diện nếu cần, chạy app + API t
 - **Firewall:** nếu điện thoại không mở được, cho phép cổng: `sudo ufw allow 8000/tcp` (khi ufw đang bật).
 - Chế độ phát triển (`npm run dev`, cổng 5173) vẫn dùng được, nhưng qua proxy Vite mọi request đều là localhost nên **không có mã truy cập**: chỉ dùng trong mạng tin cậy.
 
+### Nhánh nhận diện mở rộng (Grounding DINO)
+
+`backend/.venv-linux/bin/python -m pip install -r backend/requirements-openvocab.txt` (một lần). Cần artifact `data/teacher_student/teacher_artifacts/grounding_dino_tiny` (đã có trên máy, hash ghim). Tắt: `WASTE_OPEN_VOCAB=0 scripts/run_demo.sh`.
+
 ### Ảnh mẫu demo và chế độ replay
 
 - `demo_set/` (10 ảnh, 5 tình huống + 1 giới hạn; nguồn/license trong `demo_set/ATTRIBUTION.md`) dựng bằng

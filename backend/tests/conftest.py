@@ -116,3 +116,9 @@ def target_classes(legacy_models):return legacy_models[2]
 
 @pytest.fixture
 def device(legacy_models):return legacy_models[3]
+
+
+@pytest.fixture(autouse=True)
+def no_open_vocab_model(monkeypatch):
+    """Offline units never load Grounding DINO; open-vocabulary tests stub open_vocab.detect explicitly."""
+    monkeypatch.setenv('WASTE_OPEN_VOCAB', '0')

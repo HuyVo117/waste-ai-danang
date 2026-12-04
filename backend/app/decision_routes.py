@@ -3,7 +3,7 @@ import logging
 
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
 
-from . import battery_screen, city_rules, decision_engine as de, yolo_detector
+from . import battery_screen, city_rules, decision_engine as de, open_vocab, yolo_detector
 from .image_input import MAX_UPLOAD_SIZE_BYTES
 from .knowledge_base import get_disposal_guidance
 
@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 @router.get('/info')
 def info():
-    return de.info()
+    return de.info() | {'open_vocab': open_vocab.capabilities()}
 
 
 @router.get('/cities')
@@ -42,8 +42,13 @@ def apply_city(result: dict, city: str) -> dict:
     summary = city_rules.summary(city or city_rules.DEFAULT_CITY)
     if summary['id'] == city_rules.DEFAULT_CITY:
         return result | {'city': summary}
-    vn = [de.Decision.model_validate(o['decision']) for o in result['objects']]
-    mapped = de.apply_image_battery([city_rules.decide_city(city, d) for d in vn], result['image_hazard'])
+    mapped = []
+    for o in result['objects']:
+        if o['detection'].get('source') == 'open_vocab':
+            mapped.append(city_rules.open_decision(city, o['detection']['class_name'][5:], o['detection']['confidence']))
+        else:
+            mapped.append(city_rules.decide_city(city, de.Decision.model_validate(o['decision'])))
+    mapped = de.apply_image_battery(mapped, result['image_hazard'])
     objects = [{**o, 'decision': d.model_dump(), 'knowledge_base': None} for o, d in zip(result['objects'], mapped)]
     limitations = [x for x in result['limitations'] if 'màu thùng' not in x]
     limitations.append(f"Thùng theo tờ hướng dẫn \"{summary['source']['title']}\"; mục đọc không rõ trả về chưa rõ, không đoán.")
@@ -136,10 +141,20 @@ def _analyze_vn(contents: bytes, filename: str) -> dict:
             group = de.adapt_group(d.class_name)
             suspected = bool(battery['objects'].get(i, {}).get('battery_suspected'))
             decisions.append(de.decide(group, d.confidence, d.bounding_box, not q['has_warnings'], suspected))
+        # Open-vocabulary branch: only things outside the detector's groups, never a box YOLO already has.
+        rgb = image.convert('RGB')
+        extra = open_vocab.detect(rgb, [d.bounding_box for d in detected.detections])
+        detections = [d.model_dump() for d in detected.detections]
+        for o in extra['objects']:
+            label = open_vocab.config()['concepts'][o['concept']]['label_vi']
+            detections.append({'class_id': -1, 'class_name': f"open:{o['concept']}", 'label_vi': label, 'confidence': o['score'],
+                               'bounding_box': o['box'], 'is_uncertain': True, 'source': 'open_vocab', 'prompt_label': o['label'],
+                               'uncertainty_note': 'Gợi ý của model mở rộng (Grounding DINO), chưa được đánh giá; cần xác nhận.'})
+            decisions.append(city_rules.open_decision(city_rules.DEFAULT_CITY, o['concept'], o['score']))
         decisions = de.apply_image_battery(decisions, image_hazard)
-        objects = [{'index': i, 'detection': d.model_dump(), 'decision': decision.model_dump(),
+        objects = [{'index': i, 'detection': d, 'decision': decision.model_dump(),
                     'knowledge_base': _kb(decision), 'battery': battery['objects'].get(i)}
-                   for i, (d, decision) in enumerate(zip(detected.detections, decisions))]
+                   for i, (d, decision) in enumerate(zip(detections, decisions))]
         notes = []
         if not objects:
             notes.append('Không có vật vượt ngưỡng; không kết luận ảnh không có rác hoặc vật nguy hại.')
@@ -153,7 +168,10 @@ def _analyze_vn(contents: bytes, filename: str) -> dict:
             'image_hazard': image_hazard, 'battery_branch': battery,
             'detector': {'model': detected.model.model_dump(), 'confidence_threshold': detected.confidence_threshold,
                          'processing_time_ms': detected.processing_time_ms},
+            'open_vocab': {k: v for k, v in extra.items() if k != 'objects'} | {'objects': len(extra['objects'])},
             'limitations': ([f"Detector hiện tại (taxonomy v1) chưa có nhóm: {', '.join(missing)}."] if missing else [])
+                           + (['Khung nét đứt là gợi ý của model mở rộng (Grounding DINO), chưa được đánh giá; chỉ chỉ thùng sau khi bạn xác nhận.']
+                              if extra['objects'] else [])
                            + ['Ngưỡng là tạm thời, chưa chỉnh trên val_dev; chưa kiểm định tại Đà Nẵng.',
                               'Màu thùng không hiển thị vì chưa tìm thấy quy định màu thùng của Đà Nẵng.'],
             'notes': notes, 'experimental': True, 'confirmed_safe': False,

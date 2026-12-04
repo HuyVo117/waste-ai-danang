@@ -1,0 +1,69 @@
+"""Open-vocabulary branch (ADR D9): selection rules and the confirm-first flow. The model itself is stubbed."""
+import pytest
+
+from backend.app import battery_screen, city_rules as cr, open_vocab as ov, yolo_detector as yolo
+from backend.tests.test_api_contract import api_client  # noqa: F401  (fixture)
+from backend.tests.test_decision_engine import det, fake_detection_response, sharp_jpeg
+
+
+def test_select_maps_labels_deduplicates_and_skips_what_yolo_has():
+    raw = [('bicycle', .51, [7, 168, 131, 295]), ('bicycle', .30, [7, 129, 133, 295]),     # duplicate -> NMS
+           ('furniture cabinet shelf', .36, [486, 58, 545, 139]),                         # merged label -> furniture
+           ('bucket', .4, [12, 12, 118, 118]),                                            # same place as a YOLO box
+           ('basket', .9, [200, 200, 260, 260]),                                          # not a configured phrase
+           ('futon', .5, [0, 0, 600, 400])]                                               # whole image -> dropped
+    kept = ov.select(raw, 600, 400, yolo_boxes=[[10, 10, 120, 120]])
+    assert [(k['concept'], round(k['score'], 2)) for k in kept] == [('bicycle', .51), ('furniture', .36)]
+    assert ov.concept_of('washing machine')[0] == 'big_appliance' and ov.concept_of('electric fan')[0] == 'small_appliance'
+    assert ov.concept_of('bowl cooking pot pan electric kettle')[0] == 'ceramics'   # first phrase, not the longest
+
+
+def test_every_concept_maps_to_existing_city_items():
+    for concept, c in ov.config()['concepts'].items():
+        for city_id, item in c['cities'].items():
+            assert item is None or item in cr.city(city_id)['items'], (concept, city_id, item)
+
+
+def test_confirm_first_then_city_bin():
+    d = cr.open_decision('nagasaki', 'bedding', .29)
+    assert d.state == 'CONFIRM' and d.bin is None and [o['value'] for o in d.questions[0].options] == ['yes', 'no']
+    assert cr.resolve_open('nagasaki', 'bedding', 'yes').bin['id'] == 'oversized'
+    assert cr.resolve_open('yokkaichi', 'bedding', 'yes').bin['id'] == 'crushable'
+    assert cr.resolve_open('yokkaichi', 'furniture', 'yes').state == 'REVIEW'            # unknown on that sheet
+    assert cr.resolve_open('nagasaki', 'umbrella', 'yes').state == 'REVIEW'             # no entry on that sheet
+    assert cr.resolve_open('danang', 'spray_can', 'yes').state == 'HAZARD'
+    assert cr.resolve_open('danang', 'bicycle', 'yes').state == 'REVIEW' and 'cồng kềnh' in cr.resolve_open('danang', 'bicycle', 'yes').message_vi
+    assert cr.resolve_open('nagasaki', 'bicycle', 'no').state == 'REVIEW'
+    with pytest.raises(ValueError):
+        cr.resolve_open('nagasaki', 'bicycle', 'maybe')
+
+
+def stub(monkeypatch, objects, status='completed'):
+    monkeypatch.setattr(ov, 'detect', lambda image, boxes: {'status': status, 'objects': objects, 'ms': 1.0})
+    monkeypatch.setattr(battery_screen, 'capabilities', lambda: {'runtime_ready': False, 'readiness_reason': 'fixture'})
+
+
+def test_analyze_adds_suggestions_and_resolves_per_city(api_client, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(yolo, 'detect', lambda image, q: fake_detection_response([det('can', .9, [10, 10, 120, 120])], image))
+    stub(monkeypatch, [{'concept': 'bicycle', 'phrase': 'bicycle', 'label': 'bicycle', 'score': .51, 'box': [150, 20, 300, 200]}])
+    body = api_client.post('/api/decision/analyze?city=nagasaki', files={'file': ('x.jpg', sharp_jpeg(), 'image/jpeg')}).json()
+    bike = body['objects'][1]
+    assert bike['detection']['source'] == 'open_vocab' and bike['decision']['group'] == 'open:bicycle'
+    assert bike['decision']['state'] == 'CONFIRM' and body['open_vocab']['objects'] == 1
+    assert any('nét đứt' in x for x in body['limitations'])
+    done = api_client.post('/api/decision/resolve', json={'group': 'open:bicycle', 'city': 'nagasaki', 'answer': 'yes'}).json()
+    assert done['bin']['id'] == 'oversized'
+    vn = api_client.post('/api/decision/resolve', json={'group': 'open:bicycle', 'answer': 'yes'}).json()
+    assert vn['state'] == 'REVIEW' and vn['city'] == 'danang'
+
+
+def test_branch_failure_never_invents_objects(api_client, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(yolo, 'detect', lambda image, q: fake_detection_response([], image))
+    stub(monkeypatch, [], status='failed')
+    body = api_client.post('/api/decision/analyze', files={'file': ('x.jpg', sharp_jpeg(), 'image/jpeg')}).json()
+    assert body['objects'] == [] and body['open_vocab']['status'] == 'failed'
+
+
+def test_disabled_by_environment():
+    assert ov.detect(None, []) == {'status': 'disabled', 'objects': []}
+    assert ov.capabilities()['status'] == 'disabled'

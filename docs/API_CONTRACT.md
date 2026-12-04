@@ -256,3 +256,29 @@ Không thay đổi disclaimer sản phẩm để phục vụ một assertion ngu
 - Chưa thêm history/URL/batch/webcam/feedback YOLO; giữ contract/backend legacy.
   UI `legacy_predict`/`legacy_detect` giữ trong source nhưng không có navigation
   từ hai tab nhận diện. Metrics/XAI legacy chưa đại diện model YOLO.
+
+## Decision Engine v1 — `/api/decision/*` (05/12/2026)
+
+Kế hoạch v2 mục 3: nhóm vật thể → vật liệu (bảng ánh xạ) → thùng, kết thúc ở 1 trong 4 trạng thái.
+Luật và ngưỡng: `configs/decision_engine_v1.yaml` (nhóm/vật liệu đọc từ `configs/taxonomy_v2.yaml`).
+**Ngưỡng là tạm thời** (`thresholds.status = provisional_not_tuned_on_val_dev`): phải chọn lại trên `val_dev`, không chọn trên test.
+
+- `GET /api/decision/info`: phiên bản engine, `config_sha256`, ngưỡng, nhóm, vật liệu, nhóm detector hiện tại còn thiếu.
+- `POST /api/decision/analyze` (multipart `file`): chạy detector YOLO (taxonomy v1, chuẩn hóa sang nhóm v2 bằng
+  `detector_adapters.object_groups_v1`) + nhánh pin (cả ảnh và crop từng vật, tối đa 20 crop) + luật quyết định.
+  Trả `objects[]` (`detection`, `decision`, `knowledge_base`, `battery`), `state_counts`, `image_hazard`,
+  `battery_branch` (`completed` / `unavailable` / `failed`; không chạy được thì không kết luận "không có pin"), `limitations`.
+- `POST /api/decision/resolve` (JSON `{group, material?, food_residue?}`): áp câu trả lời cho vật `CONFIRM`, trả `ACCEPT` kèm thùng.
+  `food_residue` = `yes` hoặc `unknown` với giấy/nhựa → `residual` (Còn lại). Nhóm `medical`/`other_litter` bị từ chối (400).
+
+Thứ tự luật cho mỗi vật: crop pin dương tính → `HAZARD`; `medical` ≥ ngưỡng → `HAZARD`, dưới ngưỡng → `REVIEW` (dặn không chạm tay);
+`other_litter`, confidence < 0,5, cạnh box < 32 px hoặc ảnh có cảnh báo chất lượng → `REVIEW` (không có thùng);
+`cup` → `CONFIRM` (vật liệu + dính thức ăn); `paper`, `carton`, `bag_film` → `CONFIRM` (dính thức ăn); còn lại → `ACCEPT`.
+**Ghi đè pin cả ảnh:** khi nhánh pin báo dương tính trên cả ảnh, không vật nào được nhận thùng thường (mọi `ACCEPT`/`CONFIRM` → `REVIEW`).
+
+Thùng theo Khoản 1 Điều 75 Luật BVMT 2020 (nhóm 1 tái chế / 2 thực phẩm / 3 khác; nguy hại 3.1). **Không trả màu thùng**:
+chưa tìm thấy quy định màu thùng của Đà Nẵng. Detector hiện tại chưa có nhóm `medical`, `styrofoam`.
+
+Đo nhanh trên dữ liệu phát triển (split test của `battery_multisource_v2`, đã dùng khi làm classifier pin, **không phải `test_hazard_v1`**,
+không dùng cho G2): ảnh pin 579/589 được gắn cờ nguy hại, 0/589 ảnh còn được gợi ý thùng thường; ảnh không pin 5/171 bị báo nhầm pin.
+Latency `/analyze` trên CPU 0,16–0,43 s/ảnh với 1–4 vật (lần đầu ~1,6 s do nạp model). Test: `backend/tests/test_decision_engine.py`.

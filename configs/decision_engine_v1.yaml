@@ -1,0 +1,70 @@
+# Decision Engine v1 (plan v2, section 3): object group -> material (mapping table) -> bin,
+# with four end states ACCEPT / CONFIRM / REVIEW / HAZARD.
+# Groups, default materials and routes come from configs/taxonomy_v2.yaml; this file only
+# holds the decision rules, thresholds and the adapter for the current detector.
+version: 1
+taxonomy: configs/taxonomy_v2.yaml
+
+# PROVISIONAL thresholds: not yet tuned on val_dev (plan: thresholds are chosen on val_dev,
+# never on a test set). accept_confidence = the detector's own uncertainty threshold.
+thresholds:
+  status: provisional_not_tuned_on_val_dev
+  accept_confidence: 0.50     # below -> REVIEW (low confidence)
+  hazard_confidence: 0.50     # medical at/above -> HAZARD, below -> REVIEW with caution
+  min_box_side_px: 32         # COCO "small" object; smaller -> REVIEW (too small to judge)
+  max_battery_crops: 20       # battery branch screens at most this many object crops
+  crop_padding: 0.10
+
+# Groups whose bin depends on a question the camera cannot answer (plan section 3).
+food_residue_question: [cup, paper, carton, bag_film]
+
+# Current detector (runs/waste_pilot/yolo26n_multisource30_v1, 9 groups, taxonomy v1).
+# Explicit, reviewed mapping v1 -> v2 group. v1 has no medical / styrofoam class.
+detector_adapters:
+  object_groups_v1:
+    bottle_jar: bottle
+    can: can
+    cup: cup
+    carton: carton
+    cap_lid: cap_lid
+    bag_film_wrapper: bag_film   # v1 also contains paper bags -> the food/material question still applies
+    paper: paper                 # v1 paper also contains tissues -> CONFIRM food residue covers it
+    cigarette: cigarette
+    other_litter: other_litter
+    missing_v2_groups: [medical, styrofoam]
+
+# Legal bins: Khoản 1 Điều 75 Luật BVMT 2020, sub-groups per 9368/BTNMT-KSONMT (11/2023).
+# Bin colours are NOT given: no Da Nang regulation on bin colours was found (plan section 12).
+bins:
+  recyclable: {law_group: 1, label_vi: "Chất thải có khả năng tái sử dụng, tái chế"}
+  food:       {law_group: 2, label_vi: "Chất thải thực phẩm"}
+  other:      {law_group: 3, label_vi: "Chất thải rắn sinh hoạt khác"}
+  hazardous:  {law_group: 3, sub: "3.1", label_vi: "Chất thải nguy hại (giữ riêng, mang tới điểm thu gom)"}
+
+material_to_bin:
+  plastic: recyclable
+  paper: recyclable
+  metal: recyclable
+  glass: recyclable
+  food: food
+  residual: other
+
+# knowledge_base.py category ids
+material_to_kb:
+  plastic: plastic
+  paper: paper
+  metal: metal
+  glass: glass
+  food: organic
+  residual: other
+
+# Short instruction per material (plan section 3 table).
+instructions_vi:
+  plastic: "Tháo nắp, đổ hết nước, nén gọn."
+  paper: "Chỉ khi không nhiễm bẩn; ly giấy đổ nước rồi ép dẹt."
+  metal: "Đổ bỏ phần bên trong, thu gọn."
+  glass: "Tháo nắp, đổ bỏ, xếp gọn tránh vỡ."
+  food: "Bỏ riêng vào túi/thùng thực phẩm."
+  residual: "Bỏ vào túi/thùng rác khác."
+  battery: "Giữ nguyên hình dạng, không tháo rời, không đục/ép/đốt; mang tới điểm thu gom pin."
+  medical: "Không chạm tay trần; không bỏ vào thùng thường; báo đơn vị thu gom/y tế địa phương."

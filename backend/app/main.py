@@ -46,6 +46,7 @@ from backend.app.detector import detect_and_classify_multiple_objects
 from backend.app.news_crawler import sync_litter_news_and_social
 from backend.app.safety_routes import router as safety_router
 from backend.app.yolo_routes import router as yolo_router
+from backend.app.decision_routes import router as decision_router
 from backend.app.image_input import decode_image, MAX_UPLOAD_SIZE_BYTES, ALLOWED_FORMATS
 from backend.app.model_status import (
     CONTRACT_VERSION, CapabilityName, ModelCapability, ReadinessResponse, model_capabilities,
@@ -454,6 +455,7 @@ app.add_middleware(
 
 app.include_router(safety_router)
 app.include_router(yolo_router)
+app.include_router(decision_router)
 
 @app.get("/api/health", response_model=HealthResponse, summary="Service & Model Health Check")
 async def health_check():

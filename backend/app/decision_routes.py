@@ -1,0 +1,122 @@
+"""Decision Engine v1 HTTP routes: detector + battery branch + mapping-table decisions."""
+import logging
+
+from fastapi import APIRouter, File, HTTPException, UploadFile
+
+from . import battery_screen, decision_engine as de, yolo_detector
+from .image_input import MAX_UPLOAD_SIZE_BYTES
+from .knowledge_base import get_disposal_guidance
+
+router = APIRouter(prefix='/api/decision', tags=['Decision Engine v1'])
+logger = logging.getLogger(__name__)
+
+
+@router.get('/info')
+def info():
+    return de.info()
+
+
+@router.post('/resolve', response_model=de.Decision)
+def resolve(request: de.ResolveRequest):
+    try:
+        return de.resolve(request)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+def _crop(image, box, padding):
+    x1, y1, x2, y2 = box
+    pw, ph = (x2 - x1) * padding, (y2 - y1) * padding
+    return image.crop((max(0, x1 - pw), max(0, y1 - ph), min(image.width, x2 + pw), min(image.height, y2 + ph)))
+
+
+def battery_branch(image, detections, quality, max_crops, padding):
+    """Image-level screen + per-object crop screens. Unavailable never means 'no battery'."""
+    caps = battery_screen.capabilities()
+    if not caps['runtime_ready']:
+        return {'status': 'unavailable', 'reason': caps['readiness_reason'], 'image': None, 'objects': {},
+                'note': 'Nhánh pin không chạy; không kết luận ảnh không có pin.'}
+    try:
+        whole = battery_screen.screen_image(image, quality)
+        order = sorted(range(len(detections)), key=lambda i: -detections[i].confidence)[:max_crops]
+        objects = {}
+        for i in order:
+            crop = _crop(image, detections[i].bounding_box, padding)
+            try:
+                r = battery_screen.screen_image(crop, quality)
+            finally:
+                crop.close()
+            objects[i] = {'battery_suspected': r['battery_suspected'], 'battery_score': r['battery_score']}
+    except Exception:
+        logger.exception('Battery branch failed')
+        return {'status': 'failed', 'reason': 'Suy luận nhánh pin lỗi.', 'image': None, 'objects': {},
+                'note': 'Nhánh pin lỗi; không kết luận ảnh không có pin.'}
+    return {'status': 'completed', 'threshold': whole['threshold'], 'screened_objects': len(objects),
+            'skipped_objects': max(0, len(detections) - len(objects)),
+            'image': {'battery_suspected': whole['battery_suspected'], 'battery_score': whole['battery_score']},
+            'objects': objects, 'score_is_calibrated_probability': False,
+            'note': 'Classifier pin thử nghiệm, huấn luyện trên ảnh cận cảnh; điểm thấp không xác nhận an toàn.'}
+
+
+def _kb(decision):
+    if decision.state == 'HAZARD':
+        key = 'battery' if 'battery_branch_positive' in decision.reasons else 'medical'
+    elif decision.state == 'ACCEPT' and decision.material:
+        key = de.engine()['cfg']['material_to_kb'][decision.material]
+    else:
+        return None
+    g = get_disposal_guidance(key)
+    return {k: g.get(k) for k in ('material_id', 'label_vi', 'guidance', 'special_destination', 'tips')}
+
+
+@router.post('/analyze', responses={400: {'description': 'Invalid image'}, 503: {'description': 'Detector unavailable'}})
+def analyze(file: UploadFile = File(...)):
+    try:
+        if not file.filename:
+            raise HTTPException(400, 'Không có tên tệp ảnh được đính kèm.')
+        contents = file.file.read(MAX_UPLOAD_SIZE_BYTES + 1)
+        if len(contents) > MAX_UPLOAD_SIZE_BYTES:
+            raise HTTPException(413, 'Ảnh vượt quá giới hạn dung lượng.')
+        from .main import validate_legacy_image
+        image, _, quality = validate_legacy_image(contents, file.filename)
+        try:
+            q = quality.model_dump()
+            try:
+                detected = yolo_detector.detect(image, q)
+            except yolo_detector.YoloServiceError as exc:
+                raise HTTPException(exc.http_status, detail={'code': exc.code, 'message': exc.message}) from exc
+            t = de.engine()['cfg']['thresholds']
+            battery = battery_branch(image, detected.detections, q, t['max_battery_crops'], t['crop_padding'])
+            image_hazard = bool(battery['image'] and battery['image']['battery_suspected'])
+            decisions = []
+            for i, d in enumerate(detected.detections):
+                group = de.adapt_group(d.class_name)
+                suspected = bool(battery['objects'].get(i, {}).get('battery_suspected'))
+                decisions.append(de.decide(group, d.confidence, d.bounding_box, not q['has_warnings'], suspected))
+            decisions = de.apply_image_battery(decisions, image_hazard)
+            objects = [{'index': i, 'detection': d.model_dump(), 'decision': decision.model_dump(),
+                        'knowledge_base': _kb(decision), 'battery': battery['objects'].get(i)}
+                       for i, (d, decision) in enumerate(zip(detected.detections, decisions))]
+            states = de.summarize(decisions)
+            notes = []
+            if not objects:
+                notes.append('Không có vật vượt ngưỡng; không kết luận ảnh không có rác hoặc vật nguy hại.')
+            if image_hazard:
+                notes.append('Nhánh pin nghi có pin trong ảnh: tách riêng, không bỏ vào thùng thường.')
+            missing = de.engine()['cfg']['detector_adapters']['object_groups_v1'].get('missing_v2_groups', [])
+            return {
+                'engine': de.info() | {'detector_adapter': 'object_groups_v1'},
+                'image_width': detected.image_width, 'image_height': detected.image_height,
+                'quality_assessment': q, 'objects': objects, 'state_counts': states,
+                'image_hazard': image_hazard, 'battery_branch': battery,
+                'detector': {'model': detected.model.model_dump(), 'confidence_threshold': detected.confidence_threshold,
+                             'processing_time_ms': detected.processing_time_ms},
+                'limitations': ([f"Detector hiện tại (taxonomy v1) chưa có nhóm: {', '.join(missing)}."] if missing else [])
+                               + ['Ngưỡng là tạm thời, chưa chỉnh trên val_dev; chưa kiểm định tại Đà Nẵng.',
+                                  'Màu thùng không hiển thị vì chưa tìm thấy quy định màu thùng của Đà Nẵng.'],
+                'notes': notes, 'experimental': True, 'confirmed_safe': False,
+            }
+        finally:
+            image.close()
+    finally:
+        file.file.close()

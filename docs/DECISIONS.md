@@ -93,3 +93,13 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
   - **Yêu cầu bắt buộc**: `test_hazard_v1` phải có ≥ 30 ảnh rác y tế **thực địa ngoài trời**, từ nguồn khác mọi nguồn train. Thiếu thì báo cáo ghi rõ "chưa đánh giá được rác y tế ngoài trời" và lớp `medical` không bao giờ dẫn tới `ACCEPT`.
   - **Phiên bản Roboflow (cập nhật 01/12)**: dùng **v1**, không dùng v2. v2 được xuất ở dạng **ảnh xám** (`grayscale=true`): nếu lớp `medical` là lớp duy nhất toàn ảnh xám, detector có thể học "ảnh xám = rác y tế" thay vì hình dạng vật. v1 vẫn bị Roboflow kéo giãn về 640×640, tăng tương phản và xoay 90°; nhiều ảnh khẩu trang/găng tay là ảnh stock chụp dưới nước.
   - **Khử trùng lặp** (`scripts/dedupe_roboflow_medical.py`, tóm tắt ở `docs/provenance/medical_waste_unique_v1_summary.json`): gom theo tên ảnh gốc trước `.rf.`, rồi gộp ảnh gần trùng (dHash ngang và dọc đều ≤ 4, xét cả 4 hướng xoay), đã kiểm bằng mắt. Còn **564 găng tay, 961 khẩu trang, 571 bơm/kim tiêm, 2 ảnh có cả găng tay và khẩu trang** (tổng 2.098, từ 3.250 file). Bộ gốc có 18 nhóm ảnh trùng nằm ở 2 split khác nhau của Roboflow, nên **không dùng split của Roboflow**; chia lại theo nhóm.
+
+### D8: Luật phân loại theo thành phố, thêm Nagasaki và Yokkaichi (05/12/2026)
+
+- **Bối cảnh:** nhóm cung cấp 2 tờ hướng dẫn phân loại rác của Nhật Bản (Nagasaki 長崎市, ảnh rõ; một tờ của khu 県地区 mà tên thành phố **suy luận** là Yokkaichi từ mã vùng 059). Cùng một vật có thể vào thùng khác nhau giữa hai thành phố.
+- **Quyết định:** tách hẳn tầng "vật gì" (detector + Decision Engine, không đổi) khỏi tầng "thùng nào" theo thành phố. Mỗi thành phố một file `configs/cities/<id>.yaml` (thùng, danh mục vật, ánh xạ nhóm detector → vật hoặc một câu hỏi). Không gộp các thành phố.
+  Đà Nẵng (Luật BVMT 2020) **giữ là mặc định** của đồ án; Nagasaki và Yokkaichi là lựa chọn thêm trên giao diện.
+- **Quy tắc:** các chốt an toàn không phụ thuộc thành phố (độ tin cậy thấp, vật nhỏ, ảnh mờ, nhóm "rác khác", ghi đè pin) giữ nguyên. Mục ghi `[?]` trong bản chép tờ hướng dẫn trả **chưa rõ kèm lý do**, không đoán. Vật nhiều vật liệu (chai PET) trả từng phần với thùng riêng.
+  Thuộc tính model chưa xuất được (`is_packaging`, `is_clean`, loại giấy…) được **hỏi người dùng**; train model ra các thuộc tính này là hướng phát triển.
+- **Kiểm thử:** toàn bộ bảng xung đột giữa hai thành phố (mục 3 của tờ quy tắc) là test bắt buộc trong `backend/tests/test_city_rules.py`.
+- **Giới hạn:** detector hiện chỉ nhận rác nhỏ (9 nhóm v1); vật cồng kềnh, đồ điện, bình xịt, bóng đèn… chỉ tra được theo tên. Tên Yokkaichi và các mục `[?]` cần đối chiếu bản gốc.

@@ -5,7 +5,7 @@ import ResultView from './ResultView.jsx';
 import { api, prepareImage } from './api.js';
 import { thumbnail, upsertHistory } from './history.js';
 import { CameraIcon, PhotoIcon } from './icons.jsx';
-import { replaceDecision } from './logic.mjs';
+import { binText, replaceDecision } from './logic.mjs';
 
 const SUSPICIONS = [
   ['medical_suspected', 'Tôi nghi đây là rác y tế'],
@@ -38,7 +38,42 @@ function SuspicionHelp() {
   </section>;
 }
 
-export default function ClassifyPage({ pairId = null }) {
+/** Search the city's sheet by name: for what the camera cannot recognise (mattress, spray can, lamp...). */
+function Lookup({ city }) {
+  const [query, setQuery] = useState('');
+  const [found, setFound] = useState(null);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    const q = query.trim();
+    if (q.length < 2) return undefined;
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      api(`/api/decision/lookup?city=${encodeURIComponent(city.id)}&q=${encodeURIComponent(q)}`, { signal: controller.signal })
+        .then((r) => { setFound(r); setError(''); }).catch((err) => { if (!controller.signal.aborted) setError(err.message); });
+    }, 250);
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [query, city.id]);
+  const shown = query.trim().length >= 2 ? found : null;
+  return <section className="lookup" aria-label="Tra cứu theo tên vật">
+    <label>Không chụp được, hoặc camera không nhận ra? Tìm theo tên vật
+      <input type="search" value={query} maxLength={60} onChange={(e) => setQuery(e.target.value)} placeholder="Ví dụ: nệm, bình xịt, pin sạc, chai dầu gội" />
+    </label>
+    {error && <p role="alert" className="error">{error}</p>}
+    {shown?.note && <p className="muted small">{shown.note}</p>}
+    {shown && !shown.note && shown.items.length === 0 && <p className="muted">Tờ hướng dẫn của {city.name_vi} không có mục này. Hỏi đơn vị thu gom của thành phố.</p>}
+    {shown?.items?.length > 0 && <ul className="lookup-list">{shown.items.map((d) => <li key={d.item.id}>
+      <p className="lookup-name">{d.item.name_vi}</p>
+      {d.bin && <p className={d.bin.kind === 'hazard' || d.bin.kind === 'caution' ? 'tone-text-hazard' : 'tag-bin'}>{binText(d.bin)}</p>}
+      {d.parts?.length > 0 && <ul className="tag-parts">{d.parts.map((p) => <li key={p.name_vi}><b>{p.name_vi}:</b> {binText(p.bin)}</li>)}</ul>}
+      {!d.bin && !d.parts?.length && <p className="muted">{d.message_vi}</p>}
+      {d.instruction_vi && <p className="small">{d.instruction_vi}</p>}
+      {d.item.note && <p className="muted small">Cách xếp: {d.item.note}</p>}
+    </li>)}</ul>}
+  </section>;
+}
+
+export default function ClassifyPage({ pairId = null, city = null }) {
+  const cityId = city?.id || 'danang';
   const [photo, setPhoto] = useState(null);       // {file, url, width, height} of a camera/gallery photo
   const [result, setResult] = useState(null);
   const [seq, setSeq] = useState(null);
@@ -73,7 +108,7 @@ export default function ClassifyPage({ pairId = null }) {
         if (my !== job.current) return;
         setSeq(e.seq); body = e.result;
       } else {
-        body = await api('/api/decision/analyze', { method: 'POST', form });
+        body = await api(`/api/decision/analyze?city=${encodeURIComponent(cityId)}`, { method: 'POST', form });
         if (my !== job.current) return;
       }
       setResult(body); setStatus('done');
@@ -87,7 +122,7 @@ export default function ClassifyPage({ pairId = null }) {
     const my = ++job.current;
     setError(''); setResult(null); setConsent('none'); setPhoto(null); setImageUrl(item.image_url); setStatus('analysing');
     try {
-      const path = pairId ? `/api/pair/sessions/${encodeURIComponent(pairId)}/demo/${item.id}` : `/api/demo/set/${item.id}/analyze`;
+      const path = pairId ? `/api/pair/sessions/${encodeURIComponent(pairId)}/demo/${item.id}` : `/api/demo/set/${item.id}/analyze?city=${encodeURIComponent(cityId)}`;
       const body = await api(path, { method: 'POST' });
       if (my !== job.current) return;
       const shown = pairId ? body.result : body;
@@ -131,8 +166,12 @@ export default function ClassifyPage({ pairId = null }) {
 
     {!result && !busy && <header className="intro">
       <h1>Rác này bỏ vào thùng nào?</h1>
-      <p className="lead">Chụp một vài vật rác, đủ sáng, vật chiếm phần lớn khung hình. Hệ thống chỉ ra nhóm thùng theo Luật Bảo vệ môi trường 2020, hỏi lại khi camera không nhìn chắc được.</p>
-      <BinStrip />
+      <p className="lead">Chụp một vài vật rác, đủ sáng, vật chiếm phần lớn khung hình. Hệ thống khoanh từng vật và chỉ ra thùng {cityId === 'danang'
+        ? 'theo Luật Bảo vệ môi trường 2020' : `theo tờ hướng dẫn của ${city?.name_vi}`}, hỏi lại khi camera không nhìn chắc được.</p>
+      {city && cityId !== 'danang' && <p className="muted small">Nguồn: {city.source?.title}. {city.source?.note}</p>}
+      {city && city.bins.length > 4
+        ? <details className="bin-list"><summary>Xem {city.bins.length} loại thùng của {city.name_vi}</summary><BinStrip city={city} /></details>
+        : <BinStrip city={city} />}
     </header>}
 
     <div className="capture">
@@ -162,6 +201,7 @@ export default function ClassifyPage({ pairId = null }) {
     </section>}
     {!result && !busy && <p className="muted small">Ảnh chỉ được phân tích rồi bỏ; máy chủ không lưu ảnh trừ khi bạn bấm gửi.</p>}
 
+    {city && !pairId && <Lookup city={city} />}
     <SuspicionHelp />
   </div>;
 }

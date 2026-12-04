@@ -1,0 +1,176 @@
+# Sorting rules: Yokkaichi (四日市市?), district 県地区. Transcribed from the sheet "令和6年度 ごみ収集日程表"
+# (low-resolution photo provided by the project team). The CITY NAME IS INFERRED from area code 059 and
+# "クリーンセンター"; items marked [?] on the transcription are `unknown` here (never guessed).
+# Never merge with another city's file: several items go to different bins than in Nagasaki.
+id: yokkaichi
+name_vi: Yokkaichi, khu 県地区
+name_local: 四日市市 県地区
+country: JP
+city_name_status: inferred
+source:
+  title: "令和6年度 ごみ収集日程表"
+  note: "Tên thành phố là suy luận từ mã vùng 059 và chữ クリーンセンター; ảnh độ phân giải thấp, một số mục cần đối chiếu bản gốc."
+
+bins:
+  - {id: burnable, name_local: 可燃ごみ, name_vi: "Rác cháy được", kind: normal,
+     howto: "Rác hữu cơ ráo nước. Ở khu này, phần lớn đồ nhựa cũng bỏ chung rác cháy được."}
+  - {id: crushable, name_local: 破砕ごみ, name_vi: "Rác nghiền", kind: normal, howto: "Đồ lớn, thủy tinh và gốm sứ."}
+  - {id: recyclable_paper, name_local: 資源物・紙類, name_vi: "Tài nguyên: giấy", kind: normal}
+  - {id: recyclable_cloth, name_local: 資源物・布類, name_vi: "Tài nguyên: vải", kind: normal}
+  - {id: recyclable_bottle, name_local: 資源物・びん, name_vi: "Tài nguyên: chai thủy tinh", kind: normal}
+  - {id: recyclable_can, name_local: 資源物・かん, name_vi: "Tài nguyên: lon", kind: normal}
+  - {id: recyclable_metal, name_local: 資源物・金属類, name_vi: "Tài nguyên: kim loại", kind: normal}
+  - {id: recyclable_small_appliance, name_local: 資源物・小型家電, name_vi: "Tài nguyên: đồ điện nhỏ", kind: normal}
+  - {id: fluorescent_bulb, name_local: 蛍光管等, name_vi: "Bóng đèn", kind: caution}
+  - {id: battery, name_local: 電池類, name_vi: "Pin", kind: hazard, howto: "Không bỏ vào rác cháy được hay rác nghiền: nguy cơ cháy."}
+  - {id: spray_lighter, name_local: スプレー缶・ライター, name_vi: "Bình xịt, bật lửa", kind: caution,
+     howto: "Dùng hết. Bỏ vào túi trong suốt riêng."}
+  - {id: pet_bottle, name_local: ペットボトル, name_vi: "Chai PET", kind: normal, howto: "Nắp và nhãn bỏ rác cháy được."}
+  - {id: mercury, name_local: 水銀製品, name_vi: "Đồ chứa thủy ngân", kind: hazard,
+     howto: "Không bỏ vào rác cháy được hay rác nghiền. Hỏi cơ sở xử lý (cách bỏ cụ thể chưa đọc rõ)."}
+  - {id: not_at_station, name_local: ごみ集積場に出せないごみ, name_vi: "Không để ở điểm tập kết", kind: special}
+  - {id: not_collected, name_local: 市では収集も処理もしないごみ, name_vi: "Thành phố không thu gom, không xử lý", kind: not_collected,
+     howto: "Liên hệ đơn vị chuyên trách. Rác từ hoạt động kinh doanh cũng không thu."}
+
+items:
+  food_waste: {name_vi: "Rác hữu cơ, thức ăn thừa", aliases: [thức ăn, vỏ trái cây, rau], bin: burnable, howto: "Ráo nước."}
+  shells: {name_vi: "Vỏ sò", aliases: [vỏ sò, vỏ ốc], unknown: "Mục vỏ sò trên tờ hướng dẫn đọc không rõ ([?])."}
+  waste_paper: {name_vi: "Giấy không tái chế được", aliases: [giấy ăn, khăn giấy, giấy bẩn], bin: burnable}
+  paper_cup: {name_vi: "Cốc giấy", aliases: [ly giấy], bin: burnable}
+  plastic_cup: {name_vi: "Cốc nhựa dùng một lần", aliases: [ly nhựa], bin: burnable, note: "Ở khu này đồ nhựa bỏ chung rác cháy được."}
+  soiled_cardboard: {name_vi: "Hộp giấy dính thức ăn", aliases: [hộp pizza], bin: burnable, note: "Xếp theo mục giấy không tái chế được."}
+  cling_film: {name_vi: "Màng bọc thực phẩm", aliases: [màng bọc], bin: burnable}
+  shampoo_bottle: {name_vi: "Chai dầu gội, dầu xả", aliases: [chai dầu gội], bin: burnable}
+  foam_tray: {name_vi: "Khay xốp đựng thực phẩm", aliases: [khay xốp, hộp xốp], bin: burnable}
+  video_cd: {name_vi: "Băng video, đĩa CD/DVD", aliases: [đĩa cd, dvd, băng video], bin: burnable}
+  rubber_boots: {name_vi: "Ủng cao su", aliases: [ủng], bin: burnable}
+  plastic_bucket: {name_vi: "Xô nhựa", aliases: [xô], bin: burnable}
+  plastic_bag: {name_vi: "Túi nilon", aliases: [túi nhựa, bao nilon], bin: burnable}
+  egg_carton: {name_vi: "Hộp đựng trứng", aliases: [hộp trứng], bin: burnable}
+  snack_wrapper: {name_vi: "Bao bì bánh kẹo", aliases: [vỏ bánh, vỏ kẹo], bin: burnable}
+  bento_box: {name_vi: "Hộp cơm", aliases: [hộp cơm], bin: burnable}
+  cup_noodle: {name_vi: "Hộp mì ly", aliases: [cốc mì, ly mì], bin: burnable}
+  plastic_cap_label: {name_vi: "Nắp nhựa, nhãn chai PET", aliases: [nắp chai nhựa, nhãn chai], bin: burnable}
+  leather_shoes: {name_vi: "Giày da", aliases: [giày], bin: burnable}
+  wood_scraps: {name_vi: "Gỗ vụn, tre", aliases: [gỗ vụn, tre], bin: burnable}
+  branches: {name_vi: "Cành cây", aliases: [cành cây], bin: burnable, howto: "Bó lại.",
+             detail_unverified: "Giới hạn chiều dài, đường kính chưa đọc rõ (khoảng 50 cm, 5 cm)."}
+  diapers: {name_vi: "Tã giấy", aliases: [tã, bỉm], bin: burnable}
+  stuffed_toy: {name_vi: "Thú bông", aliases: [gấu bông], bin: burnable}
+  bags_handbag: {name_vi: "Túi xách", aliases: [túi xách], bin: burnable}
+  leaves_grass: {name_vi: "Lá, cỏ", aliases: [lá cây, cỏ], bin: burnable}
+  mask_tissue: {name_vi: "Khẩu trang, khăn giấy đã dùng", aliases: [khẩu trang, khăn giấy đã dùng], bin: burnable, howto: "Buộc kín miệng túi."}
+  glove: {name_vi: "Găng tay đã dùng", aliases: [găng tay], unknown: "Tờ hướng dẫn không ghi găng tay."}
+  cooler_box: {name_vi: "Thùng giữ lạnh", aliases: [thùng đá], bin: crushable}
+  suitcase: {name_vi: "Vali", aliases: [vali], bin: crushable}
+  carpet: {name_vi: "Thảm", aliases: [thảm], bin: crushable}
+  umbrella: {name_vi: "Ô, dù", aliases: [ô, dù], bin: crushable}
+  futon: {name_vi: "Chăn, nệm, đệm (futon)", aliases: [chăn, nệm, đệm, futon], bin: crushable}
+  child_seat: {name_vi: "Ghế ngồi ô tô cho trẻ", aliases: [ghế ô tô trẻ em], bin: crushable}
+  stroller: {name_vi: "Xe đẩy em bé", aliases: [xe đẩy], bin: crushable}
+  ceramics: {name_vi: "Đồ gốm sứ", aliases: [bát, đĩa, chén sứ], bin: crushable}
+  broken_glass: {name_vi: "Ly thủy tinh, đồ thủy tinh vỡ", aliases: [ly thủy tinh, mảnh vỡ], bin: crushable,
+                 note: "Theo nhóm thủy tinh, gốm sứ của rác nghiền."}
+  cosmetic_bottle: {name_vi: "Chai lọ mỹ phẩm", aliases: [lọ mỹ phẩm], bin: crushable}
+  heat_resistant_glass: {name_vi: "Kính chịu nhiệt", aliases: [kính chịu nhiệt], unknown: "Mục kính chịu nhiệt đọc không rõ ([?])."}
+  electric_carpet: {name_vi: "Thảm điện", aliases: [thảm điện],
+                    unknown: "Thảm điện xuất hiện ở cả rác nghiền và đồ điện nhỏ, đều đánh dấu [?]; cần đối chiếu bản gốc."}
+  newspaper: {name_vi: "Báo, tờ rơi", aliases: [báo, tờ rơi], bin: recyclable_paper}
+  book_magazine: {name_vi: "Tạp chí", aliases: [tạp chí, sách], bin: recyclable_paper}
+  drink_carton: {name_vi: "Hộp giấy đựng sữa, nước (紙パック)", aliases: [hộp sữa giấy], bin: recyclable_paper}
+  cardboard: {name_vi: "Thùng carton", aliases: [thùng giấy, hộp carton], bin: recyclable_paper}
+  clothes: {name_vi: "Quần áo, chăn len", aliases: [quần áo, vải], bin: recyclable_cloth,
+            detail_unverified: "Cách đóng túi chưa đọc rõ."}
+  glass_bottle: {name_vi: "Chai thủy tinh đựng đồ uống, thực phẩm", aliases: [chai thủy tinh, lọ thủy tinh], bin: recyclable_bottle}
+  drink_can: {name_vi: "Lon nhôm, sắt đựng đồ uống, thực phẩm", aliases: [lon nước, lon bia, lon nhôm], bin: recyclable_can}
+  knives_pots: {name_vi: "Dao, nồi, chảo", aliases: [dao, nồi, chảo], bin: recyclable_metal}
+  metal_cap: {name_vi: "Nắp kim loại", aliases: [nắp chai kim loại], bin: recyclable_metal}
+  gas_stove: {name_vi: "Bếp gas", aliases: [bếp ga], bin: recyclable_metal}
+  wire_hanger: {name_vi: "Móc treo dây kim loại", aliases: [móc áo kim loại], bin: recyclable_metal}
+  electric_cord: {name_vi: "Dây điện", aliases: [dây điện], bin: recyclable_metal}
+  kerosene_heater: {name_vi: "Lò sưởi dầu", aliases: [lò sưởi], bin: recyclable_metal}
+  bicycle: {name_vi: "Xe đạp", aliases: [xe đạp], bin: recyclable_metal}
+  car_battery: {name_vi: "Ắc quy ô tô", aliases: [ắc quy], unknown: "Mục ắc quy ô tô đọc không rõ ([?])."}
+  paint_can: {name_vi: "Lon sơn", aliases: [lon sơn], unknown: "Điều kiện bỏ lon sơn (đã hết sơn chưa) đọc không rõ ([?])."}
+  small_appliance: {name_vi: "Đồ điện nhỏ (nồi cơm điện, bàn ủi, quạt, máy hút bụi...)",
+                    aliases: [nồi cơm điện, bàn ủi, quạt, máy hút bụi, ấm điện, máy chơi game, radio], bin: recyclable_small_appliance}
+  phone_computer: {name_vi: "Điện thoại, máy ảnh, laptop, máy tính", aliases: [điện thoại, máy tính, laptop, máy ảnh, pc], bin: recyclable_small_appliance}
+  microwave: {name_vi: "Lò vi sóng, máy sưởi quạt", aliases: [lò vi sóng, máy sưởi], bin: recyclable_small_appliance}
+  e_cigarette: {name_vi: "Thuốc lá điện tử", aliases: [thuốc lá điện tử, vape], bin: recyclable_small_appliance}
+  hair_dryer: {name_vi: "Máy sấy tóc", aliases: [máy sấy tóc], unknown: "Mục máy sấy tóc đọc không rõ ([?])."}
+  fluorescent_tube: {name_vi: "Bóng đèn huỳnh quang, bóng đèn tròn, tắc te", aliases: [bóng huỳnh quang, bóng đèn, tắc te], bin: fluorescent_bulb}
+  led_lamp: {name_vi: "Đèn LED dạng ống, bóng LED", aliases: [đèn led], unknown: "Mục đèn LED đọc không rõ ([?])."}
+  dry_battery_cyl: {name_vi: "Pin khô, pin cúc áo", aliases: [pin aa, pin aaa, pin tiểu, pin cúc], bin: battery}
+  lithium_battery: {name_vi: "Pin lithium-ion, pin sạc (cả pin xe đạp trợ lực)", aliases: [pin sạc, pin lithium], bin: battery}
+  power_bank: {name_vi: "Pin sạc dự phòng", aliases: [sạc dự phòng], unknown: "Mục pin sạc dự phòng đọc không rõ ([?]). Không bỏ rác cháy được."}
+  spray_can: {name_vi: "Bình xịt", aliases: [bình xịt, chai xịt], bin: spray_lighter}
+  lighter: {name_vi: "Bật lửa", aliases: [bật lửa, hột quẹt], bin: spray_lighter}
+  pet_bottle:
+    name_vi: "Chai nhựa PET"
+    aliases: [chai pet, chai nước, chai nhựa]
+    parts:
+      - {name_vi: "Thân chai", bin: pet_bottle}
+      - {name_vi: "Nắp và nhãn", bin: burnable}
+  mercury_items: {name_vi: "Nhiệt kế, huyết áp kế thủy ngân", aliases: [nhiệt kế, thủy ngân], bin: mercury}
+  safe_box: {name_vi: "Két sắt chống cháy, xe kéo, đàn Electone", aliases: [két sắt, đàn], bin: not_at_station}
+  big_four_appliance: {name_vi: "Điều hòa, TV, máy giặt, máy sấy, tủ lạnh, tủ đông", aliases: [máy giặt, tivi, tủ lạnh, điều hòa], bin: not_collected}
+  vehicle_parts: {name_vi: "Xe máy, lốp xe", aliases: [xe máy, lốp], bin: not_collected}
+  gas_fire_chem: {name_vi: "Bình chữa cháy, bình gas, sơn, xăng dầu, hóa chất nông nghiệp", aliases: [bình gas, bình chữa cháy, xăng, sơn], bin: not_collected}
+  syringe: {name_vi: "Ống tiêm, kim tiêm", aliases: [kim tiêm, ống tiêm], bin: not_collected}
+  cigarette_butt: {name_vi: "Đầu lọc thuốc lá", aliases: [tàn thuốc], unknown: "Tờ hướng dẫn không ghi đầu lọc thuốc lá."}
+  furniture: {name_vi: "Tủ, kệ, giường, bàn ghế", aliases: [tủ, kệ, giường, bàn, ghế, nội thất],
+              unknown: "Tờ hướng dẫn của khu này không ghi đồ nội thất; hỏi thành phố."}
+
+groups:
+  bottle:
+    question: "Chai này là loại nào?"
+    options:
+      - {label_vi: "Chai nhựa PET (nước, trà)", item: pet_bottle}
+      - {label_vi: "Chai thủy tinh đựng đồ uống, thực phẩm", item: glass_bottle}
+      - {label_vi: "Chai nhựa dầu gội, sữa tắm", item: shampoo_bottle}
+      - {label_vi: "Lọ mỹ phẩm", item: cosmetic_bottle}
+  can:
+    question: "Đây là lon gì?"
+    options:
+      - {label_vi: "Lon đồ uống, thực phẩm", item: drink_can}
+      - {label_vi: "Bình xịt", item: spray_can}
+  cup:
+    question: "Cốc làm bằng gì?"
+    options:
+      - {label_vi: "Cốc giấy", item: paper_cup}
+      - {label_vi: "Cốc nhựa", item: plastic_cup}
+      - {label_vi: "Hộp mì ly, cốc xốp", item: cup_noodle}
+  paper:
+    question: "Đây là loại giấy nào?"
+    options:
+      - {label_vi: "Báo, tờ rơi", item: newspaper}
+      - {label_vi: "Tạp chí, sách", item: book_magazine}
+      - {label_vi: "Giấy khác, giấy bẩn, giấy ăn", item: waste_paper}
+  carton:
+    question: "Đây là hộp gì?"
+    options:
+      - {label_vi: "Thùng carton sạch", item: cardboard}
+      - {label_vi: "Hộp giấy đựng sữa, nước", item: drink_carton}
+      - {label_vi: "Hộp giấy dính thức ăn", item: soiled_cardboard}
+  cap_lid:
+    question: "Nắp làm bằng gì?"
+    options:
+      - {label_vi: "Nhựa", item: plastic_cap_label}
+      - {label_vi: "Kim loại", item: metal_cap}
+  bag_film: {item: plastic_bag}
+  cigarette: {item: cigarette_butt}
+  styrofoam: {item: foam_tray}
+  medical:
+    question: "Đây là gì?"
+    options:
+      - {label_vi: "Khẩu trang, khăn giấy", item: mask_tissue}
+      - {label_vi: "Găng tay", item: glove}
+      - {label_vi: "Kim tiêm, ống tiêm", item: syringe}
+  other_litter: {review: true}
+
+battery_branch:
+  question: "Đây là loại pin nào?"
+  options:
+    - {label_vi: "Pin khô, pin cúc áo", item: dry_battery_cyl}
+    - {label_vi: "Pin sạc, lithium-ion", item: lithium_battery}
+    - {label_vi: "Pin sạc dự phòng", item: power_bank}

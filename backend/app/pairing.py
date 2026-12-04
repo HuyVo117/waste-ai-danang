@@ -81,13 +81,15 @@ def _display_jpeg(contents: bytes) -> tuple[bytes, int, int]:
 
 
 @router.post('/sessions')
-def create_session():
+def create_session(city: str = Query('danang', max_length=30)):
+    from .decision_routes import check_city
+    check_city(city)
     sid = secrets.token_urlsafe(9)
     with _LOCK:
         _prune()
-        _SESSIONS[sid] = {'created': _now(), 'last': _now(), 'seq': 0, 'results': deque(maxlen=KEEP_RESULTS)}
+        _SESSIONS[sid] = {'created': _now(), 'last': _now(), 'seq': 0, 'results': deque(maxlen=KEEP_RESULTS), 'city': city}
     return {'session_id': sid, 'expires_in_s': SESSION_TTL_S, 'access_code': access_code(),
-            'lan_addresses': lan_addresses()}
+            'lan_addresses': lan_addresses(), 'city': city}
 
 
 def _public(entry, sid):
@@ -100,7 +102,8 @@ def _public(entry, sid):
 def session_state(sid: str):
     session = _session(sid)
     latest = session['results'][-1] if session['results'] else None
-    return {'session_id': sid, 'seq': session['seq'], 'latest': _public(latest, sid) if latest else None}
+    return {'session_id': sid, 'seq': session['seq'], 'city': session.get('city', 'danang'),
+            'latest': _public(latest, sid) if latest else None}
 
 
 def _store(sid: str, result: dict, contents: bytes, source: str):
@@ -119,10 +122,10 @@ def _store(sid: str, result: dict, contents: bytes, source: str):
 
 @router.post('/sessions/{sid}/analyze')
 def analyze_into_session(sid: str, file: UploadFile = File(...), source: str = Query('phone', max_length=20)):
-    _session(sid)
+    session = _session(sid)
     try:
         contents = read_upload(file)
-        result = analyze_bytes(contents, file.filename)
+        result = analyze_bytes(contents, file.filename, session.get('city', 'danang'))
     finally:
         file.file.close()
     return _store(sid, result, contents, source)
@@ -132,8 +135,8 @@ def analyze_into_session(sid: str, file: UploadFile = File(...), source: str = Q
 def demo_into_session(sid: str, demo_id: str):
     """Show a demo_set image on the big screen (live model, or replay if it fails / is forced)."""
     from .demo_routes import analyze_demo
-    _session(sid)
-    result, image = analyze_demo(demo_id)
+    session = _session(sid)
+    result, image = analyze_demo(demo_id, session.get('city', 'danang'))
     return _store(sid, result, image, 'demo')
 
 
@@ -160,8 +163,9 @@ def resolve_in_session(sid: str, seq: int, index: int, request: de.ResolveReques
         if not 0 <= index < len(objects):
             raise HTTPException(404, 'Không có vật thể này.')
         current = objects[index]['decision']
-        if current['state'] != 'CONFIRM' or current['group'] != request.group:
+        if not current.get('questions') or current['group'] != request.group:
             raise HTTPException(409, 'Vật thể này không chờ câu trả lời hoặc sai nhóm.')
+        request = request.model_copy(update={'city': session.get('city', 'danang')})
         try:
             decision = de.resolve(request).model_dump()
         except ValueError as exc:

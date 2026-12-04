@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import BinStrip from './BinStrip.jsx';
 import { STATE_META, answersComplete, binTally, binText, resolveRequest } from './logic.mjs';
 
-function Questions({ decision, onSubmit, busy }) {
+function Questions({ decision, onSubmit, busy, city }) {
   const [answers, setAnswers] = useState({});
   const ready = answersComplete(decision.questions, answers);
   return <div className="questions">
@@ -14,13 +14,13 @@ function Questions({ decision, onSubmit, busy }) {
           onClick={() => setAnswers((a) => ({ ...a, [q.id]: o.value }))}>{o.label_vi}</button>)}
       </div>
     </fieldset>)}
-    <button type="button" className="btn btn-ink" disabled={!ready || busy} onClick={() => onSubmit(resolveRequest(decision, answers))}>
+    <button type="button" className="btn btn-ink" disabled={!ready || busy} onClick={() => onSubmit(resolveRequest(decision, answers, city))}>
       {busy ? 'Đang tính…' : 'Xem thùng phù hợp'}
     </button>
   </div>;
 }
 
-function Tag({ object, index, selected, onSelect, onResolve }) {
+function Tag({ object, index, selected, onSelect, onResolve, city }) {
   const d = object.decision;
   const meta = STATE_META[d.state];
   const [busy, setBusy] = useState(false);
@@ -38,9 +38,13 @@ function Tag({ object, index, selected, onSelect, onResolve }) {
     </button>
     <div className="tag-body">
       {d.bin && <p className="tag-bin">{binText(d.bin)}</p>}
+      {d.parts?.length > 0 && <ul className="tag-parts">{d.parts.map((p) => <li key={p.name_vi}>
+        <b>{p.name_vi}:</b> {binText(p.bin)}{p.howto ? `. ${p.howto}` : ''}</li>)}</ul>}
       <p className="tag-message">{d.message_vi}</p>
       {d.instruction_vi && <p className="tag-howto">{d.instruction_vi}</p>}
-      {d.state === 'CONFIRM' && <Questions decision={d} onSubmit={submit} busy={busy} />}
+      {d.item?.note && <p className="tag-meta">Cách xếp: {d.item.note}</p>}
+      {d.item?.detail_unverified && <p className="tag-meta">Chưa đọc rõ trên tờ hướng dẫn: {d.item.detail_unverified}</p>}
+      {d.questions?.length > 0 && <Questions decision={d} onSubmit={submit} busy={busy} city={city} />}
       {error && <p role="alert" className="error">{error}</p>}
       {tips.length > 0 && <details className="more"><summary>Cách bỏ chi tiết</summary><ul>{tips.map((t) => <li key={t}>{t}</li>)}</ul></details>}
       <p className="tag-meta">Model nhận ra: {object.detection.label_vi}, độ tin cậy {(object.detection.confidence * 100).toFixed(0)}%
@@ -76,7 +80,7 @@ export default function ResultView({ imageUrl, result, onResolve, large = false 
   const font = Math.max(14, Math.round(Math.max(width, height) / 30));
   const tally = binTally(result);
   const waiting = tally.pending + tally.review;
-  const medical = result.objects.some((o) => o.decision.state === 'HAZARD' && o.decision.reasons.includes('medical_group'));
+  const medical = result.objects.some((o) => o.decision.state === 'HAZARD' && o.decision.group === 'medical');
   const waitingText = [tally.pending ? `${tally.pending} vật cần bạn trả lời` : '', tally.review ? `${tally.review} vật cần người kiểm tra` : '']
     .filter(Boolean).join(', ');
   return <section ref={top} className={`result${large ? ' result-large' : ''}`} aria-label="Kết quả phân loại">
@@ -89,9 +93,10 @@ export default function ResultView({ imageUrl, result, onResolve, large = false 
     </p>}
     {result.image_hazard && <p className="notice tone-hazard" role="alert">Ảnh có dấu hiệu pin. Tách riêng mọi vật nghi là pin, không bỏ vào thùng thường, mang tới điểm thu gom pin.</p>}
     {medical && <p className="notice tone-hazard" role="alert">Nghi rác y tế. Không chạm tay trần, không bỏ vào thùng thường.</p>}
+    {result.city && result.city.id !== 'danang' && <p className="city-line">Thùng theo tờ hướng dẫn của {result.city.name_vi} ({result.city.name_local}){result.city.city_name_status !== 'confirmed' ? ', tên thành phố là suy luận' : ''}.</p>}
 
     {result.objects.length === 0 && !result.image_hazard ? <NothingFound result={result} /> : <>
-      <BinStrip tally={tally} />
+      <BinStrip city={result.city} tally={tally} onlyActive={Boolean(result.city && result.city.id !== 'danang')} />
       <p className="tally-note">{result.objects.length === 0 ? 'Không khoanh được vật nào, nhưng ảnh có dấu hiệu pin.'
         : waiting > 0 ? `${result.objects.length} vật; ${waitingText}.` : `${result.objects.length} vật đã có thùng.`}</p>
     </>}
@@ -115,7 +120,7 @@ export default function ResultView({ imageUrl, result, onResolve, large = false 
       </figure>
       <div className="tags-col">
         <ol className="tags">{result.objects.map((o, i) => <Tag key={`${i}-${o.decision.state}`} object={o} index={i}
-          selected={selected === i} onSelect={setSelected} onResolve={onResolve} />)}</ol>
+          selected={selected === i} onSelect={setSelected} onResolve={onResolve} city={result.city?.id} />)}</ol>
         {(result.notes?.length > 0 || result.limitations?.length > 0) && <details className="more limits">
           <summary>Giới hạn của kết quả này</summary>
           <ul>{[...(result.notes || []), ...(result.limitations || []), result.battery_branch?.note].filter(Boolean).map((t) => <li key={t}>{t}</li>)}</ul>

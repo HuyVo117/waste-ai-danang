@@ -49,13 +49,23 @@ import { binTally, historyEntry, historyStats } from '../src/demo/logic.mjs';
 
 test('bin tally and local history summary', () => {
   const result = { image_hazard: false, objects: [
-    { decision: { state: 'ACCEPT', bin: { id: 'recyclable' }, group_label_vi: 'Lon', material_label_vi: 'Kim loại' } },
-    { decision: { state: 'HAZARD', bin: { id: 'hazardous' } } },
+    { decision: { state: 'ACCEPT', bin: { id: 'recyclable', label_vi: 'Tái chế', law_group: 1 }, group_label_vi: 'Lon' } },
+    { decision: { state: 'HAZARD', bin: { id: 'hazardous', label_vi: 'Nguy hại', law_group: 3 } } },
     { decision: { state: 'CONFIRM', bin: null } }, { decision: { state: 'REVIEW', bin: null } }] };
-  assert.deepEqual(binTally(result), { recyclable: 1, food: 0, other: 0, hazardous: 1, pending: 1, review: 1 });
+  assert.deepEqual(binTally(result), { pending: 1, review: 1, recyclable: 1, hazardous: 1 });
   assert.equal(binTally({ image_hazard: true, objects: [] }).hazardous, 1);
-  const entry = historyEntry(result, { id: 'a', at: 1, source: 'camera' });
-  assert.equal(entry.objects[0].group, 'Lon') ;
-  assert.equal(entry.thumb, null);
-  assert.deepEqual(historyStats([entry, entry]), { photos: 2, objects: 8, recyclable: 2, food: 0, other: 0, hazardous: 2, pending: 2, review: 2 });
+  const jp = { city: { id: 'nagasaki' }, image_hazard: true, objects: [{ decision: { state: 'ACCEPT', parts: [
+    { name_vi: 'Thân chai', bin: { id: 'recyclable', name_vi: 'Rác tài nguyên' } }, { name_vi: 'Nắp', bin: { id: 'plastic_packaging', name_vi: 'Bao bì nhựa' } }] } },
+    { decision: { state: 'HAZARD', bin: null, questions: [{ id: 'kind' }] } }] };
+  assert.deepEqual(binTally(jp), { pending: 1, review: 0, recyclable: 1, plastic_packaging: 1 });
+  const entry = historyEntry(result, { id: 'a', at: 1, source: 'photo' });
+  assert.equal(entry.objects[0].group, 'Lon');
+  assert.deepEqual(historyEntry(jp, { id: 'b', at: 2 }).objects[0].bins, ['Rác tài nguyên', 'Bao bì nhựa']);
+  assert.deepEqual(historyStats([entry, entry]), { photos: 2, objects: 8, waiting: 4, bins: { 'Tái chế': 2, 'Nguy hại': 2 } });
+});
+
+test('city-aware bin text and resolve request', () => {
+  assert.equal(binText({ id: 'burnable', name_vi: 'Rác cháy được', name_local: '燃やせるごみ' }), 'Rác cháy được (燃やせるごみ)');
+  assert.deepEqual(resolveRequest({ group: 'cup' }, { kind: 'cup_noodle' }, 'yokkaichi'), { group: 'cup', answer: 'cup_noodle', city: 'yokkaichi' });
+  assert.deepEqual(resolveRequest({ group: 'cup' }, { material: 'paper', food_residue: 'no' }, 'danang'), { group: 'cup', material: 'paper', food_residue: 'no' });
 });

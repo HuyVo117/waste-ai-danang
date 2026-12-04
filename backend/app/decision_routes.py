@@ -1,9 +1,9 @@
 """Decision Engine v1 HTTP routes: detector + battery branch + mapping-table decisions."""
 import logging
 
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
 
-from . import battery_screen, decision_engine as de, yolo_detector
+from . import battery_screen, city_rules, decision_engine as de, yolo_detector
 from .image_input import MAX_UPLOAD_SIZE_BYTES
 from .knowledge_base import get_disposal_guidance
 
@@ -14,6 +14,42 @@ logger = logging.getLogger(__name__)
 @router.get('/info')
 def info():
     return de.info()
+
+
+@router.get('/cities')
+def cities():
+    return {'default': city_rules.DEFAULT_CITY, 'cities': city_rules.cities()}
+
+
+@router.get('/lookup')
+def lookup(city: str = Query(..., max_length=30), q: str = Query(..., min_length=1, max_length=60)):
+    if city == city_rules.DEFAULT_CITY:
+        return {'city': city, 'items': [], 'note': 'Tra cứu theo tên hiện có cho các thành phố có tờ hướng dẫn chi tiết (Nagasaki, Yokkaichi).'}
+    check_city(city)
+    return {'city': city, 'items': city_rules.lookup(city, q)}
+
+
+def check_city(city: str):
+    if city != city_rules.DEFAULT_CITY:
+        try:
+            city_rules.city(city)
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
+
+
+def apply_city(result: dict, city: str) -> dict:
+    """Re-map the Vietnamese decisions to a city's own sheet; the battery override is re-applied after mapping."""
+    summary = city_rules.summary(city or city_rules.DEFAULT_CITY)
+    if summary['id'] == city_rules.DEFAULT_CITY:
+        return result | {'city': summary}
+    vn = [de.Decision.model_validate(o['decision']) for o in result['objects']]
+    mapped = de.apply_image_battery([city_rules.decide_city(city, d) for d in vn], result['image_hazard'])
+    objects = [{**o, 'decision': d.model_dump(), 'knowledge_base': None} for o, d in zip(result['objects'], mapped)]
+    limitations = [x for x in result['limitations'] if 'màu thùng' not in x]
+    limitations.append(f"Thùng theo tờ hướng dẫn \"{summary['source']['title']}\"; mục đọc không rõ trả về chưa rõ, không đoán.")
+    if summary['city_name_status'] != 'confirmed':
+        limitations.append('Tên thành phố của tờ hướng dẫn này là suy luận, chưa xác nhận.')
+    return {**result, 'objects': objects, 'state_counts': de.summarize(mapped), 'city': summary, 'limitations': limitations}
 
 
 @router.post('/resolve', response_model=de.Decision)
@@ -78,7 +114,11 @@ def read_upload(file: UploadFile) -> bytes:
     return contents
 
 
-def analyze_bytes(contents: bytes, filename: str) -> dict:
+def analyze_bytes(contents: bytes, filename: str, city: str = 'danang') -> dict:
+    return apply_city(_analyze_vn(contents, filename), city)
+
+
+def _analyze_vn(contents: bytes, filename: str) -> dict:
     """Shared by /api/decision/analyze and the phone -> big-screen pairing route."""
     from .main import validate_legacy_image
     image, _, quality = validate_legacy_image(contents, filename)
@@ -123,9 +163,10 @@ def analyze_bytes(contents: bytes, filename: str) -> dict:
 
 
 @router.post('/analyze', responses={400: {'description': 'Invalid image'}, 503: {'description': 'Detector unavailable'}})
-def analyze(file: UploadFile = File(...)):
+def analyze(file: UploadFile = File(...), city: str = Query('danang', max_length=30)):
+    check_city(city)
     try:
-        return analyze_bytes(read_upload(file), file.filename)
+        return analyze_bytes(read_upload(file), file.filename, city)
     finally:
         file.file.close()
 

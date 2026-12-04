@@ -295,3 +295,11 @@ Latency `/analyze` trên CPU 0,16–0,43 s/ảnh với 1–4 vật (lần đầu
 `POST /api/decision/contribute` (multipart `file`, `consent=true`, `meta` JSON object) → lưu ảnh + JSON vào `data/contributions/`, `never_test: true`.
 `GET /api/demo/scorecards`: tóm tắt `eval/scorecards/*.json`; tập tên `smoke*` được đánh dấu không chính thức.
 Mã truy cập LAN: `WASTE_ACCESS_CODE` (≥ 12 ký tự) bật middleware `lan_access.py`; client loopback được miễn.
+
+## Luật theo thành phố (05/12/2026, ADR D8)
+
+- `GET /api/decision/cities` → `{default: "danang", cities: [{id, name_vi, name_local, country, city_name_status, source, bins}]}`.
+- `POST /api/decision/analyze?city=<id>` (mặc định `danang`); kết quả có `city`. Với thành phố Nhật: mỗi quyết định có `city`, `item` (`id`, `name_vi`, `note`, `detail_unverified`), `bin` (`id`, `name_vi`, `name_local`, `kind`, `howto`) hoặc `parts` (vật nhiều phần); câu hỏi có `id: "kind"`, lựa chọn là mã vật.
+- `POST /api/decision/resolve` với `{group, city, answer}` cho thành phố Nhật; pin dùng `group: "battery"`.
+- `GET /api/decision/lookup?city=&q=` → tra danh mục vật của thành phố theo tên Việt, bí danh hoặc tên Nhật (không phân biệt dấu).
+- Phiên ghép đôi nhớ thành phố: `POST /api/pair/sessions?city=`; ảnh mẫu: `POST /api/demo/set/{id}/analyze?city=` (replay ánh xạ lại từ quyết định đã lưu).

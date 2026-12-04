@@ -36,10 +36,12 @@ export function answersComplete(questions, answers) {
   return (questions || []).every((q) => answers?.[q.id] != null && q.options.some((o) => o.value === answers[q.id]));
 }
 
-export function resolveRequest(decision, answers) {
+export function resolveRequest(decision, answers, city = null) {
   const request = { group: decision.group };
   if (answers.material != null) request.material = answers.material;
   if (answers.food_residue != null) request.food_residue = answers.food_residue;
+  if (answers.kind != null) request.answer = answers.kind;
+  if (city && city !== 'danang') request.city = city;
   return request;
 }
 
@@ -56,11 +58,13 @@ export function replaceDecision(result, index, decision, answers) {
 
 export function binText(bin) {
   if (!bin) return null;
+  if (bin.name_vi) return bin.name_local ? `${bin.name_vi} (${bin.name_local})` : bin.name_vi;
   const sub = bin.sub ? `, mục ${bin.sub}` : '';
   return `${bin.label_vi} (nhóm ${bin.law_group}${sub})`;
 }
 
 export const PAGES = ['classify', 'display', 'history', 'map', 'collect', 'eval', 'model', 'legacy'];
+export const DEFAULT_CITY = 'danang';
 
 export function hashRoute(hash) {
   const parts = (hash || '').replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -88,40 +92,42 @@ export const BIN_META = {
   hazardous: { name: 'Nguy hại', law: 'Nhóm 3.1', hint: 'Pin, rác y tế: giữ riêng' },
 };
 
-/** Where the objects of one result go: counts per legal bin, plus objects still waiting (CONFIRM/REVIEW). */
+/** Where the objects of one result go: counts per bin id (each part of a split item counts),
+ *  plus objects still waiting for an answer (pending) or for a person (review). Works for any city. */
 export function binTally(result) {
-  const tally = { recyclable: 0, food: 0, other: 0, hazardous: 0, pending: 0, review: 0 };
+  const tally = { pending: 0, review: 0 };
+  const add = (id) => { tally[id] = (tally[id] || 0) + 1; };
   for (const o of result?.objects || []) {
     const d = o.decision;
-    if (d.state === 'HAZARD') tally.hazardous += 1;
-    else if (d.state === 'ACCEPT' && d.bin?.id in tally) tally[d.bin.id] += 1;
-    else if (d.state === 'CONFIRM') tally.pending += 1;
+    if (d.parts?.length) d.parts.forEach((p) => add(p.bin.id));
+    else if (d.bin?.id) add(d.bin.id);
+    else if (d.state === 'CONFIRM' || d.questions?.length) tally.pending += 1;
     else tally.review += 1;
   }
-  if (result?.image_hazard && tally.hazardous === 0) tally.hazardous = 1;
+  const danang = !result?.city || result.city.id === DEFAULT_CITY;
+  if (danang && result?.image_hazard && !tally.hazardous) tally.hazardous = 1;
   return tally;
 }
 
 /** Compact summary kept in this browser's history (thumbnail stays on the device). */
 export function historyEntry(result, { id, at, thumb, source }) {
-  return {
-    id, at, thumb: thumb || null, source,
-    imageHazard: Boolean(result.image_hazard),
-    objects: (result.objects || []).map((o) => ({
-      group: o.decision.group_label_vi || o.detection?.label_vi || 'Vật thể',
-      state: o.decision.state,
-      bin: o.decision.bin?.id || null,
-      material: o.decision.material_label_vi || null,
-    })),
-    tally: binTally(result),
-  };
+  const objects = (result.objects || []).map((o) => {
+    const d = o.decision;
+    const bins = d.parts?.length ? d.parts.map((p) => p.bin.name_vi) : d.bin ? [d.bin.name_vi || d.bin.label_vi] : [];
+    return { group: d.group_label_vi || o.detection?.label_vi || 'Vật thể', state: d.state, bins };
+  });
+  return { id, at, thumb: thumb || null, source, city: result.city?.name_vi || 'Đà Nẵng', imageHazard: Boolean(result.image_hazard), objects };
 }
 
+/** Totals over history entries: photos, objects, objects per bin name, and objects without a bin yet. */
 export function historyStats(entries) {
-  const stats = { photos: entries.length, objects: 0, recyclable: 0, food: 0, other: 0, hazardous: 0, pending: 0, review: 0 };
+  const stats = { photos: entries.length, objects: 0, waiting: 0, bins: {} };
   for (const e of entries) {
-    stats.objects += e.objects.length;
-    for (const k of ['recyclable', 'food', 'other', 'hazardous', 'pending', 'review']) stats[k] += e.tally?.[k] || 0;
+    for (const o of e.objects) {
+      stats.objects += 1;
+      if (!o.bins?.length) stats.waiting += 1;
+      for (const b of o.bins || []) stats.bins[b] = (stats.bins[b] || 0) + 1;
+    }
   }
   return stats;
 }

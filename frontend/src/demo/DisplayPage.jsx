@@ -13,8 +13,9 @@ function save(session) {
   try { sessionStorage.setItem(KEY, JSON.stringify(session)); } catch { /* private mode: session just isn't kept on reload */ }
 }
 
-export default function DisplayPage() {
-  const [session, setSession] = useState(loadSaved);
+export default function DisplayPage({ city = null }) {
+  const cityId = city?.id || 'danang';
+  const [session, setSession] = useState(() => { const saved = loadSaved(); return saved?.city === cityId ? saved : null; });
   const [entry, setEntry] = useState(null);
   const [error, setError] = useState('');
   const [showQr, setShowQr] = useState(true);
@@ -27,13 +28,13 @@ export default function DisplayPage() {
   }
 
   useEffect(() => {
-    if (session) return undefined;
+    if (session && session.city === cityId) return undefined;
     let live = true;
-    api('/api/pair/sessions', { method: 'POST' })
+    api(`/api/pair/sessions?city=${encodeURIComponent(cityId)}`, { method: 'POST' })
       .then((s) => { if (live) { save(s); setSession(s); } })
       .catch((err) => { if (live) setError(err.message); });
     return () => { live = false; };
-  }, [session]);
+  }, [session, cityId]);
 
   useEffect(() => {
     if (!session) return undefined;
@@ -90,6 +91,7 @@ export default function DisplayPage() {
   return <div className="page display">
     <div className="display-bar">
       <h1>Màn hình lớn</h1>
+      {city && <p className="muted">Thùng theo {cityId === 'danang' ? 'Luật Bảo vệ môi trường 2020 (Đà Nẵng)' : `tờ hướng dẫn của ${city.name_vi}`}. Đổi thành phố ở đầu trang sẽ tạo phiên mới.</p>}
       <div className="display-actions">
         <button type="button" className="btn btn-line" onClick={() => setShowQr((v) => !v)}>{showQr ? 'Ẩn mã QR' : 'Hiện mã QR'}</button>
         <button type="button" className="btn btn-line" onClick={() => upload.current?.click()}>Tải ảnh từ máy này</button>

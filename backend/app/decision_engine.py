@@ -26,7 +26,7 @@ STATES = ('ACCEPT', 'CONFIRM', 'REVIEW', 'HAZARD')
 
 
 class Question(BaseModel):
-    id: Literal['material', 'food_residue']
+    id: Literal['material', 'food_residue', 'kind']
     text_vi: str
     options: list[dict]
 
@@ -45,12 +45,17 @@ class Decision(BaseModel):
     questions: list[Question] = Field(default_factory=list)
     message_vi: str
     thresholds_provisional: bool = True
+    city: Optional[str] = None            # None / 'danang': Vietnamese law; otherwise configs/cities/<id>.yaml
+    item: Optional[dict] = None           # city rules: the concrete item the answer/group resolved to
+    parts: list[dict] = Field(default_factory=list)   # city rules: multi-material item, one bin per part
 
 
 class ResolveRequest(BaseModel):
     group: str = Field(max_length=40)
     material: Optional[str] = Field(default=None, max_length=20)
     food_residue: Optional[Literal['yes', 'no', 'unknown']] = None
+    city: Optional[str] = Field(default=None, max_length=30)
+    answer: Optional[str] = Field(default=None, max_length=60)   # city rules: the chosen option (item id)
 
 
 @lru_cache(maxsize=1)
@@ -184,6 +189,9 @@ def _accept(group, material, alternatives, reasons):
 
 def resolve(request: ResolveRequest) -> Decision:
     """Apply the user's CONFIRM answers. Hazard/review groups cannot be resolved into a bin here."""
+    if request.city and request.city != 'danang':
+        from .city_rules import resolve_city
+        return resolve_city(request.city, request.group, request.answer)
     e = engine()
     group = e['groups'].get(request.group)
     if group is None:

@@ -1,10 +1,10 @@
 {
-  "name": "AI Phân Loại Rác Thông Minh",
+  "name": "Phân loại rác AI",
   "short_name": "Phân Loại Rác",
   "description": "Hệ thống AI nhận diện rác thải và hướng dẫn phân loại tái chế chuẩn môi trường Việt Nam",
   "start_url": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#0f172a",
   "theme_color": "#10b981",
   "icons": [

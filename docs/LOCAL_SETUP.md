@@ -22,6 +22,24 @@ npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173
 - Đánh giá model: `backend/.venv-linux/bin/python eval/run_eval.py run --model models/registry/detector/v1.0 --lock eval/locks/<tập>.lock`.
 - Khóa API (vd. `ROBOFLOW_API_KEY`) để trong `.env` ở gốc repo (đã ignore); không in, không commit.
 
+## Demo web + điện thoại (05/12/2026)
+
+```bash
+scripts/run_demo.sh          # build giao diện nếu cần, chạy app + API trên 1 cổng (8000), bind 0.0.0.0
+```
+
+1. Laptop mở `http://localhost:8000/#/display` (Màn hình lớn): trang hiện mã QR.
+2. Điện thoại vào **cùng Wi-Fi** hoặc bắt **hotspot của laptop** (không cần Internet), mở camera quét QR.
+3. Trên điện thoại bấm **Chụp ảnh**: ảnh thu nhỏ còn cạnh dài 1920 px, gửi lên laptop; kết quả hiện trên cả điện thoại và màn hình lớn.
+   Câu hỏi `CONFIRM` trả lời được ở cả hai nơi; server tính lại quyết định, không tin kết quả từ client.
+
+- **Mã truy cập:** script tạo mã ngẫu nhiên (hoặc đặt `WASTE_ACCESS_CODE`, ≥ 12 ký tự). Thiết bị khác trong mạng cần mã (QR đã kèm); laptop (`localhost`) được miễn. Không có mã → 401.
+- **Ảnh:** phiên ghép đôi và ảnh chỉ nằm trong RAM, tự hết hạn sau 3 giờ. Ảnh chỉ được lưu khi người dùng bấm **Đồng ý gửi**
+  (`data/contributions/<ngày>/`, `never_test: true`, chỉ vào hàng đợi duyệt).
+- **Giao diện:** `frontend/src/demo/` (Phân loại, Màn hình lớn, Đánh giá, Về model). Giao diện MobileNet cũ ở `#/legacy`, không xóa.
+- **Firewall:** nếu điện thoại không mở được, cho phép cổng: `sudo ufw allow 8000/tcp` (khi ufw đang bật).
+- Chế độ phát triển (`npm run dev`, cổng 5173) vẫn dùng được, nhưng qua proxy Vite mọi request đều là localhost nên **không có mã truy cập**: chỉ dùng trong mạng tin cậy.
+
 Các mục bên dưới là hướng dẫn Windows cũ, giữ để tra cứu.
 
 ## Windows (lịch sử)

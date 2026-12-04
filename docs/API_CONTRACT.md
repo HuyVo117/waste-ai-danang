@@ -282,3 +282,16 @@ chưa tìm thấy quy định màu thùng của Đà Nẵng. Detector hiện t�
 Đo nhanh trên dữ liệu phát triển (split test của `battery_multisource_v2`, đã dùng khi làm classifier pin, **không phải `test_hazard_v1`**,
 không dùng cho G2): ảnh pin 579/589 được gắn cờ nguy hại, 0/589 ảnh còn được gợi ý thùng thường; ảnh không pin 5/171 bị báo nhầm pin.
 Latency `/analyze` trên CPU 0,16–0,43 s/ảnh với 1–4 vật (lần đầu ~1,6 s do nạp model). Test: `backend/tests/test_decision_engine.py`.
+
+## Ghép đôi điện thoại ↔ màn hình lớn — `/api/pair/*` (05/12/2026)
+
+- `POST /api/pair/sessions` → `{session_id, expires_in_s, access_code, lan_addresses}` (mã chỉ trả cho client đã qua kiểm tra truy cập).
+- `POST /api/pair/sessions/{id}/analyze?source=phone|display` (multipart `file`) → `{seq, version, result, image_url, …}`; `result` giống `/api/decision/analyze`.
+- `GET /api/pair/sessions/{id}` → `{seq, latest}` — màn hình lớn hỏi mỗi 1,2 s. `GET …/results/{seq}/image.jpg` (ảnh đã thu nhỏ ≤ 1280 px).
+- `POST …/results/{seq}/objects/{index}/resolve` (JSON như `/api/decision/resolve`) → chỉ nhận khi vật đang `CONFIRM` và đúng nhóm (409/400 nếu không); tăng `version`.
+- `GET /api/pair/qr.svg?data=<url http(s)>`, `GET /api/pair/lan`.
+- Bộ nhớ: tối đa 50 phiên, 5 kết quả/phiên, hết hạn 3 giờ, **không ghi đĩa**.
+
+`POST /api/decision/contribute` (multipart `file`, `consent=true`, `meta` JSON object) → lưu ảnh + JSON vào `data/contributions/`, `never_test: true`.
+`GET /api/demo/scorecards`: tóm tắt `eval/scorecards/*.json`; tập tên `smoke*` được đánh dấu không chính thức.
+Mã truy cập LAN: `WASTE_ACCESS_CODE` (≥ 12 ký tự) bật middleware `lan_access.py`; client loopback được miễn.

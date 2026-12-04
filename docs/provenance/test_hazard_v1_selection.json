@@ -1,0 +1,43 @@
+{
+ "built_at": "2026-12-04T18:49:19+00:00",
+ "seed": 42,
+ "purpose": "test_hazard_v1 candidates: report only, never training",
+ "sources": {
+  "openimages_v7_train": "human-verified image labels; images CC BY 2.0 per Open Images (per-image licence recorded)",
+  "masknet": "Peyvandi et al. 2022, MIT licence, littered face masks (Steyr, Tehran), 540x720"
+ },
+ "pool_sizes": {
+  "battery_verified_present": 355,
+  "battery_verified_absent": 1563,
+  "confusers": 3744,
+  "masknet": 1058
+ },
+ "download_failed": 72,
+ "near_duplicate_rule": "dual dHash, 4 rotations, Hamming <= 4",
+ "reference_images_checked": 21529,
+ "counts": {
+  "battery:verified_present": 307,
+  "battery": 307,
+  "not_battery:battery_verified_absent": 132,
+  "not_battery": 275,
+  "not_battery:confuser_button": 69,
+  "not_battery:confuser_bottle_cap": 18,
+  "not_battery:confuser_coin": 56,
+  "medical:masknet_author_box": 100,
+  "medical": 100
+ },
+ "skipped": [
+  {
+   "image": "data/raw/openimages/images/e4b89d7eed5e03af.jpg",
+   "reason": "near_duplicate_within_candidates",
+   "match": "data/raw/openimages/images/5b7f3d6961b8c367.jpg"
+  }
+ ],
+ "manifest": "manifests/test_hazard_v1_candidates.json",
+ "manifest_sha256": "64ba5f4a9cac8f736b4a81e33aaff5c36b638374f68fa062ed19b8c42ef2f390",
+ "limitations": [
+  "Open Images battery labels are image-level; batteries may be small or partly visible.",
+  "MaskNet covers face masks only (no gloves/syringes) and includes some indoor scenes.",
+  "Battery-positive photos are general Flickr photos, not waste-bin scenes."
+ ]
+}

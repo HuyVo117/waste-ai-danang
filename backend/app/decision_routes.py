@@ -1,7 +1,7 @@
 """Decision Engine v1 HTTP routes: detector + battery branch + mapping-table decisions."""
 import logging
 
-from fastapi import APIRouter, File, HTTPException, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 
 from . import battery_screen, decision_engine as de, yolo_detector
 from .image_input import MAX_UPLOAD_SIZE_BYTES
@@ -69,54 +69,100 @@ def _kb(decision):
     return {k: g.get(k) for k in ('material_id', 'label_vi', 'guidance', 'special_destination', 'tips')}
 
 
+def read_upload(file: UploadFile) -> bytes:
+    if not file.filename:
+        raise HTTPException(400, 'Không có tên tệp ảnh được đính kèm.')
+    contents = file.file.read(MAX_UPLOAD_SIZE_BYTES + 1)
+    if len(contents) > MAX_UPLOAD_SIZE_BYTES:
+        raise HTTPException(413, 'Ảnh vượt quá giới hạn dung lượng.')
+    return contents
+
+
+def analyze_bytes(contents: bytes, filename: str) -> dict:
+    """Shared by /api/decision/analyze and the phone -> big-screen pairing route."""
+    from .main import validate_legacy_image
+    image, _, quality = validate_legacy_image(contents, filename)
+    try:
+        q = quality.model_dump()
+        try:
+            detected = yolo_detector.detect(image, q)
+        except yolo_detector.YoloServiceError as exc:
+            raise HTTPException(exc.http_status, detail={'code': exc.code, 'message': exc.message}) from exc
+        t = de.engine()['cfg']['thresholds']
+        battery = battery_branch(image, detected.detections, q, t['max_battery_crops'], t['crop_padding'])
+        image_hazard = bool(battery['image'] and battery['image']['battery_suspected'])
+        decisions = []
+        for i, d in enumerate(detected.detections):
+            group = de.adapt_group(d.class_name)
+            suspected = bool(battery['objects'].get(i, {}).get('battery_suspected'))
+            decisions.append(de.decide(group, d.confidence, d.bounding_box, not q['has_warnings'], suspected))
+        decisions = de.apply_image_battery(decisions, image_hazard)
+        objects = [{'index': i, 'detection': d.model_dump(), 'decision': decision.model_dump(),
+                    'knowledge_base': _kb(decision), 'battery': battery['objects'].get(i)}
+                   for i, (d, decision) in enumerate(zip(detected.detections, decisions))]
+        notes = []
+        if not objects:
+            notes.append('Không có vật vượt ngưỡng; không kết luận ảnh không có rác hoặc vật nguy hại.')
+        if image_hazard:
+            notes.append('Nhánh pin nghi có pin trong ảnh: tách riêng, không bỏ vào thùng thường.')
+        missing = de.engine()['cfg']['detector_adapters']['object_groups_v1'].get('missing_v2_groups', [])
+        return {
+            'engine': de.info() | {'detector_adapter': 'object_groups_v1'},
+            'image_width': detected.image_width, 'image_height': detected.image_height,
+            'quality_assessment': q, 'objects': objects, 'state_counts': de.summarize(decisions),
+            'image_hazard': image_hazard, 'battery_branch': battery,
+            'detector': {'model': detected.model.model_dump(), 'confidence_threshold': detected.confidence_threshold,
+                         'processing_time_ms': detected.processing_time_ms},
+            'limitations': ([f"Detector hiện tại (taxonomy v1) chưa có nhóm: {', '.join(missing)}."] if missing else [])
+                           + ['Ngưỡng là tạm thời, chưa chỉnh trên val_dev; chưa kiểm định tại Đà Nẵng.',
+                              'Màu thùng không hiển thị vì chưa tìm thấy quy định màu thùng của Đà Nẵng.'],
+            'notes': notes, 'experimental': True, 'confirmed_safe': False,
+        }
+    finally:
+        image.close()
+
+
 @router.post('/analyze', responses={400: {'description': 'Invalid image'}, 503: {'description': 'Detector unavailable'}})
 def analyze(file: UploadFile = File(...)):
     try:
-        if not file.filename:
-            raise HTTPException(400, 'Không có tên tệp ảnh được đính kèm.')
-        contents = file.file.read(MAX_UPLOAD_SIZE_BYTES + 1)
-        if len(contents) > MAX_UPLOAD_SIZE_BYTES:
-            raise HTTPException(413, 'Ảnh vượt quá giới hạn dung lượng.')
-        from .main import validate_legacy_image
-        image, _, quality = validate_legacy_image(contents, file.filename)
+        return analyze_bytes(read_upload(file), file.filename)
+    finally:
+        file.file.close()
+
+
+CONTRIBUTIONS_DIR = de.ROOT / 'data/contributions'
+MAX_META_BYTES = 20000
+
+
+@router.post('/contribute')
+def contribute(file: UploadFile = File(...), consent: str = Form(...), meta: str = Form('{}')):
+    """Store a photo ONLY with explicit consent; it goes to a review queue, never to a test set."""
+    import hashlib
+    import json
+    from datetime import datetime, timezone
+    try:
+        if consent != 'true':
+            raise HTTPException(400, 'Chỉ lưu ảnh khi người dùng đồng ý.')
+        if len(meta.encode()) > MAX_META_BYTES:
+            raise HTTPException(413, 'Thông tin kèm ảnh quá lớn.')
         try:
-            q = quality.model_dump()
-            try:
-                detected = yolo_detector.detect(image, q)
-            except yolo_detector.YoloServiceError as exc:
-                raise HTTPException(exc.http_status, detail={'code': exc.code, 'message': exc.message}) from exc
-            t = de.engine()['cfg']['thresholds']
-            battery = battery_branch(image, detected.detections, q, t['max_battery_crops'], t['crop_padding'])
-            image_hazard = bool(battery['image'] and battery['image']['battery_suspected'])
-            decisions = []
-            for i, d in enumerate(detected.detections):
-                group = de.adapt_group(d.class_name)
-                suspected = bool(battery['objects'].get(i, {}).get('battery_suspected'))
-                decisions.append(de.decide(group, d.confidence, d.bounding_box, not q['has_warnings'], suspected))
-            decisions = de.apply_image_battery(decisions, image_hazard)
-            objects = [{'index': i, 'detection': d.model_dump(), 'decision': decision.model_dump(),
-                        'knowledge_base': _kb(decision), 'battery': battery['objects'].get(i)}
-                       for i, (d, decision) in enumerate(zip(detected.detections, decisions))]
-            states = de.summarize(decisions)
-            notes = []
-            if not objects:
-                notes.append('Không có vật vượt ngưỡng; không kết luận ảnh không có rác hoặc vật nguy hại.')
-            if image_hazard:
-                notes.append('Nhánh pin nghi có pin trong ảnh: tách riêng, không bỏ vào thùng thường.')
-            missing = de.engine()['cfg']['detector_adapters']['object_groups_v1'].get('missing_v2_groups', [])
-            return {
-                'engine': de.info() | {'detector_adapter': 'object_groups_v1'},
-                'image_width': detected.image_width, 'image_height': detected.image_height,
-                'quality_assessment': q, 'objects': objects, 'state_counts': states,
-                'image_hazard': image_hazard, 'battery_branch': battery,
-                'detector': {'model': detected.model.model_dump(), 'confidence_threshold': detected.confidence_threshold,
-                             'processing_time_ms': detected.processing_time_ms},
-                'limitations': ([f"Detector hiện tại (taxonomy v1) chưa có nhóm: {', '.join(missing)}."] if missing else [])
-                               + ['Ngưỡng là tạm thời, chưa chỉnh trên val_dev; chưa kiểm định tại Đà Nẵng.',
-                                  'Màu thùng không hiển thị vì chưa tìm thấy quy định màu thùng của Đà Nẵng.'],
-                'notes': notes, 'experimental': True, 'confirmed_safe': False,
-            }
-        finally:
-            image.close()
+            meta_obj = json.loads(meta)
+        except ValueError as exc:
+            raise HTTPException(400, 'Thông tin kèm ảnh không phải JSON.') from exc
+        if not isinstance(meta_obj, dict):
+            raise HTTPException(400, 'Thông tin kèm ảnh phải là object.')
+        contents = read_upload(file)
+        from .main import validate_legacy_image
+        image, _, _ = validate_legacy_image(contents, file.filename)
+        image.close()
+        digest = hashlib.sha256(contents).hexdigest()
+        now = datetime.now(timezone.utc)
+        folder = CONTRIBUTIONS_DIR / now.strftime('%Y-%m-%d')
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f'{digest[:16]}.jpg').write_bytes(contents)
+        record = {'sha256': digest, 'received_at': now.isoformat(timespec='seconds'), 'consent': True,
+                  'purpose': 'review_queue_only', 'never_test': True, 'source': 'user_contribution', 'meta': meta_obj}
+        (folder / f'{digest[:16]}.json').write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding='utf-8')
+        return {'saved': True, 'id': digest[:16], 'purpose': 'review_queue_only'}
     finally:
         file.file.close()

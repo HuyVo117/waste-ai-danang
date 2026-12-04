@@ -47,6 +47,9 @@ from backend.app.news_crawler import sync_litter_news_and_social
 from backend.app.safety_routes import router as safety_router
 from backend.app.yolo_routes import router as yolo_router
 from backend.app.decision_routes import router as decision_router
+from backend.app.pairing import router as pairing_router
+from backend.app.demo_routes import router as demo_router
+from backend.app.lan_access import AccessCodeMiddleware
 from backend.app.image_input import decode_image, MAX_UPLOAD_SIZE_BYTES, ALLOWED_FORMATS
 from backend.app.model_status import (
     CONTRACT_VERSION, CapabilityName, ModelCapability, ReadinessResponse, model_capabilities,
@@ -456,6 +459,9 @@ app.add_middleware(
 app.include_router(safety_router)
 app.include_router(yolo_router)
 app.include_router(decision_router)
+app.include_router(pairing_router)
+app.include_router(demo_router)
+app.add_middleware(AccessCodeMiddleware)  # no-op unless WASTE_ACCESS_CODE is set (scripts/run_demo.sh)
 
 @app.get("/api/health", response_model=HealthResponse, summary="Service & Model Health Check")
 async def health_check():
@@ -1777,3 +1783,20 @@ def api_upvote_litter_report(report_id: int):
         "upvotes": new_votes,
         "message": "Đã ghi nhận xác nhận của bạn cho điểm nóng này."
     }
+
+
+# Production demo: serve the built frontend (npm --prefix frontend run build) from the same port,
+# so a phone on the LAN needs one address only. Registered last so every /api route wins.
+FRONTEND_DIST = Path(__file__).resolve().parents[2] / 'frontend/dist'
+
+
+@app.get('/{full_path:path}', include_in_schema=False)
+def frontend_app(full_path: str):
+    from fastapi.responses import FileResponse
+    if full_path.startswith('api/') or not (FRONTEND_DIST / 'index.html').is_file():
+        raise HTTPException(404, 'Không tìm thấy.')
+    candidate = (FRONTEND_DIST / full_path).resolve()
+    if full_path and candidate.is_file() and candidate.is_relative_to(FRONTEND_DIST.resolve()):
+        cache = 'public, max-age=31536000, immutable' if full_path.startswith('assets/') else 'no-cache'
+        return FileResponse(candidate, headers={'Cache-Control': cache})
+    return FileResponse(FRONTEND_DIST / 'index.html', headers={'Cache-Control': 'no-cache'})

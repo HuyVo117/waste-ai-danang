@@ -1,15 +1,14 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import DemoApp from './demo/DemoApp.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <DemoApp />
   </StrictMode>,
 )
 
-// Register Service Worker for PWA (Mobile Installability)
+// Service worker (installable PWA). Network-first: a rebuilt demo is never hidden behind a stale cache.
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch((err) => {

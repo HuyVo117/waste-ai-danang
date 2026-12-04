@@ -405,7 +405,7 @@ Hai mốc không được trễ: **07/12** các tập test đóng băng và **18
 | --- | --- | --- |
 | 0 · 01–03/12 | Chốt taxonomy v2 (đếm số vật thể/lớp); backup 3-2-1; ADR D1–D6 (ghi ngày giảng viên đồng ý); chuyển tài liệu cũ vào archive; kiểm tra CUDA; dựng `eval/run_eval.py`; viết `LABELING_GUIDE` | Restore backup thành công; script eval chạy được trên model hiện tại bằng GPU |
 | 1 · 01–07/12 | Lấy 150–200 ảnh PlastOPol, Teacher gợi ý rồi duyệt; chụp negative và ảnh Đà Nẵng; gom ảnh pin; dedupe | Các file `.lock` đã commit |
-| 2 · 08–10/12 | Đánh giá chính thức model hiện tại; Decision Engine v1 dùng bảng ánh xạ; nối knowledge base *(05/12: backend Decision Engine v1 + knowledge base xong, `/api/decision/*`; còn UI)* | Scorecard baseline gửi giảng viên; demo chạy đủ 5 tình huống |
+| 2 · 08–10/12 | Đánh giá chính thức model hiện tại; Decision Engine v1 dùng bảng ánh xạ; nối knowledge base *(05/12: Decision Engine v1 + knowledge base + giao diện demo mới + điện thoại ghép màn hình lớn, `scripts/run_demo.sh`)* | Scorecard baseline gửi giảng viên; demo chạy đủ 5 tình huống |
 | 3 · 08–15/12 | Duyệt ≥ 500 ảnh Teacher; train v2 trên GPU; nhờ 1 bạn duyệt 30 ảnh test | Một ứng viên đạt mức Đạt ở G0–G6 |
 | 4 · 14–18/12 | RQ1 (bảng ánh xạ vs DINOv2), RQ2 (so 3 test), RQ3 (risk–coverage) | Bảng ablation đủ số; model freeze 18/12 |
 | 5 · 19–22/12 | Trang Đánh giá và Thư viện lỗi; replay + video; viết chương phương pháp và kết quả | Golden set pass; code freeze 22/12 |
@@ -449,7 +449,7 @@ Hai mốc không được trễ: **07/12** các tập test đóng băng và **18
 
 - [x] Chốt taxonomy v2 (11 nhóm, mục 3): chốt 01/12 sau khi đếm số vật thể mỗi lớp (`configs/taxonomy_v2.yaml`).
 - [ ] Có tự chụp được ≥ 60 ảnh tại Đà Nẵng trước 07/12 không. Nếu không, bỏ mọi kết luận "tại Đà Nẵng" khỏi báo cáo.
-- [ ] Nguồn ảnh pin và ảnh rác y tế ngoài trời cho `test_hazard_v1`, khác nguồn đã dùng để train. **Chưa có.** Nguồn độc lập dự kiến: ảnh tự chụp thực địa, hoặc một bộ mở thứ ba không phải Kaggle Garbage Classification, RecyBat24 hay Roboflow medical-waste (các bộ này đã dùng cho train hoặc phát triển).
+- [ ] Nguồn ảnh pin và ảnh rác y tế ngoài trời cho `test_hazard_v1`, khác nguồn đã dùng để train. *(05/12: đã có ứng viên, `manifests/test_hazard_v1_candidates.json`: 307 ảnh pin + 275 ảnh không pin (132 người xác nhận không có pin, 143 đồng xu/cúc áo/nắp chai) từ Open Images V7 (nhãn người kiểm, CC BY 2.0); 100 ảnh khẩu trang vứt ngoài trời từ MaskNet (MIT, Steyr/Tehran). 0 ảnh trùng với 21.529 ảnh khác trên máy. Còn: người lướt loại ảnh nhập nhằng (điện thoại, khoang máy ô tô) rồi khóa; MaskNet chỉ có khẩu trang, chưa có găng tay/kim tiêm ngoài trời.)* **Trước 05/12 chưa có.** Nguồn độc lập dự kiến: ảnh tự chụp thực địa, hoặc một bộ mở thứ ba không phải Kaggle Garbage Classification, RecyBat24 hay Roboflow medical-waste (các bộ này đã dùng cho train hoặc phát triển).
 - [ ] Màu thùng/túi Đà Nẵng đang dùng ngoài thực tế (chưa tìm thấy văn bản quy định riêng).
 
 ## 13. Phụ lục

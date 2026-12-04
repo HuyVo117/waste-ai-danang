@@ -122,6 +122,8 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16
 .bin-hazardous.on { background: var(--hazard); color: #fff; }
 .bins-compact .bin { padding: 8px 10px; }
 .tally-note { color: var(--muted); margin-bottom: 16px; }
+.nothing { border-left: 6px solid var(--review); border-radius: 0 10px 10px 0; max-width: 900px; margin-bottom: 16px; }
+.nothing h2 { color: var(--ink); }
 
 /* ---------- classify ---------- */
 .page { display: flex; flex-direction: column; gap: 14px; }

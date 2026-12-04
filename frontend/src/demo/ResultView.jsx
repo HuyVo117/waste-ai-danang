@@ -49,6 +49,20 @@ function Tag({ object, index, selected, onSelect, onResolve }) {
   </li>;
 }
 
+/** Analysis finished but no object passed the threshold: say so plainly and say what to try next. */
+function NothingFound({ result }) {
+  const groups = result.detector?.model?.class_mapping?.map((c) => c.label_vi.toLowerCase()) || [];
+  return <div className="nothing panel" role="status">
+    <h2>Đã phân tích xong, nhưng không nhận ra vật nào</h2>
+    <p>Model hiện chỉ được huấn luyện cho rác nhỏ thường gặp{groups.length ? `: ${groups.join(', ')}` : ''}. Vật trong ảnh có thể nằm ngoài các nhóm này, hoặc quá xa, bị che, chụp chung quá nhiều thứ.</p>
+    <ul>
+      <li>Chụp gần, mỗi lần một đến ba vật, vật chiếm phần lớn khung hình.</li>
+      <li>Đồ cồng kềnh như nệm, tủ, bàn ghế, xe đạp không thuộc phạm vi của model. Loại này thường được thu gom riêng theo lịch hẹn; hỏi đơn vị thu gom hoặc UBND phường.</li>
+      <li>Không nhận ra vật nào không có nghĩa là ảnh không có rác hay vật nguy hại.</li>
+    </ul>
+  </div>;
+}
+
 export default function ResultView({ imageUrl, result, onResolve, large = false }) {
   const [selected, setSelected] = useState(null);
   const top = useRef(null);
@@ -76,11 +90,11 @@ export default function ResultView({ imageUrl, result, onResolve, large = false 
     {result.image_hazard && <p className="notice tone-hazard" role="alert">Ảnh có dấu hiệu pin. Tách riêng mọi vật nghi là pin, không bỏ vào thùng thường, mang tới điểm thu gom pin.</p>}
     {medical && <p className="notice tone-hazard" role="alert">Nghi rác y tế. Không chạm tay trần, không bỏ vào thùng thường.</p>}
 
-    <BinStrip tally={tally} />
-    <p className="tally-note">
-      {result.objects.length === 0 ? 'Không thấy vật nào. Điều này chưa chứng minh ảnh không có rác hay vật nguy hại.'
-        : waiting > 0 ? `${result.objects.length} vật; ${waitingText}.` : `${result.objects.length} vật đã có thùng.`}
-    </p>
+    {result.objects.length === 0 && !result.image_hazard ? <NothingFound result={result} /> : <>
+      <BinStrip tally={tally} />
+      <p className="tally-note">{result.objects.length === 0 ? 'Không khoanh được vật nào, nhưng ảnh có dấu hiệu pin.'
+        : waiting > 0 ? `${result.objects.length} vật; ${waitingText}.` : `${result.objects.length} vật đã có thùng.`}</p>
+    </>}
 
     <div className="result-grid">
       <figure className="photo">

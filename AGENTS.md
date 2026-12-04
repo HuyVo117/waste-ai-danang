@@ -92,3 +92,8 @@ side effects. See `docs/LOCAL_SETUP.md`; report skipped prerequisites honestly.
 
 Preserve checkpoint binaries and data. Training requires an explicit request.
 Keep Git mutations within the user's request and the existing handover rules.
+
+Repository (from 2026-12-05): `https://github.com/HuyVo117/waste-ai-danang` (public, `main`,
+full history). The old `giabaoqh/ai-waste-classification` is read-only history (`old-origin`,
+push disabled); its 2 legacy MobileNet commits are branch `legacy/old-main`. Repo is public:
+never commit `.env`, keys, `data/`, weights or review keys.

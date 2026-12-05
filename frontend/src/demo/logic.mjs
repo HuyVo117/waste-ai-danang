@@ -131,3 +131,16 @@ export function historyStats(entries) {
   }
   return stats;
 }
+
+/**
+ * Should the result on screen be re-mapped to the city now selected? Only the rule layer runs
+ * (POST /api/decision/analyses/{id}/city); the models never run again for a city change.
+ * Not while a photo is being prepared or analysed: that request already carries the city chosen for it
+ * (e.g. from the photo's GPS), and a result that arrives for an older city is re-mapped once it is shown.
+ * requested = "<analysis_id>:<city>" already asked for, so a failed or odd answer never loops.
+ */
+export function needsRecity({ paired, status, result, cityId, requested }) {
+  if (paired || status !== 'done' || !result?.analysis_id) return false;
+  if ((result.city?.id || DEFAULT_CITY) === cityId) return false;
+  return requested !== `${result.analysis_id}:${cityId}`;
+}

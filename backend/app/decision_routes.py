@@ -3,7 +3,7 @@ import logging
 
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
 
-from . import battery_screen, city_rules, decision_engine as de, open_vocab, yolo_detector
+from . import analysis_cache, battery_screen, city_rules, decision_engine as de, open_vocab, yolo_detector
 from .image_input import MAX_UPLOAD_SIZE_BYTES
 from .knowledge_base import get_disposal_guidance
 
@@ -61,6 +61,16 @@ def apply_city(result: dict, city: str) -> dict:
     if summary['city_name_status'] != 'confirmed':
         limitations.append('Tên thành phố của tờ hướng dẫn này là suy luận, chưa xác nhận.')
     return {**result, 'objects': objects, 'state_counts': de.summarize(mapped), 'city': summary, 'limitations': limitations}
+
+
+@router.post('/analyses/{analysis_id}/city', responses={410: {'description': 'Analysis expired; send the photo again'}})
+def analysis_for_city(analysis_id: str, city: str = Query(..., max_length=30)):
+    """The same photo under another city's rules: rule layer only, no YOLO, Grounding DINO or battery model call."""
+    check_city(city)
+    base = analysis_cache.get(analysis_id) if len(analysis_id) <= 64 else None
+    if base is None:
+        raise HTTPException(410, 'Kết quả phân tích này đã hết hạn trên máy chủ (giữ tối đa 3 giờ). Chọn lại ảnh để phân tích.')
+    return apply_city(base, city) | {'analysis_id': analysis_id}
 
 
 @router.post('/resolve', response_model=de.Decision)
@@ -126,7 +136,13 @@ def read_upload(file: UploadFile) -> bytes:
 
 
 def analyze_bytes(contents: bytes, filename: str, city: str = 'danang') -> dict:
-    return apply_city(_analyze_vn(contents, filename), city)
+    return with_city(_analyze_vn(contents, filename), city)
+
+
+def with_city(base: dict, city: str) -> dict:
+    """Cache the city-independent analysis, answer for one city. The response carries analysis_id so a later
+    city change only re-maps bins (POST /analyses/{id}/city), without running any model again."""
+    return apply_city(base, city) | {'analysis_id': analysis_cache.put(base)}
 
 
 def _analyze_vn(contents: bytes, filename: str) -> dict:

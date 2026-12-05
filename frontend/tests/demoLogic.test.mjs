@@ -69,3 +69,26 @@ test('city-aware bin text and resolve request', () => {
   assert.deepEqual(resolveRequest({ group: 'cup' }, { kind: 'cup_noodle' }, 'yokkaichi'), { group: 'cup', answer: 'cup_noodle', city: 'yokkaichi' });
   assert.deepEqual(resolveRequest({ group: 'cup' }, { material: 'paper', food_residue: 'no' }, 'danang'), { group: 'cup', material: 'paper', food_residue: 'no' });
 });
+
+test('city change re-maps the shown result only, never during an analysis, never twice', async () => {
+  const { needsRecity } = await import('../src/demo/logic.mjs');
+  const shown = { analysis_id: 'a1', city: { id: 'danang' } };
+  // picker / location button changed the city while a result is on screen -> rule layer only
+  assert.equal(needsRecity({ paired: false, status: 'done', result: shown, cityId: 'nagasaki', requested: '' }), true);
+  // same city, or a phone paired to the big screen (its session owns the city) -> nothing
+  assert.equal(needsRecity({ paired: false, status: 'done', result: shown, cityId: 'danang', requested: '' }), false);
+  assert.equal(needsRecity({ paired: true, status: 'done', result: shown, cityId: 'nagasaki', requested: '' }), false);
+  // race: a new photo's GPS switches the city while that photo is prepared/analysed -> its request already
+  // carries the new city, so nothing is re-mapped (the old result is not touched either)
+  for (const status of ['preparing', 'analysing', 'mapping']) {
+    assert.equal(needsRecity({ paired: false, status, result: null, cityId: 'nagasaki', requested: '' }), false);
+    assert.equal(needsRecity({ paired: false, status, result: shown, cityId: 'nagasaki', requested: '' }), false);
+  }
+  // the photo's result arrives for the city it was sent with -> done, no second call
+  assert.equal(needsRecity({ paired: false, status: 'done', result: { analysis_id: 'a2', city: { id: 'nagasaki' } }, cityId: 'nagasaki', requested: '' }), false);
+  // the user changed the city by hand during the analysis -> the late result is re-mapped once
+  assert.equal(needsRecity({ paired: false, status: 'done', result: { analysis_id: 'a2', city: { id: 'nagasaki' } }, cityId: 'yokkaichi', requested: '' }), true);
+  assert.equal(needsRecity({ paired: false, status: 'done', result: { analysis_id: 'a2', city: { id: 'nagasaki' } }, cityId: 'yokkaichi', requested: 'a2:yokkaichi' }), false);
+  // results without an analysis id (older server) are never re-run through the models
+  assert.equal(needsRecity({ paired: false, status: 'done', result: { city: { id: 'danang' } }, cityId: 'nagasaki', requested: '' }), false);
+});

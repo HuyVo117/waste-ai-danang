@@ -136,7 +136,15 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
   2. GPS trong EXIF của ảnh, đọc từ file gốc trên trình duyệt trước khi nén;
   3. ô chọn thành phố.
 
-  Ô chọn luôn hiển thị, và một lựa chọn bằng tay thắng cả hai nguồn kia. Bấm lại nút vị trí là một yêu cầu mới, nên nó thắng lựa chọn tay trước đó. Đổi thành phố khi đang có kết quả thì ảnh được phân tích lại.
+  Ô chọn luôn hiển thị, và một lựa chọn bằng tay thắng cả hai nguồn kia. Bấm lại nút vị trí là một yêu cầu mới, nên nó thắng lựa chọn tay trước đó.
+- **Đổi thành phố không chạy lại model** (duyệt 05/12):
+  - Server giữ phân tích chưa gắn thành phố (vật, box, nhóm, vật liệu, tín hiệu pin, quyết định gốc) trong RAM 3 giờ, theo `analysis_id`.
+  - Khi đổi thành phố, chỉ tầng luật chạy lại để ánh xạ thùng (`POST /analyses/{id}/city`). Có test kiểm rằng YOLO, Grounding DINO và nhánh pin không bị gọi lần nào.
+  - Chống race:
+    - Trong lúc một ảnh đang được chuẩn bị hoặc phân tích thì không ánh xạ lại, vì request của ảnh đó đã mang thành phố lấy từ GPS của nó.
+    - Kết quả về muộn mà thuộc thành phố cũ thì được ánh xạ lại đúng một lần.
+    - Phản hồi cũ bị bỏ khi đã có ảnh mới.
+    - Đã thử trên Chrome: ảnh thứ hai có GPS đổi thành phố thì chỉ có một lần chạy model.
 - **Đổi tọa độ ra thành phố hoàn toàn offline, trên trình duyệt:**
   - Dùng polygon ranh giới hành chính của OpenStreetMap: Đà Nẵng **sau sáp nhập 01/07/2025, gồm cả Quảng Nam cũ**, Nagasaki-shi và Yokkaichi-shi.
   - Polygon được rút gọn khoảng 300 m và lưu ở `configs/city_regions.json` (ODbL; ghi công trên giao diện).

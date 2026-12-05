@@ -59,3 +59,46 @@ def test_analysis_never_receives_coordinates_from_the_web_client():
     assert "canvas.toBlob(resolve, 'image/jpeg'" in api_js
     for text in (classify, (root / 'DemoApp.jsx').read_text(encoding='utf-8')):
         assert 'latitude=' not in text and 'lat=' not in text and 'coords' not in text.replace('position.coords', '')
+
+
+def test_city_change_reruns_only_the_rule_layer(api_client, monkeypatch):  # noqa: F811
+    """A city change must not call YOLO, Grounding DINO or the battery branch again (only bins change)."""
+    from backend.app import analysis_cache, battery_screen, open_vocab, yolo_detector
+    from backend.tests.test_decision_engine import det, fake_detection_response
+    calls = {'yolo': 0, 'open_vocab': 0, 'battery': 0}
+
+    def yolo_detect(image, quality):
+        calls['yolo'] += 1
+        return fake_detection_response([det('can', .9, [10, 10, 120, 120]), det('bottle_jar', .9, [150, 10, 260, 200])], image)
+
+    def ov_detect(image, boxes):
+        calls['open_vocab'] += 1
+        return {'status': 'completed', 'objects': [{'concept': 'bedding', 'phrase': 'mattress', 'label': 'mattress', 'score': .4,
+                                                     'box': [300, 20, 500, 300]}], 'ms': 1.0}
+
+    def battery_caps():
+        calls['battery'] += 1
+        return {'runtime_ready': False, 'readiness_reason': 'fixture'}
+    monkeypatch.setattr(yolo_detector, 'detect', yolo_detect)
+    monkeypatch.setattr(open_vocab, 'detect', ov_detect)
+    monkeypatch.setattr(battery_screen, 'capabilities', battery_caps)
+    analysis_cache.clear()
+    first = api_client.post('/api/decision/analyze?city=danang', files={'file': ('x.jpg', sharp_jpeg(), 'image/jpeg')}).json()
+    seen = dict(calls)
+    assert seen['yolo'] == 1 and seen['open_vocab'] == 1 and first['city']['id'] == 'danang'
+    aid = first['analysis_id']
+    by_city = {}
+    for city in ('nagasaki', 'yokkaichi', 'danang', 'nagasaki'):
+        body = api_client.post(f'/api/decision/analyses/{aid}/city?city={city}').json()
+        assert body['city']['id'] == city and body['analysis_id'] == aid
+        assert [o['detection']['bounding_box'] for o in body['objects']] == [o['detection']['bounding_box'] for o in first['objects']]
+        by_city[city] = [o['decision'].get('bin') for o in body['objects']]
+    assert calls == seen                                                   # no model ran for any city change
+    assert by_city['nagasaki'] != by_city['danang']                        # ... yet the bins follow the city
+    resolved = api_client.post('/api/decision/resolve', json={'group': 'open:bedding', 'city': 'nagasaki', 'answer': 'yes'}).json()
+    assert resolved['bin']['id'] == 'oversized'
+    assert api_client.post(f'/api/decision/analyses/{aid}/city?city=atlantis').status_code == 400
+    assert api_client.post('/api/decision/analyses/not-a-real-id/city?city=nagasaki').status_code == 410
+    analysis_cache.clear()
+    gone = api_client.post(f'/api/decision/analyses/{aid}/city?city=nagasaki')
+    assert gone.status_code == 410 and 'Chọn lại ảnh' in gone.json()['detail'] and calls == seen

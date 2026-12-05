@@ -7,7 +7,7 @@ import { api, prepareImage } from './api.js';
 import { thumbnail, upsertHistory } from './history.js';
 import { CameraIcon, PhotoIcon } from './icons.jsx';
 import { gpsFromFile } from './location.mjs';
-import { binText, replaceDecision } from './logic.mjs';
+import { binText, needsRecity, replaceDecision } from './logic.mjs';
 
 const SUSPICIONS = [
   ['medical_suspected', 'Tôi nghi đây là rác y tế'],
@@ -87,8 +87,7 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
   const gallery = useRef(null);
   const job = useRef(0);
   const entry = useRef({ id: '', thumb: null, source: '' });
-  const lastInput = useRef(null);                 // {kind: 'photo', prepared} | {kind: 'demo', item}
-  const analysedCity = useRef(null);              // city of the result on screen
+  const requested = useRef('');                   // "<analysis_id>:<city>" last re-mapped (never loops)
 
   useEffect(() => () => { if (photo?.url) URL.revokeObjectURL(photo.url); }, [photo]);
 
@@ -97,8 +96,8 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
     upsertHistory(body, entry.current);
   }
 
-  /** Analyse a photo or demo item for one city; fresh = a new picture (new history entry). */
-  async function run(input, useCity, fresh) {
+  /** Analyse a new photo or demo item for one city (models run once per picture). */
+  async function run(input, useCity) {
     const my = ++job.current;
     setError(''); setResult(null); setConsent('none'); setStatus('analysing');
     try {
@@ -121,12 +120,26 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
         body = pairId ? e.result : e;
       }
       if (my !== job.current) return;
-      lastInput.current = input; analysedCity.current = useCity;
       setResult(body); setStatus('done');
-      if (fresh) remember(body, input.kind === 'photo' ? input.prepared.url : input.item.image_url, input.kind === 'photo' ? 'photo' : 'demo');
-      else if (entry.current.id) upsertHistory(body, entry.current);
+      remember(body, input.kind === 'photo' ? input.prepared.url : input.item.image_url, input.kind === 'photo' ? 'photo' : 'demo');
     } catch (err) {
       if (my === job.current) { setError(err.message); setStatus('error'); }
+    }
+  }
+
+  /** Same picture, another city: re-map bins from the cached analysis (rule layer only, no model call). */
+  async function recity(useCity) {
+    const my = ++job.current;
+    requested.current = `${result.analysis_id}:${useCity}`;
+    setError(''); setConsent('none'); setStatus('mapping');
+    try {
+      const body = await api(`/api/decision/analyses/${encodeURIComponent(result.analysis_id)}/city?city=${encodeURIComponent(useCity)}`, { method: 'POST' });
+      if (my !== job.current) return;
+      setResult(body); setStatus('done');
+      if (entry.current.id) upsertHistory(body, entry.current);
+    } catch (err) {
+      if (my !== job.current) return;
+      setResult(null); setError(err.message); setStatus('error');   // never show bins of the wrong city
     }
   }
 
@@ -140,7 +153,7 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
       if (my !== job.current) return;
       setPhoto(prepared); setImageUrl(prepared.url);
       const useCity = onPhotoLocation ? onPhotoLocation(gps) : cityId;
-      await run({ kind: 'photo', prepared }, useCity, true);
+      await run({ kind: 'photo', prepared }, useCity);
     } catch (err) {
       if (my === job.current) { setError(err.message); setStatus('error'); }
     }
@@ -148,14 +161,13 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
 
   function pickDemo(item) {
     setPhoto(null); setImageUrl(item.image_url);
-    run({ kind: 'demo', item }, cityId, true);
+    run({ kind: 'demo', item }, cityId);
   }
 
-  // The city changed (picker, location button): analyse the picture on screen again for that city.
+  // The city changed (picker, location button), or a result arrived for an older city: re-map its bins.
   useEffect(() => {
-    if (pairId || !lastInput.current || analysedCity.current === cityId) return;
-    run(lastInput.current, cityId, false);
-  }, [cityId]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (needsRecity({ paired: Boolean(pairId), status, result, cityId, requested: requested.current })) recity(cityId);
+  }, [cityId, result, status]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function resolve(index, request) {
     let next;
@@ -183,7 +195,7 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
     } catch (err) { setError(err.message); setConsent('asking'); }
   }
 
-  const busy = status === 'preparing' || status === 'analysing';
+  const busy = status === 'preparing' || status === 'analysing' || status === 'mapping';
   return <div className="page classify">
     {pairId && <p className="notice tone-accept">Điện thoại đã nối với màn hình lớn. Ảnh bạn chụp sẽ hiện ở cả hai nơi.</p>}
 
@@ -207,6 +219,7 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
     <DemoGallery onPick={pickDemo} busy={busy} />
     {status === 'preparing' && <p role="status" className="status">Đang chuẩn bị ảnh…</p>}
     {status === 'analysing' && <p role="status" className="status">Đang phân tích ảnh…</p>}
+    {status === 'mapping' && <p role="status" className="status">Đang áp dụng quy định của {city?.name_vi || 'thành phố đã chọn'} (không chạy lại model)…</p>}
     {error && <p role="alert" className="error">{error}</p>}
     {!result && busy && imageUrl && <img className="preview" src={imageUrl} alt="Ảnh đang được phân tích" />}
 

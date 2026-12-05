@@ -87,17 +87,17 @@ def replay_result(demo_id: str, reason: str) -> dict:
 def analyze_demo(demo_id: str, city: str = 'danang') -> tuple[dict, bytes]:
     """Live by default; replay when forced by WASTE_DEMO_REPLAY=1 or when the live model fails (5xx).
     Replay stores the Vietnamese decisions; other cities are re-mapped from them."""
-    from .decision_routes import analyze_bytes, apply_city
+    from .decision_routes import analyze_bytes, with_city
     item = demo_item(demo_id)
     image = (ROOT / item['image']).read_bytes()
     if os.getenv(REPLAY_ENV) == '1':
-        return apply_city(replay_result(demo_id, 'forced_by_config'), city), image
+        return with_city(replay_result(demo_id, 'forced_by_config'), city), image
     try:
         return analyze_bytes(image, Path(item['image']).name, city) | {'demo_id': demo_id}, image
     except HTTPException as exc:
         if exc.status_code < 500:
             raise
-        return apply_city(replay_result(demo_id, 'live_model_unavailable'), city), image
+        return with_city(replay_result(demo_id, 'live_model_unavailable'), city), image
 
 
 @router.get('/set')

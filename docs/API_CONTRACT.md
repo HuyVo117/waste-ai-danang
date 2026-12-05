@@ -308,7 +308,7 @@ Mã truy cập LAN: `WASTE_ACCESS_CODE` (≥ 12 ký tự) bật middleware `lan_
   - Phân tích được giữ trong RAM tối đa 3 giờ (tối đa 200 ảnh), không ghi đĩa; `analysis_id` là token ngẫu nhiên.
   - Hết hạn hoặc không có thì trả `410`, và client yêu cầu người dùng chọn lại ảnh. Model không bao giờ tự chạy lại.
   - Câu trả lời người dùng đã chọn cho các vật bị đặt lại, vì câu hỏi khác nhau theo thành phố.
-- `GET /api/decision/regions` (ADR D11) → `{version, source, license, coordinates, cities: {<id>: {osm_relation, bbox: [minLon, minLat, maxLon, maxLat], polygons: [[outer, holes...]]}}}`.
+- `GET /api/decision/regions` (ADR D11) → `{version, source, license, coordinates, cities: {<id>: {osm_relation, bbox: [minLon, minLat, maxLon, maxLat], polygons: [[outer, holes...]], areas: {<area>: {osm_relation, bbox, polygons, note_vi}}}}}`. `areas.former_quang_nam` (trong `danang`) mang ghi chú chuyển tiếp.
   - Đây là ranh giới rút gọn của từng thành phố, lấy từ OpenStreetMap (ODbL).
   - Trình duyệt tự đổi tọa độ ra thành phố trên máy, không gọi dịch vụ ngoài. Server **không bao giờ nhận tọa độ**: client chỉ gửi `?city=<id>`.
 

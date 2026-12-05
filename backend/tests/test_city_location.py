@@ -25,6 +25,8 @@ def test_regions_cover_every_city_with_osm_attribution(api_client):  # noqa: F81
     body = api_client.get('/api/decision/regions').json()
     assert set(body['cities']) == {c['id'] for c in city_rules.cities()}
     assert 'OpenStreetMap contributors' in body['license'] and 'ODbL' in body['license']
+    note = body['cities']['danang']['areas']['former_quang_nam']['note_vi']
+    assert note == 'Đang áp dụng quy định của TP Đà Nẵng; khu vực Quảng Nam cũ có thể còn quy định chuyển tiếp.'
     for region in body['cities'].values():
         min_lon, min_lat, max_lon, max_lat = region['bbox']
         assert min_lon < max_lon and min_lat < max_lat and region['polygons'][0][0][0] == region['polygons'][0][0][-1]

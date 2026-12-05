@@ -224,7 +224,7 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
     {!result && busy && imageUrl && <img className="preview" src={imageUrl} alt="Ảnh đang được phân tích" />}
 
     {result && <ResultView imageUrl={imageUrl} result={result} onResolve={resolve}
-      note={locationNote?.text ? <CityNote text={locationNote.text} act={locationNote.act} /> : null} />}
+      note={locationNote?.text || locationNote?.area ? <CityNote {...locationNote} /> : null} />}
 
     {result && photo && <section className="consent" aria-label="Gửi ảnh cho nhóm">
       {consent === 'none' && <button type="button" className="btn btn-line" onClick={() => setConsent('asking')}>Gửi ảnh này cho nhóm phát triển</button>}

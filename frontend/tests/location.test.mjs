@@ -91,3 +91,22 @@ test('notices name the supported cities and never show coordinates', () => {
   assert.match(noticeText({ kind: 'kept', from: 'photo', cityId: 'nagasaki', by: 'manual' }, names, 'danang'), /vị trí ở Nagasaki.*đang dùng Đà Nẵng theo lựa chọn của bạn/);
   assert.match(noticeText({ kind: 'kept', from: 'photo', cityId: 'nagasaki', by: 'device' }, names, 'yokkaichi'), /đang dùng Yokkaichi theo vị trí của bạn/);
 });
+
+test('former Quang Nam: Da Nang rules with a transition note, only while the location decides', async () => {
+  const { areaNote, locate } = await import('../src/demo/location.mjs');
+  const note = 'Đang áp dụng quy định của TP Đà Nẵng; khu vực Quảng Nam cũ có thể còn quy định chuyển tiếp.';
+  for (const [lat, lon] of [[15.8801, 108.338], [15.5736, 108.474], [15.96, 108.255]]) {     // Hội An, Tam Kỳ, Điện Ngọc
+    assert.deepEqual(locate(lat, lon, regions), { cityId: 'danang', area: 'former_quang_nam' });
+  }
+  for (const [lat, lon] of [[16.0544, 108.2022], [16.0, 108.22], [15.9977, 107.9886]]) {     // centre, Hòa Xuân, Bà Nà
+    assert.deepEqual(locate(lat, lon, regions), { cityId: 'danang', area: null });
+  }
+  assert.deepEqual(locate(32.7524, 129.8697, regions), { cityId: 'nagasaki', area: null });
+  assert.deepEqual(locate(16.4637, 107.5909, regions), { cityId: null, area: null });
+  const start = { cityId: 'nagasaki', source: 'saved', notice: null, area: null };
+  const hoian = applyLocation(start, { type: 'photo', status: 'ok', cityId: 'danang', area: 'former_quang_nam' });
+  assert.equal(areaNote(hoian, regions), note);
+  assert.equal(areaNote(applyLocation(hoian, { type: 'manual', cityId: 'danang' }), regions), '');            // chosen by hand
+  assert.equal(areaNote(applyLocation(hoian, { type: 'device', status: 'ok', cityId: 'danang', area: null }), regions), '');
+  assert.equal(areaNote(applyLocation(hoian, { type: 'photo', status: 'none' }), regions), note);           // still the same place
+});

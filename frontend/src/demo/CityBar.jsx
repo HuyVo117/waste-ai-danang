@@ -3,15 +3,18 @@ import { LocateIcon } from './icons.jsx';
 import { NEEDS_CHOICE, SOURCE_LABEL, cityNames, noticeText } from './location.mjs';
 
 /** The same notice next to the result (the bar may be scrolled away), with a way back to the picker. */
-export function CityNote({ text, act }) {
-  if (!text) return null;
+export function CityNote({ text, act, area }) {
+  if (!text && !area) return null;
   const toPicker = () => { const el = document.getElementById('city-select'); el?.scrollIntoView({ block: 'center' }); el?.focus(); };
-  return <p className={act ? 'city-notice city-notice-act' : 'city-notice'}>{text}{' '}
-    <button type="button" className="linklike" onClick={toPicker}>Đổi thành phố</button></p>;
+  return <>
+    {area && <p className="city-notice city-area">{area}</p>}
+    {text && <p className={act ? 'city-notice city-notice-act' : 'city-notice'}>{text}{' '}
+      <button type="button" className="linklike" onClick={toPicker}>Đổi thành phố</button></p>}
+  </>;
 }
 
 /** City picker (always shown, always wins) + "use my location" + what the location is used for (ADR D11). */
-export default function CityBar({ cities, loc, locating, onManual, onLocate }) {
+export default function CityBar({ cities, loc, areaText = '', locating, onManual, onLocate }) {
   const select = useRef(null);
   const text = noticeText(loc.notice, cityNames(cities), loc.cityId);
   const needsChoice = NEEDS_CHOICE.has(loc.notice?.kind);
@@ -32,6 +35,7 @@ export default function CityBar({ cities, loc, locating, onManual, onLocate }) {
       </button>
       <span className="city-source">{SOURCE_LABEL[loc.source]}</span>
     </div>
+    {areaText && <p className="city-notice city-area">{areaText}</p>}
     {text && <p role="status" className={needsChoice ? 'city-notice city-notice-act' : 'city-notice'}>{text}</p>}
     <details className="city-why">
       <summary>Vị trí dùng để làm gì?</summary>

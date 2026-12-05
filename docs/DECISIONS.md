@@ -151,6 +151,11 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
   - Đã kiểm 27 điểm mốc, gồm các địa phương giáp ranh: Lăng Cô, Dung Quất, Togitsu, Nagayo, Suzuka, Kuwana…
   - Lúc chạy không gọi dịch vụ nào. File chỉ được dựng lại bằng tay qua `scripts/build_city_regions.py`.
   - Ngoài vùng hỗ trợ thì báo "chưa có bộ quy định cho khu vực này" và đưa người dùng về ô chọn.
+- **Giữ ranh giới Đà Nẵng sau sáp nhập** (người dùng duyệt 05/12):
+  - Vị trí trong Quảng Nam cũ áp dụng luật TP Đà Nẵng, kèm ghi chú "Đang áp dụng quy định của TP Đà Nẵng; khu vực Quảng Nam cũ có thể còn quy định chuyển tiếp." Ghi chú hiện ở thanh thành phố và ngay trên kết quả.
+  - Vùng này lấy từ ranh giới lịch sử của tỉnh Quảng Nam trên OSM (relation 1891352, `boundary=historic`), lưu trong `areas.former_quang_nam`. Đã kiểm 13 điểm hai bên ranh giới cũ, như Hòa Xuân và Điện Ngọc.
+  - Ghi chú chỉ hiện khi vị trí (của máy hoặc trong ảnh) quyết định thành phố. Nếu người dùng tự chọn Đà Nẵng thì không hiện, vì không biết họ đang ở đâu.
+  - Polygon đã rút gọn khoảng 300 m, nên trong dải đó quanh ranh giới cũ ghi chú có thể hiện hoặc không hiện sai.
 - **Quyền riêng tư:**
   - Tọa độ chỉ tồn tại trong lời gọi hàm, không vào state, không lưu, không gửi đi. Chỉ lưu `city_id` (localStorage `waste-city`).
   - Ảnh tải lên đã được nén lại bằng canvas nên không còn EXIF.

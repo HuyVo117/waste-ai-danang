@@ -233,8 +233,11 @@ def _regions(mtime_ns: int) -> dict:
     for city_id, region in data['cities'].items():
         if city_id not in known:
             raise ValueError(f'city_regions.json: {city_id} has no rule set')
-        if not region['polygons'] or any(len(polygon[0]) < 4 for polygon in region['polygons']):
-            raise ValueError(f'city_regions.json: {city_id} has an empty polygon')
+        for name, shape in [(city_id, region), *((f'{city_id}/{a}', s) for a, s in region.get('areas', {}).items())]:
+            if not shape['polygons'] or any(len(polygon[0]) < 4 for polygon in shape['polygons']):
+                raise ValueError(f'city_regions.json: {name} has an empty polygon')
+        if any(not area.get('note_vi') for area in region.get('areas', {}).values()):
+            raise ValueError(f'city_regions.json: an area of {city_id} has no note')
     return data
 
 

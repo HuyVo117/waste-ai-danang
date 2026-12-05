@@ -87,16 +87,27 @@ function inRing(lon, lat, ring) {
   return inside;
 }
 
+function inShape(lat, lon, shape) {
+  const [minLon, minLat, maxLon, maxLat] = shape.bbox;
+  if (lon < minLon || lon > maxLon || lat < minLat || lat > maxLat) return false;
+  return shape.polygons.some(([outer, ...holes]) => inRing(lon, lat, outer) && !holes.some((h) => inRing(lon, lat, h)));
+}
+
 /** Offline reverse geocoding against configs/city_regions.json -> city id, or null outside every city. */
 export function cityAt(lat, lon, regions) {
-  for (const [id, region] of Object.entries(regions?.cities || {})) {
-    const [minLon, minLat, maxLon, maxLat] = region.bbox;
-    if (lon < minLon || lon > maxLon || lat < minLat || lat > maxLat) continue;
-    for (const [outer, ...holes] of region.polygons) {
-      if (inRing(lon, lat, outer) && !holes.some((h) => inRing(lon, lat, h))) return id;
-    }
-  }
-  return null;
+  return Object.entries(regions?.cities || {}).find(([, region]) => inShape(lat, lon, region))?.[0] || null;
+}
+
+/** -> {cityId, area}: area = an id from region.areas (e.g. former_quang_nam) that carries a note, or null. */
+export function locate(lat, lon, regions) {
+  const cityId = cityAt(lat, lon, regions);
+  const areas = cityId ? regions.cities[cityId].areas || {} : {};
+  return { cityId, area: Object.entries(areas).find(([, shape]) => inShape(lat, lon, shape))?.[0] || null };
+}
+
+/** Note of the area the location fell in, while that location still decides the city. */
+export function areaNote(state, regions) {
+  return (state.area && regions?.cities?.[state.cityId]?.areas?.[state.area]?.note_vi) || '';
 }
 
 /** navigator.geolocation error / environment -> status used by applyLocation. */
@@ -108,16 +119,18 @@ export function geolocationStatus({ secure, available, errorCode }) {
 }
 
 /**
- * state: {cityId, source}; source: 'default' | 'saved' | 'manual' | 'device' | 'photo'.
+ * state: {cityId, source, notice, area}; source: 'default' | 'saved' | 'manual' | 'device' | 'photo';
+ *   area: sub-area of the city the deciding location fell in (e.g. former_quang_nam), never coordinates.
  * event: {type: 'manual', cityId}
- *      | {type: 'device' | 'photo', status: 'ok' | 'outside' | 'none' | 'denied' | 'insecure' | 'unavailable', cityId?}
- * -> {cityId, source, notice}: notice = {kind, from, cityId?} for the UI, or null.
+ *      | {type: 'device' | 'photo', status: 'ok' | 'outside' | 'none' | 'denied' | 'insecure' | 'unavailable', cityId?, area?}
+ * -> {cityId, source, notice, area}: notice = {kind, from, cityId?} for the UI, or null.
  */
 export function applyLocation(state, event) {
-  if (event.type === 'manual') return { cityId: event.cityId, source: 'manual', notice: null };
+  if (event.type === 'manual') return { cityId: event.cityId, source: 'manual', notice: null, area: null };
   const from = event.type;
+  const taken = { cityId: event.cityId, source: from, notice: null, area: event.area || null };
   if (from === 'device') {   // the user just asked for it: a fresh answer beats an earlier choice
-    if (event.status === 'ok' && event.cityId) return { cityId: event.cityId, source: 'device', notice: null };
+    if (event.status === 'ok' && event.cityId) return taken;
     return { ...state, notice: { kind: event.status, from } };
   }
   if (event.status === 'none') return { ...state, notice: null };
@@ -125,7 +138,7 @@ export function applyLocation(state, event) {
     const differs = event.status === 'ok' && event.cityId !== state.cityId;
     return { ...state, notice: differs ? { kind: 'kept', from, cityId: event.cityId, by: state.source } : null };
   }
-  if (event.status === 'ok' && event.cityId) return { cityId: event.cityId, source: 'photo', notice: null };
+  if (event.status === 'ok' && event.cityId) return taken;
   return { ...state, notice: { kind: event.status, from } };
 }
 

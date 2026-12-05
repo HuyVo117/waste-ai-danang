@@ -19,30 +19,41 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'configs/city_regions.json'
 RELATIONS = {'danang': 1891418, 'nagasaki': 4011885, 'yokkaichi': 4538624}   # OSM relation ids (admin boundary)
+# Areas inside a city that need a note (ADR D11): Da Nang after the 1 July 2025 merger includes the former
+# Quang Nam province, kept in OSM as a historic boundary.
+AREAS = {'danang': {'former_quang_nam': {
+    'relation': 1891352,
+    'note_vi': 'Đang áp dụng quy định của TP Đà Nẵng; khu vực Quảng Nam cũ có thể còn quy định chuyển tiếp.'}}}
 THRESHOLD = 0.003
 USER_AGENT = 'waste-sorting-thesis-boundary-build/1.0'
 
 
 def fetch() -> list[dict]:
-    query = urllib.parse.urlencode({'osm_ids': ','.join(f'R{r}' for r in RELATIONS.values()), 'format': 'json',
+    relations = [*RELATIONS.values(), *(a['relation'] for areas in AREAS.values() for a in areas.values())]
+    query = urllib.parse.urlencode({'osm_ids': ','.join(f'R{r}' for r in relations), 'format': 'json',
                                     'polygon_geojson': 1, 'polygon_threshold': THRESHOLD})
     request = urllib.request.Request(f'https://nominatim.openstreetmap.org/lookup?{query}', headers={'User-Agent': USER_AGENT})
     with urllib.request.urlopen(request, timeout=60) as response:
         return json.load(response)
 
 
+def shape(row: dict) -> dict:
+    geometry = row['geojson']
+    polygons = [geometry['coordinates']] if geometry['type'] == 'Polygon' else geometry['coordinates']
+    polygons = [[[[round(x, 5), round(y, 5)] for x, y in ring] for ring in polygon] for polygon in polygons]
+    xs = [x for p in polygons for x, _ in p[0]]
+    ys = [y for p in polygons for _, y in p[0]]
+    return {'osm_relation': int(row['osm_id']), 'osm_name': row['display_name'],
+            'bbox': [min(xs), min(ys), max(xs), max(ys)], 'polygons': polygons}
+
+
 def build(rows: list[dict]) -> dict:
     by_id = {int(r['osm_id']): r for r in rows}
     cities = {}
     for city, relation in RELATIONS.items():
-        row = by_id[relation]
-        geometry = row['geojson']
-        polygons = [geometry['coordinates']] if geometry['type'] == 'Polygon' else geometry['coordinates']
-        polygons = [[[[round(x, 5), round(y, 5)] for x, y in ring] for ring in polygon] for polygon in polygons]
-        xs = [x for p in polygons for x, _ in p[0]]
-        ys = [y for p in polygons for _, y in p[0]]
-        cities[city] = {'osm_relation': relation, 'osm_name': row['display_name'],
-                        'bbox': [min(xs), min(ys), max(xs), max(ys)], 'polygons': polygons}
+        cities[city] = shape(by_id[relation])
+        cities[city]['areas'] = {area: shape(by_id[a['relation']]) | {'note_vi': a['note_vi']}
+                                 for area, a in AREAS.get(city, {}).items()}
     return {'version': 1, 'built': date.today().isoformat(),
             'source': f'OpenStreetMap administrative boundaries via Nominatim /lookup, polygon_threshold {THRESHOLD}',
             'license': 'Data © OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright',

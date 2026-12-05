@@ -299,3 +299,4 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16
 .city-why p { margin: 6px 0 0; }
 .linklike { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .result > .city-notice { margin: 0 0 12px; }
+.city-area { padding: 6px 12px; border-left: 4px solid var(--rule-strong); background: var(--surface); }

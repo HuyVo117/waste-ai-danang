@@ -10,7 +10,7 @@ import HistoryPage from './HistoryPage.jsx';
 import { EvalPage, ModelPage } from './InfoPages.jsx';
 import MapPage from './MapPage.jsx';
 import { CloseIcon, MenuIcon } from './icons.jsx';
-import { NEEDS_CHOICE, applyLocation, cityAt, cityNames, geolocationStatus, noticeText } from './location.mjs';
+import { NEEDS_CHOICE, applyLocation, areaNote, cityNames, geolocationStatus, locate, noticeText } from './location.mjs';
 import { DEFAULT_CITY, hashRoute } from './logic.mjs';
 import { api } from './api.js';
 import './demo.css';
@@ -36,7 +36,7 @@ export default function DemoApp() {
   const [loc, setLoc] = useState(() => {
     let saved = null;
     try { saved = localStorage.getItem('waste-city'); } catch { /* storage blocked: start from the default */ }
-    return { cityId: saved || DEFAULT_CITY, source: saved ? 'saved' : 'default', notice: null };
+    return { cityId: saved || DEFAULT_CITY, source: saved ? 'saved' : 'default', notice: null, area: null };
   });
   const locRef = useRef(loc);
   const [locating, setLocating] = useState(false);
@@ -67,8 +67,8 @@ export default function DemoApp() {
     setLocating(true);
     navigator.geolocation.getCurrentPosition((position) => {
       setLocating(false);
-      const id = regions ? cityAt(position.coords.latitude, position.coords.longitude, regions) : null;
-      updateLocation({ type: 'device', status: !regions ? 'unavailable' : id ? 'ok' : 'outside', cityId: id });
+      const found = regions ? locate(position.coords.latitude, position.coords.longitude, regions) : { cityId: null };
+      updateLocation({ type: 'device', status: !regions ? 'unavailable' : found.cityId ? 'ok' : 'outside', ...found });
     }, (err) => {
       setLocating(false);
       updateLocation({ type: 'device', status: geolocationStatus({ secure, available, errorCode: err.code }) });
@@ -77,8 +77,8 @@ export default function DemoApp() {
   /** GPS read from a chosen photo (or null) -> city id for that photo's analysis. */
   function photoLocation(gps) {
     if (!gps || !regions) return updateLocation({ type: 'photo', status: 'none' });
-    const id = cityAt(gps.lat, gps.lon, regions);
-    return updateLocation({ type: 'photo', status: id ? 'ok' : 'outside', cityId: id });
+    const found = locate(gps.lat, gps.lon, regions);
+    return updateLocation({ type: 'photo', status: found.cityId ? 'ok' : 'outside', ...found });
   }
   useEffect(() => {
     const onHash = () => { setRoute(hashRoute(window.location.hash)); setMenu(false); window.scrollTo(0, 0); };
@@ -114,12 +114,13 @@ export default function DemoApp() {
       </>}
     </header>
     {!phone && cities.length > 1 && ['classify', 'display'].includes(route.page) &&
-      <CityBar cities={cities} loc={loc} locating={locating} onLocate={locateDevice}
+      <CityBar cities={cities} loc={loc} areaText={areaNote(loc, regions)} locating={locating} onLocate={locateDevice}
         onManual={(id) => updateLocation({ type: 'manual', cityId: id })} />}
     <main id="main">
       {(route.page === 'classify' || phone) && <ClassifyPage pairId={phone ? route.pairId : null} city={city}
         onPhotoLocation={phone ? null : photoLocation}
-        locationNote={phone ? null : { text: noticeText(loc.notice, cityNames(cities), loc.cityId), act: NEEDS_CHOICE.has(loc.notice?.kind) }} />}
+        locationNote={phone ? null : { text: noticeText(loc.notice, cityNames(cities), loc.cityId), act: NEEDS_CHOICE.has(loc.notice?.kind),
+          area: areaNote(loc, regions) }} />}
       {route.page === 'display' && <DisplayPage city={city} />}
       {route.page === 'history' && <HistoryPage />}
       {route.page === 'map' && <MapPage />}

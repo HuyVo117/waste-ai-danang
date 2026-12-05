@@ -1,0 +1,162 @@
+# Hướng dẫn gán nhãn tập đánh giá nhánh nhận diện mở rộng (`openvocab_test`)
+
+Tập này đo nhánh Grounding DINO (ADR D9, D10). Kết quả đo dùng cho ba việc:
+
+- chọn ngưỡng riêng cho từng lớp;
+- quyết định có bật lớp mồi (negative prompt) hay không;
+- quyết định có làm giai đoạn 4 (chưng cất sang YOLO) hay không.
+
+Hai quy tắc không có ngoại lệ:
+
+- **Chỉ gán bằng tay.** Không dùng tính năng tự gán nhãn, SAM, model gợi ý, và không lấy kết quả của Grounding DINO hay YOLO làm điểm bắt đầu. Nếu làm vậy thì ta đang chấm model bằng chính câu trả lời của nó.
+- **Không bao giờ dùng tập này để train** hay để sinh nhãn giả, kể cả ở giai đoạn 4.
+
+## Cấu trúc thư mục
+
+Lệnh `init` đã tạo sẵn cấu trúc này. Thư mục nằm trong `data/` nên không bao giờ lên Git.
+
+```
+data/openvocab_test/
+  classes.txt          thứ tự lớp: dòng 1 là id 0
+  dev/images/          ảnh dùng để chọn ngưỡng
+  dev/labels/
+  test/images/         ảnh dùng để báo cáo, không dùng để chọn gì cả
+  test/labels/
+```
+
+Quy ước nhãn:
+
+- Nhãn theo định dạng YOLO. Mỗi ảnh có một file `.txt` **cùng tên** với ảnh.
+- Mỗi dòng có dạng `id cx cy w h`, các số đã chuẩn hóa về khoảng 0–1.
+- Ảnh không có vật nào thuộc 18 lớp vẫn phải có **file `.txt` rỗng**. Thiếu file nhãn thì lệnh `check` báo lỗi. Vì vậy "quên gán" và "ảnh không có vật" không bao giờ bị lẫn với nhau.
+
+## Chia dev và test
+
+- Chia theo **buổi chụp hoặc địa điểm**, không chia ngẫu nhiên từng ảnh. Các ảnh chụp cùng một đống rác phải nằm cùng một phần, nếu không thì test bị lộ từ dev.
+- Tỉ lệ khoảng 1/3 cho dev, 2/3 cho test.
+
+## Cần bao nhiêu ảnh
+
+| | dev | test |
+|---|---:|---:|
+| Mỗi lớp cồng kềnh (chăn nệm, nội thất, xe đạp, vali) | ≥ 10 vật | ≥ 30 vật |
+| Mỗi lớp khác muốn có số liệu | ≥ 10 vật | ≥ 10 vật |
+| Ảnh âm (không có vật nào trong 18 lớp) | ≥ 15 ảnh | ≥ 30 ảnh |
+
+- Lớp có dưới 10 vật bị script ghi "thiếu dữ liệu" thay vì kết luận đạt hay chưa đạt.
+- Kể cả có 30 box dự đoán, khoảng tin cậy 95% của precision vẫn rộng: precision 0,80 tương ứng khoảng 0,62–0,90. Muốn kết luận chắc hơn thì cần nhiều ảnh hơn.
+
+Ảnh âm là chỗ nhánh mở rộng hay báo nhầm, và cũng là chỗ để đo tác dụng của lớp mồi. Nên chụp:
+
+- phên hoặc lưới gỗ;
+- cột đá, cột bê tông;
+- gạch lát nền, tường, hàng rào;
+- lề đường chỉ có rác nhỏ (chai, túi: phần đó là việc của YOLO);
+- cảnh phố không có đồ cồng kềnh.
+
+## Nguồn ảnh
+
+- Ưu tiên ảnh nhóm tự chụp ở Đà Nẵng: điểm tập kết rác, lề đường, hẻm, chân công trình. Chụp bằng điện thoại bình thường, đổi góc, khoảng cách và ánh sáng.
+- Ảnh trên mạng chỉ dùng khi có giấy phép rõ ràng (CC0, CC BY…). Ghi lại từng ảnh vào `data/openvocab_test/sources.csv` với các cột: ảnh, link, giấy phép, tác giả.
+- **Không đưa vào tập:**
+  - ảnh đồ cồng kềnh gửi qua web ngày 04/12/2026 (ảnh này đã dùng để chọn lớp mồi);
+  - ảnh trong `demo_set/`;
+  - ảnh đã dùng để train;
+  - ảnh có mặt người rõ hoặc biển số xe đọc được. Nếu có thì bỏ ảnh hoặc che trước khi đưa vào.
+
+## Đưa ảnh vào
+
+```bash
+backend/.venv-linux/bin/python eval/run_openvocab_eval.py prepare --src <thư mục ảnh của một buổi> --split test
+```
+
+Lệnh này làm các việc sau:
+
+- xoay ảnh theo EXIF;
+- xóa toàn bộ metadata, kể cả GPS;
+- đặt tên ảnh theo hash;
+- bỏ ảnh trùng.
+
+Luôn đưa ảnh vào bằng lệnh này **trước khi** gán nhãn. Nếu gán nhãn trên ảnh chưa xoay, box sẽ lệch so với ảnh mà model nhìn thấy.
+
+## 18 lớp
+
+Thứ tự id phải đúng như `classes.txt`.
+
+| id | Lớp | Gồm | Không gán vào lớp này |
+|---:|---|---|---|
+| 0 | `bedding` | nệm, futon, chăn, gối, đệm ghế rời | sofa (lớp 1) |
+| 1 | `furniture` | bàn, ghế, tủ, kệ, ngăn kéo, sofa, bàn làm việc; gãy hoặc tháo rời một phần mà vẫn nhận ra | phên hoặc lưới gỗ, ván rời, cửa, khung cửa, pallet |
+| 2 | `bicycle` | xe đạp, kể cả xe hỏng hoặc thiếu bánh | xe máy |
+| 3 | `suitcase` | vali, vali kéo | ba lô, túi xách |
+| 4 | `umbrella` | ô, dù mọi cỡ | |
+| 5 | `small_appliance` | quạt điện, nồi cơm điện, máy hút bụi, ấm siêu tốc, máy sấy tóc, máy sưởi | |
+| 6 | `microwave` | lò vi sóng | |
+| 7 | `big_appliance` | TV, tủ lạnh, máy giặt, điều hòa (cục nóng hoặc cục lạnh) | |
+| 8 | `computer` | laptop, thùng máy tính, màn hình máy tính | |
+| 9 | `phone` | điện thoại di động | |
+| 10 | `spray_can` | bình xịt kim loại (thuốc côn trùng, sơn, keo xịt tóc…) | chai nhựa có vòi bóp tay |
+| 11 | `fluorescent` | bóng đèn tuýp huỳnh quang, bóng đèn tròn hoặc compact | |
+| 12 | `bucket` | xô nhựa hoặc kim loại | thùng rác, chậu |
+| 13 | `cookware` | nồi, chảo | nồi cơm điện (lớp 5) |
+| 14 | `ceramics` | bát, đĩa, cốc sứ | cốc nhựa, cốc giấy (việc của YOLO) |
+| 15 | `clothes` | quần áo, áo khoác | giày dép, túi |
+| 16 | `stuffed_toy` | thú bông, gấu bông | |
+| 17 | `tire` | lốp xe rời (xe máy, ô tô, xe đạp) | lốp đang gắn trên xe đạp (chỉ gán xe đạp) |
+
+## Quy tắc vẽ box
+
+1. Gán **mọi** vật thuộc 18 lớp mà người xem ảnh ở cỡ bình thường nhận ra được. Bỏ sót một vật thì model bị tính sai oan.
+2. Box ôm sát phần nhìn thấy được. Vật bị che một phần thì chỉ box phần nhìn thấy, không đoán phần bị che.
+3. Mỗi vật một box. Một chồng vật cùng loại (ví dụ chồng ghế):
+   - tách được từng cái thì mỗi cái một box;
+   - không tách được thì không dùng ảnh đó.
+4. Gặp vật không chắc là gì (quá nhỏ, quá mờ, hoặc không biết là nệm hay tấm xốp) thì **không dùng ảnh đó** thay vì đoán. Ghi tên ảnh và lý do vào `data/openvocab_test/excluded.csv`.
+5. Rác thuộc 9 nhóm của YOLO (chai, lon, cốc, túi, giấy…) **không gán** trong tập này.
+6. Vật ngoài 18 lớp (xe máy, cửa, pallet, xốp…) **không gán**. Ảnh chỉ có những thứ đó là ảnh âm.
+
+## Phân công ba người
+
+- Người A gán nhãn.
+- Người B kiểm từng ảnh: box thiếu, box thừa, sai lớp. A sửa xong thì ảnh mới được tính là xong.
+- Người C rà ngẫu nhiên khoảng 10% số ảnh.
+- Ghi người gán và người kiểm của từng ảnh vào `data/openvocab_test/review_log.csv`.
+
+## Công cụ gán (xuất định dạng YOLO)
+
+**makesense.ai** chạy trong trình duyệt, không cần cài:
+
+1. Chọn Object Detection rồi nạp ảnh.
+2. Tạo nhãn bằng cách nạp `classes.txt` để giữ đúng thứ tự.
+3. Vẽ box.
+4. Vào Actions, chọn Export Annotations, chọn định dạng YOLO.
+
+**Không bật** chế độ AI gợi ý box của công cụ này.
+
+**Label Studio** cài trên máy, cả nhóm dùng được qua mạng LAN:
+
+1. Cài bằng `pip install label-studio` trong một venv riêng, **không** cài vào `backend/.venv-linux`.
+2. Chọn mẫu "Object Detection with Bounding Boxes". Tên nhãn đúng như trong `classes.txt`.
+3. Xuất bằng Export, chọn YOLO.
+
+**Không bật** ML backend hay pre-annotation.
+
+Sau khi xuất:
+
+- Chép các file `.txt` vào `<split>/labels/`.
+- Kiểm tra thứ tự lớp trong file `classes.txt` mà công cụ xuất ra phải **trùng** với `data/openvocab_test/classes.txt`. Khác thứ tự là sai lớp toàn bộ.
+- Tạo file `.txt` rỗng cho các ảnh âm, nếu công cụ không tự xuất.
+
+## Kiểm tra, khóa và chạy
+
+```bash
+backend/.venv-linux/bin/python eval/run_openvocab_eval.py check
+backend/.venv-linux/bin/python eval/run_openvocab_eval.py lock --name openvocab_test_v1
+backend/.venv-linux/bin/python eval/run_openvocab_eval.py run --lock eval/locks/openvocab_test_v1.lock
+```
+
+- `check` báo lỗi định dạng, ảnh thiếu nhãn, ảnh còn cờ xoay EXIF, và đếm số vật theo lớp.
+- `lock` đóng băng tập. Sau khi khóa, không sửa ảnh hay nhãn nữa. Cần sửa thì khóa một phiên bản mới (`openvocab_test_v2`) và ghi lý do.
+- `run` mất khoảng 0,5 s mỗi ảnh cho mỗi prompt trên GPU. Kết quả model được lưu đệm, nên chạy lại không phải suy luận lại.
+
+Kết quả ghi vào `docs/eval_openvocab.md` và `eval/scorecards/openvocab_<thời gian>.json`. Cấu hình demo **không đổi** cho tới khi số liệu được duyệt.

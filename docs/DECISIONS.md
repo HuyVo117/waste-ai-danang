@@ -110,3 +110,17 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
 - **Quyết định:** Grounding DINO tiny (cùng artifact đã ghim hash của Teacher, chỉ đọc file trên máy) chỉ được hỏi 18 khái niệm **ngoài** 9 nhóm (`configs/open_vocab_v1.yaml`); bỏ khung trùng hoặc nằm trong khung YOLO. Mỗi vật nó tìm ra là **gợi ý**: khung nét đứt, hỏi "Có phải X không?", chỉ chỉ thùng sau khi người dùng xác nhận (Đà Nẵng: hướng dẫn chung cho đồ cồng kềnh, điện tử, nguy hại; Nagasaki, Yokkaichi: vật trong tờ hướng dẫn hoặc "chưa rõ").
 - **Không** dùng nhánh này để tính điểm detector, chọn ngưỡng hay thay detector; chưa được đánh giá trên tập test nào. Lỗi hoặc thiếu artifact thì không thêm vật nào và ghi rõ trạng thái; tắt bằng `WASTE_OPEN_VOCAB=0`.
 - **Chi phí:** khoảng 0,4–0,5 s/ảnh trên RTX 4050 (lần đầu ~3 s để nạp), khoảng 5 s trên CPU; cần `backend/requirements-openvocab.txt` (transformers 4.57.1, cùng phiên bản với Teacher).
+
+### D10: Quy trình đánh giá nhánh mở rộng: ngưỡng riêng từng lớp, lớp mồi, cách gán nhãn (05/12/2026)
+
+- **Bối cảnh:** nhánh D9 chưa được đo. Trên ảnh người dùng gửi, phên gỗ bị gọi là "bàn" và cột đá bị gọi là "xô". Nhãn gộp của Grounding DINO lấy cụm đứng đầu, nên chuỗi "fluorescent tube stone pillar" ra **bóng đèn 0,52**. Giai đoạn 1 của kế hoạch 05/12 yêu cầu đo precision, recall và AP50 theo từng lớp, chọn ngưỡng riêng, và thử negative prompt.
+- **Tập đo:** `data/openvocab_test/`, gồm `dev/` và `test/`, nhãn YOLO **gán tay**, không bao giờ dùng để train. Phải khóa hash (`eval/run_openvocab_eval.py lock`) trước khi chạy. Ngưỡng chọn trên dev theo F1, số liệu báo trên test. Thiếu dev thì script vẫn chạy nhưng ghi rõ "lạc quan". Lý do: chọn ngưỡng ngay trên tập báo cáo sẽ làm số liệu đẹp hơn thực tế.
+- **Bốn cấu hình được đo từ hai lần suy luận** (prompt gốc, prompt có lớp mồi), mỗi lần ghép với nhãn gộp hoặc nhãn theo cụm có xác suất token cao nhất:
+  - Lớp mồi gồm `wooden lattice`, `stone pillar`, `floor tile`, `wall`, `fence`.
+  - Box có nhãn là lớp mồi bị bỏ, nhưng vẫn tham gia NMS, nên che box vật yếu hơn ở cùng chỗ.
+  - Ngưỡng riêng từng lớp được áp **sau** NMS: box yếu vẫn giữ chỗ, để không đẩy một lớp khác lên ở cùng vị trí.
+- **Demo không đổi:** `configs/open_vocab_v1.yaml` để `labeling: merged`, `use_negative_prompt: false`, `class_box: {}`.
+  - Kiểm chứng: với các giá trị này, `detect` cho ra đúng các box như commit `c779ebf` trên ảnh thật, và prompt giữ nguyên từng ký tự.
+  - Đổi sang cấu hình được đề xuất chỉ là sửa 3 khóa này, và chỉ làm sau khi người dùng duyệt `docs/eval_openvocab.md`.
+- **Cổng giai đoạn 4 (chưng cất):** precision trên test ≥ 0,7 ở cả 4 lớp cồng kềnh (chăn nệm, nội thất, xe đạp, vali), mỗi lớp ≥ 10 vật. Lớp nào thiếu vật thì ghi "thiếu dữ liệu", không tính là đạt.
+- **Chưa đo:** bước bỏ box trùng YOLO và bước người dùng xác nhận. Đây là số của riêng nhánh mở rộng.

@@ -7,6 +7,17 @@ artifact: data/teacher_student/teacher_artifacts/grounding_dino_tiny
 thresholds: {box: 0.25, text: 0.20, nms_iou: 0.5, overlap_yolo_iou: 0.5, inside_yolo_ioa: 0.8, max_area_ratio: 0.9, max_objects: 15}
 allow_cpu: true          # ~5 s per photo on CPU, ~0.4 s on the RTX 4050
 
+# Evaluation switches (ADR D10). The values below are the demo as shipped; change them only after the
+# numbers in docs/eval_openvocab.md are approved.
+#   labeling: merged = Grounding DINO's own label text, first phrase wins; argmax = best-scoring prompt phrase
+#   negative_phrases: decoys appended to the prompt when use_negative_prompt is true; a box whose label is
+#     a decoy is dropped and, being in NMS, hides a weaker object box on the same spot
+#   class_box: per-concept box threshold, applied after NMS ({} = thresholds.box for every concept)
+labeling: merged
+use_negative_prompt: false
+negative_phrases: [wooden lattice, stone pillar, floor tile, wall, fence]
+class_box: {}
+
 # concept: phrases (prompt words; the first phrase found in a returned label wins, longest first)
 #   label_vi: what the user is asked to confirm
 #   cities: item id in configs/cities/<city>.yaml (null = the sheet has no such entry -> unknown)

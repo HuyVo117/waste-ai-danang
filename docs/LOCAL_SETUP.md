@@ -43,7 +43,7 @@ scripts/run_demo.sh          # build giao diện nếu cần, chạy app + API t
 
 ### Nhánh nhận diện mở rộng (Grounding DINO)
 
-`backend/.venv-linux/bin/python -m pip install -r backend/requirements-openvocab.txt` (một lần). Cần artifact `data/teacher_student/teacher_artifacts/grounding_dino_tiny` (đã có trên máy, hash ghim). Tắt: `WASTE_OPEN_VOCAB=0 scripts/run_demo.sh`.
+`backend/.venv-linux/bin/python -m pip install -r backend/requirements-openvocab.txt` (một lần). Cần artifact `data/teacher_student/teacher_artifacts/grounding_dino_tiny` (đã có trên máy, hash ghim). Tắt: `WASTE_OPEN_VOCAB=0 scripts/run_demo.sh`. Đánh giá nhánh này: `eval/run_openvocab_eval.py` (hướng dẫn gán nhãn `docs/OPENVOCAB_TEST_GUIDE.md`, kết quả `docs/eval_openvocab.md`).
 
 ### Ảnh mẫu demo và chế độ replay
 

@@ -67,3 +67,38 @@ def test_branch_failure_never_invents_objects(api_client, monkeypatch):  # noqa:
 def test_disabled_by_environment():
     assert ov.detect(None, []) == {'status': 'disabled', 'objects': []}
     assert ov.capabilities()['status'] == 'disabled'
+
+
+def test_demo_defaults_keep_prompt_and_labeling():
+    cfg = ov.config()
+    assert cfg['labeling'] == 'merged' and cfg['use_negative_prompt'] is False and cfg['class_box'] == {}
+    assert ov.prompt() == cfg['prompt'] and not any(d in cfg['prompt'] for d in cfg['negative_phrases'])
+    assert ov.prompt(True).endswith('wooden lattice. stone pillar. floor tile. wall. fence.')
+
+
+def test_decoys_class_thresholds_and_argmax_labeling():
+    row = lambda label, s, box, **ps: {'label': label, 'score': s, 'box': box, 'phrase_scores': ps or {label: s}}  # noqa: E731
+    raw = [row('fluorescent tube stone pillar', .52, [10, 10, 60, 300], **{'fluorescent tube': .23, 'stone pillar': .52}),
+           row('fluorescent tube', .31, [12, 10, 60, 300]),                  # same pillar, weaker: hidden by the decoy
+           row('wooden lattice', .70, [100, 0, 400, 200]),
+           row('bicycle', .45, [400, 200, 560, 380]),
+           row('table', .30, [200, 250, 300, 380]),
+           row('cushion', .26, [320, 300, 380, 390], cushion=.19)]          # best phrase below the text threshold
+    merged = ov.select(raw, 600, 400, [], 'merged')
+    assert [o['concept'] for o in merged] == ['fluorescent', 'bicycle', 'furniture', 'bedding']   # first phrase wins
+    argmax = ov.select(raw, 600, 400, [], 'argmax')
+    assert [o['concept'] for o in argmax] == ['bicycle', 'furniture']          # decoys removed, never shown
+    strict = ov.select(raw, 600, 400, [], 'argmax', {'bicycle': .5, 'furniture': .25})
+    assert [o['concept'] for o in strict] == ['furniture']                      # per-class threshold after NMS
+
+
+def test_negative_phrase_may_not_collide_with_a_concept(tmp_path, monkeypatch):
+    bad = tmp_path / 'ov.yaml'
+    bad.write_text(ov.CONFIG_PATH.read_text(encoding='utf-8').replace('[wooden lattice,', '[side table,'), encoding='utf-8')
+    monkeypatch.setattr(ov, 'CONFIG_PATH', bad)
+    ov._config.cache_clear()
+    try:
+        with pytest.raises(ValueError, match='collides'):
+            ov.config()
+    finally:
+        monkeypatch.undo(); ov._config.cache_clear()

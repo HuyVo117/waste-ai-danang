@@ -207,3 +207,9 @@ experiments/embedding/.venv/
 experiments/embedding/galleries/
 experiments/embedding/reports/
 data/quarantine/
+
+# Model registry (checkpoints + their metadata) and the private share bundle: never in this public repo
+/models/
+*.tar.enc
+/SHA256SUMS
+/SHARE_README.md

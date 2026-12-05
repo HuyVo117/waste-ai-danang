@@ -166,3 +166,26 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
   - iOS và Android thường xóa GPS khi chọn ảnh qua trình duyệt.
   - Điện thoại đã ghép đôi luôn theo thành phố của màn hình lớn.
   - Không đoán quốc gia từ nội dung ảnh: phần StreetCLIP/GeoCLIP đã bị bỏ theo yêu cầu ngày 05/12.
+
+### D12: Dữ liệu đường phố và đo domain shift, chưa train lại (05/12/2026)
+
+- **Kiểm kê dataset** (`docs/datasets.md`):
+  - Giấy phép được đọc tại nguồn gốc.
+  - Bộ nào không ghi giấy phép hoặc không xác minh được thì không tải: MJU-Waste, TrashBox, Drinking Waste, TrashCan, bản gộp detect-waste.
+  - pLitterStreet (CC BY 4.0, lề đường Đông Nam Á) mới chỉ tải annotation.
+  - Không có dataset rác có bbox nào chụp ở Việt Nam với giấy phép rõ ràng. README của pLitterStreet nhắc Cần Thơ, nhưng bản phát hành không có thư mục đó.
+- **Ánh xạ lớp** (`scripts/map_external_labels.py`, `configs/label_maps/`):
+  - Mỗi lớp nguồn được khai báo tường minh: ánh xạ sang một trong 9 nhóm, hoặc bỏ kèm lý do. Số bị bỏ được đếm.
+  - Không còn dồn mặc định vào `other_litter` như `prepare_taco_pilot.py`.
+  - Vật nguy hại hoặc có thể là rác y tế (pin, bình xịt, kính vỡ, khẩu trang, găng tay), rác hữu cơ và các lớp chung chung ("litter", "Unlabeled litter") đều bị bỏ.
+  - Ảnh có vật bị bỏ thì bỏ cả ảnh (mặc định), vì vật không có box sẽ thành "nền" khi train.
+- **`vn_selfshot_test`:**
+  - Ảnh nhóm tự chụp ở Việt Nam, gán tay theo 9 nhóm. Manifest ghi session và nơi chụp (cấp phường/quận, không ghi tọa độ). GPS bị xóa khi nhập ảnh.
+  - Dùng chung `eval/handlabel.py` với `openvocab_test`.
+  - Chỉ có phần test, không nhận dataset ngoài, và **không bao giờ dùng để train hay chỉnh ngưỡng**. `scripts/train_yolo_pilot.py` từ chối thư mục này và mọi ảnh trùng hash với ảnh đã khóa.
+  - Khi gán nhãn, `other_litter` chỉ dùng cho rác nhìn rõ là gì mà ngoài 8 nhóm kia.
+- **Baseline:**
+  - Model chính v1.0 đo trên `smoke_v3_test`: mAP50 0,225 (CI95 0,186–0,323), 11 ảnh, không phải số chính thức. Tập Việt Nam chưa có ảnh.
+  - `eval/vn_selfshot.py baseline` chạy model trên cả hai tập trong một lần, cùng cấu hình.
+- **Train lại** chỉ khi người dùng duyệt. Model mới chỉ thay bản demo khi tốt hơn trên `vn_selfshot_test` mà không tụt trên test gốc, đo bằng cùng lệnh `baseline`.
+- **Mốc cứng:** đóng băng tính năng ngày 19/12. Việc nào không xong trước 17/12 thì ghi vào `docs/HUONG_PHAT_TRIEN.md`.

@@ -22,6 +22,27 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+EVALUATION_DIRS = ("data/vn_selfshot_test", "data/openvocab_test")
+EVALUATION_KINDS = ("vn_selfshot_test", "openvocab_test")
+
+
+def refuse_evaluation_sets(dataset, manifest, root=ROOT):
+    """Hand-labelled evaluation sets are never trained on (ADR D10, D12): refuse their folders and any image
+    whose SHA-256 is in one of their locks. Re-encoded copies are not caught; the folders are."""
+    dataset = Path(dataset).resolve()
+    for folder in EVALUATION_DIRS:
+        if dataset.is_relative_to((root / folder).resolve()):
+            raise SystemExit(f"{folder} is an evaluation set: never used for training")
+    protected = {}
+    for lock in sorted((root / "eval/locks").glob("*.lock")):
+        body = json.loads(lock.read_text(encoding="utf-8"))
+        if body.get("kind") in EVALUATION_KINDS:
+            protected.update({item["image_sha256"]: body["name"] for item in body["items"]})
+    clash = [(item["image_file"], protected[item["sha256"]]) for item in manifest if item.get("sha256") in protected]
+    if clash:
+        raise SystemExit(f"{len(clash)} training images are in an evaluation set, e.g. {clash[:3]}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True)
@@ -45,6 +66,7 @@ def main():
     dataset = data_path.parent
     audit = json.loads((dataset / "audit.json").read_text(encoding="utf-8"))
     manifest = json.loads((dataset / "manifest.json").read_text(encoding="utf-8"))
+    refuse_evaluation_sets(dataset, manifest)
     if not torch.cuda.is_available():
         raise SystemExit("CUDA unavailable; pilot will not silently switch to CPU")
     for item in manifest:

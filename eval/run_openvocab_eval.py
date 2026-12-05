@@ -32,7 +32,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import io
 import json
 import re
 import subprocess
@@ -49,6 +48,7 @@ ROOT = Path(__file__).resolve().parents[1]
 for p in (ROOT, ROOT / 'eval'):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
+import handlabel as hl  # noqa: E402  (prepare / check / lock shared with vn_selfshot_test)
 import run_eval as ev  # noqa: E402  (match, ap_per_class, verify_lock, sha256, rel)
 from run_hazard_eval import wilson  # noqa: E402
 from backend.app import open_vocab as ov  # noqa: E402
@@ -60,7 +60,6 @@ GRID = [round(0.20 + 0.05 * i, 2) for i in range(7)]          # 0.20 .. 0.50
 FLOOR = GRID[0]
 MIN_SUPPORT = 10            # objects of a class in a split before its numbers mean anything
 GATE_PRECISION = 0.7        # plan: distillation (stage 4) only if bulky classes reach this on test
-IMG_EXT = {'.jpg', '.jpeg', '.png', '.webp', '.bmp'}
 VARIANTS = {   # id: (negative prompt, labeling, Vietnamese name)
     'demo': (False, 'merged', 'Như demo: prompt gốc, nhãn gộp'),
     'argmax': (False, 'argmax', 'Prompt gốc, nhãn theo cụm điểm cao nhất'),
@@ -78,79 +77,33 @@ def bulky() -> list[str]:
 
 
 # ----------------------------------------------------------------------------- init / prepare
+README = ('Tập đánh giá nhánh nhận diện mở rộng. Chỉ gán nhãn bằng tay; KHÔNG dùng để train.\n'
+          'Hướng dẫn: docs/OPENVOCAB_TEST_GUIDE.md. Thứ tự lớp: classes.txt (dòng 1 = id 0).\n')
+
+
+def spec(data: Path = DATA) -> hl.SetSpec:
+    return hl.SetSpec('openvocab_test', data, tuple(classes()), SPLITS, README, external_split='dev')
+
+
 def cmd_init(data: Path = DATA) -> int:
-    names = classes()
-    for split in SPLITS:
-        for sub in ('images', 'labels'):
-            (data / split / sub).mkdir(parents=True, exist_ok=True)
-    listed = data / 'classes.txt'
-    if listed.exists() and listed.read_text(encoding='utf-8').split() != names:
-        raise SystemExit(f'{listed} khác danh sách lớp trong configs/open_vocab_v1.yaml; tạo thư mục dữ liệu mới')
-    listed.write_text('\n'.join(names) + '\n', encoding='utf-8')
-    (data / 'README.txt').write_text(
-        'Tập đánh giá nhánh nhận diện mở rộng. Chỉ gán nhãn bằng tay; KHÔNG dùng để train.\n'
-        'Hướng dẫn: docs/OPENVOCAB_TEST_GUIDE.md. Thứ tự lớp: classes.txt (dòng 1 = id 0).\n', encoding='utf-8')
-    print(f'{ev.rel(data)}: dev/ và test/ (images, labels), {len(names)} lớp trong classes.txt')
-    return 0
+    return hl.init(spec(data))
 
 
 def load_manifest(data: Path = DATA) -> list[dict]:
     """One row per image ever imported: image, split, session, origin (own | external), source_name, added_at
     (+ dataset, source_url, license for external images). Lives next to the images, never committed."""
-    path = data / 'manifest.json'
-    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else []
+    return hl.load_manifest(data)
 
 
 def save_manifest(rows: list[dict], data: Path = DATA):
-    _write_json(data / 'manifest.json', rows)
+    hl.save_manifest(rows, data)
 
 
-def clean_session(session: str) -> str:
-    session = (session or '').strip()
-    if not 1 <= len(session) <= 80 or not session.isprintable():
-        raise SystemExit('--session cần tên buổi chụp hoặc địa điểm, 1-80 ký tự (ví dụ "06/12 Hoa Khanh")')
-    return session
-
-
-def check_session_split(rows: list[dict], session: str, split: str):
-    other = sorted({r['split'] for r in rows if r['session'] == session and r['split'] != split})
-    if other:
-        raise SystemExit(f'Session "{session}" đã có ảnh ở {other[0]}/; một session chỉ được nằm ở một phần (dev hoặc test)')
+clean_session = hl.clean_session
 
 
 def ingest(src: Path, split: str, session: str, data: Path, origin: str, extra: dict | None = None) -> dict:
-    """Photos -> split/images/<hash>.jpg, rotation baked in, no EXIF/GPS/maker notes kept; manifest rows."""
-    if split not in SPLITS:
-        raise SystemExit('split phải là dev hoặc test')
-    out = data / split / 'images'
-    if not out.is_dir():
-        raise SystemExit('Chưa có thư mục dữ liệu; chạy init trước')
-    rows = load_manifest(data)
-    check_session_split(rows, session, split)
-    existing = {p.stem for s in SPLITS for p in (data / s / 'images').glob('*')}
-    added, duplicate, unreadable = 0, 0, []
-    for path in sorted(p for p in Path(src).rglob('*') if p.suffix.lower() in IMG_EXT):
-        try:
-            with Image.open(path) as im:
-                rgb = ImageOps.exif_transpose(im).convert('RGB')
-        except Exception:   # noqa: BLE001  (a broken file is reported, not fatal)
-            unreadable.append(path.name)
-            continue
-        buf = io.BytesIO()
-        rgb.save(buf, 'JPEG', quality=95)   # no exif= argument: nothing from the original file is kept
-        name = hashlib.sha256(buf.getvalue()).hexdigest()[:16]
-        if name in existing:
-            duplicate += 1
-            continue
-        (out / f'{name}.jpg').write_bytes(buf.getvalue())
-        existing.add(name)
-        rows.append({'image': f'{name}.jpg', 'split': split, 'session': session, 'origin': origin,
-                     'source_name': path.name, 'added_at': _now()} | (extra or {}))
-        added += 1
-    save_manifest(rows, data)
-    print(f'{split} / session "{session}": thêm {added} ảnh, bỏ {duplicate} ảnh trùng, '
-          f'{len(unreadable)} ảnh không đọc được {unreadable[:5]}')
-    return {'added': added, 'duplicate': duplicate, 'unreadable': unreadable}
+    return hl.ingest(spec(data), src, split, session, origin, extra)
 
 
 def cmd_prepare(src: Path, split: str, session: str, data: Path = DATA) -> int:
@@ -246,138 +199,21 @@ def update_doc_sources(doc: Path, data: Path = DATA):
     doc.write_text(text, encoding='utf-8')
 
 
-# ----------------------------------------------------------------------------- check
-def parse_label(label: Path, width: int, height: int, nc: int):
-    """-> (boxes xyxy pixels, class ids, errors)."""
-    boxes, cls, errors = [], [], []
-    for n, line in enumerate(label.read_text(encoding='utf-8').splitlines(), 1):
-        parts = line.split()
-        if not parts:
-            continue
-        where = f'{label.parent.parent.name}/labels/{label.name}:{n}'
-        if len(parts) != 5:
-            errors.append(f'{where}: cần đúng 5 số (lớp cx cy w h), có {len(parts)}')
-            continue
-        try:
-            c = int(parts[0])
-            cx, cy, w, h = map(float, parts[1:])
-        except ValueError:
-            errors.append(f'{where}: không phải số')
-            continue
-        if not 0 <= c < nc:
-            errors.append(f'{where}: lớp {c} ngoài 0..{nc - 1}')
-            continue
-        x1, y1, x2, y2 = cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2
-        if w <= 0 or h <= 0 or x1 < -1e-3 or y1 < -1e-3 or x2 > 1 + 1e-3 or y2 > 1 + 1e-3:
-            errors.append(f'{where}: box ngoài ảnh hoặc rỗng')
-            continue
-        boxes.append([max(0.0, x1) * width, max(0.0, y1) * height, min(1.0, x2) * width, min(1.0, y2) * height])
-        cls.append(c)
-    return np.array(boxes, float).reshape(-1, 4), np.array(cls, int), errors
+# ----------------------------------------------------------------------------- check / lock
+parse_label = hl.parse_label
+counts = hl.counts
 
 
 def scan(data: Path = DATA):
-    """-> ({split: [image dict]}, errors). Image dict: image, label, sha, w, h, gt_box, gt_cls, session, origin.
-    Every image must come from prepare/import-external (manifest row), stay in the split it was imported
-    into, and a session may not appear in both splits; external images only in dev."""
-    names = classes()
-    listed = data / 'classes.txt'
-    errors = []
-    manifest = {r['image']: r for r in load_manifest(data)}
-    if not listed.exists() or listed.read_text(encoding='utf-8').split() != names:
-        errors.append('classes.txt thiếu hoặc khác thứ tự lớp hiện tại (chạy init)')
-    splits, seen = {}, {}
-    for split in SPLITS:
-        img_dir, lab_dir = data / split / 'images', data / split / 'labels'
-        if not img_dir.is_dir():
-            continue
-        images = sorted(p for p in img_dir.iterdir() if p.suffix.lower() in IMG_EXT)
-        stems = {p.stem for p in images}
-        errors += [f'{split}/labels/{p.name}: không có ảnh cùng tên' for p in sorted(lab_dir.glob('*.txt'))
-                   if p.stem not in stems and p.name != 'classes.txt']
-        rows = []
-        for image in images:
-            label = lab_dir / f'{image.stem}.txt'
-            if not label.exists():
-                errors.append(f'{split}/images/{image.name}: thiếu file nhãn (ảnh không có vật nào: tạo file .txt rỗng)')
-                continue
-            with Image.open(image) as im:
-                if im.getexif().get(0x0112, 1) != 1:
-                    errors.append(f'{split}/images/{image.name}: ảnh còn cờ xoay EXIF; đưa ảnh vào bằng lệnh prepare')
-                    continue
-                width, height = im.size
-            row = manifest.get(image.name)
-            if row is None:
-                errors.append(f'{split}/images/{image.name}: không có trong manifest; đưa ảnh vào bằng prepare hoặc import-external')
-                continue
-            if row['split'] != split:
-                errors.append(f'{split}/images/{image.name}: manifest ghi {row["split"]}/; ảnh bị chuyển thư mục bằng tay')
-                continue
-            if row['origin'] == 'external' and split == 'test':
-                errors.append(f'test/images/{image.name}: ảnh từ dataset ngoài chỉ được nằm trong dev/')
-                continue
-            digest = ev.sha256(image)
-            if digest in seen:
-                errors.append(f'{split}/images/{image.name}: trùng ảnh {seen[digest]}')
-                continue
-            seen[digest] = f'{split}/images/{image.name}'
-            gt_box, gt_cls, bad = parse_label(label, width, height, len(names))
-            errors += bad
-            rows.append({'split': split, 'image': image, 'label': label, 'sha': digest, 'w': width, 'h': height,
-                         'gt_box': gt_box, 'gt_cls': gt_cls, 'session': row['session'], 'origin': row['origin']})
-        splits[split] = rows
-    sessions = {split: {r['session'] for r in rows} for split, rows in splits.items()}
-    for session in sorted(sessions.get('dev', set()) & sessions.get('test', set())):
-        errors.append(f'session "{session}" có ảnh ở cả dev/ và test/; chia theo session, không chia từng ảnh')
-    if not splits.get('test'):
-        errors.append('test/ chưa có ảnh')
-    return splits, errors
-
-
-def counts(rows, nc):
-    per = np.zeros(nc, int)
-    for r in rows:
-        per += np.bincount(r['gt_cls'], minlength=nc)
-    return per, sum(1 for r in rows if not len(r['gt_cls']))
+    return hl.scan(spec(data))
 
 
 def cmd_check(data: Path = DATA) -> int:
-    splits, errors = scan(data)
-    names = classes()
-    for split, rows in splits.items():
-        per, negatives = counts(rows, len(names))
-        n_sessions = len({r['session'] for r in rows})
-        print(f'{split}: {len(rows)} ảnh từ {n_sessions} session, {negatives} ảnh không có vật, {per.sum()} vật')
-        for i, name in enumerate(names):
-            flag = '' if per[i] >= MIN_SUPPORT else f'  (< {MIN_SUPPORT}: chưa đủ để kết luận)'
-            print(f'  {i:2d} {name:16s} {per[i]:4d}{flag}')
-    for e in errors[:50]:
-        print('LỖI', e)
-    if len(errors) > 50:
-        print(f'... và {len(errors) - 50} lỗi khác')
-    return 1 if errors else 0
+    return hl.check(spec(data), MIN_SUPPORT)
 
 
-# ----------------------------------------------------------------------------- lock
 def cmd_lock(name: str, data: Path = DATA, lock_dir: Path = ev.LOCK_DIR) -> int:
-    splits, errors = scan(data)
-    if errors:
-        raise SystemExit(f'{len(errors)} lỗi, ví dụ {errors[:3]}; chạy check và sửa trước khi đóng băng')
-    items = [{'split': r['split'], 'image': ev.rel(r['image']), 'image_sha256': r['sha'],
-              'label': ev.rel(r['label']), 'label_sha256': ev.sha256(r['label']),
-              'session': r['session'], 'origin': r['origin']}
-             for split in SPLITS for r in splits.get(split, [])]
-    body = {'name': name, 'kind': 'openvocab_test', 'names': classes(), 'data_root': ev.rel(data), 'items': items}
-    body['lock_sha256'] = hashlib.sha256(json.dumps(items, sort_keys=True).encode()).hexdigest()
-    body['created_at'] = _now()
-    out = lock_dir / f'{name}.lock'
-    if out.exists():
-        raise SystemExit(f'{out} đã có; tập đã đóng băng không sửa, tạo phiên bản mới (plan 5.5)')
-    lock_dir.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(body, indent=1) + '\n', encoding='utf-8')
-    print(f'{ev.rel(out)}: ' + ', '.join(f"{s} {sum(i['split'] == s for i in items)} ảnh" for s in SPLITS)
-          + f", lock_sha256 {body['lock_sha256'][:16]}")
-    return 0
+    return hl.lock(spec(data), name, lock_dir)
 
 
 # ----------------------------------------------------------------------------- inference

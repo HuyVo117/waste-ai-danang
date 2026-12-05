@@ -102,3 +102,29 @@ def test_negative_phrase_may_not_collide_with_a_concept(tmp_path, monkeypatch):
             ov.config()
     finally:
         monkeypatch.undo(); ov._config.cache_clear()
+
+
+def test_presenter_can_switch_the_branch_off_per_photo(api_client, monkeypatch):  # noqa: F811
+    """open_vocab=0 skips Grounding DINO (direct, paired phone, demo image); the default keeps it on."""
+    from backend.app import demo_routes
+    calls = []
+    monkeypatch.setattr(yolo, 'detect', lambda image, q: fake_detection_response([det('can', .9, [10, 10, 120, 120])], image))
+    monkeypatch.setattr(ov, 'detect', lambda image, boxes: calls.append(1) or {'status': 'completed', 'objects': [
+        {'concept': 'furniture', 'phrase': 'table', 'label': 'table', 'score': .6, 'box': [150, 20, 300, 200]}], 'ms': 1.0})
+    monkeypatch.setattr(battery_screen, 'capabilities', lambda: {'runtime_ready': False, 'readiness_reason': 'fixture'})
+    photo = {'file': ('x.jpg', sharp_jpeg(), 'image/jpeg')}
+    on = api_client.post('/api/decision/analyze', files=photo).json()
+    assert len(calls) == 1 and on['open_vocab']['objects'] == 1 and len(on['objects']) == 2
+    off = api_client.post('/api/decision/analyze?open_vocab=0', files={'file': ('x.jpg', sharp_jpeg(), 'image/jpeg')}).json()
+    assert len(calls) == 1 and off['open_vocab'] == {'status': 'off_by_user', 'objects': 0} and len(off['objects']) == 1
+    assert not any('nét đứt' in x for x in off['limitations'])
+    sid = api_client.post('/api/pair/sessions?city=nagasaki').json()['session_id']
+    paired = api_client.post(f'/api/pair/sessions/{sid}/analyze?source=phone&open_vocab=0', files={'file': ('x.jpg', sharp_jpeg(), 'image/jpeg')})
+    assert paired.status_code == 200 and len(calls) == 1
+    demo_id = demo_routes.demo_manifest()['items'][0]['id']
+    api_client.post(f'/api/demo/set/{demo_id}/analyze?open_vocab=false')
+    assert len(calls) == 1
+    api_client.post(f'/api/pair/sessions/{sid}/demo/{demo_id}?open_vocab=0')
+    assert len(calls) == 1
+    api_client.post(f'/api/demo/set/{demo_id}/analyze')
+    assert len(calls) == 2

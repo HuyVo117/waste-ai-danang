@@ -300,3 +300,7 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16
 .linklike { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .result > .city-notice { margin: 0 0 12px; }
 .city-area { padding: 6px 12px; border-left: 4px solid var(--rule-strong); background: var(--surface); }
+
+.ov-toggle { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0 4px; font-size: .95rem; max-width: var(--measure); cursor: pointer; }
+.ov-toggle input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--ink); }
+.ov-toggle .muted { font-size: .88rem; }

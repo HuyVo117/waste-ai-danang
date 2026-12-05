@@ -88,6 +88,9 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
   const job = useRef(0);
   const entry = useRef({ id: '', thumb: null, source: '' });
   const requested = useRef('');                   // "<analysis_id>:<city>" last re-mapped (never loops)
+  const lastInput = useRef(null);                 // {kind: 'photo', prepared} | {kind: 'demo', item} on screen
+  // Grounding DINO names objects, not waste (a clean cafe is full of furniture): the presenter can switch it off.
+  const [openVocab, setOpenVocab] = useState(() => { try { return localStorage.getItem('waste-open-vocab') !== '0'; } catch { return true; } });
 
   useEffect(() => () => { if (photo?.url) URL.revokeObjectURL(photo.url); }, [photo]);
 
@@ -96,8 +99,9 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
     upsertHistory(body, entry.current);
   }
 
-  /** Analyse a new photo or demo item for one city (models run once per picture). */
-  async function run(input, useCity) {
+  /** Analyse a photo or demo item for one city; fresh = a new picture (new history entry). */
+  async function run(input, useCity, fresh = true, withOpenVocab = openVocab) {
+    const ov = `open_vocab=${withOpenVocab ? 1 : 0}`;
     const my = ++job.current;
     setError(''); setResult(null); setConsent('none'); setStatus('analysing');
     try {
@@ -105,23 +109,25 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
       if (input.kind === 'photo') {
         const form = new FormData(); form.append('file', input.prepared.file);
         if (pairId) {
-          const e = await api(`/api/pair/sessions/${encodeURIComponent(pairId)}/analyze?source=phone`, { method: 'POST', form });
+          const e = await api(`/api/pair/sessions/${encodeURIComponent(pairId)}/analyze?source=phone&${ov}`, { method: 'POST', form });
           if (my !== job.current) return;
           setSeq(e.seq); body = e.result;
         } else {
-          body = await api(`/api/decision/analyze?city=${encodeURIComponent(useCity)}`, { method: 'POST', form });
+          body = await api(`/api/decision/analyze?city=${encodeURIComponent(useCity)}&${ov}`, { method: 'POST', form });
         }
       } else {
-        const path = pairId ? `/api/pair/sessions/${encodeURIComponent(pairId)}/demo/${input.item.id}`
-          : `/api/demo/set/${input.item.id}/analyze?city=${encodeURIComponent(useCity)}`;
+        const path = pairId ? `/api/pair/sessions/${encodeURIComponent(pairId)}/demo/${input.item.id}?${ov}`
+          : `/api/demo/set/${input.item.id}/analyze?city=${encodeURIComponent(useCity)}&${ov}`;
         const e = await api(path, { method: 'POST' });
         if (my !== job.current) return;
         if (pairId) setSeq(e.seq);
         body = pairId ? e.result : e;
       }
       if (my !== job.current) return;
+      lastInput.current = input;
       setResult(body); setStatus('done');
-      remember(body, input.kind === 'photo' ? input.prepared.url : input.item.image_url, input.kind === 'photo' ? 'photo' : 'demo');
+      if (fresh || !entry.current.id) remember(body, input.kind === 'photo' ? input.prepared.url : input.item.image_url, input.kind === 'photo' ? 'photo' : 'demo');
+      else upsertHistory(body, entry.current);
     } catch (err) {
       if (my === job.current) { setError(err.message); setStatus('error'); }
     }
@@ -162,6 +168,13 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
   function pickDemo(item) {
     setPhoto(null); setImageUrl(item.image_url);
     run({ kind: 'demo', item }, cityId);
+  }
+
+  function switchOpenVocab(on) {
+    setOpenVocab(on);
+    try { localStorage.setItem('waste-open-vocab', on ? '1' : '0'); } catch { /* per-device convenience only */ }
+    // The user asked for it: analyse the picture on screen again with or without the branch.
+    if (status === 'done' && lastInput.current) run(lastInput.current, result?.city?.id || cityId, false, on);
   }
 
   // The city changed (picker, location button), or a result arrived for an older city: re-map its bins.
@@ -215,6 +228,10 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
       <input ref={camera} hidden type="file" accept="image/*" capture="environment" onChange={(e) => { choose(e.target.files?.[0]); e.target.value = ''; }} />
       <input ref={gallery} hidden type="file" accept="image/*" onChange={(e) => { choose(e.target.files?.[0]); e.target.value = ''; }} />
     </div>
+    <label className="ov-toggle">
+      <input type="checkbox" checked={openVocab} disabled={busy} onChange={(e) => switchOpenVocab(e.target.checked)} />
+      <span>Tìm cả đồ cồng kềnh, đồ điện <span className="muted">(model mở rộng, thử nghiệm: nó nhận ra đồ vật nhưng không biết đồ đó có phải rác, nên chỉ gợi ý để bạn xác nhận)</span></span>
+    </label>
 
     <DemoGallery onPick={pickDemo} busy={busy} />
     {status === 'preparing' && <p role="status" className="status">Đang chuẩn bị ảnh…</p>}

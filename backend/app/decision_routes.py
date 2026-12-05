@@ -135,8 +135,8 @@ def read_upload(file: UploadFile) -> bytes:
     return contents
 
 
-def analyze_bytes(contents: bytes, filename: str, city: str = 'danang') -> dict:
-    return with_city(_analyze_vn(contents, filename), city)
+def analyze_bytes(contents: bytes, filename: str, city: str = 'danang', open_vocab_on: bool = True) -> dict:
+    return with_city(_analyze_vn(contents, filename, open_vocab_on), city)
 
 
 def with_city(base: dict, city: str) -> dict:
@@ -145,7 +145,7 @@ def with_city(base: dict, city: str) -> dict:
     return apply_city(base, city) | {'analysis_id': analysis_cache.put(base)}
 
 
-def _analyze_vn(contents: bytes, filename: str) -> dict:
+def _analyze_vn(contents: bytes, filename: str, open_vocab_on: bool = True) -> dict:
     """Shared by /api/decision/analyze and the phone -> big-screen pairing route."""
     from .main import validate_legacy_image
     image, _, quality = validate_legacy_image(contents, filename)
@@ -165,7 +165,9 @@ def _analyze_vn(contents: bytes, filename: str) -> dict:
             decisions.append(de.decide(group, d.confidence, d.bounding_box, not q['has_warnings'], suspected))
         # Open-vocabulary branch: only things outside the detector's groups, never a box YOLO already has.
         rgb = image.convert('RGB')
-        extra = open_vocab.detect(rgb, [d.bounding_box for d in detected.detections])
+        # The user can switch the branch off per photo (it names objects, not waste: a clean cafe has furniture).
+        extra = (open_vocab.detect(rgb, [d.bounding_box for d in detected.detections]) if open_vocab_on
+                 else {'status': 'off_by_user', 'objects': []})
         detections = [d.model_dump() for d in detected.detections]
         for o in extra['objects']:
             label = open_vocab.config()['concepts'][o['concept']]['label_vi']
@@ -203,10 +205,10 @@ def _analyze_vn(contents: bytes, filename: str) -> dict:
 
 
 @router.post('/analyze', responses={400: {'description': 'Invalid image'}, 503: {'description': 'Detector unavailable'}})
-def analyze(file: UploadFile = File(...), city: str = Query('danang', max_length=30)):
+def analyze(file: UploadFile = File(...), city: str = Query('danang', max_length=30), open_vocab: bool = Query(True)):
     check_city(city)
     try:
-        return analyze_bytes(read_upload(file), file.filename, city)
+        return analyze_bytes(read_upload(file), file.filename, city, open_vocab)
     finally:
         file.file.close()
 

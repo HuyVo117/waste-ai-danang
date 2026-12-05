@@ -121,22 +121,23 @@ def _store(sid: str, result: dict, contents: bytes, source: str):
 
 
 @router.post('/sessions/{sid}/analyze')
-def analyze_into_session(sid: str, file: UploadFile = File(...), source: str = Query('phone', max_length=20)):
+def analyze_into_session(sid: str, file: UploadFile = File(...), source: str = Query('phone', max_length=20),
+                         open_vocab: bool = Query(True)):
     session = _session(sid)
     try:
         contents = read_upload(file)
-        result = analyze_bytes(contents, file.filename, session.get('city', 'danang'))
+        result = analyze_bytes(contents, file.filename, session.get('city', 'danang'), open_vocab)
     finally:
         file.file.close()
     return _store(sid, result, contents, source)
 
 
 @router.post('/sessions/{sid}/demo/{demo_id}')
-def demo_into_session(sid: str, demo_id: str):
+def demo_into_session(sid: str, demo_id: str, open_vocab: bool = Query(True)):
     """Show a demo_set image on the big screen (live model, or replay if it fails / is forced)."""
     from .demo_routes import analyze_demo
     session = _session(sid)
-    result, image = analyze_demo(demo_id, session.get('city', 'danang'))
+    result, image = analyze_demo(demo_id, session.get('city', 'danang'), open_vocab)
     return _store(sid, result, image, 'demo')
 
 

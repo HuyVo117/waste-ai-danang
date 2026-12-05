@@ -152,3 +152,36 @@ Lệnh: `scripts/map_external_labels.py`. File ánh xạ ở `configs/label_maps
 - TACO đã nằm trong dữ liệu train hiện tại. Script mới chỉ làm việc ánh xạ chặt hơn: trước đây mọi lớp lạ đều bị dồn vào `other_litter`.
 - pLitterStreet đóng góp chủ yếu túi, màng và vỏ gói chụp ở lề đường Đông Nam Á, gần bối cảnh Đà Nẵng. Nhưng phần dùng được nhỏ (1.405 ảnh nếu bỏ cả ảnh), và **55% số box nhỏ hơn 32×32 px**, vì ảnh chụp từ xe chạy với độ phân giải 1920×1080.
 - Muốn dùng pLitterStreet thì phải tải 13,7 GB ảnh. Việc này chỉ làm sau khi người dùng duyệt train lại.
+
+## Mapillary
+
+Đã đọc [Mapillary Terms of Use](https://www.mapillary.com/terms?locale=en_US),
+hiệu lực 15/02/2024, và [hướng dẫn ghi công](https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data)
+ngày 05/12/2026.
+
+- Mục 3 áp dụng giấy phép “Creative Commons Share Alike (CC BY-SA) license”
+  cho ảnh do người dùng khác cung cấp, trừ khi Mapillary chỉ định giấy phép
+  khác cho bộ cụ thể. Liên kết giấy phép dẫn đến [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  Ghi tên người chụp, liên kết ảnh và giấy phép, chỉ rõ các chỉnh sửa.
+  Khi chia sẻ ảnh phái sinh, tuân thủ ShareAlike.
+- Điều khoản yêu cầu truy cập qua giao diện công bố. Mục 11 yêu cầu đăng ký
+  ứng dụng cho Developer Tools. Mục 12 quy định phạm vi thương mại và có
+  nêu việc huấn luyện, cải tiến, phát triển thuật toán và dataset. Với nghiên
+  cứu nội bộ phi thương mại, việc dùng ảnh người dùng có CC BY-SA để huấn
+  luyện phù hợp với quyền sao chép và chuyển thể của giấy phép và các điều
+  khoản đã đọc, nếu nguồn cụ thể giữ giấy phép này và truy cập đúng giao
+  diện. Điều khoản không nói riêng cách áp ShareAlike lên checkpoint đã train.
+  Các bộ Mapillary phát hành riêng có thể có giấy phép khác.
+- Trạng thái lấy mẫu ngày 05/12/2026 là **0/50 ảnh đã kiểm**, tỷ lệ và CI95
+  chưa xác định. API trả lỗi OAuth 190 khi gọi không có client access token.
+  Phiên Chrome Cloud không khởi tạo được để kiểm ảnh qua web. Chưa tải ảnh
+  Mapillary hàng loạt.
+
+Thiết kế lấy mẫu khi có quyền truy cập API là 25 ảnh vùng đô thị Đà Nẵng và
+25 ảnh vùng đô thị TP.HCM. Chọn theo ô địa lý và sequence trước khi xem ảnh,
+tối đa một ảnh mỗi sequence, lưu ID ảnh, ngày chụp và tiêu chí chọn. Ghi
+“có” khi nhận diện được ít nhất một vật rác hoặc đống rác trong khung, “không”
+khi thấy đủ cảnh và không có rác nhận diện được, “không rõ” khi không thể
+phân biệt. Báo số ảnh theo ba nhãn cho mỗi thành phố và tỉ lệ gộp có mẫu
+số rõ ràng, kèm CI95 Wilson nếu dùng tỉ lệ trên các ảnh phân loại được.
+Kết quả mô tả ảnh Mapillary trong khung lấy mẫu.

@@ -17,3 +17,12 @@ Lệnh `eval/run_openvocab_eval.py run` sẽ ghi đè file này bằng kết qu�
 - **Thời gian mỗi ảnh** trên GPU.
 
 Cách gán nhãn: `docs/OPENVOCAB_TEST_GUIDE.md`. Lý do của các lựa chọn trên: ADR D10 trong `docs/DECISIONS.md`.
+
+<!-- image-sources:start -->
+## Nguồn ảnh
+
+- Ảnh nhóm tự chụp: 0 ảnh từ 0 session (dev 0, test 0).
+- Ảnh từ dataset ngoài: chưa có.
+
+Tập test chỉ có ảnh nhóm tự chụp. Danh sách nguồn không được dùng vì rò rỉ dữ liệu pretrain: `docs/OPENVOCAB_TEST_GUIDE.md`.
+<!-- image-sources:end -->

@@ -79,6 +79,19 @@ Lệnh này làm các việc sau:
 
 Luôn đưa ảnh vào bằng lệnh này **trước khi** gán nhãn. Nếu gán nhãn trên ảnh chưa xoay, box sẽ lệch so với ảnh mà model nhìn thấy.
 
+## Ảnh từ dataset ngoài (chỉ cho dev)
+
+```bash
+backend/.venv-linux/bin/python eval/run_openvocab_eval.py import-external --src <thư mục ảnh> \
+    --license "CC BY 4.0" --source-url https://... [--dataset "<tên>"] [--session "<tên>"]
+```
+
+- Lệnh này chỉ đưa ảnh vào `dev/`, không có tùy chọn để đưa vào `test/`. Nếu kéo ảnh sang `test/` bằng tay thì `check` báo lỗi.
+- Bắt buộc có `--license` và `--source-url`. Thiếu một trong hai, hoặc giấy phép ghi "unknown", thì lệnh từ chối.
+- Lệnh chỉ chép ảnh, không đọc nhãn gốc của dataset. Nhóm gán nhãn lại theo hướng dẫn này. Lệnh có báo số file nhãn gốc đã bỏ qua.
+- Nguồn và giấy phép được ghi vào `manifest.json` và vào mục "Nguồn ảnh" của `docs/eval_openvocab.md`.
+- Dataset nằm trong dữ liệu pretrain của Grounding DINO thì bị từ chối (xem mục "Nguồn không được dùng" bên dưới).
+
 ## 18 lớp
 
 Thứ tự id phải đúng như `classes.txt`.

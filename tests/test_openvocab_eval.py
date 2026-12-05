@@ -35,7 +35,7 @@ DECOYS = {420: row('wooden lattice', .6, [10, 10, 100, 100]), 460: row('wooden l
 
 def stub_infer(image, text, box_threshold, text_threshold, phrase_scores=False):
     w = image.size[0]
-    rows = next(scene[w][1] for scene in SCENES.values() if w in scene)
+    rows = next((scene[w][1] for scene in SCENES.values() if w in scene), [])
     if 'wooden lattice' in text and w in DECOYS:
         rows = rows + [DECOYS[w]]
     return [dict(r) for r in rows if r['score'] > box_threshold]
@@ -164,3 +164,59 @@ def test_session_never_spans_dev_and_test(world, capsys):
     assert oe.cmd_check(data) == 1
     out = capsys.readouterr().out
     assert 'có ảnh ở cả dev/ và test/' in out and 'ảnh bị chuyển thư mục bằng tay' in out
+
+
+def test_import_external_goes_to_dev_only_with_license_and_source(world, capsys):
+    data, tmp = world
+    src = tmp / 'kaggle_bulky'; (src / 'labels').mkdir(parents=True)
+    Image.new('RGB', (500, 300), (1, 2, 3)).save(src / 'a.jpg')
+    (src / 'labels/a.txt').write_text('0 .5 .5 .4 .4\n')              # the dataset's own label: never read
+    (src / 'annotations.json').write_text('{}')
+    doc = tmp / 'eval.md'
+    doc.write_text('# Báo cáo\n\nnội dung giữ nguyên\n', encoding='utf-8')
+    url = 'https://example.org/datasets/bulky-waste'
+    for bad in (dict(license='', source_url=url), dict(license='unknown', source_url=url),
+                dict(license='CC BY 4.0', source_url=''), dict(license='CC BY 4.0', source_url='example.org/x')):
+        with pytest.raises(SystemExit):
+            oe.cmd_import_external(src, data=data, doc=doc, **bad)
+    for leaky in ('https://cocodataset.org/#download', 'https://storage.googleapis.com/openimages/web/index.html',
+                  'https://homes.cs.washington.edu/~ranjay/visualgenome/index.html', 'https://www.objects365.org/overview.html'):
+        with pytest.raises(SystemExit, match='pretrain'):
+            oe.cmd_import_external(src, 'CC BY 4.0', leaky, data=data, doc=doc)
+    assert oe.cmd_import_external(src, 'CC BY 4.0', url, dataset='Bulky waste (Example)', data=data, doc=doc) == 0
+    assert 'Bỏ qua 2 file nhãn' in capsys.readouterr().out
+    [row] = [r for r in oe.load_manifest(data) if r['origin'] == 'external']
+    assert row['split'] == 'dev' and row['license'] == 'CC BY 4.0' and row['source_url'] == url
+    assert row['session'] == 'ngoài: Bulky waste (Example)'
+    assert not (data / 'dev/labels' / (Path(row['image']).stem + '.txt')).exists()   # the group labels it
+    text = doc.read_text(encoding='utf-8')
+    assert 'nội dung giữ nguyên' in text and f'<{url}>' in text and '| Bulky waste (Example) |' in text
+    oe.cmd_import_external(src, 'CC BY 4.0', url, data=data, doc=doc)                 # block rewritten, not duplicated
+    assert doc.read_text(encoding='utf-8').count('image-sources:start') == 1
+    # no way to send external images to test/: no --split option, and a hand move is caught by check
+    with pytest.raises(SystemExit):
+        oe.main(['import-external', '--src', str(src), '--license', 'CC BY 4.0', '--source-url', url, '--split', 'test'])
+    with pytest.raises(SystemExit):
+        oe.main(['import-external', '--src', str(src), '--source-url', url])
+    rows = oe.load_manifest(data)
+    for r in rows:
+        if r['origin'] == 'external':
+            r['split'] = 'test'
+    oe.save_manifest(rows, data)
+    (data / 'dev/images' / row['image']).rename(data / 'test/images' / row['image'])
+    (data / 'test/labels' / (Path(row['image']).stem + '.txt')).write_text('')
+    assert oe.cmd_check(data) == 1
+    assert 'chỉ được nằm trong dev/' in capsys.readouterr().out
+
+
+def test_report_lists_sources_of_locked_images(world):
+    data, tmp = world
+    src = tmp / 'ext'; src.mkdir()
+    Image.new('RGB', (520, 300), (4, 5, 6)).save(src / 'b.jpg')
+    oe.cmd_import_external(src, 'CC0', 'https://example.org/cc0-set', data=data, doc=None)
+    (data / 'dev/labels' / (image_of(data, 'dev', 520).stem + '.txt')).write_text('')
+    oe.cmd_lock('ov_src', data, tmp / 'locks')
+    oe.cmd_run(tmp / 'locks/ov_src.lock', cache_dir=tmp / 'cache', card_dir=tmp / 'cards', doc=tmp / 'doc.md')
+    text = (tmp / 'doc.md').read_text(encoding='utf-8')
+    assert '## Nguồn ảnh' in text and '<https://example.org/cc0-set>' in text and '| CC0 | 1 |' in text
+    assert 'Ảnh nhóm tự chụp: 4 ảnh từ 2 session' in text

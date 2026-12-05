@@ -10,6 +10,8 @@ Labelling rules: docs/OPENVOCAB_TEST_GUIDE.md (by hand only: no model output as 
   init     create the folders and classes.txt
   prepare  copy one session's photos into a split (--session = place/outing, recorded in manifest.json):
            EXIF rotation baked in, every metadata field (GPS) dropped
+  import-external  images of an outside dataset -> dev/ ONLY; --license and --source-url mandatory; its
+           labels are not read (the group relabels); datasets in Grounding DINO's pretraining refused
   check    validate images and labels, count objects per class and split; a session may not be in
            both dev and test, every image must be in the manifest
   lock     freeze both splits into eval/locks/<name>.lock (SHA-256 of every image and label)
@@ -32,11 +34,13 @@ import argparse
 import hashlib
 import io
 import json
+import re
 import subprocess
 import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 import numpy as np
 from PIL import Image, ImageOps
@@ -153,6 +157,93 @@ def cmd_prepare(src: Path, split: str, session: str, data: Path = DATA) -> int:
     """The group's own photos of one session (one place / one outing) into dev or test."""
     ingest(src, split, clean_session(session), data, 'own')
     return 0
+
+
+# Image sources in Grounding DINO T's pretraining (or sharing its images), see docs/OPENVOCAB_TEST_GUIDE.md:
+# measuring the model on them measures memory, not generalisation. Matched on the URL and dataset name.
+LEAKY_SOURCES = {
+    'Objects365': [r'objects365', r'\bo365\b'],
+    'Flickr30k / Flickr30k Entities': [r'flickr30k'],
+    'Visual Genome': [r'visual[-_ ]?genome'],
+    'GQA': [r'\bgqa\b'],
+    'MS COCO': [r'cocodataset', r'\bms[-_ ]?coco\b', r'\bcoco\b'],
+    'RefCOCO / RefCOCO+ / RefCOCOg': [r'refcoco'],
+    'LVIS (ảnh COCO)': [r'\blvis'],
+    'Open Images': [r'open[-_ ]?images?\b', r'storage\.googleapis\.com/openimages'],
+    'ImageNet': [r'image-?net'],
+}
+UNKNOWN_LICENSE = {'', 'unknown', 'unk', 'none', 'n/a', 'na', '?', 'không rõ', 'khong ro', 'chưa rõ', 'chua ro'}
+ANNOTATION_EXT = {'.txt', '.json', '.xml', '.csv', '.yaml', '.yml'}
+
+
+def leaky_source(*texts: str) -> str | None:
+    blob = ' '.join(t for t in texts if t).lower()
+    return next((name for name, patterns in LEAKY_SOURCES.items() if any(re.search(p, blob) for p in patterns)), None)
+
+
+def cmd_import_external(src: Path, license: str, source_url: str, dataset: str | None = None, session: str | None = None,
+                        data: Path = DATA, doc: Path | None = DOC) -> int:
+    """Images of an outside dataset -> dev/ only (never test/), relabelled by the group: the dataset's own
+    labels are not read. License and source URL are mandatory and go to the manifest and the report."""
+    license = (license or '').strip()
+    if license.lower() in UNKNOWN_LICENSE:
+        raise SystemExit('Thiếu --license (giấy phép rõ ràng, ví dụ "CC BY 4.0"); không nhập ảnh không rõ giấy phép')
+    url = urlparse((source_url or '').strip())
+    if url.scheme not in ('http', 'https') or not url.netloc:
+        raise SystemExit('Thiếu --source-url (link http/https tới trang dataset)')
+    source_url = url.geturl()
+    dataset = (dataset or f'{url.netloc}{url.path}'.rstrip('/'))[:120]
+    leak = leaky_source(source_url, dataset)
+    if leak:
+        raise SystemExit(f'{leak} nằm trong dữ liệu pretrain của Grounding DINO (hoặc dùng chung ảnh với nó); '
+                         'không dùng cho tập đánh giá, xem docs/OPENVOCAB_TEST_GUIDE.md')
+    ignored = sum(1 for p in Path(src).rglob('*') if p.suffix.lower() in ANNOTATION_EXT)
+    ingest(src, 'dev', clean_session(session or f'ngoài: {dataset}'), data, 'external',
+           {'dataset': dataset, 'source_url': source_url, 'license': license})
+    if ignored:
+        print(f'Bỏ qua {ignored} file nhãn/metadata gốc của dataset: nhóm gán nhãn lại theo hướng dẫn')
+    if doc is not None:
+        update_doc_sources(doc, data)
+    return 0
+
+
+SOURCES_START, SOURCES_END = '<!-- image-sources:start -->', '<!-- image-sources:end -->'
+
+
+def sources_markdown(rows: list[dict]) -> str:
+    own = [r for r in rows if r['origin'] == 'own']
+    ext = [r for r in rows if r['origin'] == 'external']
+    per_split = lambda rs: ', '.join(f"{s} {sum(r['split'] == s for r in rs)}" for s in SPLITS)  # noqa: E731
+    L = [SOURCES_START, '## Nguồn ảnh', '',
+         f"- Ảnh nhóm tự chụp: {len(own)} ảnh từ {len({r['session'] for r in own})} session ({per_split(own)})."]
+    if ext:
+        L += ['- Ảnh từ dataset ngoài (chỉ trong dev/, nhãn gốc không dùng, nhóm gán lại):', '',
+              '| Dataset | Link | Giấy phép | Ảnh |', '|---|---|---|---:|']
+        groups = {}
+        for r in ext:
+            groups.setdefault((r['dataset'], r['source_url'], r['license']), []).append(r)
+        for (name, link, lic), rs in sorted(groups.items()):
+            L.append(f'| {name} | <{link}> | {lic} | {len(rs)} |')
+    else:
+        L.append('- Ảnh từ dataset ngoài: chưa có.')
+    L += ['', 'Tập test chỉ có ảnh nhóm tự chụp. Danh sách nguồn không được dùng vì rò rỉ dữ liệu pretrain: '
+          '`docs/OPENVOCAB_TEST_GUIDE.md`.', SOURCES_END]
+    return '\n'.join(L)
+
+
+def present_rows(data: Path) -> list[dict]:
+    return [r for r in load_manifest(data) if (data / r['split'] / 'images' / r['image']).exists()]
+
+
+def update_doc_sources(doc: Path, data: Path = DATA):
+    """Rewrite the image-sources block of the report (added at the end if missing)."""
+    text = doc.read_text(encoding='utf-8') if doc.exists() else ''
+    block = sources_markdown(present_rows(data))
+    if SOURCES_START in text and SOURCES_END in text:
+        text = text[:text.index(SOURCES_START)] + block + text[text.index(SOURCES_END) + len(SOURCES_END):]
+    else:
+        text = text.rstrip('\n') + '\n\n' + block + '\n'
+    doc.write_text(text, encoding='utf-8')
 
 
 # ----------------------------------------------------------------------------- check
@@ -464,6 +555,13 @@ def load_locked(lock: dict) -> dict:
     return splits
 
 
+def locked_rows(lock: dict) -> list[dict]:
+    """Manifest rows of the locked images (source, licence); the lock itself only pins hashes."""
+    manifest = {r['image']: r for r in load_manifest(ROOT / lock['data_root'])}
+    return [manifest.get(Path(i['image']).name) or {'split': i['split'], 'session': i.get('session'), 'origin': i.get('origin', 'own')}
+            for i in lock['items']]
+
+
 def cmd_run(lock_path: Path, cache_dir: Path | None = None, card_dir: Path = ev.SCORE_DIR, doc: Path | None = DOC) -> dict:
     lock = ev.verify_lock(lock_path)
     if lock.get('kind') != 'openvocab_test':
@@ -484,6 +582,7 @@ def cmd_run(lock_path: Path, cache_dir: Path | None = None, card_dir: Path = ev.
         'lock': {'name': lock['name'], 'lock_sha256': lock['lock_sha256'], 'path': ev.rel(lock_path)},
         'images': {s: len(v) for s, v in splits.items()},
         'sessions': {s: len({im['session'] for im in v}) for s, v in splits.items()},
+        'sources_markdown': sources_markdown(locked_rows(lock)),
         'counts': {s: dict(zip(names, map(int, counts(v, len(names))[0]))) | {'_negative_images': counts(v, len(names))[1]}
                    for s, v in splits.items()},
         'model': {'artifact': ov.config()['artifact'], 'artifact_files_sha256': artifact_digest(),
@@ -585,6 +684,7 @@ def render(card: dict, names) -> str:
                 m = V[vid]['sweep'][split][t]['classes'][n]
                 cells.append(f"{_f(m['precision'])} / {_f(m['recall'])} / {_f(m['ap50'])}")
             L.append(f'| {vi(n)} | ' + ' | '.join(cells) + ' |')
+    L += ['', card['sources_markdown']]
     L += ['', '## Thời gian một ảnh (chỉ chạy model, không gồm YOLO)', '', '| Prompt | Thiết bị | Ảnh | Trung vị (ms) | p95 (ms) |', '|---|---|---:|---:|---:|']
     for k, v in card['latency'].items():
         L.append(f"| {'gốc' if k == 'demo' else '+ lớp mồi'} | {', '.join(v['devices']) or '–'} | {v['n']} | {_f(v['median_ms'], 0)} | {_f(v['p95_ms'], 0)} |")
@@ -632,6 +732,12 @@ def main(argv=None) -> int:
     pr = sub.add_parser('prepare', help='ảnh nhóm tự chụp, một session (buổi chụp / địa điểm) mỗi lần')
     pr.add_argument('--src', type=Path, required=True); pr.add_argument('--split', required=True, choices=SPLITS)
     pr.add_argument('--session', required=True, help='tên buổi chụp hoặc địa điểm, ví dụ "2026-12-06 Hoa Khanh"')
+    ex = sub.add_parser('import-external', help='ảnh dataset ngoài, chỉ vào dev/; nhãn gốc không dùng')
+    ex.add_argument('--src', type=Path, required=True)
+    ex.add_argument('--license', required=True, help='giấy phép, ví dụ "CC BY 4.0"')
+    ex.add_argument('--source-url', required=True, help='link trang dataset')
+    ex.add_argument('--dataset', help='tên dataset (mặc định: lấy từ link)')
+    ex.add_argument('--session', help='mặc định "ngoài: <tên dataset>"')
     sub.add_parser('check')
     lk = sub.add_parser('lock'); lk.add_argument('--name', required=True)
     rn = sub.add_parser('run'); rn.add_argument('--lock', type=Path, required=True)
@@ -641,6 +747,8 @@ def main(argv=None) -> int:
         return cmd_init()
     if args.cmd == 'prepare':
         return cmd_prepare(args.src, args.split, args.session)
+    if args.cmd == 'import-external':
+        return cmd_import_external(args.src, args.license, args.source_url, args.dataset, args.session)
     if args.cmd == 'check':
         return cmd_check()
     if args.cmd == 'lock':

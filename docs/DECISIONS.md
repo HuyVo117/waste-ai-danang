@@ -124,3 +124,7 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
   - Đổi sang cấu hình được đề xuất chỉ là sửa 3 khóa này, và chỉ làm sau khi người dùng duyệt `docs/eval_openvocab.md`.
 - **Cổng giai đoạn 4 (chưng cất):** precision trên test ≥ 0,7 ở cả 4 lớp cồng kềnh (chăn nệm, nội thất, xe đạp, vali), mỗi lớp ≥ 10 vật. Lớp nào thiếu vật thì ghi "thiếu dữ liệu", không tính là đạt.
 - **Chưa đo:** bước bỏ box trùng YOLO và bước người dùng xác nhận. Đây là số của riêng nhánh mở rộng.
+- **Bổ sung (05/12/2026):**
+  - Mỗi ảnh mang một session (buổi chụp hoặc địa điểm), ghi trong `data/openvocab_test/manifest.json`. Một session chỉ được nằm ở một phần: dev hoặc test.
+  - Ảnh từ dataset ngoài (`import-external`) chỉ được vào dev và bắt buộc có giấy phép và link. Nhãn gốc của dataset không được dùng; nhóm gán lại.
+  - Dataset nằm trong dữ liệu pretrain của Grounding DINO bị từ chối. Vì vậy tập test chỉ gồm ảnh nhóm tự chụp.

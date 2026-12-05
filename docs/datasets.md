@@ -68,7 +68,7 @@ cho `test_goc_v2`.
 | **TACO** v1.0 | CC BY 4.0 ([Zenodo 3587843](https://zenodo.org/records/3587843)). Từng ảnh trong annotation ghi: 466 "ODBL (c) OpenLitterMap", 319 "CC", 715 để trống. Code trên GitHub là MIT. | 1.500 | 60 lớp, 28 lớp cha | mask + bbox (COCO) | rừng, đường, bãi biển | **Có**: là dữ liệu train của nhóm | annotation + ảnh (600 ảnh mirror trong train v3, theo báo cáo train) | Có: giữ 4.105/4.784 box |
 | **pLitterStreet** | CC BY 4.0 ([Zenodo 8288500](https://zenodo.org/records/8288500)) | 13.064 | 10: litter, pile, face mask, trash bin, plastic bag, bottle, cup, rope, sachet, straw | bbox (COCO) | camera gắn xe, chụp lề đường ở Thái Lan và Sri Lanka, cùng ảnh điện thoại vùng Mekong | Không | **chỉ annotation** (8,7 MB, MD5 khớp); chưa tải ảnh (13,7 GB) | Một phần: 17.933/79.101 box |
 | **PlastOPol** v1.0 | CC BY 4.0 ([Zenodo 5829156](https://zenodo.org/records/5829156)) | 2.418 | 1 (`litter`) | bbox | ảnh của Marine Debris Tracker, nhiều môi trường | **Có**: nhóm đang dùng làm tập test chéo | có | Không: chỉ có một lớp chung |
-| **UAVVaste** | CC BY 4.0 ([Zenodo 8214061](https://zenodo.org/records/8214061)). Code là Apache-2.0 ([GitHub](https://github.com/PUTvision/UAVVaste)). | 772 (3.718 vật) | chưa xác minh (rác chung) | bbox + mask (COCO) | ảnh drone bay thấp | Không | không | Không: góc chụp từ trên không, lớp chung |
+| **UAVVaste** | CC BY 4.0 ([Zenodo 8214061](https://zenodo.org/records/8214061)). Code là Apache-2.0 ([GitHub](https://github.com/PUTvision/UAVVaste)). | 772 (3.718 vật) | 1 (`rubbish`, [annotation gốc](https://github.com/PUTvision/UAVVaste/blob/main/annotations/annotations.json)) | bbox + mask (COCO) | ảnh drone bay thấp | Không | không | Cần gán lại 9 lớp, góc chụp từ trên không |
 | **BePLi** v1, v2 | **CC BY-NC-SA 4.0** ([SEANOE 10.17882/92297](https://doi.org/10.17882/92297), [v2](https://www.seanoe.org/data/00858/96963/)) | 3.709 / 3.722 | 1 ("plastic litter") | mask | bãi biển Yamagata, Nhật Bản | Không | không | Không: một lớp; giấy phép phi thương mại và chia sẻ tương tự |
 | **ZeroWaste** | **CC BY-NC 4.0** ([trang dự án](http://ai.bu.edu/zerowaste/)) | 4.503 + 6.212 + 1.410 | chưa xác minh trên trang đã đọc | segmentation | dây chuyền phân loại công nghiệp | Không | không | Không: khác bối cảnh đường phố |
 | **WaRP** (Kaggle) | CC0 theo khai báo của trang Kaggle (`parohod/warp-waste-recycling-plant-dataset`), chưa đối chiếu lại | (đã dùng) | lớp theo chai, lon, carton | bbox | dây chuyền nhà máy tái chế | **Có**: là dữ liệu train của nhóm | có | Đã ánh xạ trong `prepare_multisource_waste.py` |
@@ -78,12 +78,38 @@ cho `test_goc_v2`.
 | **TrashCan 1.0** | trang trả về 403 | – | – | – | dưới nước | – | không | **Không tải**; bối cảnh cũng khác |
 | **detect-waste** | Repo MIT; giấy phép của 9 bộ nguồn **không ghi** ([GitHub](https://github.com/wimlds-trojmiasto/detect-waste)) | – | gộp nhiều bộ | – | – | – | không | Không dùng bản gộp; nếu cần thì lấy từng bộ nguồn |
 
-### Dataset rác có bbox chụp ở Việt Nam
+### Dataset ảnh rác chụp ở Việt Nam và các nguồn cần xác minh
 
-- **Chưa tìm được bộ nào có giấy phép rõ ràng.**
-- README của pLitter ([GitHub](https://github.com/gicait/pLitter)) ghi pLitterStreet có Cần Thơ (Việt Nam). Nhưng bản phát hành trên Zenodo chỉ có các thư mục Rangsit, Taladthai, Chiangrai, Ubon (Thái Lan), Hanwella, Mawanella (Sri Lanka) và `Mekong_2020`. `Mekong_2020` gồm 417 ảnh điện thoại, hầu như chỉ có nhãn `litter` và `pile`, đúng như README mô tả là "Other Mekong river basin areas (contains only piles)". **Không tách được phần ảnh Việt Nam.**
-- "VN Trash classification" trên Kaggle là bộ **phân loại** (không có bbox) theo kết quả tìm kiếm, chưa xác minh.
-- Vì vậy nguồn đánh giá cho Việt Nam là `data/vn_selfshot_test/` do nhóm tự chụp.
+Đối chiếu ngày 05/12/2026 trên Mendeley Data, Roboflow Universe, Kaggle, Hugging
+Face, Zenodo, GitHub và Papers with Code. Tìm bằng “rác thải”, “phân loại rác”,
+“Vietnam waste/litter/trash detection” và các địa danh Hà Nội, TP.HCM, Đà Nẵng,
+Cần Thơ. Hugging Face và Papers with Code chưa cho thêm nguồn ảnh có provenance
+Việt Nam xác minh được. Tên người đăng, tên workspace và nhãn tiếng Việt chỉ
+là đầu mối tìm kiếm. Cột cuối đối chiếu danh sách tên nguồn trong
+[OPENVOCAB_TEST_GUIDE.md](OPENVOCAB_TEST_GUIDE.md). Quy tắc ảnh web cho test
+Grounding DINO và ảnh tự chụp cho `vn_selfshot_test` áp dụng cho mọi hàng.
+
+| Nguồn và URL | Giấy phép ghi tại nguồn | Ảnh | Lớp | Nhãn | Bối cảnh | Bằng chứng chụp ở Việt Nam | Ánh xạ 9 nhóm | Có tên trong danh sách cấm? |
+|---|---|---:|---|---|---|---|---|---|
+| [KNR–PET–7 v2](https://data.mendeley.com/datasets/5x9bzrk9ch/2) | CC BY 4.0 | >5.000 theo mô tả | B1, B2.1, B2.2, B3, B4, B5, B6 | YOLO bbox TXT | Nhà máy tái chế, PET biến dạng và bẩn | Tác giả xác nhận chụp trực tiếp tại cơ sở tái chế đang hoạt động ở Việt Nam. Địa chỉ trường ở TP.HCM là thông tin tác giả. | 7 nhóm PET → `bottle_jar`, cần rà mẫu theo định nghĩa lớp | Không nêu đích danh |
+| [TUD-HCMC v1](https://zenodo.org/records/17387612) | Creative Commons Attribution 4.0 International | 508 (199 + 309) | Rác nổi, 178 box | Bbox, chưa xác minh schema tệp | Mặt sông nhìn gần thẳng đứng từ cầu | Tác giả nêu cầu Thủ Thiêm và Bình Lợi, sông Sài Gòn, tháng 9/2023 | Cần gán lại nếu nhìn rõ loại vật | Không nêu đích danh |
+| [Annotated images of floating plastic items and water hyacinths v1](https://data.4tu.nl/datasets/78bb4822-7b70-4632-887a-7cacd344024e/1), [repo tác giả](https://github.com/TianlongJia/deep_plastic_YoloV8) | Creative Commons Attribution 4.0 International | 272 ảnh gốc theo repo tác giả | Lục bình, nhựa nổi tự do, nhựa mắc trong lục bình theo bài báo | Bbox | UAV và camera cố định trên cầu, nhìn mặt sông | Metadata 4TU ghi năm điểm trên sông Sài Gòn, gồm Bình Lợi, Thủ Thiêm, Phú Long, Thanh Ho và Quy Kiên | Cần gán lại nhựa theo hình dạng vật | Không nêu đích danh |
+| [Rác thải còn lại](https://universe.roboflow.com/binh-nguyen-5p1vq/rac-thai-con-lai) | CC BY 4.0 | 877 ở trang dự án | 13 lớp, gồm chai/lọ/mảnh vỡ thủy tinh, dụng cụ gỗ, hộp giấy, hộp kim loại, hai nhãn hộp nhựa, hộp xốp, khăn giấy, khẩu trang, ống hút, hữu cơ, tóc/bụi bẩn, túi nilon | Bbox, định dạng phụ thuộc export | Chưa xác minh | Trang không có mô tả địa điểm. Nhãn tiếng Việt chưa đủ bằng chứng. | Túi nilon → `bag_film_wrapper`. Kiểm từng box cho hộp giấy và lớp gộp thủy tinh, loại thủy tinh vỡ và khẩu trang. | Không nêu đích danh, chưa rõ nguồn ảnh gốc |
+| [waste_vnpt](https://universe.roboflow.com/wastevnpt/waste_vnpt) | CC BY 4.0 | 40 ở trang dự án, export v1 ghi 90 | `person`, `garbage bag`, `objects` | Bbox, định dạng phụ thuộc export | Chưa xác minh | Trang không có mô tả địa điểm chụp. Tên dự án chưa đủ bằng chứng. | `garbage bag` → `bag_film_wrapper` nếu là túi rác nhận diện được. Bỏ `person` và rà `objects`. | Không nêu đích danh, chưa rõ nguồn ảnh gốc |
+| [pLitterStreet v1.0.0](https://zenodo.org/records/8288500), [repo tác giả](https://github.com/gicait/pLitter) | Creative Commons Attribution 4.0 International | 13.064, chưa xác nhận số ảnh Việt Nam | 10 lớp, xem bảng trên | COCO bbox JSON | Lề đường, camera xe và ảnh điện thoại Mekong | Repo xác nhận triển khai ở Cần Thơ. Release đang xét không có thư mục Cần Thơ. `Mekong_2020` có 417 ảnh, chưa tách được phần Việt Nam. | Một phần theo [mapping](../configs/label_maps/plitterstreet.yaml) | Không nêu đích danh |
+| [Trash4YoloEx](https://universe.roboflow.com/danang-trash/trash4yoloex-frz9z) | CC BY 4.0 | 3.491 trong v2 | Có `E-Waste`, chưa xác minh đủ lớp | Bbox, định dạng phụ thuộc export | Chưa xác minh | Workspace Danang Trash, chưa có mô tả nguồn chụp. | Chưa xác minh | Không nêu đích danh, chưa rõ nguồn ảnh gốc |
+| [Waste Management](https://universe.roboflow.com/mp-hanoi/waste-management-2ehma) | CC BY 4.0 | 647 trong v12 | Chưa xác minh đủ lớp | Bbox, định dạng phụ thuộc export | Chưa xác minh | Workspace `mp-hanoi`, chưa có mô tả nguồn chụp. | Chưa xác minh | Không nêu đích danh, chưa rõ nguồn ảnh gốc |
+| [VN Trash Classification](https://www.kaggle.com/datasets/mrgetshitdone/vn-trash-classification) | Chưa xác minh, trang nguồn không đọc được | Chưa xác minh | Chưa xác minh | Phân loại cấp ảnh theo tên bộ, chưa xác minh tệp | Chưa xác minh | Tên bộ chưa đủ bằng chứng | Cần bbox mới dùng cho detector | Không nêu đích danh, chưa rõ nguồn ảnh gốc |
+
+Trạng thái nhập trên Cloud là **0 ảnh**. Cần bản sao các lock và ảnh hoặc bộ
+fingerprint đáng tin cậy của toàn bộ test đã khóa để so SHA-256 và dHash trước
+khi nhập. Thử đọc metadata tệp KNR–PET–7 qua Mendeley public API trả HTTP 403.
+Khi đủ đầu vào, giữ nguyên URL phiên bản và giấy phép ở trên, chỉ đưa ảnh
+đã qua kiểm vào train/dev. `eval/run_openvocab_eval.py import-external --src
+<ảnh đã lọc> --license "<giấy phép>" --source-url <URL phiên bản> --dataset
+"<tên>"` ghi provenance vào dev Grounding DINO và bỏ nhãn nguồn. Với bộ chỉ
+có chai như KNR–PET–7, đích phù hợp là train/dev YOLO 9 nhóm. Các box chai
+không cung cấp ground truth cho 18 lớp Grounding DINO.
 
 ### Dữ liệu khác đang có trên máy
 

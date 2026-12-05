@@ -321,6 +321,7 @@ def run(args) -> int:
                "map50": point["map50"], "map50_ci95": ci(b["map50"] for b in boots),
                "map50_95": point["map50_95"], "map50_95_ci95": ci(b["map50_95"] for b in boots),
                "per_class": {names[c]: {"gt": int(op["n_gt"][c]), "ap50": clean(float(point["ap50"][c])),
+                                        "ap50_ci95": ci(b["ap50"][c] for b in boots),
                                         f"precision@{args.op_conf}": clean(float(op["precision"][c])),
                                         f"recall@{args.op_conf}": clean(float(op["recall"][c]))}
                              for c in range(nc)},

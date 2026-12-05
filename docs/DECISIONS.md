@@ -173,7 +173,8 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
   - Giấy phép được đọc tại nguồn gốc.
   - Bộ nào không ghi giấy phép hoặc không xác minh được thì không tải: MJU-Waste, TrashBox, Drinking Waste, TrashCan, bản gộp detect-waste.
   - pLitterStreet (CC BY 4.0, lề đường Đông Nam Á) mới chỉ tải annotation.
-  - Không có dataset rác có bbox nào chụp ở Việt Nam với giấy phép rõ ràng. README của pLitterStreet nhắc Cần Thơ, nhưng bản phát hành không có thư mục đó.
+  - Không có dataset **rác đường phố** có bbox nào chụp ở Việt Nam với giấy phép rõ ràng. README của pLitterStreet nhắc Cần Thơ, nhưng bản phát hành không có thư mục đó.
+  - Bổ sung ngày 05/12 (nhánh `data-search`): có 3 bộ CC BY 4.0 chụp ở Việt Nam nhưng ở bối cảnh khác. KNR-PET-7 chụp chai PET ở nhà máy tái chế. TUD-HCMC (Zenodo 17387612) và bộ 4TU chụp rác nổi và lục bình trên sông Sài Gòn. Giấy phép và địa điểm của TUD-HCMC và 4TU đã kiểm lại tại nguồn. Chưa nhập ảnh nào.
 - **Ánh xạ lớp** (`scripts/map_external_labels.py`, `configs/label_maps/`):
   - Mỗi lớp nguồn được khai báo tường minh: ánh xạ sang một trong 9 nhóm, hoặc bỏ kèm lý do. Số bị bỏ được đếm.
   - Không còn dồn mặc định vào `other_litter` như `prepare_taco_pilot.py`.

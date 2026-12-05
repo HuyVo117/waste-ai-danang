@@ -11,17 +11,17 @@
 |---|---:|---:|---|---|---:|
 | `smoke_v3_test` (phần test của waste_multisource_v3) | 11 | 115 | 0.225 (0.186–0.323) | 0.154 (0.107–0.244) | 0.00 (35 vật) |
 
-| Nhóm | Vật | AP50 |
-|---|---:|---:|
-| `bottle_jar` | 9 | 0.638 |
-| `can` | 3 | 0.789 |
-| `cup` | 2 | 0.018 |
-| `carton` | 4 | 0.143 |
-| `cap_lid` | 8 | 0.128 |
-| `bag_film_wrapper` | 17 | 0.140 |
-| `paper` | 11 | 0.059 |
-| `cigarette` | 20 | 0.006 |
-| `other_litter` | 41 | 0.105 |
+| Nhóm | Vật | AP50 | CI95 (bootstrap theo ảnh) |
+|---|---:|---:|---|
+| `bottle_jar` | 9 | 0.638 | 0.260–0.995 |
+| `can` | 3 | 0.789 | 0.210–0.995 |
+| `cup` | 2 | 0.018 | 0.000–0.081 |
+| `carton` | 4 | 0.143 | 0.009–0.533 |
+| `cap_lid` | 8 | 0.128 | 0.000–0.452 |
+| `bag_film_wrapper` | 17 | 0.140 | 0.015–0.567 |
+| `paper` | 11 | 0.059 | 0.009–0.254 |
+| `cigarette` | 20 | 0.006 | 0.000–0.033 |
+| `other_litter` | 41 | 0.105 | 0.040–0.208 |
 
 **Đọc số này thế nào:**
 - Test gốc chỉ có **11 ảnh**, không phải tập chính thức theo kế hoạch v2. 6/9 nhóm có dưới 10 vật, và khoảng tin cậy rộng: 0,19–0,32.

@@ -113,10 +113,11 @@ def render(card: dict, vn: str, refs: list[str], places: Counter) -> str:
             overlap = v['map50_ci95'] and r['map50_ci95'] and not (v['map50_ci95'][1] < r['map50_ci95'][0] or r['map50_ci95'][1] < v['map50_ci95'][0])
             L.append(f"- So với `{ref}`: mAP50 chênh **{gap:+.3f}**; khoảng tin cậy "
                      + ('**chồng nhau**: chưa đủ bằng chứng là có domain shift.' if overlap else '**không chồng nhau**.'))
-    L += ['', '## Theo nhóm (AP50; số vật trong ngoặc)', '', '| Nhóm | ' + ' | '.join(f'`{n}`' for n in [vn, *refs]) + ' |',
+    L += ['', '## Theo nhóm (AP50, CI95 và số vật)', '', '| Nhóm | ' + ' | '.join(f'`{n}`' for n in [vn, *refs]) + ' |',
           '|---|' + '---:|' * (1 + len(refs))]
     for c in names:
-        cells = [f"{_f(sets[n]['per_class'][c]['ap50'])} ({sets[n]['per_class'][c]['gt']})" for n in [vn, *refs]]
+        metrics = [sets[n]['per_class'][c] for n in [vn, *refs]]
+        cells = [f"{_f(m['ap50'])}{_ci(m.get('ap50_ci95'))} ({m['gt']})" for m in metrics]
         L.append(f'| `{c}` | ' + ' | '.join(cells) + ' |')
     L += ['', f'Nhóm có dưới {MIN_SUPPORT} vật: số chỉ để tham khảo.', '', '## Nơi chụp của tập Việt Nam', '',
           '| Nơi chụp | Ảnh |', '|---|---:|'] + [f'| {p} | {n} |' for p, n in places.most_common()] + [

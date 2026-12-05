@@ -1,12 +1,71 @@
 # Kiểm kê dataset rác thực tế có bounding box (giai đoạn 3)
 
-Kiểm kê ngày 05/12/2026. Mọi giấy phép đều được đọc tại trang gốc ghi trong bảng (Zenodo đọc qua API `zenodo.org/api/records/<id>`). Bộ nào chưa xác minh được giấy phép thì **không tải**. Cột "Danh sách cấm" đối chiếu với mục "Nguồn không được dùng" trong `docs/OPENVOCAB_TEST_GUIDE.md`. Tập test của nhóm (`openvocab_test/test`, `vn_selfshot_test`) chỉ dùng ảnh nhóm tự chụp, nên không bộ nào dưới đây được đưa vào test.
+Kiểm kê ngày 05/12/2026. Giấy phép đã xác minh được đọc tại trang gốc ghi trong bảng (Zenodo đọc qua API `zenodo.org/api/records/<id>`). Bộ nào chưa xác minh được giấy phép thì **không tải**. Cột "Danh sách cấm" đối chiếu với mục "Nguồn không được dùng" trong `docs/OPENVOCAB_TEST_GUIDE.md`. Tập test của nhóm (`openvocab_test/test`, `vn_selfshot_test`) chỉ dùng ảnh nhóm tự chụp, nên không bộ nào dưới đây được đưa vào test.
+
+## Nguồn huấn luyện của detector đang chạy
+
+Backend ghim `yolo26n_multisource30_v1` trong
+[`yolo_detector_manifest.json`](../backend/app/yolo_detector_manifest.json).
+SHA-256 checkpoint là `dc8f481be1668c960b78264db70c5f48c44d42b8fcb2fab93d23625532225efc`,
+SHA-256 `dataset.yaml` là `88e85848e96436000aa5d2a6c62b6d23b8210db7102c2415575366a47ca52a1a`.
+Run dùng `data/processed/waste_multisource_v3/dataset.yaml`, khởi tạo từ `yolo26n.pt`
+(COCO), seed 42, ảnh 640, batch 8, workers 0, thực chạy 30 epoch. Đối chiếu
+[báo cáo train](MULTISOURCE_BATTERY_RESULTS.md), [hồ sơ resume](RESUME_MULTISOURCE.md),
+[audit](DATASET_AUDIT_TASK03A.md) và [script dựng](../scripts/prepare_multisource_waste.py).
+
+| Nguồn | Train | Val | Test | Cách chia đã ghi |
+|---|---:|---:|---:|---|
+| WaRP Detection, Kaggle `parohod/warp-waste-recycling-plant-dataset` | 1.000 | 200 | 0 | Từ official train, gom theo ngày chụp. Official test 522 ảnh để riêng. |
+| HF `pictograph/taco` @ `bfac5b10c53ae66922a252bd00a4eacb95a43591` | 600 | 100 | 0 | Ảnh mirror, annotation TACO gốc, chia theo batch nguồn. |
+| HF `Shynuaa/Street-garbage` @ `9d80bca6a178b53864737a8967faa350cafba4f3` | 55 | 3 | 0 | Giữ split tác giả, chỉ lấy ảnh không có annotation. |
+| TACO giữ từ `taco_pilot_v3` | 0 | 15 | 15 | Giữ nguyên split cũ. |
+| **Tổng** | **1.655** | **318** | **15** | |
+
+Mục D7 trong [DECISIONS.md](DECISIONS.md) nhắc 309 ảnh TACO trong ngữ cảnh
+lập kế hoạch giấy phép. Con số này không đủ để xác định danh sách 600 ảnh train
+được ghi trong báo cáo v3. Cần kiểm tra theo từng dòng của `manifest.json`.
+Nhóm xác nhận bản trên laptop có manifest v3 (SHA-256 bắt đầu
+`b569f740`) và summary chứa cấu hình cùng hash dữ liệu. `args.yaml` và log
+train trên máy Windows cũ không còn trên laptop. Bản clone Cloud chưa có các
+artifact trên laptop. Danh sách loại do thiếu giấy phép giảm tập smoke từ
+15 xuống 11 ảnh test và từ 318 xuống 267 ảnh val theo xác nhận của nhóm.
+Audit cũ ghi 1.988
+ảnh có SHA-256 khớp lúc kiểm và một ứng viên gần trùng train–val. Kết quả đó
+chỉ mô tả lần audit cũ.
+
+### Trạng thái `test_goc_v2`
+
+Chưa đủ đầu vào để chọn và khóa ≥300 ảnh. Đây là phép đo riêng cho YOLO 9
+nhóm, không đưa vào `openvocab_test` hoặc `vn_selfshot_test`. Cách chia dự
+kiến trước khi xem dự đoán:
+
+- TACO gốc và mirror cùng nguồn. Loại mọi ID/tệp đã xuất hiện ở train, val
+  hoặc test cũ. Chỉ lấy ảnh có quyền sử dụng xác minh được ở cấp ảnh và có nhãn
+  ánh xạ được bằng [cấu hình TACO](../configs/label_maps/taco.yaml).
+- PlastOPol đã có phần dành cho `test_cross_v1`. Loại ID trong danh sách
+  chọn, ảnh trong các lock khác và nhóm ảnh cùng cảnh nếu nhận ra.
+  Nhãn gốc `litter` của PlastOPol và nhãn rác chung của UAVVaste cần gán tay
+  theo taxonomy 9 nhóm trước khi tính AP từng lớp.
+- Đối chiếu SHA-256 ảnh gốc và ảnh chuẩn hóa, rồi dHash theo ngưỡng của
+  pipeline v3 (Hamming ≤4) với ảnh train/val, các test đã khóa, demo và trong
+  tập ứng viên. Rà các cặp nghi trùng và giữ cả nhóm ảnh cùng cảnh trong một
+  phần. Ghi ID, giấy phép từng ảnh, nhóm, số ảnh bị loại theo lý do và phân bố
+  9 lớp trước khi khóa. Phần còn lại chỉ là ứng viên.
+- Tái sử dụng chuẩn hóa và kiểm nhãn của `eval/handlabel.py` với manifest
+  nguồn và taxonomy đúng, sau đó khóa qua `eval/run_eval.py lock --name test_goc_v2
+  --data <dataset.yaml>`. Chạy `eval/run_eval.py run` với lock đó và checkpoint
+  đúng hash, bootstrap theo ảnh 1.000 lần. Báo mAP50 gộp và AP50 kèm CI95, số
+  vật từng nhóm. Nhóm vắng nhãn có AP50 và CI95 để trống. Nếu ảnh cùng cảnh
+  vẫn còn tương quan, CI theo ảnh có thể hẹp hơn thực tế.
+
+[Điểm smoke cũ](eval_vn_selfshot.md) dùng 11 ảnh. Hiện chưa có baseline mới
+cho `test_goc_v2`.
 
 ## Bảng tổng hợp
 
 | Dataset | Giấy phép (nguồn) | Ảnh | Lớp | Nhãn | Bối cảnh | Danh sách cấm | Trên máy | Dùng được cho 9 nhóm? |
 |---|---|---:|---|---|---|---|---|---|
-| **TACO** v1.0 | CC BY 4.0 ([Zenodo 3587843](https://zenodo.org/records/3587843)). Từng ảnh trong annotation ghi: 466 "ODBL (c) OpenLitterMap", 319 "CC", 715 để trống. Code trên GitHub là MIT. | 1.500 | 60 lớp, 28 lớp cha | mask + bbox (COCO) | rừng, đường, bãi biển | **Có**: là dữ liệu train của nhóm | annotation + ảnh (đã dùng train v3) | Có: giữ 4.105/4.784 box |
+| **TACO** v1.0 | CC BY 4.0 ([Zenodo 3587843](https://zenodo.org/records/3587843)). Từng ảnh trong annotation ghi: 466 "ODBL (c) OpenLitterMap", 319 "CC", 715 để trống. Code trên GitHub là MIT. | 1.500 | 60 lớp, 28 lớp cha | mask + bbox (COCO) | rừng, đường, bãi biển | **Có**: là dữ liệu train của nhóm | annotation + ảnh (600 ảnh mirror trong train v3, theo báo cáo train) | Có: giữ 4.105/4.784 box |
 | **pLitterStreet** | CC BY 4.0 ([Zenodo 8288500](https://zenodo.org/records/8288500)) | 13.064 | 10: litter, pile, face mask, trash bin, plastic bag, bottle, cup, rope, sachet, straw | bbox (COCO) | camera gắn xe, chụp lề đường ở Thái Lan và Sri Lanka, cùng ảnh điện thoại vùng Mekong | Không | **chỉ annotation** (8,7 MB, MD5 khớp); chưa tải ảnh (13,7 GB) | Một phần: 17.933/79.101 box |
 | **PlastOPol** v1.0 | CC BY 4.0 ([Zenodo 5829156](https://zenodo.org/records/5829156)) | 2.418 | 1 (`litter`) | bbox | ảnh của Marine Debris Tracker, nhiều môi trường | **Có**: nhóm đang dùng làm tập test chéo | có | Không: chỉ có một lớp chung |
 | **UAVVaste** | CC BY 4.0 ([Zenodo 8214061](https://zenodo.org/records/8214061)). Code là Apache-2.0 ([GitHub](https://github.com/PUTvision/UAVVaste)). | 772 (3.718 vật) | chưa xác minh (rác chung) | bbox + mask (COCO) | ảnh drone bay thấp | Không | không | Không: góc chụp từ trên không, lớp chung |

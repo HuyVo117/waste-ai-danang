@@ -1,0 +1,71 @@
+# TACO -> the detector's 9 groups (taxonomy v1). Every TACO category is listed exactly once: in `map`
+# (target group) or in `drop` (reason). The 8 specific groups follow scripts/prepare_taco_pilot.py GROUPS,
+# which trained the current model; unlike that script, nothing falls into other_litter by default.
+dataset: TACO
+source_url: https://zenodo.org/records/3587843
+license: CC BY 4.0
+license_note: "Zenodo record v1.0 is CC BY 4.0; per-image fields in annotations.json: 466 'ODBL (c) OpenLitterMap & Contributors', 319 'CC', 715 empty."
+format: coco
+map:
+  Other plastic bottle: bottle_jar
+  Clear plastic bottle: bottle_jar
+  Glass bottle: bottle_jar
+  Glass jar: bottle_jar
+  Food Can: can
+  Drink can: can
+  Paper cup: cup
+  Disposable plastic cup: cup
+  Foam cup: cup
+  Glass cup: cup
+  Other plastic cup: cup
+  Other carton: carton
+  Egg carton: carton
+  Drink carton: carton
+  Corrugated carton: carton
+  Meal carton: carton
+  Pizza box: carton
+  Plastic bottle cap: cap_lid
+  Metal bottle cap: cap_lid
+  Plastic lid: cap_lid
+  Metal lid: cap_lid
+  Paper bag: bag_film_wrapper
+  Plastified paper bag: bag_film_wrapper
+  Plastic film: bag_film_wrapper
+  Garbage bag: bag_film_wrapper
+  Other plastic wrapper: bag_film_wrapper
+  Single-use carrier bag: bag_film_wrapper
+  Polypropylene bag: bag_film_wrapper
+  Crisp packet: bag_film_wrapper
+  Magazine paper: paper
+  Tissues: paper
+  Wrapping paper: paper
+  Normal paper: paper
+  Cigarette: cigarette
+  # Identified litter outside the 8 groups: "Vật thể rác khác" is exactly this group.
+  Aluminium foil: other_litter
+  Aluminium blister pack: other_litter
+  Carded blister pack: other_litter
+  Toilet tube: other_litter
+  Other plastic: other_litter
+  Six pack rings: other_litter
+  Spread tub: other_litter
+  Tupperware: other_litter
+  Disposable food container: other_litter
+  Foam food container: other_litter
+  Other plastic container: other_litter
+  Plastic utensils: other_litter
+  Pop tab: other_litter
+  Rope & strings: other_litter
+  Scrap metal: other_litter
+  Shoe: other_litter
+  Squeezable tube: other_litter
+  Plastic straw: other_litter
+  Paper straw: other_litter
+  Styrofoam piece: other_litter
+drop:
+  Battery: "Nguy hại: thuộc nhánh pin; gộp vào other_litter sẽ chỉ thùng thường."
+  Aerosol: "Bình xịt có thể nguy hại (nhánh mở rộng spray_can); không được vào thùng thường."
+  Broken glass: "Vật sắc, xử lý riêng; không phải chai lọ nguyên."
+  Food waste: "Rác hữu cơ: thùng khác; 9 nhóm không có nhóm hữu cơ."
+  Plastic glooves: "Có thể là rác y tế; taxonomy v1 không có nhóm y tế."
+  Unlabeled litter: "Không rõ loại: có thể là chai, túi... nên không gán other_litter."

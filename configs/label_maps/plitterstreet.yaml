@@ -1,0 +1,18 @@
+# pLitterStreet (10-class annotations) -> the detector's 9 groups (taxonomy v1).
+dataset: pLitterStreet
+source_url: https://zenodo.org/records/8288500
+license: CC BY 4.0
+license_note: "Zenodo record 8288500 (doi 10.5281/zenodo.8288500); README lists Can Tho (Vietnam) but the release has no Can Tho folder."
+format: coco
+map:
+  bottle: bottle_jar
+  cup: cup
+  plastic bag: bag_film_wrapper
+  sachet: bag_film_wrapper
+  straw: other_litter
+  rope: other_litter
+drop:
+  litter: "Lớp chung 'rác', không rõ loại (74% số box): có thể là chai, túi... nên không gán lớp cụ thể."
+  pile: "Đống rác, không phải một vật."
+  face mask: "Khẩu trang: có thể là rác y tế; taxonomy v1 không có nhóm y tế."
+  trash bin: "Thùng rác, không phải rác."

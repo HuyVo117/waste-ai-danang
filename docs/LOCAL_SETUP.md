@@ -39,11 +39,21 @@ scripts/run_demo.sh          # build giao diện nếu cần, chạy app + API t
 - **Giao diện** (`frontend/src/demo/`, thiết kế "Biển báo đô thị", font Be Vietnam Pro đóng gói offline): Phân loại, Màn hình lớn, Lịch sử (lưu trong trình duyệt, không gửi máy chủ), Bản đồ rác (chỉ phản ánh thật; 6 điểm nạp sẵn đánh dấu `is_sample` và ẩn mặc định; bản đồ nền cần Internet), Thu gom và nguy hại (chỉ điểm có nguồn), Đánh giá, Về model. Giao diện MobileNet cũ ở `#/legacy`, không xóa.
 - Dữ liệu cũ **không hiển thị**: danh sách 11 điểm tái chế chưa xác minh (`RECYCLING_CENTERS`) và các "tin báo chí" `CURATED_VERIFIED_NEWS_REPORTS` trong `news_crawler.py` (link không kiểm chứng được, gắn tên báo thật). Cần nhóm quyết định xóa hay xác minh.
 - **Firewall:** nếu điện thoại không mở được, cho phép cổng: `sudo ufw allow 8000/tcp` (khi ufw đang bật).
-- **Tự chọn thành phố (ADR D11):** thứ tự là nút "Dùng vị trí của tôi" > GPS trong ảnh > ô chọn. Ô chọn luôn hiện và luôn thắng.
-  - Trình duyệt chỉ cho lấy vị trí trên **HTTPS hoặc localhost**. Điện thoại mở `http://<IP-LAN>:8000` sẽ thấy thông báo và phải chọn thành phố bằng tay.
-  - Nhiều điện thoại (iOS Safari, Android 10 trở lên) tự xóa GPS khi chọn ảnh qua trình duyệt, nên GPS trong ảnh thường chỉ có khi gửi ảnh từ máy tính.
-  - Trên điện thoại đã ghép đôi, thành phố luôn theo màn hình lớn.
-  - Ranh giới thành phố nằm trong `configs/city_regions.json`, dựng lại bằng `scripts/build_city_regions.py` (cần mạng, chỉ chạy tay).
+- **Tự chọn thành phố (ADR D11):** thứ tự là nút "Dùng vị trí của tôi" > GPS trong ảnh > ô chọn. Ô chọn luôn hiện và luôn thắng. Đổi thành phố chỉ ánh xạ lại thùng, không chạy lại model. Ranh giới thành phố nằm trong `configs/city_regions.json`, dựng lại bằng `scripts/build_city_regions.py` (cần mạng, chỉ chạy tay).
+
+### Demo vị trí: GPS trên laptop, điện thoại chọn tay
+
+Dự án **không làm HTTPS cho điện thoại** (quyết định 05/12/2026, xem `docs/HUONG_PHAT_TRIEN.md`). Trình duyệt chỉ cấp vị trí trên HTTPS hoặc `localhost`, nên phần vị trí chỉ demo trên laptop:
+
+1. **Vị trí của máy:** trên laptop mở `http://localhost:8000/#/classify`, bấm **Dùng vị trí của tôi** rồi cho phép.
+   - Muốn demo một thành phố khác chỗ đang ngồi thì giả lập vị trí bằng Chrome DevTools: mở menu ⋮ > More tools > **Sensors** > Location, nhập tọa độ (ví dụ Nagasaki `32.7524, 129.8697`, Yokkaichi `34.9653, 136.6245`, Hội An `15.8801, 108.338`), rồi bấm lại nút.
+2. **GPS trong ảnh:** trên laptop bấm **Chọn ảnh** và chọn một ảnh còn GPS (ảnh chép thẳng từ điện thoại qua cáp hoặc Google Photos "tải bản gốc"). Thành phố tự đổi và nhãn nguồn ghi "Theo vị trí trong ảnh".
+   - Chọn ảnh có GPS ở Hội An hoặc Tam Kỳ để thấy ghi chú về Quảng Nam cũ.
+3. **Ngoài vùng hỗ trợ:** giả lập vị trí ở Huế hoặc Hà Nội. Trang báo "chưa có bộ quy định cho khu vực này" và đưa con trỏ về ô chọn.
+4. **Điện thoại:** luôn **chọn thành phố bằng tay**.
+   - Mở trực tiếp `http://<IP-LAN>:8000` mà bấm nút vị trí thì trang báo cần HTTPS hoặc localhost.
+   - Điện thoại đã ghép đôi theo thành phố của màn hình lớn.
+   - Nhiều điện thoại (iOS Safari, Android 10 trở lên) tự xóa GPS khi chọn ảnh qua trình duyệt.
 - Chế độ phát triển (`npm run dev`, cổng 5173) vẫn dùng được, nhưng qua proxy Vite mọi request đều là localhost nên **không có mã truy cập**: chỉ dùng trong mạng tin cậy.
 
 ### Nhánh nhận diện mở rộng (Grounding DINO)

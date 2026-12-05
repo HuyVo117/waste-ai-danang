@@ -162,7 +162,7 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
   - `/api/decision/contribute` mã hóa lại ảnh trước khi lưu, nên không còn EXIF hay GPS. Trước đây route này lưu nguyên byte gốc, kể cả GPS. Route cũng bỏ mọi khóa giống tọa độ trong `meta`.
   - Giao diện ghi rõ vị trí được dùng để làm gì.
 - **Giới hạn:**
-  - Trình duyệt chỉ cấp vị trí trên HTTPS hoặc localhost, nên điện thoại truy cập qua `http://IP-LAN` phải chọn tay.
+  - Trình duyệt chỉ cấp vị trí trên HTTPS hoặc localhost, nên điện thoại truy cập qua `http://IP-LAN` phải chọn tay. **Quyết định 05/12: không làm HTTPS cho điện thoại.** Demo GPS trên laptop qua localhost (kịch bản trong `docs/LOCAL_SETUP.md`), điện thoại chọn tay. Mục này đã ghi vào `docs/HUONG_PHAT_TRIEN.md`.
   - iOS và Android thường xóa GPS khi chọn ảnh qua trình duyệt.
   - Điện thoại đã ghép đôi luôn theo thành phố của màn hình lớn.
   - Không đoán quốc gia từ nội dung ảnh: phần StreetCLIP/GeoCLIP đã bị bỏ theo yêu cầu ngày 05/12.

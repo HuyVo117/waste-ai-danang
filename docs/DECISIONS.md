@@ -128,3 +128,28 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
   - Mỗi ảnh mang một session (buổi chụp hoặc địa điểm), ghi trong `data/openvocab_test/manifest.json`. Một session chỉ được nằm ở một phần: dev hoặc test.
   - Ảnh từ dataset ngoài (`import-external`) chỉ được vào dev và bắt buộc có giấy phép và link. Nhãn gốc của dataset không được dùng; nhóm gán lại.
   - Dataset nằm trong dữ liệu pretrain của Grounding DINO bị từ chối. Vì vậy tập test chỉ gồm ảnh nhóm tự chụp.
+
+### D11: Tự xác định thành phố cho bộ luật, xử lý ngay trên máy người dùng (05/12/2026)
+
+- **Thứ tự nguồn, dừng ở nguồn đầu tiên cho ra kết quả:**
+  1. vị trí của máy, chỉ khi người dùng bấm "Dùng vị trí của tôi";
+  2. GPS trong EXIF của ảnh, đọc từ file gốc trên trình duyệt trước khi nén;
+  3. ô chọn thành phố.
+
+  Ô chọn luôn hiển thị, và một lựa chọn bằng tay thắng cả hai nguồn kia. Bấm lại nút vị trí là một yêu cầu mới, nên nó thắng lựa chọn tay trước đó. Đổi thành phố khi đang có kết quả thì ảnh được phân tích lại.
+- **Đổi tọa độ ra thành phố hoàn toàn offline, trên trình duyệt:**
+  - Dùng polygon ranh giới hành chính của OpenStreetMap: Đà Nẵng **sau sáp nhập 01/07/2025, gồm cả Quảng Nam cũ**, Nagasaki-shi và Yokkaichi-shi.
+  - Polygon được rút gọn khoảng 300 m và lưu ở `configs/city_regions.json` (ODbL; ghi công trên giao diện).
+  - Đã kiểm 27 điểm mốc, gồm các địa phương giáp ranh: Lăng Cô, Dung Quất, Togitsu, Nagayo, Suzuka, Kuwana…
+  - Lúc chạy không gọi dịch vụ nào. File chỉ được dựng lại bằng tay qua `scripts/build_city_regions.py`.
+  - Ngoài vùng hỗ trợ thì báo "chưa có bộ quy định cho khu vực này" và đưa người dùng về ô chọn.
+- **Quyền riêng tư:**
+  - Tọa độ chỉ tồn tại trong lời gọi hàm, không vào state, không lưu, không gửi đi. Chỉ lưu `city_id` (localStorage `waste-city`).
+  - Ảnh tải lên đã được nén lại bằng canvas nên không còn EXIF.
+  - `/api/decision/contribute` mã hóa lại ảnh trước khi lưu, nên không còn EXIF hay GPS. Trước đây route này lưu nguyên byte gốc, kể cả GPS. Route cũng bỏ mọi khóa giống tọa độ trong `meta`.
+  - Giao diện ghi rõ vị trí được dùng để làm gì.
+- **Giới hạn:**
+  - Trình duyệt chỉ cấp vị trí trên HTTPS hoặc localhost, nên điện thoại truy cập qua `http://IP-LAN` phải chọn tay.
+  - iOS và Android thường xóa GPS khi chọn ảnh qua trình duyệt.
+  - Điện thoại đã ghép đôi luôn theo thành phố của màn hình lớn.
+  - Không đoán quốc gia từ nội dung ảnh: phần StreetCLIP/GeoCLIP đã bị bỏ theo yêu cầu ngày 05/12.

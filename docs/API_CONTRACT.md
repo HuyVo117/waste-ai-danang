@@ -292,7 +292,7 @@ Latency `/analyze` trên CPU 0,16–0,43 s/ảnh với 1–4 vật (lần đầu
 - `GET /api/pair/qr.svg?data=<url http(s)>`, `GET /api/pair/lan`.
 - Bộ nhớ: tối đa 50 phiên, 5 kết quả/phiên, hết hạn 3 giờ, **không ghi đĩa**.
 
-`POST /api/decision/contribute` (multipart `file`, `consent=true`, `meta` JSON object) → lưu ảnh + JSON vào `data/contributions/`, `never_test: true`.
+`POST /api/decision/contribute` (multipart `file`, `consent=true`, `meta` JSON object) → lưu ảnh + JSON vào `data/contributions/`, `never_test: true`. Ảnh được xoay theo EXIF rồi mã hóa lại, **không giữ EXIF, GPS hay metadata nào** (`metadata_removed: true`). Khóa giống tọa độ trong `meta` (`lat`, `lon`, `gps`, `location`…) bị bỏ ở mọi cấp; chỉ giữ `city`.
 `GET /api/demo/scorecards`: tóm tắt `eval/scorecards/*.json`; tập tên `smoke*` được đánh dấu không chính thức.
 Mã truy cập LAN: `WASTE_ACCESS_CODE` (≥ 12 ký tự) bật middleware `lan_access.py`; client loopback được miễn.
 
@@ -303,6 +303,9 @@ Mã truy cập LAN: `WASTE_ACCESS_CODE` (≥ 12 ký tự) bật middleware `lan_
 - `POST /api/decision/resolve` với `{group, city, answer}` cho thành phố Nhật; pin dùng `group: "battery"`.
 - `GET /api/decision/lookup?city=&q=` → tra danh mục vật của thành phố theo tên Việt, bí danh hoặc tên Nhật (không phân biệt dấu).
 - Phiên ghép đôi nhớ thành phố: `POST /api/pair/sessions?city=`; ảnh mẫu: `POST /api/demo/set/{id}/analyze?city=` (replay ánh xạ lại từ quyết định đã lưu).
+- `GET /api/decision/regions` (ADR D11) → `{version, source, license, coordinates, cities: {<id>: {osm_relation, bbox: [minLon, minLat, maxLon, maxLat], polygons: [[outer, holes...]]}}}`.
+  - Đây là ranh giới rút gọn của từng thành phố, lấy từ OpenStreetMap (ODbL).
+  - Trình duyệt tự đổi tọa độ ra thành phố trên máy, không gọi dịch vụ ngoài. Server **không bao giờ nhận tọa độ**: client chỉ gửi `?city=<id>`.
 
 ## Nhánh mở rộng (05/12/2026, ADR D9)
 

@@ -286,3 +286,16 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16
 .bin-list { margin-top: 18px; }
 .bin-list summary { cursor: pointer; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
 .city-pick select { width: auto; margin: 0; padding: 6px 8px; min-height: 40px; font-weight: 600; color: var(--ink); }
+
+/* City bar: picker, location button, source and notice (ADR D11) */
+.citybar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.btn-small { min-height: 40px; padding: 6px 12px; font-size: .92rem; }
+.city-source { font-size: .85rem; color: var(--muted); }
+.city-pick-attention select { outline: 3px solid var(--confirm-line); outline-offset: 2px; }
+.city-notice { margin: 8px 0 0; font-size: .92rem; color: var(--text); max-width: var(--measure); }
+.city-notice-act { padding: 8px 12px; border-left: 4px solid var(--confirm-line); background: var(--confirm-bg); }
+.city-why { margin-top: 6px; font-size: .88rem; color: var(--muted); max-width: var(--measure); }
+.city-why summary { cursor: pointer; width: fit-content; }
+.city-why p { margin: 6px 0 0; }
+.linklike { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.result > .city-notice { margin: 0 0 12px; }

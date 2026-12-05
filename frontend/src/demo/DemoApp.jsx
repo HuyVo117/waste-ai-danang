@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import '@fontsource/be-vietnam-pro/400.css';
 import '@fontsource/be-vietnam-pro/500.css';
 import '@fontsource/be-vietnam-pro/700.css';
+import CityBar from './CityBar.jsx';
 import ClassifyPage from './ClassifyPage.jsx';
 import CollectPage from './CollectPage.jsx';
 import DisplayPage from './DisplayPage.jsx';
@@ -9,6 +10,7 @@ import HistoryPage from './HistoryPage.jsx';
 import { EvalPage, ModelPage } from './InfoPages.jsx';
 import MapPage from './MapPage.jsx';
 import { CloseIcon, MenuIcon } from './icons.jsx';
+import { NEEDS_CHOICE, applyLocation, cityAt, cityNames, geolocationStatus, noticeText } from './location.mjs';
 import { DEFAULT_CITY, hashRoute } from './logic.mjs';
 import { api } from './api.js';
 import './demo.css';
@@ -29,10 +31,19 @@ export default function DemoApp() {
   const [route, setRoute] = useState(() => hashRoute(window.location.hash));
   const [menu, setMenu] = useState(false);
   const [cities, setCities] = useState([]);
-  const [cityId, setCityId] = useState(() => { try { return localStorage.getItem('waste-city') || DEFAULT_CITY; } catch { return DEFAULT_CITY; } });
+  const [regions, setRegions] = useState(null);
+  // Only a city id is kept (state and localStorage); coordinates stay inside the lookup calls (ADR D11).
+  const [loc, setLoc] = useState(() => {
+    let saved = null;
+    try { saved = localStorage.getItem('waste-city'); } catch { /* storage blocked: start from the default */ }
+    return { cityId: saved || DEFAULT_CITY, source: saved ? 'saved' : 'default', notice: null };
+  });
+  const locRef = useRef(loc);
+  const [locating, setLocating] = useState(false);
   const [phoneCity, setPhoneCity] = useState(null);
   useEffect(() => {
     api('/api/decision/cities').then((r) => setCities(r.cities)).catch(() => setCities([]));
+    api('/api/decision/regions').then(setRegions).catch(() => setRegions(null));
   }, []);
   useEffect(() => {   // a phone follows the city of the big screen's session
     if (route.page !== 'phone' || !route.pairId) return undefined;
@@ -41,9 +52,33 @@ export default function DemoApp() {
       .then((r) => setPhoneCity(r.city)).catch(() => setPhoneCity(null));
     return () => controller.abort();
   }, [route.page, route.pairId]);
-  function pickCity(id) {
-    setCityId(id);
-    try { localStorage.setItem('waste-city', id); } catch { /* per-device convenience only */ }
+  /** Apply a location event; returns the city id to use right now (the photo flow needs it synchronously). */
+  function updateLocation(event) {
+    const next = applyLocation(locRef.current, event);
+    locRef.current = next;
+    setLoc(next);
+    try { localStorage.setItem('waste-city', next.cityId); } catch { /* per-device convenience only */ }
+    return next.cityId;
+  }
+  function locateDevice() {
+    const secure = window.isSecureContext;
+    const available = 'geolocation' in navigator;
+    if (!secure || !available) { updateLocation({ type: 'device', status: geolocationStatus({ secure, available }) }); return; }
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition((position) => {
+      setLocating(false);
+      const id = regions ? cityAt(position.coords.latitude, position.coords.longitude, regions) : null;
+      updateLocation({ type: 'device', status: !regions ? 'unavailable' : id ? 'ok' : 'outside', cityId: id });
+    }, (err) => {
+      setLocating(false);
+      updateLocation({ type: 'device', status: geolocationStatus({ secure, available, errorCode: err.code }) });
+    }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 10 * 60 * 1000 });
+  }
+  /** GPS read from a chosen photo (or null) -> city id for that photo's analysis. */
+  function photoLocation(gps) {
+    if (!gps || !regions) return updateLocation({ type: 'photo', status: 'none' });
+    const id = cityAt(gps.lat, gps.lon, regions);
+    return updateLocation({ type: 'photo', status: id ? 'ok' : 'outside', cityId: id });
   }
   useEffect(() => {
     const onHash = () => { setRoute(hashRoute(window.location.hash)); setMenu(false); window.scrollTo(0, 0); };
@@ -60,7 +95,7 @@ export default function DemoApp() {
   }
 
   const phone = route.page === 'phone';
-  const activeId = phone ? (phoneCity || DEFAULT_CITY) : cityId;
+  const activeId = phone ? (phoneCity || DEFAULT_CITY) : loc.cityId;
   const city = cities.find((c) => c.id === activeId) || null;
   return <div className={`app${phone ? ' app-phone' : ''}`}>
     <a className="skip" href="#main">Bỏ qua menu</a>
@@ -78,15 +113,13 @@ export default function DemoApp() {
         </nav>
       </>}
     </header>
-    {!phone && cities.length > 1 && ['classify', 'display'].includes(route.page) && <div className="citybar">
-      <label className="city-pick">Phân loại theo quy định của
-        <select value={cityId} onChange={(e) => pickCity(e.target.value)}>
-          {cities.map((c) => <option key={c.id} value={c.id}>{c.name_vi}{c.country === 'JP' ? ' (Nhật Bản)' : ''}</option>)}
-        </select>
-      </label>
-    </div>}
+    {!phone && cities.length > 1 && ['classify', 'display'].includes(route.page) &&
+      <CityBar cities={cities} loc={loc} locating={locating} onLocate={locateDevice}
+        onManual={(id) => updateLocation({ type: 'manual', cityId: id })} />}
     <main id="main">
-      {(route.page === 'classify' || phone) && <ClassifyPage key={activeId} pairId={phone ? route.pairId : null} city={city} />}
+      {(route.page === 'classify' || phone) && <ClassifyPage pairId={phone ? route.pairId : null} city={city}
+        onPhotoLocation={phone ? null : photoLocation}
+        locationNote={phone ? null : { text: noticeText(loc.notice, cityNames(cities), loc.cityId), act: NEEDS_CHOICE.has(loc.notice?.kind) }} />}
       {route.page === 'display' && <DisplayPage city={city} />}
       {route.page === 'history' && <HistoryPage />}
       {route.page === 'map' && <MapPage />}

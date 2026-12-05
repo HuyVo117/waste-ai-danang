@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import BinStrip from './BinStrip.jsx';
+import { CityNote } from './CityBar.jsx';
 import DemoGallery from './DemoGallery.jsx';
 import ResultView from './ResultView.jsx';
 import { api, prepareImage } from './api.js';
 import { thumbnail, upsertHistory } from './history.js';
 import { CameraIcon, PhotoIcon } from './icons.jsx';
+import { gpsFromFile } from './location.mjs';
 import { binText, replaceDecision } from './logic.mjs';
 
 const SUSPICIONS = [
@@ -72,7 +74,7 @@ function Lookup({ city }) {
   </section>;
 }
 
-export default function ClassifyPage({ pairId = null, city = null }) {
+export default function ClassifyPage({ pairId = null, city = null, onPhotoLocation = null, locationNote = null }) {
   const cityId = city?.id || 'danang';
   const [photo, setPhoto] = useState(null);       // {file, url, width, height} of a camera/gallery photo
   const [result, setResult] = useState(null);
@@ -85,6 +87,8 @@ export default function ClassifyPage({ pairId = null, city = null }) {
   const gallery = useRef(null);
   const job = useRef(0);
   const entry = useRef({ id: '', thumb: null, source: '' });
+  const lastInput = useRef(null);                 // {kind: 'photo', prepared} | {kind: 'demo', item}
+  const analysedCity = useRef(null);              // city of the result on screen
 
   useEffect(() => () => { if (photo?.url) URL.revokeObjectURL(photo.url); }, [photo]);
 
@@ -93,46 +97,65 @@ export default function ClassifyPage({ pairId = null, city = null }) {
     upsertHistory(body, entry.current);
   }
 
-  async function choose(file) {
-    if (!file) return;
+  /** Analyse a photo or demo item for one city; fresh = a new picture (new history entry). */
+  async function run(input, useCity, fresh) {
     const my = ++job.current;
-    setError(''); setResult(null); setConsent('none'); setStatus('preparing');
+    setError(''); setResult(null); setConsent('none'); setStatus('analysing');
     try {
-      const prepared = await prepareImage(file);
-      if (my !== job.current) return;
-      setPhoto(prepared); setImageUrl(prepared.url); setStatus('analysing');
-      const form = new FormData(); form.append('file', prepared.file);
       let body;
-      if (pairId) {
-        const e = await api(`/api/pair/sessions/${encodeURIComponent(pairId)}/analyze?source=phone`, { method: 'POST', form });
-        if (my !== job.current) return;
-        setSeq(e.seq); body = e.result;
+      if (input.kind === 'photo') {
+        const form = new FormData(); form.append('file', input.prepared.file);
+        if (pairId) {
+          const e = await api(`/api/pair/sessions/${encodeURIComponent(pairId)}/analyze?source=phone`, { method: 'POST', form });
+          if (my !== job.current) return;
+          setSeq(e.seq); body = e.result;
+        } else {
+          body = await api(`/api/decision/analyze?city=${encodeURIComponent(useCity)}`, { method: 'POST', form });
+        }
       } else {
-        body = await api(`/api/decision/analyze?city=${encodeURIComponent(cityId)}`, { method: 'POST', form });
+        const path = pairId ? `/api/pair/sessions/${encodeURIComponent(pairId)}/demo/${input.item.id}`
+          : `/api/demo/set/${input.item.id}/analyze?city=${encodeURIComponent(useCity)}`;
+        const e = await api(path, { method: 'POST' });
         if (my !== job.current) return;
+        if (pairId) setSeq(e.seq);
+        body = pairId ? e.result : e;
       }
+      if (my !== job.current) return;
+      lastInput.current = input; analysedCity.current = useCity;
       setResult(body); setStatus('done');
-      remember(body, prepared.url, 'photo');
+      if (fresh) remember(body, input.kind === 'photo' ? input.prepared.url : input.item.image_url, input.kind === 'photo' ? 'photo' : 'demo');
+      else if (entry.current.id) upsertHistory(body, entry.current);
     } catch (err) {
       if (my === job.current) { setError(err.message); setStatus('error'); }
     }
   }
 
-  async function pickDemo(item) {
+  async function choose(file) {
+    if (!file) return;
     const my = ++job.current;
-    setError(''); setResult(null); setConsent('none'); setPhoto(null); setImageUrl(item.image_url); setStatus('analysing');
+    setError(''); setResult(null); setConsent('none'); setStatus('preparing');
     try {
-      const path = pairId ? `/api/pair/sessions/${encodeURIComponent(pairId)}/demo/${item.id}` : `/api/demo/set/${item.id}/analyze?city=${encodeURIComponent(cityId)}`;
-      const body = await api(path, { method: 'POST' });
+      // GPS is read from the original file (the re-encoded upload carries no EXIF) and only turned into a city.
+      const [gps, prepared] = await Promise.all([onPhotoLocation ? gpsFromFile(file) : null, prepareImage(file)]);
       if (my !== job.current) return;
-      const shown = pairId ? body.result : body;
-      if (pairId) setSeq(body.seq);
-      setResult(shown); setStatus('done');
-      remember(shown, item.image_url, 'demo');
+      setPhoto(prepared); setImageUrl(prepared.url);
+      const useCity = onPhotoLocation ? onPhotoLocation(gps) : cityId;
+      await run({ kind: 'photo', prepared }, useCity, true);
     } catch (err) {
       if (my === job.current) { setError(err.message); setStatus('error'); }
     }
   }
+
+  function pickDemo(item) {
+    setPhoto(null); setImageUrl(item.image_url);
+    run({ kind: 'demo', item }, cityId, true);
+  }
+
+  // The city changed (picker, location button): analyse the picture on screen again for that city.
+  useEffect(() => {
+    if (pairId || !lastInput.current || analysedCity.current === cityId) return;
+    run(lastInput.current, cityId, false);
+  }, [cityId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function resolve(index, request) {
     let next;
@@ -153,7 +176,7 @@ export default function ClassifyPage({ pairId = null, city = null }) {
       const form = new FormData();
       form.append('file', photo.file);
       form.append('consent', 'true');
-      form.append('meta', JSON.stringify({ via: pairId ? 'phone_paired' : 'web',
+      form.append('meta', JSON.stringify({ via: pairId ? 'phone_paired' : 'web', city: result.city?.id || null,
         objects: result.objects.map((o) => ({ group: o.decision.group, state: o.decision.state, answers: o.answers || null })) }));
       await api('/api/decision/contribute', { method: 'POST', form });
       setConsent('sent');
@@ -187,12 +210,13 @@ export default function ClassifyPage({ pairId = null, city = null }) {
     {error && <p role="alert" className="error">{error}</p>}
     {!result && busy && imageUrl && <img className="preview" src={imageUrl} alt="Ảnh đang được phân tích" />}
 
-    {result && <ResultView imageUrl={imageUrl} result={result} onResolve={resolve} />}
+    {result && <ResultView imageUrl={imageUrl} result={result} onResolve={resolve}
+      note={locationNote?.text ? <CityNote text={locationNote.text} act={locationNote.act} /> : null} />}
 
     {result && photo && <section className="consent" aria-label="Gửi ảnh cho nhóm">
       {consent === 'none' && <button type="button" className="btn btn-line" onClick={() => setConsent('asking')}>Gửi ảnh này cho nhóm phát triển</button>}
       {consent === 'asking' && <div className="consent-box">
-        <p>Ảnh và câu trả lời của bạn sẽ được lưu trên máy chủ của nhóm để người duyệt gán nhãn, và có thể được dùng để huấn luyện lại model. Ảnh không dùng làm tập kiểm thử. Đừng gửi ảnh có mặt người, biển số xe hay giấy tờ.</p>
+        <p>Ảnh và câu trả lời của bạn sẽ được lưu trên máy chủ của nhóm để người duyệt gán nhãn, và có thể được dùng để huấn luyện lại model. Ảnh không dùng làm tập kiểm thử. Ảnh được lưu không kèm thông tin EXIF hay vị trí GPS, chỉ kèm tên thành phố. Đừng gửi ảnh có mặt người, biển số xe hay giấy tờ.</p>
         <button type="button" className="btn btn-ink" onClick={contribute}>Đồng ý gửi</button>
         <button type="button" className="btn btn-line" onClick={() => setConsent('none')}>Không gửi</button>
       </div>}

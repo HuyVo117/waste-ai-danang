@@ -21,6 +21,12 @@ def cities():
     return {'default': city_rules.DEFAULT_CITY, 'cities': city_rules.cities()}
 
 
+@router.get('/regions')
+def regions():
+    """City boundaries for the browser to turn a location into a city offline; no coordinates come back here."""
+    return city_rules.regions()
+
+
 @router.get('/lookup')
 def lookup(city: str = Query(..., max_length=30), q: str = Query(..., min_length=1, max_length=60)):
     if city == city_rules.DEFAULT_CITY:
@@ -191,6 +197,25 @@ def analyze(file: UploadFile = File(...), city: str = Query('danang', max_length
 
 CONTRIBUTIONS_DIR = de.ROOT / 'data/contributions'
 MAX_META_BYTES = 20000
+LOCATION_KEYS = {'lat', 'lng', 'lon', 'long', 'latitude', 'longitude', 'gps', 'coords', 'coordinates', 'location', 'position', 'geo'}
+
+
+def strip_metadata(image) -> bytes:
+    """Re-encode the (already EXIF-rotated) pixels: no EXIF, GPS, XMP, maker notes or ICC text survive (ADR D11)."""
+    import io
+    out = io.BytesIO()
+    image.convert('RGB').save(out, format='JPEG', quality=95)
+    image.close()
+    return out.getvalue()
+
+
+def drop_location(value):
+    """Only the city id may be kept: any coordinate-like key in client metadata is dropped, at any depth."""
+    if isinstance(value, dict):
+        return {k: drop_location(v) for k, v in value.items() if str(k).lower() not in LOCATION_KEYS}
+    if isinstance(value, list):
+        return [drop_location(v) for v in value]
+    return value
 
 
 @router.post('/contribute')
@@ -212,15 +237,16 @@ def contribute(file: UploadFile = File(...), consent: str = Form(...), meta: str
             raise HTTPException(400, 'Thông tin kèm ảnh phải là object.')
         contents = read_upload(file)
         from .main import validate_legacy_image
-        image, _, _ = validate_legacy_image(contents, file.filename)
-        image.close()
-        digest = hashlib.sha256(contents).hexdigest()
+        image, _, _ = validate_legacy_image(contents, file.filename)   # EXIF rotation already applied
+        stored = strip_metadata(image)
+        digest = hashlib.sha256(stored).hexdigest()
         now = datetime.now(timezone.utc)
         folder = CONTRIBUTIONS_DIR / now.strftime('%Y-%m-%d')
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / f'{digest[:16]}.jpg').write_bytes(contents)
+        (folder / f'{digest[:16]}.jpg').write_bytes(stored)
         record = {'sha256': digest, 'received_at': now.isoformat(timespec='seconds'), 'consent': True,
-                  'purpose': 'review_queue_only', 'never_test': True, 'source': 'user_contribution', 'meta': meta_obj}
+                  'purpose': 'review_queue_only', 'never_test': True, 'source': 'user_contribution',
+                  'metadata_removed': True, 'meta': drop_location(meta_obj)}
         (folder / f'{digest[:16]}.json').write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding='utf-8')
         return {'saved': True, 'id': digest[:16], 'purpose': 'review_queue_only'}
     finally:

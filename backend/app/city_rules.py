@@ -19,6 +19,7 @@ import yaml
 from .decision_engine import ROOT, Decision, Question, engine
 
 CITY_DIR = ROOT / 'configs/cities'
+REGIONS_PATH = ROOT / 'configs/city_regions.json'
 DEFAULT_CITY = 'danang'
 ITEM_KEYS = {'name_vi', 'aliases', 'name_local', 'bin', 'parts', 'unknown', 'howto', 'note', 'detail_unverified'}
 
@@ -222,3 +223,23 @@ def resolve_open(city_id: str, concept: str, answer: str | None) -> Decision:
     if item not in city(city_id)['items']:
         raise ValueError(f'open_vocab config maps {concept} to unknown item {item} for {city_id}')
     return item_decision(city(city_id), item, group, label, hazard=c['danang'] == 'hazard', reasons=['user_confirmed_suggestion'])
+
+
+@lru_cache(maxsize=1)
+def _regions(mtime_ns: int) -> dict:
+    import json
+    data = json.loads(REGIONS_PATH.read_text(encoding='utf-8'))
+    known = {c['id'] for c in cities()}
+    for city_id, region in data['cities'].items():
+        if city_id not in known:
+            raise ValueError(f'city_regions.json: {city_id} has no rule set')
+        if not region['polygons'] or any(len(polygon[0]) < 4 for polygon in region['polygons']):
+            raise ValueError(f'city_regions.json: {city_id} has an empty polygon')
+    return data
+
+
+def regions() -> dict:
+    """Simplified city boundaries (OpenStreetMap, ODbL) for the browser's offline coordinate -> city lookup
+    (ADR D11). Coordinates never reach the server; this only ships the polygons."""
+    return _regions(REGIONS_PATH.stat().st_mtime_ns)
+

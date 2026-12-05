@@ -74,7 +74,7 @@ function NothingFound({ result }) {
   </div>;
 }
 
-export default function ResultView({ imageUrl, result, onResolve, large = false }) {
+export default function ResultView({ imageUrl, result, onResolve, large = false, note = null }) {
   const [selected, setSelected] = useState(null);
   const top = useRef(null);
   // a new photo scrolls into view (on a phone it sits below the capture controls); answers do not
@@ -91,6 +91,7 @@ export default function ResultView({ imageUrl, result, onResolve, large = false 
   const waitingText = [tally.pending ? `${tally.pending} vật cần bạn trả lời` : '', tally.review ? `${tally.review} vật cần người kiểm tra` : '']
     .filter(Boolean).join(', ');
   return <section ref={top} className={`result${large ? ' result-large' : ''}`} aria-label="Kết quả phân loại">
+    {note}
     {result.replay && <p className={`notice ${result.replay.stale ? 'tone-hazard' : 'tone-review'}`}>
       Kết quả tính sẵn cho ảnh mẫu{result.replay.reason === 'live_model_unavailable' ? ', vì model đang không chạy được' : ''}.
       {result.replay.stale ? ' Kết quả này tính bằng phiên bản model khác bản đang cài.' : ''}

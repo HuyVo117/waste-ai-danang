@@ -39,6 +39,11 @@ scripts/run_demo.sh          # build giao diện nếu cần, chạy app + API t
 - **Giao diện** (`frontend/src/demo/`, thiết kế "Biển báo đô thị", font Be Vietnam Pro đóng gói offline): Phân loại, Màn hình lớn, Lịch sử (lưu trong trình duyệt, không gửi máy chủ), Bản đồ rác (chỉ phản ánh thật; 6 điểm nạp sẵn đánh dấu `is_sample` và ẩn mặc định; bản đồ nền cần Internet), Thu gom và nguy hại (chỉ điểm có nguồn), Đánh giá, Về model. Giao diện MobileNet cũ ở `#/legacy`, không xóa.
 - Dữ liệu cũ **không hiển thị**: danh sách 11 điểm tái chế chưa xác minh (`RECYCLING_CENTERS`) và các "tin báo chí" `CURATED_VERIFIED_NEWS_REPORTS` trong `news_crawler.py` (link không kiểm chứng được, gắn tên báo thật). Cần nhóm quyết định xóa hay xác minh.
 - **Firewall:** nếu điện thoại không mở được, cho phép cổng: `sudo ufw allow 8000/tcp` (khi ufw đang bật).
+- **Tự chọn thành phố (ADR D11):** thứ tự là nút "Dùng vị trí của tôi" > GPS trong ảnh > ô chọn. Ô chọn luôn hiện và luôn thắng.
+  - Trình duyệt chỉ cho lấy vị trí trên **HTTPS hoặc localhost**. Điện thoại mở `http://<IP-LAN>:8000` sẽ thấy thông báo và phải chọn thành phố bằng tay.
+  - Nhiều điện thoại (iOS Safari, Android 10 trở lên) tự xóa GPS khi chọn ảnh qua trình duyệt, nên GPS trong ảnh thường chỉ có khi gửi ảnh từ máy tính.
+  - Trên điện thoại đã ghép đôi, thành phố luôn theo màn hình lớn.
+  - Ranh giới thành phố nằm trong `configs/city_regions.json`, dựng lại bằng `scripts/build_city_regions.py` (cần mạng, chỉ chạy tay).
 - Chế độ phát triển (`npm run dev`, cổng 5173) vẫn dùng được, nhưng qua proxy Vite mọi request đều là localhost nên **không có mã truy cập**: chỉ dùng trong mạng tin cậy.
 
 ### Nhánh nhận diện mở rộng (Grounding DINO)

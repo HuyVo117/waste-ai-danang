@@ -67,7 +67,7 @@ Quy ước nhãn:
 ## Đưa ảnh vào
 
 ```bash
-backend/.venv-linux/bin/python eval/run_openvocab_eval.py prepare --src <thư mục ảnh của một buổi> --split test
+backend/.venv-linux/bin/python eval/run_openvocab_eval.py prepare --src <thư mục ảnh của một buổi> --split test --session "06/12 Hoa Khanh"
 ```
 
 Lệnh này làm các việc sau:

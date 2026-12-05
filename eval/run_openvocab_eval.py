@@ -8,8 +8,10 @@ the concepts (negative image); a missing label file is an error.
 Labelling rules: docs/OPENVOCAB_TEST_GUIDE.md (by hand only: no model output as a starting point).
 
   init     create the folders and classes.txt
-  prepare  copy photos into a split: EXIF rotation baked in, every metadata field (GPS) dropped
-  check    validate images and labels, count objects per class and split
+  prepare  copy one session's photos into a split (--session = place/outing, recorded in manifest.json):
+           EXIF rotation baked in, every metadata field (GPS) dropped
+  check    validate images and labels, count objects per class and split; a session may not be in
+           both dev and test, every image must be in the manifest
   lock     freeze both splits into eval/locks/<name>.lock (SHA-256 of every image and label)
   run      verify the lock; Grounding DINO once per image and prompt (cached under the data folder);
            4 variants = {demo prompt, + negative prompt} x {merged label, best phrase};
@@ -19,7 +21,7 @@ Labelling rules: docs/OPENVOCAB_TEST_GUIDE.md (by hand only: no model output as 
 
 Usage (repo root):
   backend/.venv-linux/bin/python eval/run_openvocab_eval.py init
-  backend/.venv-linux/bin/python eval/run_openvocab_eval.py prepare --src ~/Pictures/buoi1 --split test
+  backend/.venv-linux/bin/python eval/run_openvocab_eval.py prepare --src ~/Pictures/buoi1 --split test --session "2026-12-06 Hoa Khanh"
   backend/.venv-linux/bin/python eval/run_openvocab_eval.py check
   backend/.venv-linux/bin/python eval/run_openvocab_eval.py lock --name openvocab_test_v1
   backend/.venv-linux/bin/python eval/run_openvocab_eval.py run --lock eval/locks/openvocab_test_v1.lock
@@ -88,16 +90,40 @@ def cmd_init(data: Path = DATA) -> int:
     return 0
 
 
-def cmd_prepare(src: Path, split: str, data: Path = DATA) -> int:
-    """Photos -> split/images/<hash>.jpg, rotation baked in, no EXIF/GPS/maker notes kept."""
+def load_manifest(data: Path = DATA) -> list[dict]:
+    """One row per image ever imported: image, split, session, origin (own | external), source_name, added_at
+    (+ dataset, source_url, license for external images). Lives next to the images, never committed."""
+    path = data / 'manifest.json'
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else []
+
+
+def save_manifest(rows: list[dict], data: Path = DATA):
+    _write_json(data / 'manifest.json', rows)
+
+
+def clean_session(session: str) -> str:
+    session = (session or '').strip()
+    if not 1 <= len(session) <= 80 or not session.isprintable():
+        raise SystemExit('--session cần tên buổi chụp hoặc địa điểm, 1-80 ký tự (ví dụ "06/12 Hoa Khanh")')
+    return session
+
+
+def check_session_split(rows: list[dict], session: str, split: str):
+    other = sorted({r['split'] for r in rows if r['session'] == session and r['split'] != split})
+    if other:
+        raise SystemExit(f'Session "{session}" đã có ảnh ở {other[0]}/; một session chỉ được nằm ở một phần (dev hoặc test)')
+
+
+def ingest(src: Path, split: str, session: str, data: Path, origin: str, extra: dict | None = None) -> dict:
+    """Photos -> split/images/<hash>.jpg, rotation baked in, no EXIF/GPS/maker notes kept; manifest rows."""
     if split not in SPLITS:
         raise SystemExit('split phải là dev hoặc test')
     out = data / split / 'images'
     if not out.is_dir():
         raise SystemExit('Chưa có thư mục dữ liệu; chạy init trước')
+    rows = load_manifest(data)
+    check_session_split(rows, session, split)
     existing = {p.stem for s in SPLITS for p in (data / s / 'images').glob('*')}
-    log_path = data / 'prepare_log.json'
-    log = json.loads(log_path.read_text(encoding='utf-8')) if log_path.exists() else []
     added, duplicate, unreadable = 0, 0, []
     for path in sorted(p for p in Path(src).rglob('*') if p.suffix.lower() in IMG_EXT):
         try:
@@ -114,10 +140,18 @@ def cmd_prepare(src: Path, split: str, data: Path = DATA) -> int:
             continue
         (out / f'{name}.jpg').write_bytes(buf.getvalue())
         existing.add(name)
-        log.append({'split': split, 'image': f'{name}.jpg', 'source_name': path.name, 'at': _now()})
+        rows.append({'image': f'{name}.jpg', 'split': split, 'session': session, 'origin': origin,
+                     'source_name': path.name, 'added_at': _now()} | (extra or {}))
         added += 1
-    log_path.write_text(json.dumps(log, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(f'{split}: thêm {added} ảnh, bỏ {duplicate} ảnh trùng, {len(unreadable)} ảnh không đọc được {unreadable[:5]}')
+    save_manifest(rows, data)
+    print(f'{split} / session "{session}": thêm {added} ảnh, bỏ {duplicate} ảnh trùng, '
+          f'{len(unreadable)} ảnh không đọc được {unreadable[:5]}')
+    return {'added': added, 'duplicate': duplicate, 'unreadable': unreadable}
+
+
+def cmd_prepare(src: Path, split: str, session: str, data: Path = DATA) -> int:
+    """The group's own photos of one session (one place / one outing) into dev or test."""
+    ingest(src, split, clean_session(session), data, 'own')
     return 0
 
 
@@ -152,10 +186,13 @@ def parse_label(label: Path, width: int, height: int, nc: int):
 
 
 def scan(data: Path = DATA):
-    """-> ({split: [image dict]}, errors). Image dict: image, label, sha, w, h, gt_box, gt_cls."""
+    """-> ({split: [image dict]}, errors). Image dict: image, label, sha, w, h, gt_box, gt_cls, session, origin.
+    Every image must come from prepare/import-external (manifest row), stay in the split it was imported
+    into, and a session may not appear in both splits; external images only in dev."""
     names = classes()
     listed = data / 'classes.txt'
     errors = []
+    manifest = {r['image']: r for r in load_manifest(data)}
     if not listed.exists() or listed.read_text(encoding='utf-8').split() != names:
         errors.append('classes.txt thiếu hoặc khác thứ tự lớp hiện tại (chạy init)')
     splits, seen = {}, {}
@@ -178,6 +215,16 @@ def scan(data: Path = DATA):
                     errors.append(f'{split}/images/{image.name}: ảnh còn cờ xoay EXIF; đưa ảnh vào bằng lệnh prepare')
                     continue
                 width, height = im.size
+            row = manifest.get(image.name)
+            if row is None:
+                errors.append(f'{split}/images/{image.name}: không có trong manifest; đưa ảnh vào bằng prepare hoặc import-external')
+                continue
+            if row['split'] != split:
+                errors.append(f'{split}/images/{image.name}: manifest ghi {row["split"]}/; ảnh bị chuyển thư mục bằng tay')
+                continue
+            if row['origin'] == 'external' and split == 'test':
+                errors.append(f'test/images/{image.name}: ảnh từ dataset ngoài chỉ được nằm trong dev/')
+                continue
             digest = ev.sha256(image)
             if digest in seen:
                 errors.append(f'{split}/images/{image.name}: trùng ảnh {seen[digest]}')
@@ -186,8 +233,11 @@ def scan(data: Path = DATA):
             gt_box, gt_cls, bad = parse_label(label, width, height, len(names))
             errors += bad
             rows.append({'split': split, 'image': image, 'label': label, 'sha': digest, 'w': width, 'h': height,
-                         'gt_box': gt_box, 'gt_cls': gt_cls})
+                         'gt_box': gt_box, 'gt_cls': gt_cls, 'session': row['session'], 'origin': row['origin']})
         splits[split] = rows
+    sessions = {split: {r['session'] for r in rows} for split, rows in splits.items()}
+    for session in sorted(sessions.get('dev', set()) & sessions.get('test', set())):
+        errors.append(f'session "{session}" có ảnh ở cả dev/ và test/; chia theo session, không chia từng ảnh')
     if not splits.get('test'):
         errors.append('test/ chưa có ảnh')
     return splits, errors
@@ -205,7 +255,8 @@ def cmd_check(data: Path = DATA) -> int:
     names = classes()
     for split, rows in splits.items():
         per, negatives = counts(rows, len(names))
-        print(f'{split}: {len(rows)} ảnh, {negatives} ảnh không có vật, {per.sum()} vật')
+        n_sessions = len({r['session'] for r in rows})
+        print(f'{split}: {len(rows)} ảnh từ {n_sessions} session, {negatives} ảnh không có vật, {per.sum()} vật')
         for i, name in enumerate(names):
             flag = '' if per[i] >= MIN_SUPPORT else f'  (< {MIN_SUPPORT}: chưa đủ để kết luận)'
             print(f'  {i:2d} {name:16s} {per[i]:4d}{flag}')
@@ -222,7 +273,8 @@ def cmd_lock(name: str, data: Path = DATA, lock_dir: Path = ev.LOCK_DIR) -> int:
     if errors:
         raise SystemExit(f'{len(errors)} lỗi, ví dụ {errors[:3]}; chạy check và sửa trước khi đóng băng')
     items = [{'split': r['split'], 'image': ev.rel(r['image']), 'image_sha256': r['sha'],
-              'label': ev.rel(r['label']), 'label_sha256': ev.sha256(r['label'])}
+              'label': ev.rel(r['label']), 'label_sha256': ev.sha256(r['label']),
+              'session': r['session'], 'origin': r['origin']}
              for split in SPLITS for r in splits.get(split, [])]
     body = {'name': name, 'kind': 'openvocab_test', 'names': classes(), 'data_root': ev.rel(data), 'items': items}
     body['lock_sha256'] = hashlib.sha256(json.dumps(items, sort_keys=True).encode()).hexdigest()
@@ -407,7 +459,8 @@ def load_locked(lock: dict) -> dict:
             raise SystemExit(f'{errors[:3]}')
         splits.setdefault(item['split'], []).append({'split': item['split'], 'image': image, 'label': label,
                                                      'sha': item['image_sha256'], 'w': width, 'h': height,
-                                                     'gt_box': gt_box, 'gt_cls': gt_cls})
+                                                     'gt_box': gt_box, 'gt_cls': gt_cls,
+                                                     'session': item.get('session'), 'origin': item.get('origin')})
     return splits
 
 
@@ -430,6 +483,7 @@ def cmd_run(lock_path: Path, cache_dir: Path | None = None, card_dir: Path = ev.
         'kind': 'openvocab_eval', 'created_at': _now(), 'git_commit': _git(),
         'lock': {'name': lock['name'], 'lock_sha256': lock['lock_sha256'], 'path': ev.rel(lock_path)},
         'images': {s: len(v) for s, v in splits.items()},
+        'sessions': {s: len({im['session'] for im in v}) for s, v in splits.items()},
         'counts': {s: dict(zip(names, map(int, counts(v, len(names))[0]))) | {'_negative_images': counts(v, len(names))[1]}
                    for s, v in splits.items()},
         'model': {'artifact': ov.config()['artifact'], 'artifact_files_sha256': artifact_digest(),
@@ -475,7 +529,8 @@ def render(card: dict, names) -> str:
          '## Dữ liệu', '',
          f"Tập khóa `{card['lock']['name']}` (lock_sha256 `{card['lock']['lock_sha256'][:16]}`), gán nhãn tay theo "
          '`docs/OPENVOCAB_TEST_GUIDE.md`. ' + ', '.join(
-             f"{s}: {card['images'][s]} ảnh ({card['counts'][s]['_negative_images']} ảnh không có vật)" for s in SPLITS if s in card['images']) + '.', '',
+             f"{s}: {card['images'][s]} ảnh từ {card['sessions'][s]} session ({card['counts'][s]['_negative_images']} ảnh không có vật)"
+             for s in SPLITS if s in card['images']) + '. Dev và test không chung session nào.', '',
          '| Lớp | Tên | ' + ' | '.join(s for s in SPLITS if s in card['counts']) + ' |',
          '|---|---|' + '---:|' * sum(s in card['counts'] for s in SPLITS)]
     for n in names:
@@ -574,7 +629,9 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = parser.add_subparsers(dest='cmd', required=True)
     sub.add_parser('init')
-    pr = sub.add_parser('prepare'); pr.add_argument('--src', type=Path, required=True); pr.add_argument('--split', required=True, choices=SPLITS)
+    pr = sub.add_parser('prepare', help='ảnh nhóm tự chụp, một session (buổi chụp / địa điểm) mỗi lần')
+    pr.add_argument('--src', type=Path, required=True); pr.add_argument('--split', required=True, choices=SPLITS)
+    pr.add_argument('--session', required=True, help='tên buổi chụp hoặc địa điểm, ví dụ "2026-12-06 Hoa Khanh"')
     sub.add_parser('check')
     lk = sub.add_parser('lock'); lk.add_argument('--name', required=True)
     rn = sub.add_parser('run'); rn.add_argument('--lock', type=Path, required=True)
@@ -583,7 +640,7 @@ def main(argv=None) -> int:
     if args.cmd == 'init':
         return cmd_init()
     if args.cmd == 'prepare':
-        return cmd_prepare(args.src, args.split)
+        return cmd_prepare(args.src, args.split, args.session)
     if args.cmd == 'check':
         return cmd_check()
     if args.cmd == 'lock':

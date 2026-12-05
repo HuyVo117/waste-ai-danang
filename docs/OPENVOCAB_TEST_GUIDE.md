@@ -30,10 +30,23 @@ Quy ước nhãn:
 - Mỗi dòng có dạng `id cx cy w h`, các số đã chuẩn hóa về khoảng 0–1.
 - Ảnh không có vật nào thuộc 18 lớp vẫn phải có **file `.txt` rỗng**. Thiếu file nhãn thì lệnh `check` báo lỗi. Vì vậy "quên gán" và "ảnh không có vật" không bao giờ bị lẫn với nhau.
 
-## Chia dev và test
+## Chia dev và test theo session
 
-- Chia theo **buổi chụp hoặc địa điểm**, không chia ngẫu nhiên từng ảnh. Các ảnh chụp cùng một đống rác phải nằm cùng một phần, nếu không thì test bị lộ từ dev.
-- Tỉ lệ khoảng 1/3 cho dev, 2/3 cho test.
+- Một **session** là một buổi chụp ở một địa điểm, ví dụ "06/12 Hòa Khánh". Mỗi lần chạy `prepare` là một session (`--session`), và tên session được ghi vào manifest.
+- Chia dev và test **theo session, không chia ngẫu nhiên từng ảnh.** Cả một session vào dev, hoặc cả một session vào test. Các ảnh chụp cùng một đống rác giống nhau rất nhiều; nếu chia lẻ từng ảnh thì test bị lộ từ dev và số liệu sẽ đẹp hơn thực tế.
+- `check` và `lock` báo lỗi nếu một session có ảnh ở cả `dev/` lẫn `test/`, hoặc nếu một ảnh bị kéo sang thư mục khác bằng tay.
+- Chọn trước session nào vào dev, session nào vào test, **trước khi** xem model chạy ra sao trên các ảnh đó. Tỉ lệ khoảng 1/3 số session cho dev, 2/3 cho test.
+- Cùng một địa điểm mà chụp ở hai ngày khác nhau thì nên cho vào cùng một phần, vì đồ vật ở đó thường vẫn còn.
+
+## Quy tắc khi chụp
+
+- **Mỗi vật xuất hiện trong tối đa 3 ảnh.** Một cái tủ hay một tấm nệm cụ thể chỉ được nằm trong tối đa 3 ảnh của cả tập, tính cả các ảnh chụp khác góc. Nếu đã chụp nhiều hơn, chỉ giữ 3 ảnh khác nhau nhất (góc, khoảng cách, ánh sáng). Lý do: một vật xuất hiện trong nhiều ảnh sẽ chiếm phần lớn số liệu của lớp đó. Script không kiểm được quy tắc này, nên người kiểm (người B) rà lại.
+- Mọi ảnh có cùng một vật phải nằm trong cùng một session. Điều này tự đúng nếu mỗi buổi chụp là một session.
+- **Tránh mặt người và biển số xe.**
+  - Khi chụp, chờ người đi qua và chọn góc không có xe.
+  - Nếu không tránh được thì cắt bỏ hoặc làm mờ vùng đó **trước khi** chạy `prepare`.
+  - Ảnh vẫn còn mặt người nhìn rõ hoặc biển số đọc được thì không đưa vào tập.
+- Không chụp vào trong nhà, sân hay cửa sổ nhà người khác. Chỉ chụp vật đã để ra nơi công cộng.
 
 ## Cần bao nhiêu ảnh
 
@@ -64,7 +77,7 @@ Quy ước nhãn:
   - ảnh trong `demo_set/`;
   - ảnh đã dùng để train, và mọi ảnh trong `data/raw/`, `data/processed/`;
   - các nguồn trong mục "Nguồn không được dùng";
-  - ảnh có mặt người rõ hoặc biển số xe đọc được. Nếu có thì bỏ ảnh hoặc che trước khi đưa vào.
+  - ảnh có mặt người rõ hoặc biển số xe đọc được (xem "Quy tắc khi chụp").
 
 ## Đưa ảnh vào
 
@@ -162,7 +175,7 @@ Thứ tự id phải đúng như `classes.txt`.
 ## Phân công ba người
 
 - Người A gán nhãn.
-- Người B kiểm từng ảnh: box thiếu, box thừa, sai lớp. A sửa xong thì ảnh mới được tính là xong.
+- Người B kiểm từng ảnh: box thiếu, box thừa, sai lớp, một vật xuất hiện quá 3 ảnh, còn mặt người hoặc biển số. A sửa xong thì ảnh mới được tính là xong.
 - Người C rà ngẫu nhiên khoảng 10% số ảnh.
 - Ghi người gán và người kiểm của từng ảnh vào `data/openvocab_test/review_log.csv`.
 

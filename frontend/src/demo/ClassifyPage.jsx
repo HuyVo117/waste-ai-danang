@@ -195,15 +195,33 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
     if (entry.current.id) upsertHistory(next, entry.current);
   }
 
+  async function sendContribution(feedback = null) {
+    const demo = lastInput.current?.kind === 'demo' ? lastInput.current.item : null;
+    const form = new FormData();
+    if (photo) {
+      form.append('file', photo.file);
+    } else if (demo && feedback) {
+      const response = await fetch(demo.image_url, { credentials: 'same-origin' });
+      if (!response.ok) throw new Error('Không tải được ảnh mẫu để gửi góp ý.');
+      form.append('file', await response.blob(), 'demo.jpg');
+    } else {
+      throw new Error('Không tìm thấy ảnh để gửi.');
+    }
+    form.append('consent', 'true');
+    const meta = { via: pairId ? 'phone_paired' : 'web', city: result.city?.id || null };
+    if (feedback) {
+      meta.feedback = { ...feedback, ...(demo ? { demo_id: demo.id } : {}) };
+    } else {
+      meta.objects = result.objects.map((o) => ({ group: o.decision.group, state: o.decision.state, answers: o.answers || null }));
+    }
+    form.append('meta', JSON.stringify(meta));
+    await api('/api/decision/contribute', { method: 'POST', form });
+  }
+
   async function contribute() {
     setConsent('sending');
     try {
-      const form = new FormData();
-      form.append('file', photo.file);
-      form.append('consent', 'true');
-      form.append('meta', JSON.stringify({ via: pairId ? 'phone_paired' : 'web', city: result.city?.id || null,
-        objects: result.objects.map((o) => ({ group: o.decision.group, state: o.decision.state, answers: o.answers || null })) }));
-      await api('/api/decision/contribute', { method: 'POST', form });
+      await sendContribution();
       setConsent('sent');
     } catch (err) { setError(err.message); setConsent('asking'); }
   }
@@ -240,7 +258,7 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
     {error && <p role="alert" className="error">{error}</p>}
     {!result && busy && imageUrl && <img className="preview" src={imageUrl} alt="Ảnh đang được phân tích" />}
 
-    {result && <ResultView imageUrl={imageUrl} result={result} onResolve={resolve}
+    {result && <ResultView key={imageUrl} imageUrl={imageUrl} result={result} onResolve={resolve} onContribute={sendContribution}
       note={locationNote?.text || locationNote?.area ? <CityNote {...locationNote} /> : null} />}
 
     {result && photo && <section className="consent" aria-label="Gửi ảnh cho nhóm">

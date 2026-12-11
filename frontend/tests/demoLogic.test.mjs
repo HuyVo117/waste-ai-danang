@@ -1,6 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { answersComplete, binText, countStates, errorMessage, hashRoute, phoneUrl, phoneUrlReachable, replaceDecision, resolveRequest } from '../src/demo/logic.mjs';
+import { addAnnotation, boxFromPoints, imagePoint, modelBox } from '../src/demo/feedback.mjs';
+
+test('feedback boxes are normalized, clipped, and independent of drag direction', () => {
+  const frame = { left: 30, top: 20, width: 200, height: 100 };
+  const start = imagePoint({ clientX: 180, clientY: 100 }, frame);
+  const end = imagePoint({ clientX: 10, clientY: 45 }, frame);
+  assert.deepEqual(boxFromPoints(start, end), [0, 0.25, 0.75, 0.8]);
+  assert.deepEqual(modelBox([-5, 50, 300, 400], 400, 200), [0, 0.25, 0.75, 1]);
+});
+
+test('a correction replaces the same detected object and preserves missed objects', () => {
+  const first = { kind: 'correction', object_index: 0, label: 'cup' };
+  const missed = { kind: 'missed', label: 'bottle' };
+  const revised = { kind: 'not_waste', object_index: 0 };
+  assert.deepEqual(addAnnotation([first, missed], revised), [revised, missed]);
+  assert.deepEqual(addAnnotation([first, missed], missed), [first, missed, missed]);
+});
 
 const session = { session_id: 'abc_DEF-1', access_code: 'secret-code-12', lan_addresses: ['192.168.1.20'] };
 

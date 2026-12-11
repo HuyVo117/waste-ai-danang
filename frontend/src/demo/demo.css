@@ -158,6 +158,9 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16
 .photo-frame { position: relative; }
 .photo-frame img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .photo-frame svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.photo-frame .annotation-mode { pointer-events: auto; touch-action: none; cursor: crosshair; }
+.photo-frame .annotation-mode .box { pointer-events: none; }
+.feedback-box { fill: rgb(122 167 255 / 16%); stroke: #7aa7ff; stroke-width: 3; stroke-dasharray: 6 4; pointer-events: none; }
 .box { pointer-events: all; cursor: pointer; }
 .box rect:first-child { fill: transparent; stroke: var(--tone); stroke-width: 3; }
 .box.selected rect:first-child { stroke-width: 6; }
@@ -165,6 +168,11 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16
 .tag-open { border-left-style: dashed; }
 .box .box-tab { fill: var(--tone); }
 .box text { fill: #fff; font-weight: 700; font-family: var(--font); }
+.tags-col { min-width: 0; max-height: 62vh; max-height: 62dvh; overflow-y: auto; overscroll-behavior-y: contain;
+  scrollbar-gutter: stable; padding: 3px 8px 3px 3px; }
+.result-tools { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 3px 0 6px; margin-bottom: 8px; background: var(--paper); }
+.result-tools h2 { font-size: 1rem; margin: 0; }
 .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .tag { background: var(--surface); border: 1px solid var(--rule); border-left: 6px solid var(--tone); border-radius: 0 6px 6px 0; }
 .tag.selected { box-shadow: 0 0 0 2px var(--tone); }
@@ -180,6 +188,8 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16
 .city-line { color: var(--muted); margin: 0 0 10px; }
 .tag-howto { padding: 8px 10px; background: var(--paper); border-radius: 6px; }
 .tag-meta { font-size: .8rem; color: var(--muted); margin: 8px 0 0; }
+.tag-feedback { margin: 2px 0 8px; }
+.tag .feedback-panel { background: var(--paper); }
 .more summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
 .more ul { margin-top: 6px; }
 .limits { padding: 8px 0; }
@@ -189,6 +199,18 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16
 .choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .choice { min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
 .choice.picked { border: 2px solid var(--ink); background: var(--confirm-bg); font-weight: 600; }
+.feedback-panel { margin-bottom: 12px; padding: 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+.feedback-panel fieldset { display: grid; gap: 10px; min-width: 0; border: 0; margin: 0; padding: 0; }
+.feedback-panel label { display: grid; gap: 4px; }
+.feedback-panel :is(select, input:not([type="checkbox"]), textarea) { width: 100%; min-width: 0; padding: 8px; border-radius: 5px;
+  border: 1px solid var(--rule-strong); background: var(--paper); color: var(--text); font: inherit; }
+.feedback-panel textarea { resize: vertical; }
+.feedback-panel .feedback-consent { display: flex; gap: 8px; align-items: start; font-size: .88rem; }
+.feedback-consent input { flex: none; margin-top: .3em; accent-color: var(--ink); }
+.feedback-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.feedback-labels { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.feedback-labels li { display: flex; gap: 8px; justify-content: space-between; align-items: center; overflow-wrap: anywhere; }
+.feedback-panel p { margin: 0; }
 
 /* ---------- display (big screen) ---------- */
 .display-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
@@ -245,6 +267,8 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16
 /* ---------- layout breakpoints ---------- */
 @media (min-width: 900px) {
   .result-grid { grid-template-columns: minmax(0, 3fr) minmax(340px, 2fr); }
+  .result-grid .photo { position: sticky; top: 82px; }
+  .result-grid .photo-frame { width: min(100%, calc(72dvh * var(--photo-ratio, 1))); margin-inline: auto; }
   .map-layout { grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr); }
   .collect-layout { grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr); }
   .map { height: 460px; }

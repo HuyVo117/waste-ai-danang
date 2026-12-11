@@ -1,7 +1,11 @@
 """Decision Engine v1 HTTP routes: detector + battery branch + mapping-table decisions."""
 import logging
+import math
+from typing import Literal
+from uuid import uuid4
 
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
+from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from . import analysis_cache, battery_screen, city_rules, decision_engine as de, open_vocab, yolo_detector
 from .image_input import MAX_UPLOAD_SIZE_BYTES
@@ -13,7 +17,10 @@ logger = logging.getLogger(__name__)
 
 @router.get('/info')
 def info():
-    return de.info() | {'open_vocab': open_vocab.capabilities()}
+    return de.info() | {
+        'open_vocab': open_vocab.capabilities(),
+        'feedback_labels': {name: group['label_vi'] for name, group in de.engine()['groups'].items()},
+    }
 
 
 @router.get('/cities')
@@ -218,6 +225,47 @@ MAX_META_BYTES = 20000
 LOCATION_KEYS = {'lat', 'lng', 'lon', 'long', 'latitude', 'longitude', 'gps', 'coords', 'coordinates', 'location', 'position', 'geo'}
 
 
+class FeedbackAnnotation(BaseModel):
+    kind: Literal['correction', 'missed', 'not_waste']
+    box: tuple[float, float, float, float]
+    object_index: int | None = Field(default=None, ge=0)
+    model_label: str | None = Field(default=None, max_length=160)
+    label: str | None = Field(default=None, max_length=40)
+    custom_label: str | None = Field(default=None, min_length=1, max_length=80)
+
+    @model_validator(mode='after')
+    def validate_annotation(self):
+        x1, y1, x2, y2 = self.box
+        if not (all(math.isfinite(v) for v in self.box) and 0 <= x1 < x2 <= 1 and 0 <= y1 < y2 <= 1):
+            raise ValueError('box must be normalized xyxy')
+        if (self.kind == 'missed') != (self.object_index is None):
+            raise ValueError('only missed objects have no object_index')
+        if self.kind == 'not_waste':
+            if self.label is not None or self.custom_label is not None:
+                raise ValueError('not_waste cannot have a waste label')
+        elif self.label == 'custom':
+            if not (self.custom_label or '').strip():
+                raise ValueError('custom label is required')
+        elif self.custom_label is not None or self.label not in {*de.engine()['groups'], 'battery'}:
+            raise ValueError('unknown label')
+        return self
+
+
+class ContributionFeedback(BaseModel):
+    comment: str = Field(default='', max_length=1000)
+    annotations: list[FeedbackAnnotation] = Field(default_factory=list, max_length=50)
+    demo_id: str | None = Field(default=None, min_length=1, max_length=80, pattern=r'^[a-zA-Z0-9_-]+$')
+
+    @model_validator(mode='after')
+    def validate_feedback(self):
+        if not self.comment.strip() and not self.annotations:
+            raise ValueError('comment or annotation required')
+        indexes = [annotation.object_index for annotation in self.annotations if annotation.object_index is not None]
+        if len(indexes) != len(set(indexes)):
+            raise ValueError('each detected object can have only one annotation')
+        return self
+
+
 def strip_metadata(image) -> bytes:
     """Re-encode the (already EXIF-rotated) pixels: no EXIF, GPS, XMP, maker notes or ICC text survive (ADR D11)."""
     import io
@@ -253,6 +301,13 @@ def contribute(file: UploadFile = File(...), consent: str = Form(...), meta: str
             raise HTTPException(400, 'Thông tin kèm ảnh không phải JSON.') from exc
         if not isinstance(meta_obj, dict):
             raise HTTPException(400, 'Thông tin kèm ảnh phải là object.')
+        feedback = None
+        if 'feedback' in meta_obj:
+            try:
+                feedback = ContributionFeedback.model_validate(meta_obj['feedback'])
+            except ValidationError as exc:
+                raise HTTPException(400, 'Góp ý hoặc nhãn không hợp lệ. Kiểm tra nhãn và khung đã đánh dấu.') from exc
+            meta_obj['feedback'] = feedback.model_dump(mode='json', exclude_none=True)
         contents = read_upload(file)
         from .main import validate_legacy_image
         image, _, _ = validate_legacy_image(contents, file.filename)   # EXIF rotation already applied
@@ -261,11 +316,27 @@ def contribute(file: UploadFile = File(...), consent: str = Form(...), meta: str
         now = datetime.now(timezone.utc)
         folder = CONTRIBUTIONS_DIR / now.strftime('%Y-%m-%d')
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / f'{digest[:16]}.jpg').write_bytes(stored)
+        record_id = digest[:16] if feedback is None else f'{digest[:16]}-{uuid4().hex}'
         record = {'sha256': digest, 'received_at': now.isoformat(timespec='seconds'), 'consent': True,
                   'purpose': 'review_queue_only', 'never_test': True, 'source': 'user_contribution',
                   'metadata_removed': True, 'meta': drop_location(meta_obj)}
-        (folder / f'{digest[:16]}.json').write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding='utf-8')
-        return {'saved': True, 'id': digest[:16], 'purpose': 'review_queue_only'}
+        if feedback is not None and feedback.demo_id is not None:
+            record['never_train'] = True
+        image_path = folder / f'{record_id}.jpg'
+        record_path = folder / f'{record_id}.json'
+        if feedback is None:
+            image_path.write_bytes(stored)
+            record_path.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding='utf-8')
+        else:
+            pending_path = record_path.with_suffix('.tmp')
+            try:
+                image_path.write_bytes(stored)
+                pending_path.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding='utf-8')
+                pending_path.replace(record_path)
+            except OSError:
+                pending_path.unlink(missing_ok=True)
+                image_path.unlink(missing_ok=True)
+                raise
+        return {'saved': True, 'id': record_id, 'purpose': 'review_queue_only'}
     finally:
         file.file.close()

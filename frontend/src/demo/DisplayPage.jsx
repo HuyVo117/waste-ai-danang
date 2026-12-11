@@ -117,7 +117,7 @@ export default function DisplayPage({ city = null }) {
     {!entry && session && <p className="status waiting">Đang chờ ảnh từ điện thoại.</p>}
     {entry && <>
       <p className="muted small">Ảnh số {entry.seq}, gửi từ {entry.source === 'phone' ? 'điện thoại' : entry.source === 'demo' ? 'bộ ảnh mẫu' : 'máy này'} lúc {new Date(entry.received_at * 1000).toLocaleTimeString('vi-VN')}</p>
-      <ResultView large imageUrl={entry.image_url} result={entry.result} onResolve={resolve} />
+      <ResultView key={entry.seq} large imageUrl={entry.image_url} result={entry.result} onResolve={resolve} />
     </>}
   </div>;
 }

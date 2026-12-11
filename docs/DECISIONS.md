@@ -190,3 +190,10 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
   - `eval/vn_selfshot.py baseline` chạy model trên cả hai tập trong một lần, cùng cấu hình.
 - **Train lại** chỉ khi người dùng duyệt. Model mới chỉ thay bản demo khi tốt hơn trên `vn_selfshot_test` mà không tụt trên test gốc, đo bằng cùng lệnh `baseline`.
 - **Mốc cứng:** đóng băng tính năng ngày 19/12. Việc nào không xong trước 17/12 thì ghi vào `docs/HUONG_PHAT_TRIEN.md`.
+
+### D13: Góp ý gắn nhãn từ người dùng (05–11/12/2026)
+
+- Trên kết quả, người dùng có thể sửa nhãn một vật (`correction`), khoanh vật bị bỏ sót (`missed`) hoặc đánh dấu "không phải rác" (`not_waste`). Góp ý được gửi kèm ảnh qua `/api/decision/contribute`, và chỉ gửi khi người dùng đánh dấu đồng ý.
+- Server kiểm tra trước khi ghi: box chuẩn hóa xyxy trong [0, 1], nhãn thuộc taxonomy v2 hoặc `battery` hoặc `custom` kèm tên. Mỗi lần gửi được lưu thành một bản ghi riêng.
+- Ảnh vẫn bị xóa EXIF và GPS. Bản ghi mang `never_test`. Góp ý trên ảnh mẫu mang thêm `never_train`.
+- Góp ý chỉ là **ứng viên nhãn train**: phải qua người duyệt trong workspace review trước khi dùng, và không bao giờ vào tập test. Ảnh có người cần duyệt quyền riêng tư.

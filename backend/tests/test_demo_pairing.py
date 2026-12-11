@@ -95,6 +95,42 @@ def test_contribute_requires_consent_and_marks_never_test(api_client, monkeypatc
     assert api_client.post('/api/decision/contribute', files=upload(), data={'consent': 'true', 'meta': '[1]'}).status_code == 400
 
 
+def test_feedback_keeps_each_submission_and_marks_sample_as_never_train(api_client, monkeypatch, tmp_path):  # noqa: F811
+    monkeypatch.setattr(decision_routes, 'CONTRIBUTIONS_DIR', tmp_path)
+    options = api_client.get('/api/decision/info').json()['feedback_labels']
+    assert options['bottle'] and options['medical']
+    feedback = {'comment': 'Sửa nhầm và bổ sung vật thiếu.', 'annotations': [
+        {'kind': 'correction', 'object_index': 0, 'model_label': 'bottle_jar', 'label': 'can', 'box': [0, 0, .5, .5]},
+        {'kind': 'missed', 'label': 'custom', 'custom_label': 'Nắp hộp', 'box': [.6, .6, .9, .9]},
+        {'kind': 'not_waste', 'object_index': 1, 'box': [.1, .3, .2, .4]},
+    ]}
+    meta = {'city': 'danang', 'feedback': feedback}
+    first = api_client.post('/api/decision/contribute', files=upload(), data={'consent': 'true', 'meta': json.dumps(meta)})
+    feedback['demo_id'] = 'bottles_beach'
+    second = api_client.post('/api/decision/contribute', files=upload(), data={'consent': 'true', 'meta': json.dumps(meta)})
+    assert first.status_code == second.status_code == 200
+    a, b = first.json()['id'], second.json()['id']
+    assert a != b
+    records = {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in tmp_path.rglob('*.json')}
+    assert records[a]['never_test'] and records[a]['meta']['feedback']['annotations'] == feedback['annotations']
+    assert records[b]['never_train'] and records[b]['meta']['feedback']['demo_id'] == 'bottles_beach'
+
+
+@pytest.mark.parametrize('annotation', [
+    {'kind': 'missed', 'label': 'can', 'box': [0, 0, 1.1, .5]},
+    {'kind': 'missed', 'label': 'custom', 'box': [0, 0, .5, .5]},
+    {'kind': 'correction', 'object_index': 0, 'label': 'unknown_label', 'box': [0, 0, .5, .5]},
+    {'kind': 'not_waste', 'box': [0, 0, .5, .5]},
+])
+def test_invalid_feedback_is_rejected_before_writing(api_client, monkeypatch, tmp_path, annotation):  # noqa: F811
+    contribution_dir = tmp_path / 'contributions'
+    monkeypatch.setattr(decision_routes, 'CONTRIBUTIONS_DIR', contribution_dir)
+    meta = {'feedback': {'annotations': [annotation]}}
+    response = api_client.post('/api/decision/contribute', files=upload(), data={'consent': 'true', 'meta': json.dumps(meta)})
+    assert response.status_code == 400
+    assert not contribution_dir.exists()
+
+
 def test_scorecards_flag_smoke_sets(api_client, monkeypatch, tmp_path):  # noqa: F811
     (tmp_path / 's.json').write_text(json.dumps({'created_at': 'x', 'model': {'sha256': 'a' * 64}, 'code': {'git_commit': 'b' * 40},
                                                  'test_sets': {'smoke_v3_test': {'images': 11, 'map50': .22, 'per_class': {}}}}))

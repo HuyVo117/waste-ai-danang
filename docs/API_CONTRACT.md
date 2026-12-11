@@ -294,6 +294,11 @@ Latency `/analyze` trên CPU 0,16–0,43 s/ảnh với 1–4 vật (lần đầu
 
 `POST /api/decision/contribute` (multipart `file`, `consent=true`, `meta` JSON object) → lưu ảnh + JSON vào `data/contributions/`, `never_test: true`. Ảnh được xoay theo EXIF rồi mã hóa lại, **không giữ EXIF, GPS hay metadata nào** (`metadata_removed: true`). Khóa giống tọa độ trong `meta` (`lat`, `lon`, `gps`, `location`…) bị bỏ ở mọi cấp; chỉ giữ `city`.
 `GET /api/demo/scorecards`: tóm tắt `eval/scorecards/*.json`; tập tên `smoke*` được đánh dấu không chính thức.
+Giao diện lấy tên các nhãn góp ý từ `GET /api/decision/info` (`feedback_labels`).
+Khi gửi góp ý, `meta.feedback` chứa `comment` (tối đa 1000 ký tự), `annotations` (tối đa 50) và `demo_id` nếu dùng ảnh mẫu.
+Mỗi nhãn có `kind` (`correction`, `missed`, `not_waste`), `box` theo `[x1, y1, x2, y2]` chuẩn hóa [0, 1] trên ảnh đã xoay đúng chiều, và `object_index` (từ 0) cho khung của model.
+Nhãn vật dùng tên nhóm taxonomy v2, `battery` hoặc `custom` kèm `custom_label`. Mỗi lần gửi có mã riêng để giữ các góp ý trên cùng một ảnh. Góp ý cho ảnh mẫu có thêm `never_train: true`.
+
 Mã truy cập LAN: `WASTE_ACCESS_CODE` (≥ 12 ký tự) bật middleware `lan_access.py`; client loopback được miễn.
 
 ## Luật theo thành phố (05/12/2026, ADR D8)

@@ -1,0 +1,88 @@
+{
+ "name": "smoke_v3_test",
+ "names": [
+  "bottle_jar",
+  "can",
+  "cup",
+  "carton",
+  "cap_lid",
+  "bag_film_wrapper",
+  "paper",
+  "cigarette",
+  "other_litter"
+ ],
+ "source_data": "data/processed/waste_multisource_v3/dataset.yaml",
+ "split": "test",
+ "exclusions": "data/quarantine/license_missing_v1/exclusions.json",
+ "excluded": 4,
+ "items": [
+  {
+   "image": "data/processed/waste_multisource_v3/images/test/reserved_00608.jpg",
+   "image_sha256": "a717feacb0f67abc6a8afe68649402bbfe15dc7ec682ad624a0c6eed72768b1f",
+   "label": "data/processed/waste_multisource_v3/labels/test/reserved_00608.txt",
+   "label_sha256": "8c1dab444084d75854cfb1470fe6c83bcafea96239d0c54aabfb232712e82853"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/test/reserved_00616.jpg",
+   "image_sha256": "623307176d8790c3fedc84d91a7a63189f57d72066a80f3a3042c4f265ce84d5",
+   "label": "data/processed/waste_multisource_v3/labels/test/reserved_00616.txt",
+   "label_sha256": "2172378f9e9cf5317a610d395cf0d57779bbc0943ef7c9e7dd49f0cd8e6c9903"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/test/reserved_00629.jpg",
+   "image_sha256": "2c2119c3e2c6c05387a3ffe4cbf89918045a9ec2358785b3fa43b0bf50267e98",
+   "label": "data/processed/waste_multisource_v3/labels/test/reserved_00629.txt",
+   "label_sha256": "ccc2cf3038120af0d5a74984918c8d2de97b75cca734ab08ecded1ce428a252f"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/test/reserved_00630.jpg",
+   "image_sha256": "b378b7863c15efba4fb1828a2a20b4d53dda5d10dfcbd7bd3d23cc171dd4effa",
+   "label": "data/processed/waste_multisource_v3/labels/test/reserved_00630.txt",
+   "label_sha256": "19d8c4c83dd6c667ac37257ef0d6143e2e313280cdb8513973680580898ebb34"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/test/reserved_00677.jpg",
+   "image_sha256": "6145e942fa381db77e576d8a09a2288bed8961f00e2831c951f44f63895fed1a",
+   "label": "data/processed/waste_multisource_v3/labels/test/reserved_00677.txt",
+   "label_sha256": "48a072749ef50554152d82689161eb68a2c71b77cfddc43cc7ee3f17bcbb71b2"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/test/reserved_00679.jpg",
+   "image_sha256": "10d2621432f02bee16d5ff9d42bc34929d72df850c1d514acad25157a80c3132",
+   "label": "data/processed/waste_multisource_v3/labels/test/reserved_00679.txt",
+   "label_sha256": "f7929af24601272f8dab9b011fab71747250a446b4b7f95275cf5e5eead767ea"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/test/reserved_01453.jpg",
+   "image_sha256": "937881099384202be42748d67e660afef9cf8619ac580f839b8da3890d971254",
+   "label": "data/processed/waste_multisource_v3/labels/test/reserved_01453.txt",
+   "label_sha256": "4d858c1c0aa5294b32dadbdd35fb2992a08b44b7f66613028452f0f265afcd05"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/test/reserved_01467.jpg",
+   "image_sha256": "cf3646da71420f4592ba573c11507c61c40529f0ac26e5c29bdd21ace8a43115",
+   "label": "data/processed/waste_multisource_v3/labels/test/reserved_01467.txt",
+   "label_sha256": "fb4dd8f0aaf9d5cac02d9b062ea5accbd740730554e08c216a33218318864f1b"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/test/reserved_01484.jpg",
+   "image_sha256": "d6e6ab9fffd6f20fc9fe32d78fa6b6bcd5e993e57bd77483ee084525cee60c39",
+   "label": "data/processed/waste_multisource_v3/labels/test/reserved_01484.txt",
+   "label_sha256": "82ac04a04d1817f9d7ee20bd558d1f40ce207933a5267acf2c455b3e14f9f076"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/test/reserved_01488.jpg",
+   "image_sha256": "20ced081826f51202a773ff31a8e934fa3bc6da9e619eea0686cfbb6ff3595e4",
+   "label": "data/processed/waste_multisource_v3/labels/test/reserved_01488.txt",
+   "label_sha256": "012fb58e96e6567771183bf4e036c2dc7b6bcbefadd1c4d8301d90eb3d8ec5df"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/test/reserved_01490.jpg",
+   "image_sha256": "71cddf1c36f1db9fb9c9b3080e0c833aa5bb17c3ab37e9e4ca3e87704ce02fcd",
+   "label": "data/processed/waste_multisource_v3/labels/test/reserved_01490.txt",
+   "label_sha256": "c5458bb86494d28411a3d50ee780ecda4cca92bb400405d5d39899b3d554aa91"
+  }
+ ],
+ "lock_sha256": "ace8179d629620ee9ae2059df4429b200edf756543ff20335c17b61b550a54dc",
+ "created_at": "2026-12-01T16:00:19+00:00"
+}

@@ -1,0 +1,1624 @@
+{
+ "name": "smoke_v3_val",
+ "names": [
+  "bottle_jar",
+  "can",
+  "cup",
+  "carton",
+  "cap_lid",
+  "bag_film_wrapper",
+  "paper",
+  "cigarette",
+  "other_litter"
+ ],
+ "source_data": "data/processed/waste_multisource_v3/dataset.yaml",
+ "split": "val",
+ "exclusions": "data/quarantine/license_missing_v1/exclusions.json",
+ "excluded": 51,
+ "items": [
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1301.jpg",
+   "image_sha256": "2fdcd1f50526c16cf43b7177e671a7d3f2d30c2d0f1c3a8a368ff9ae8a8eb5ab",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1301.txt",
+   "label_sha256": "338c0c351e986d2f5f4a67b7ca023f17afd5243dc0d0e3c30470835f923134f4"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1302.jpg",
+   "image_sha256": "a5ca48dcf6e9b122021de0afd8f52a98c69889f199c1e67d175cac415dc31db1",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1302.txt",
+   "label_sha256": "e370a6c1ca6cac22eac7cdb82aaa656ad40367b18501152592921cdc91b076bb"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1303.jpg",
+   "image_sha256": "3432bcc2a7a1dc9de7a8be6b89005644af51f3429cfef1889a0afc609125d830",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1303.txt",
+   "label_sha256": "29903fcb5c54e2497ed15efe4ad37f2d9b43668d5b7da1e8a8c3c29db070e9dd"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1304.jpg",
+   "image_sha256": "1eadd552a3164830861729418aaa11fce162e910414efdded485790964b9e7b6",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1304.txt",
+   "label_sha256": "f9253765def0dbe1fb2440cfd4478d60c30e9af08d14b9e269901185cc868160"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1305.jpg",
+   "image_sha256": "a85079d8baab87841aba194b61d2fd23e7a1d2cf2db49ba0ea11b094c1f83b95",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1305.txt",
+   "label_sha256": "824a6ea51b1af574a46302dc0ffbd37c0938f3533b2ee5784f28a46ab9054ba2"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1306.jpg",
+   "image_sha256": "0667027c7eb81ed205edf9ffe5c0a077504a4736b0bbe313b2537034c19a0d15",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1306.txt",
+   "label_sha256": "89114ceb8c39419146743e53a87144022ce2f14bcb356eac509eb6c680ff651d"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1307.jpg",
+   "image_sha256": "0b0a449b7e3f18b97afce28bb73a5a239aa98edc86e565dccc65e17db15bd0fd",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1307.txt",
+   "label_sha256": "cca4687ee2301096e62106a3c29ccd3619160c941ff8663017d83d64c9f723cb"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1308.jpg",
+   "image_sha256": "de5b5e84de898a7d8d7b68ca7268b67d45c69db6282810b8db500a5449cc6c48",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1308.txt",
+   "label_sha256": "c067f9f9e9acb97502bb5b8b6d0d174d9e1daa72817bae1a704406540ba0de80"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1309.jpg",
+   "image_sha256": "975aa6fbf3f8ea70726e96c34841589ddad7cb72262923facac0e0cfb95c78a7",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1309.txt",
+   "label_sha256": "23bb833c754e0d10115b409e59ce5fbc321cbbc7c866e55eae72892dc80e1719"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1312.jpg",
+   "image_sha256": "7dccb84740ec0c39d76c27da24a1e0bb26dc9253931d97dc064c04213c4b0a52",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1312.txt",
+   "label_sha256": "90659696631fc2392127bb4fa4c1f74298af02e2c876df26cd4af311285dc8a0"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1313.jpg",
+   "image_sha256": "30ce038a8306cb602187153074f1766239cd0c43ed979fa8db2d064450556991",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1313.txt",
+   "label_sha256": "d249fff6ff1f46c7553e9b020ba259bccd6d1a1fa29427d47ba203c296721eb6"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1315.jpg",
+   "image_sha256": "b4b1c446b81df8daf2982a385f93e52abfa01d7232b4fafdda96c93584475fbc",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1315.txt",
+   "label_sha256": "c3ca8347f1f91df6d4ee1ce84d704fa3435c0065738a7e83952edf26a39f947c"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1318.jpg",
+   "image_sha256": "99c84edc2287939e4477d87faa187e17a1db15ec997f53220fa4615e53ef2213",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1318.txt",
+   "label_sha256": "c7ff77b077c417b8465313d4fc2069e456ef1cb42c0ae411c73258fc9d1f1984"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1321.jpg",
+   "image_sha256": "a5e2b2814fd70e3ede33a07c4f82fbda50c8843dec99e80e8f6ae7b9ec32d730",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1321.txt",
+   "label_sha256": "d59672150053fe3d36403fabb1a34d66a078a56ef4f6dad0b13be3b3e3a924a4"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1324.jpg",
+   "image_sha256": "e9d122f0186b5d463018e2712b345fbba669db7217e3ce7efb74e37037dfdb30",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1324.txt",
+   "label_sha256": "04349a35e738eddaf35eebcff433ac2b5600a7cdbf4485593dbca8db8694d52c"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1325.jpg",
+   "image_sha256": "3ac6afc63c252d54b6b4babe7c34549d7b787417f427e38de5b477f1383c7bfc",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1325.txt",
+   "label_sha256": "6b9f8c154628e52dcd345b084ced9b40d60169235082ce56443b933cd07a11ad"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1327.jpg",
+   "image_sha256": "c851b1f08177c8c1d34a8a1695975c309f0d5224d43890d7f3965c45bf19459d",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1327.txt",
+   "label_sha256": "e566ce2766d7d0cd84809df710e952bafcec018852cfd4dbd344bb239c7e4293"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1330.jpg",
+   "image_sha256": "c7d0de3ba9f8a8801cd7cbd9cb8d40fa00ee16423bc28f2c1c6fe44d4959831d",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1330.txt",
+   "label_sha256": "5d5116d6443a523feadceb26d276c0014a2036b90ccad9b5a579c60606bba09f"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1331.jpg",
+   "image_sha256": "3652cc5407e897aba9a2e67fba6dc52d7febb5b760e17ebc49606d75e98f6b5c",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1331.txt",
+   "label_sha256": "0bf79c09c99e0a658b59223b7dfdc2af1257d7d32b90f62737bb1f32a19fda2a"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1333.jpg",
+   "image_sha256": "11783e9449430d72e23f051019f2646bfb773d7ad8b69ff34d33a69cb6da3e15",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1333.txt",
+   "label_sha256": "0805ae432a8921933553de0640865cbd90d6071d15303bc4602e8aed80261e74"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1334.jpg",
+   "image_sha256": "a28ca8bf0ddc919c9b846a74b5d4ed59d666c8615ac150712d78213017174a44",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1334.txt",
+   "label_sha256": "2102d3966b8aadc33789bccfb540a2f198f0fc0d0defff45f06f098c3eb6a650"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1335.jpg",
+   "image_sha256": "174f277533d8a7886fbe0e7c557558af38be73d3207e7e29d36613852c8f52d8",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1335.txt",
+   "label_sha256": "edf21191920fc0f848a0b863309b2dc2c2fc6a9407ac95897e03bd1789005f27"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1336.jpg",
+   "image_sha256": "af8ed77101f1f89fbabb86d852eeb618b5b9027226e64c32f3d82f21af115a31",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1336.txt",
+   "label_sha256": "d9cea816f6e7a86746a34df9b1e9905941df026fe66bcea150c7d0faeab575fb"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1339.jpg",
+   "image_sha256": "197b3507db20c3a700960269f2738cedfc4a93d435584c78d91eb9d7bb940efa",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1339.txt",
+   "label_sha256": "a0e3146331b8c794321126b34b0033b5948d4afa608a12880b459ff6dd12f895"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1341.jpg",
+   "image_sha256": "4203fddf775e71358e20f9f5de9e636aca132b99a58d4c1bd8a16de850b70848",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1341.txt",
+   "label_sha256": "d1bf28f85320b8e7c5c50616c0bad83a9cd41d07885118045740e408973d37a1"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1343.jpg",
+   "image_sha256": "e1d37c968528b5c1a55c605bfce78158c41d11de81e66167f26ddf6c0a0d599e",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1343.txt",
+   "label_sha256": "18189755ebd12c321f44c5d501b4113b4929838b90fb5e6dd75dc03c907c614d"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1345.jpg",
+   "image_sha256": "7f3bd504004f8ee29482139216650beab67c23ceb089932dbc443a215997f418",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1345.txt",
+   "label_sha256": "666b446da3cedb97f9054bafe23b0b37042008d481647b1db4541aa5a0a7c652"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1348.jpg",
+   "image_sha256": "6641508875625552a0de2ef4a0be828f96febc7479d41238ac1a1fd017d3c48d",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1348.txt",
+   "label_sha256": "368ea9a73b8170060cf50f1ca7f481f1821cf2baff5a5ca36e7f9b1cb4e48b53"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1350.jpg",
+   "image_sha256": "6b42c51b840d2aa8adb01e81e5dd23aff9f89da22d6c6c57168ee6c0906c8b6c",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1350.txt",
+   "label_sha256": "055498910d8e230b95171850aa1940c148d1f6d10a1e277f38464fb53666a7dd"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1351.jpg",
+   "image_sha256": "c035f6b6ace17229a8460378639d39a8d5b24e34a40bb929be789f7cd57d23b6",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1351.txt",
+   "label_sha256": "271e12547839f718f13a8e668b73f46e4f6b18fc084a9367d03aa2eba247e30e"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1355.jpg",
+   "image_sha256": "21fa3067f44f11602ab87e23c52c982811e04158829038a8312b19801531d690",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1355.txt",
+   "label_sha256": "0a5c787038792fbb45494e702ecb36220bec8121e96d5d23c7dd49d87bd67b07"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1356.jpg",
+   "image_sha256": "3e1d87b478e5a5c266bfbb1f70f44ed86095f20bad4d90565edcbd999a9a79fe",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1356.txt",
+   "label_sha256": "47e2152b0a8da85e7260fde32b90dd459b53f75c5c2204ef6629d9326e2abd16"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1358.jpg",
+   "image_sha256": "1bdc86329aab4df85c29793367c590335a70bb5ba257accc38e97bd1788dcaa5",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1358.txt",
+   "label_sha256": "a09e3936b359e83161760a90f64189d6dd05ff191386e25a938827e433a34ca4"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1360.jpg",
+   "image_sha256": "15ece047ba3928023aa0cd0db2f1de18ab25b7181e205ae8294150c5644870bc",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1360.txt",
+   "label_sha256": "1512ce27b01bdac4feb58e9e55baac316796fe50dc6b96f29a8f6706e4301b5f"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1361.jpg",
+   "image_sha256": "75917bc7d97846aa5cfb5e8b87309c9422f891f403cc2cb2607bdf0c9e1b057d",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1361.txt",
+   "label_sha256": "cec242460601310a9827ded502e97406c373df70776cfa67de6f08a295973621"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1362.jpg",
+   "image_sha256": "8f6eb57366a668fca4c16b3d08c3fcf009944f228ecd53347aa228c59c072a52",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1362.txt",
+   "label_sha256": "e1184f78594e134a7fa21de615f9c390d8293c832a73cf066522f30b3aab3ba4"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1365.jpg",
+   "image_sha256": "f74cc7ad2620284e29e2e1c7951363bb1be3cbe064153b34c481fb55319ace5d",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1365.txt",
+   "label_sha256": "33dddead17e2c031b5a6a97e6592107f79048d123123c09d33770cb6482ebfaa"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1367.jpg",
+   "image_sha256": "465fcaf9504966b2214b42925ead564e497d22818d82eb7aa7b2adc620b580ae",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1367.txt",
+   "label_sha256": "54aa76e13057d28fec63e75389760017e9bcffa99281c435fbf0b46ce2f28dd2"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1370.jpg",
+   "image_sha256": "e7048512e1a3e081e1618cc32b8c86071e7bda80ad8a2500c7bd40ea694f3039",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1370.txt",
+   "label_sha256": "7812eee15aee7e19015b986cc152a86f32230483d00102f3b58d98424ef02c8b"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1371.jpg",
+   "image_sha256": "c916b75cac193e4bb712e89c516e6fdf24ffc5b954113ef9dbb39a6efe092b74",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1371.txt",
+   "label_sha256": "e87721e0f91b8b549d901e4d69fe13d1a5eeb357137e064f409c7d03c95fdbd1"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1372.jpg",
+   "image_sha256": "24f569a05df771ab4c24f4b17b416bead41ecc76086267fd62b74ac21cf5e44a",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1372.txt",
+   "label_sha256": "d5e7dc54bc0937a9aa3ec679345189030a5fb1e05ba8947b38d568327b338d7a"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1374.jpg",
+   "image_sha256": "12e1e69175dd536812f4cd53a0ffb24fde98fe74f48eb2ee14853058a757c621",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1374.txt",
+   "label_sha256": "d58993355b577dcdebcffc5a8fbb912f98985fedc9ea056d5a98d41763377c7c"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1375.jpg",
+   "image_sha256": "163f983b8191de315ce7290d1e5243ded2c04fc04131427384094e85a3810ec5",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1375.txt",
+   "label_sha256": "b861d521f124ac7d94650ff752144c390aec868916de06b42a4a9d8b584a6eb6"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1377.jpg",
+   "image_sha256": "80bed7eeaa08a5e1af183ba32d77874574c977e8f77aee87240ed23acf321f76",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1377.txt",
+   "label_sha256": "5934056fe1b8269d526e9e0d5d97f9d736028727245deacad31cf2be2b0124c8"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1383.jpg",
+   "image_sha256": "ba4ac93390fdf321260bc917c4c63d71a9efdcce811e8c4431ef276375bd59f3",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1383.txt",
+   "label_sha256": "c7dbf8d5e2aaa80bc124a0535e02a83f4eb251390db43536662f33824c6bc2c8"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1384.jpg",
+   "image_sha256": "8e211ba2fc9ee7df859d4e96dea96d1762045e8ae746fe24f53b29d615123a5f",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1384.txt",
+   "label_sha256": "da3f75e1bc5576ebe0a1cfd61b08e7b3eefd09a36c59944bf397e07d7910e66d"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1386.jpg",
+   "image_sha256": "78ae82e5221f4b737ff29bf3b9dde1e6a9afaa54c5995270ab5d9c1f97e26272",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1386.txt",
+   "label_sha256": "a6bcce2c1dceba2bd9d3c04170173440271f08f41536002eb4b2ecb7bd5b1d54"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1387.jpg",
+   "image_sha256": "e6c53c9146c23f8b70cfda348e51580da885d355699af1cb81f94827cb37150a",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1387.txt",
+   "label_sha256": "52b2b0f570b90080950d32b7ecd32c72af740b8f1569acabb60675bb908e4c83"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1389.jpg",
+   "image_sha256": "f70fd5ccbb1fc3b9dcaae1e2e76867c260b771fb614db956bc00b5305f720c8a",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1389.txt",
+   "label_sha256": "545c3b95a3cb4285376819ffce4eb362217ded8dea899f45483f1f506cb2e82e"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1393.jpg",
+   "image_sha256": "d6705e2668a0e8d65d68052cfdf0a9fed12455c1ece0a8b03042511296342d70",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1393.txt",
+   "label_sha256": "2ae6dc2888b84b1832fda038d768a29417aaed8ee12331fa6d417387cd6ed5e0"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1394.jpg",
+   "image_sha256": "38106ef754f9720a9c7dac668a2438ea452c7072f42dc55a78882dc98caf3066",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1394.txt",
+   "label_sha256": "f80f10607fc59c3caa4bbd2b45273a8eac650a110f8786fac3f72daacb2b24f5"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1395.jpg",
+   "image_sha256": "7a433446e0f5d05619a194a44067539bdc081b940078ec75493b934af2b3d02a",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1395.txt",
+   "label_sha256": "7e37d187724d6bc06d5e687dd0fd5c1fd1b37be633e237659573ee26d31c7645"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1396.jpg",
+   "image_sha256": "e470d3ef6f01b3563a66ffe94b1883b43977643857bc760ba6a16868ddd32921",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1396.txt",
+   "label_sha256": "33fd6502bf5e8730d01468e6bc05a66e445cf1ad2ebc0667ae7fc83e626957ad"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1398.jpg",
+   "image_sha256": "4ece2735647f4b34e9b2c2b8e2421d5b2766d1171619187106fa0f25afbe4b3c",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1398.txt",
+   "label_sha256": "9db1665efc5fc45f0d036e2bf76cc5c981b8e120cd8b6e3de3de34b6b10b8a8d"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/hftaco_1399.jpg",
+   "image_sha256": "577f440efa9329277a634cd9e34affb45a326d25dfb4c155005fcad353e79960",
+   "label": "data/processed/waste_multisource_v3/labels/val/hftaco_1399.txt",
+   "label_sha256": "e91b74a8c23185368ff66f9fb783787a9264d3babe474dcb0656d30d33c49833"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/reserved_01314.jpg",
+   "image_sha256": "232f38e6de09631da6d6d85077741625264f3cf5b1b69627a02da772f5244fc0",
+   "label": "data/processed/waste_multisource_v3/labels/val/reserved_01314.txt",
+   "label_sha256": "15eeb6dc3b68280f94cace7ffae102ac6ac73cb839acc89127112d1da2a8798b"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/reserved_01316.jpg",
+   "image_sha256": "563758bd53b16ee14d28cfc1e622f5d8e64a1afd338f2325c4b9359a4e9356f9",
+   "label": "data/processed/waste_multisource_v3/labels/val/reserved_01316.txt",
+   "label_sha256": "edc5940797927e1670c5a812df037ea0ccd95548805eb320d4a901a67fd4d0eb"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/reserved_01323.jpg",
+   "image_sha256": "94c2e7a7f0b064718a0cc6b9ece88009516598d4e327773f13d4a8c66502ffbc",
+   "label": "data/processed/waste_multisource_v3/labels/val/reserved_01323.txt",
+   "label_sha256": "dedfba5d15fdb2b8bcbd2a2c944ab54dee2fabfde6a7b5311d2465ad512fcf57"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/reserved_01328.jpg",
+   "image_sha256": "e70cf966490ab08063ae1761a7eb8ce23786b3c5cac0b33889170a436ae5233f",
+   "label": "data/processed/waste_multisource_v3/labels/val/reserved_01328.txt",
+   "label_sha256": "b6ba6753c8823631736db0c1b3d17f4955d91c0254b46ee84464054e588be46a"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/reserved_01329.jpg",
+   "image_sha256": "6a4034747180b1d538f2e7ff56001b683e9b0501ba1e5a9f8bbfd84d8c909019",
+   "label": "data/processed/waste_multisource_v3/labels/val/reserved_01329.txt",
+   "label_sha256": "bd7e91d5a4ece712c87b5baa3a22400aea670d7f08437f078ef8fb43ac47e1e7"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/reserved_01344.jpg",
+   "image_sha256": "079ae537e7b9220b2214bfe79229b3999840f448f860b199dc9c42512adb2458",
+   "label": "data/processed/waste_multisource_v3/labels/val/reserved_01344.txt",
+   "label_sha256": "151857131c7af3d9bb559ed38293cc84ad8e56add7b401616fdaa48c8254f036"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/reserved_01353.jpg",
+   "image_sha256": "820f65dcfd4016ae5f2f84174ef4cb523685466b05807f63758911dffdd2a205",
+   "label": "data/processed/waste_multisource_v3/labels/val/reserved_01353.txt",
+   "label_sha256": "97e7ff142a5a2c15e068bc6943f514b4205717d94cc6c5b1c2a341af17a562a7"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/reserved_01366.jpg",
+   "image_sha256": "939eee765e436b5d1f40a9df9872e428087a98d6feac4081eebfb591ad305c36",
+   "label": "data/processed/waste_multisource_v3/labels/val/reserved_01366.txt",
+   "label_sha256": "183c0139d13c24a68ae1f5c045a0750a99395821cd55decdbd9a67940ae7e4f9"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/reserved_01373.jpg",
+   "image_sha256": "a135d87a34e5989c4ba6024d8de442123c3cde286397add51dc72dafe9c24e4c",
+   "label": "data/processed/waste_multisource_v3/labels/val/reserved_01373.txt",
+   "label_sha256": "cbf5ac144d9fc8526928bee7b911eaed86a12923951f828673e0ea3b212f8c4d"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/street_valid_71.jpg",
+   "image_sha256": "c16486146c270f59118ef56e9ed2053dd2fe33b4610509dd14a91387b812ea88",
+   "label": "data/processed/waste_multisource_v3/labels/val/street_valid_71.txt",
+   "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/street_valid_72.jpg",
+   "image_sha256": "4ae39b09f9deac6eb7e0feaf9a30495cf6011bd6c84e19841aa6ccc7a9f0258b",
+   "label": "data/processed/waste_multisource_v3/labels/val/street_valid_72.txt",
+   "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/street_valid_73.jpg",
+   "image_sha256": "bc48bbc43203b37eb6261177a320f83faf317948977514803d5da0e3d82587df",
+   "label": "data/processed/waste_multisource_v3/labels/val/street_valid_73.txt",
+   "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_08-26-56.jpg",
+   "image_sha256": "8c33037dfb071e736572516ea9bf75a34370a360c208adf3f9406603a3078a6e",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_08-26-56.txt",
+   "label_sha256": "277694a986a9b32969d7efd830308bf1d0fc70c0eecc6ee32f48306067409715"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_08-27-40.jpg",
+   "image_sha256": "0c8c0c12f3c5cacce1479f8eb02fc7af9fa80098b023cec1a308c91b6cc129b8",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_08-27-40.txt",
+   "label_sha256": "7f412d4f918e5f0f6fd2895efdd3d365c6a38eba25bedb76c4b18da736ccc3d0"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_08-28-43.jpg",
+   "image_sha256": "09504880c133fb7396cab95339311f4b2ef7e31e07cabdb1b063498b221e769b",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_08-28-43.txt",
+   "label_sha256": "5497e295ee564f97ca73f04865696386c308860320320b3d8a0427055bbf0c73"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_08-29-39.jpg",
+   "image_sha256": "214055466dbd1f757e5e61a5db1bfd40cd4eed32315126a2845f346f2f177f96",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_08-29-39.txt",
+   "label_sha256": "1963c615649a29ba26f49e75ec1ac2b33048fb593cd7573e0c801ec6644c728f"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_08-30-01.jpg",
+   "image_sha256": "86fc49d65ad55bed4051da3fcbdd334eb96cef0c0834ec1143ccf001cf2b0cff",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_08-30-01.txt",
+   "label_sha256": "50abf5bc427b4a00d9cf7d4c124d46a0489de9c4b9bb17656486a47ad098122f"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_08-31-08.jpg",
+   "image_sha256": "27712a8705ebf51e731c67b84e53fadf54b671699e942d77fa495146da132520",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_08-31-08.txt",
+   "label_sha256": "207138a90b8e83581a7e45e0dfe96ce80273a13d964e6961341c9b8f94485658"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_08-33-19.jpg",
+   "image_sha256": "7c1720f29019a5c4da3c0c94ee56344d0c10d4bba8a3dc0d0e1624b3ded2fdb7",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_08-33-19.txt",
+   "label_sha256": "754be8cd87426b2900e4d2f66db09ab70bbfb9fde1957cb0642f54edf7cb23e3"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_08-59-24.jpg",
+   "image_sha256": "54cbef31fc8ff55dfa71b7c991df3bd7d9f531dde28a0c478f51eb6c10618765",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_08-59-24.txt",
+   "label_sha256": "b7753b9f815cd938f9a59a2929da99556cc60ddf07c2a2835f2fbb0a4c92859c"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-03-02.jpg",
+   "image_sha256": "e29b4d99cbe6cbf552b10030a7d61ff2c56062c242669bcc859818a6369c2518",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-03-02.txt",
+   "label_sha256": "a1ff216ae2f2f12c1fecfa42b242cc2f0b220363cca7bbb1c8197bbf86af99a4"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-04-36.jpg",
+   "image_sha256": "e8be566b42281207953d484ae11d3d2b8a9301da88110cb28edc9b2b4c4f1313",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-04-36.txt",
+   "label_sha256": "debc581a2d36513c61e0c91041a0a0343f59bfa2f0543b251c9b19021c0b6916"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-04-38.jpg",
+   "image_sha256": "a27d7ea35c027ac09ad1df2df5ef7009e41f3a27eaa64d058e41f8b94d2677dd",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-04-38.txt",
+   "label_sha256": "469d44cc67a1d232628b42cfe24a4ba4ddd673b95996d4db5aa2f65241900f1b"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-17-20.jpg",
+   "image_sha256": "88028e3fdfb44dea7185a1aa5284d543d55644f67574cb06fb9fd11b6a0b43cc",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-17-20.txt",
+   "label_sha256": "74bb2bf34a1fd90a7170d0570bf6e11d8257d17b398ef3dcf6489282617c5b31"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-21-54.jpg",
+   "image_sha256": "c502e4431a3794dbf91f7132027a7025f28f9ff443f143fd853ce52beef7d03c",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-21-54.txt",
+   "label_sha256": "5feaf4f152b8c13e5293cfc803627dda946c7029bcb91fcf416e9c21baa14c07"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-33-45.jpg",
+   "image_sha256": "311a16bd439eb84554dfc03a8050619d32ec6c0f027f507e51d50a8b4a55c04d",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-33-45.txt",
+   "label_sha256": "7404718914c2f6be4a7f6f3efa29fe027c2bd7787a227f125faff3599c46a71f"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-34-08.jpg",
+   "image_sha256": "a36da5c39257d2d7c40fb5ef422cfcc6125e8eac4e161aefae68d703a81ba729",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-34-08.txt",
+   "label_sha256": "ee753467442ce977406b38756e6d350a99441552aac5b40253e783967e31b6d1"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-35-52.jpg",
+   "image_sha256": "c89e66fb2c0f0cf4e11d3413f4e74a7dad11a6fb222821821a6fc73ec7c55324",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-35-52.txt",
+   "label_sha256": "59aa8d699eefd7a76e9ad73d6b88e56db8bf3c933bcd4a62ae92b07add4b4525"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-36-28.jpg",
+   "image_sha256": "5049c404be324e5293933b1360bb622e6457034b439e91776e65d4bfbfbd7ce2",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-36-28.txt",
+   "label_sha256": "8b6ba637a998271c4530899c389c72e2ece6881274e926dcb0a8a50d3e690a9d"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-38-52.jpg",
+   "image_sha256": "779bc77ab7bf33c8aa7c69760edf06b15a53be976f434ead66eb0d1540a3cf5f",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-38-52.txt",
+   "label_sha256": "b45d75cfd40b145980aa5e23577665032a5a99f9de236113bcaa2abbde96b690"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-41-11.jpg",
+   "image_sha256": "8142a13f097aa0901d0fa709b1c8776698de352e3ed95852ddd52087a6cc1403",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-41-11.txt",
+   "label_sha256": "8dc9c4a65b37c2ca0f22569afe7493a412adcdb1da4c918961b2b96124d8b2f5"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-46-03.jpg",
+   "image_sha256": "8bc633b4f312a3604b590c53f3c73fa53acce489a4c903008e2d825e712a1a1f",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-46-03.txt",
+   "label_sha256": "9ab3f485fddbac56c42b41ea32f3360ec79c5a176090b8341fe2534bce5d21b9"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-47-00.jpg",
+   "image_sha256": "f5f39e20a63aed1bf5ce39d269684976ab45e883c0129e41693975fc4d918482",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-47-00.txt",
+   "label_sha256": "a5d3790f7d1e6a77ba48090b442c7024daa5a36b75aa520275a5e068c5756761"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-49-33.jpg",
+   "image_sha256": "50aaf82e43f8e9267585af152dd4e5e573b18e79b9c54c94458f78df004bf042",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-49-33.txt",
+   "label_sha256": "86881e1cd1cfe1b414ad1039a0abcfbfb101d08c6c4188db1cb5a970ec3a6bd9"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-52-36.jpg",
+   "image_sha256": "bf020118d8ea8ef41a645794ce18aeaacc3a7b02dac268917ba0cb5a980b18b0",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-52-36.txt",
+   "label_sha256": "9d82eb77f9a602edf62e7f25f4d1e0c1e5b5228c406698faea8792ed34ea8b94"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-57-24.jpg",
+   "image_sha256": "494c83d1f43a21eed9a18347889ce17442148a550b6b5ef5b214999e175d40b9",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-57-24.txt",
+   "label_sha256": "91af4d9bb1a3b1406dedfe4438cd73975072dce5a7800a0569232a7886f9a42a"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_09-58-27.jpg",
+   "image_sha256": "cd5c42b5af32c57d7d3a05a92df998ee053e84f1c4003c33e61ad76abae57e72",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_09-58-27.txt",
+   "label_sha256": "1acfc84ebb9393e7c9a79150afab5bbd7c9551859ae2ad08d1bff05007569e8b"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_10-00-02.jpg",
+   "image_sha256": "2f943232894fe67625c3e4351d171df018a77bfbd8375b5279198f38f7082331",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_10-00-02.txt",
+   "label_sha256": "ebb6cb71f27c669ad86d4a6ad75fa273fef0caed155d648154ca45495591ec67"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_10-02-01.jpg",
+   "image_sha256": "678fbbfb76a5e3ff49adc6d743b4518ffbb0760ff897d62519cfc27059d336f3",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_10-02-01.txt",
+   "label_sha256": "e45e2c4eb657490f142de3452f09427d08c0d68a1c4d8026ad0fc488e59aa7dc"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_10-08-39.jpg",
+   "image_sha256": "bbbfb1d0be024397bbce263ad55409c3ae82370c7b2c6549c7152e18d6852bc9",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_10-08-39.txt",
+   "label_sha256": "52a654cb98c0bf70e85f354b8180a8881efcf39c36775f3bc64700c169f88f61"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_10-13-43.jpg",
+   "image_sha256": "49c3056231bde8da2877aa2fbc40fef6b85e7e8a77be467ff687cdb0d2ebea70",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_10-13-43.txt",
+   "label_sha256": "0d5d234126e31e066a8503edbb33a3f0fab63407a55e1409ba7653e1196b945c"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_10-14-21.jpg",
+   "image_sha256": "921282b351568ccd989cefd683799a9715f2ec11686410db0efa04c4d81c4926",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_10-14-21.txt",
+   "label_sha256": "b81b64c99a61c20759bcb2e116b323e207206b0a8a3e5c5ee48d4d2d94ddfc8e"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_10-15-10.jpg",
+   "image_sha256": "337e13b9df7659bfb428ecd652215a6f45fefe773a9ec9fff57e539d97395c12",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_10-15-10.txt",
+   "label_sha256": "02d90eb2d1eca7050e2e79335cdd211a0fc4a4a6776be885031a247591ed8ee3"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_12-25-48.jpg",
+   "image_sha256": "5c7facca47f48c2268adc202fb4371b69ab16195a8a097e7d20d2a8c2c0726b4",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_12-25-48.txt",
+   "label_sha256": "4893726b674875d8e989157f8503622fa240712ab56737375ded00544f6d8e14"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_12-33-54.jpg",
+   "image_sha256": "661259895f52b3ecfe052100507c9363519e68c3ecc2caf6a919378b922ee522",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_12-33-54.txt",
+   "label_sha256": "0c9522ff8be293635f9fbac4a68725296b1fac262e5a726f6b67915782171ef3"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_12-34-57.jpg",
+   "image_sha256": "1353f77cadc594ccd8cfb20b54eb0080ddf3f1177f45932e9413e4d546ad0569",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_12-34-57.txt",
+   "label_sha256": "759d6339b60336057b520e3f7d9414e5f85fac646c6934d9c1840abee4c8ac53"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_13-59-01.jpg",
+   "image_sha256": "dda83e6b6bb18999c475b68eb3d8d406af302589a133629a20b865b30f6805c5",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_13-59-01.txt",
+   "label_sha256": "6c352270744fc10d89ad23423ea575f1d6e222b294a22d423c00f148b1fc0624"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_13-59-03.jpg",
+   "image_sha256": "379a5ee63e81193ae9cf142a5ed141f238d8544c88d18dba00afcf2dc26aa128",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_13-59-03.txt",
+   "label_sha256": "cd709604c1f860f5a767ece7bdf92c7bac51d1e8501a84c93521c92b6ef91d81"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_13-59-10.jpg",
+   "image_sha256": "d66e9711ab0552ae26bf2d07fc1dd8928e1a220d65e1d99d255eed497eb51452",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_13-59-10.txt",
+   "label_sha256": "b35d2571e4abd247d97d6745ee880838ee88ac57e30e93af04cc15a598e9ea21"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_13-59-12.jpg",
+   "image_sha256": "8d84b47936f78433de8243e94cf3145bc42b46f7d4d4fe92443ff4c7c0cd8e8b",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_13-59-12.txt",
+   "label_sha256": "073e10a809364dafd1820335d1ed2f75f094cd1ca06a50e315ab094fc9b64bd8"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_13-59-16.jpg",
+   "image_sha256": "bae13241f27d7f445342fa2166241fe0b58617084e1d01746d0678da91b275a2",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_13-59-16.txt",
+   "label_sha256": "88308e48c018bec6df5165c35b821275b95d1e07e52d41e771c272098696c2e0"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_14-00-10.jpg",
+   "image_sha256": "eba33e2d8726e44287703d50a423e14d7ebf8e4bf125ab3f09af76e7cec10fd1",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_14-00-10.txt",
+   "label_sha256": "0911008830b1b04ba67c003fd2771911c8d62f70d893aa0931bf207619b60167"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_14-00-15.jpg",
+   "image_sha256": "323a1ac8bcb448169755647b65854a33bca9fc681f2509f34affa9d67798eb4b",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_14-00-15.txt",
+   "label_sha256": "b9d6d2f7503191fbb422c90c740022db8454bee36e0c5071e1a13741ccb79bb9"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_14-03-05.jpg",
+   "image_sha256": "02a9f59e195e333df827e9ceed58fa3c19491c18812672e20f7cece6598bad5d",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_14-03-05.txt",
+   "label_sha256": "9ba4d89ce8b1b9f7f3ae9cdef54c3cb117e8e8819eb0ce76744e5454efd5683d"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_14-10-05.jpg",
+   "image_sha256": "d6b4b74e3e5b7a4ad957924a1d18c18c61471c24704673807e7174a2defc7cbb",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_14-10-05.txt",
+   "label_sha256": "20f93442160a28320715fd732b4d4cbc14be4c226dfa60b3f81b485479de4a1a"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_15-58-09.jpg",
+   "image_sha256": "34f4eb667a0e75b198f13e94175904a681bbcf5049aede3055655a429f473462",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_15-58-09.txt",
+   "label_sha256": "50166be298744d452b7ec0588f163be24d3ee6980a4c627ee1e1411bff5afefe"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_15-59-16.jpg",
+   "image_sha256": "c2201da65ea1882df70902c42e5e76ad271aae62d39d2aef12de4c0935990e48",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_15-59-16.txt",
+   "label_sha256": "bfb1aea3988c128a24fe32afebb5a36253fcfd10b7a7b20f13e5eaa2377c8b40"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_15-59-22.jpg",
+   "image_sha256": "1486caf2c24bb3e42407c05b6dfaac5764288407e45ddced35fea42093a9511c",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_15-59-22.txt",
+   "label_sha256": "48f9e90e41f62a386134da820513cceb920594452ca5a2c67178bbc55c3e8169"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_15-59-55.jpg",
+   "image_sha256": "ecc730bb8da0d9e739bfb239763638850e9acfb44dfd74ec65ddb9bb70554798",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_15-59-55.txt",
+   "label_sha256": "6f5e83b18c9443eca2e1e7dea7d035d0e25612fd86e9a6d611d7b4af0bef42f3"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_15-59-59.jpg",
+   "image_sha256": "3e87a4c9b5d9da7e1bbb41ceab4199deac603b34c1336423826fef2ca6d9b855",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_15-59-59.txt",
+   "label_sha256": "9a446d4b51d6ec5ccf4beb71a932d9789226e354948056b174921e43fbb91470"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-00-02.jpg",
+   "image_sha256": "99b1c6c28f5341d30e034a067f2035069f2f74ca1dedb08637fd6285b5159d3e",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-00-02.txt",
+   "label_sha256": "4a8e4ffd11186eb9539dab48a8848b1690b3ced2e5fdae9790ba037458460699"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-02-15.jpg",
+   "image_sha256": "2423518ecd02401c0440bb912e3c7deb4f0dfaee6f8a1e5348efb0c9a1c951d0",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-02-15.txt",
+   "label_sha256": "d4719311c9f3fa636623bfd869a2b96017c976e39ddfb0d2b027a01f80f55209"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-07-50.jpg",
+   "image_sha256": "a6e7d8af1bf5428cdbc95d951ca958cbabf7ab039e2ac8f62d09694abde04227",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-07-50.txt",
+   "label_sha256": "4e90c17a13de6c4416a4d30f58a45bb29cf8b7e80b1f84405b4a0bb0351f52fa"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-09-08.jpg",
+   "image_sha256": "92620769085d3cd4b42002d13e35d41de71c31bcdfd388ba7cf6008b6164d349",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-09-08.txt",
+   "label_sha256": "9771446716831b1e0d589040d499b24c5a4247f31824727da9e892b701956e26"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-10-14.jpg",
+   "image_sha256": "ff685a1359940283b093d7afe2039e4bef1fe3f55612b929c0110d8463d30cc4",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-10-14.txt",
+   "label_sha256": "afe997938bc51d5ebb2509b53587f599c5b3a3f82a7d33203777eb2c2c7aef66"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-11-45.jpg",
+   "image_sha256": "2c24950eb6bdda7730fc98d8402f7035bf4f605ff2a315757283acd9aa10e53c",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-11-45.txt",
+   "label_sha256": "d1e40d355164f538a174c272ba925f9ab80e987f056d65158e681a5657cc9e26"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-12-18.jpg",
+   "image_sha256": "c928f728c3a9bf138513edb96e4c915caa95e9eb18ac2393711239502866d0ee",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-12-18.txt",
+   "label_sha256": "3d7cfaefa46f4666cc292016fcad6182c4ea0cc80de142dce8bb0401088bf533"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-13-57.jpg",
+   "image_sha256": "9ce4b36eb24f8ffca3dcf3f3f4ff1f94bb3558aaa1cea40c83a215041e5be702",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-13-57.txt",
+   "label_sha256": "a43de3c342c42ca686ad8a41c20400abdf93205394b0ef1732dab64c3cf48ea1"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-14-36.jpg",
+   "image_sha256": "eb4f7af15347c344dbabf4df35da6d16a707e5ecca67870e8285a6d5f01929b3",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-14-36.txt",
+   "label_sha256": "cbab0d871f578960a1b698ce9112621c33513f5a402f65fe08a8844a345e06dd"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-17-33.jpg",
+   "image_sha256": "60aab375c7a7379de9a2270ad05fefb9ad0379067ce427e5df4ca962059e6f8e",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-17-33.txt",
+   "label_sha256": "ecaab555a0233eee10ab4561139a7174adb6a451845b8ed9c7588a5a52770b87"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-18-17.jpg",
+   "image_sha256": "fbe545944b201aab297619e5a2f28ea6eed895597f97ccb0e9a9c2cc2cc77410",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-18-17.txt",
+   "label_sha256": "de12291abacac406e1d8ea472b3466777b02f67a44b4028801e0a2850770fc65"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-18-41.jpg",
+   "image_sha256": "d5b65b1643a0e25c66dcd9599b81a31942ce141f5477774ab89c101b66f3bc4d",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-18-41.txt",
+   "label_sha256": "96c9cd19f52c3b4d5dfeec5f4878312cf698976ab5a40ce0bf4aa13ecb86de1d"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-19-15.jpg",
+   "image_sha256": "f1bf00c041c154e9ee7a9219b56edac7d941f7442453a057f15404a7d4d99295",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-19-15.txt",
+   "label_sha256": "47d5206ce2b482c71bdd2aae3d9bed8a29636fb4518fa6814c461ea0540376f6"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-19-57.jpg",
+   "image_sha256": "0ad3f2a652b1b4b61e52cf6fcea2548ac71789606e5b4d92c3b28f0c7dcad092",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-19-57.txt",
+   "label_sha256": "641664459bb4b7fda24d4ae173de49315189b39694c3e006fccd591db83516e8"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-23-07.jpg",
+   "image_sha256": "461151046e0b8d287caeee7bfc27b4538f5adbc959b8115d538bd1af8a857426",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-23-07.txt",
+   "label_sha256": "f4149fbad9f31bc39e9f1483614e75479627d86541b6d527b71d83f6f55c0042"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-24-20.jpg",
+   "image_sha256": "1d364a171bdfb618a3f186616bf167c74014bf8de4391a23911b9a7a4241e3e8",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-24-20.txt",
+   "label_sha256": "890a6c7139b7ae504c67dd44d79d95832124fb75f48d2cdf036040c2b12207d9"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-28-35.jpg",
+   "image_sha256": "eed1d826dc9f6cdd902a2dbb4c0c71193857bf039341217dac6f0f9256f709f0",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-28-35.txt",
+   "label_sha256": "5965517e06449b721d0463d679b78697e7ef560422d8136fe5d18a402670532f"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-28-53.jpg",
+   "image_sha256": "276b6e28181c7585edb66b586cbac6f6419fb87800c96b6c47a7cd8ae0315833",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-28-53.txt",
+   "label_sha256": "016e1d5fff13c108505f215f20fd52838fad228284f45f4be5518fea46ae38a1"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-30-42.jpg",
+   "image_sha256": "39756f1ff86d7c3d23fa18bf0a6e01a5b86b5c940cb573bd587001cd63defe51",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-30-42.txt",
+   "label_sha256": "f2f8c67dcc4be4c19350657ebdaca3a44bb1ee8575bb104e6914494f0ec5172d"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-37-09.jpg",
+   "image_sha256": "d74f65081c2e7ba201f26259fe9c84070775be52c765afa9bd5984057842dc6f",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-37-09.txt",
+   "label_sha256": "53769d93f8b281fce4119380960a3c854f91fcdd6ae328488d8856ed889e413f"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-37-22.jpg",
+   "image_sha256": "16679f1aa5f87f2d9626ab18bc689bc755012d36e8225e9dce81ff183e2106ba",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-37-22.txt",
+   "label_sha256": "d0e29ca6de86c1d363d78c0e30672208c5df8dc39735fbca6c519f8086b3eaa4"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-42-48.jpg",
+   "image_sha256": "bd94f0d963cca3b1f43f6bf03c9a5a1005065583a88597b1a963914796d596a3",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-42-48.txt",
+   "label_sha256": "ec50fb2c54cbe4441f93cdde589f3f5b3c6917806d2df48753281a4b30fd7eb6"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-46-01.jpg",
+   "image_sha256": "e1fd13ab076f6588dbb0993a9c04127662b43b9e730d4c638ce3cff7f7c4b5b7",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-46-01.txt",
+   "label_sha256": "cbd0a83f2a5c1f9d47eb287be2a89dc9bece063c809497bd139aca68e06c9a37"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-46-12.jpg",
+   "image_sha256": "87dc2ace5f9d5be056a33d007ab1aa0ffafdf293a03fd838fe984cda0f0c1306",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-46-12.txt",
+   "label_sha256": "5976bc0ca95bc86f2b2113400c2f1c6738e56e6971e4d1757b1dfd53b9f81a51"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-46-23.jpg",
+   "image_sha256": "848da2f2254bb6d5bf94fbf61a61fab7a611cb273067df7d4b4afbb784c64973",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-46-23.txt",
+   "label_sha256": "624e35a3f740f3cf23fdfcf37bfed63505b04928cd1d69e7b6b9e8cf0a39798c"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-48-02.jpg",
+   "image_sha256": "c9c4fe69c070c0b9e532adb409499d80a2ac2fce1fa758f63388155c714fb817",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-48-02.txt",
+   "label_sha256": "aad62b1fcc181fa2f636a43717e4794e6330138f51185f16bedc9b88ba57c031"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-51-54.jpg",
+   "image_sha256": "884167956ef0ecd696bd20e06f5cafbb8a713096dd224105e1cf6d6017a70bbf",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-51-54.txt",
+   "label_sha256": "5ea25b60cb1fef501bc4aea5cbd851777b3b7bb6714bbad5b4bdcddcf0b174c5"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-55-14.jpg",
+   "image_sha256": "64970af886e5a905e0b81dde3f8da2857884bd641f9576785b867f0dd3ae9a2a",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-55-14.txt",
+   "label_sha256": "71b311d66c076d2e2673d86952565a750b6aa853406d10b99c1ca6474cfd6cad"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-55-54.jpg",
+   "image_sha256": "0e14917b14b450c7606f917efa064349e747a0b1a07e0630e9fe9bc4564dc2d9",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-55-54.txt",
+   "label_sha256": "1812586c9f9b25a42ed9e5614a8cbbc3a20ece8c9de1f0dd0e8e69ac900b020b"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-57-22.jpg",
+   "image_sha256": "2fbc67ab24f3e6a81b0624432f1c414da2db1d18b600fc152d55d2b5f4aded7c",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-57-22.txt",
+   "label_sha256": "e375b6cc07061beafeb03c70e9e1b58f716089ef6621cc6d664af21394ff469e"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_16-58-05.jpg",
+   "image_sha256": "a3d76bbe69afd4edb74c0c8af1e9b496d0dfd5db735afcb85dd842d22f705f3a",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_16-58-05.txt",
+   "label_sha256": "19f1a22a86c91b46be7227b0750a6627a7075a05f07ac633f4a1157b9b5301f7"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_17-01-50.jpg",
+   "image_sha256": "effa46aa86a66b828e9052c31012af53f1dc100354b01891d83f0c714e0e0071",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_17-01-50.txt",
+   "label_sha256": "f19339a9d7410f06c30c65c0ca4e0a85048bde10ec6d0349f205277d0b7f6f36"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_17-03-40.jpg",
+   "image_sha256": "99480c76e4ffa37f42efa50b3d96ddb41d7c59c831f61e1ba5f31210be026acd",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_17-03-40.txt",
+   "label_sha256": "41fedb6c1ead57ddfb251fda71adde948da9f607292b9bdb0aa6c30334c03398"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_17-03-46.jpg",
+   "image_sha256": "1cc58a7793229d7f1a36ec523c23701c82dea9cfcaeb2c3dc277b91453db5981",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_17-03-46.txt",
+   "label_sha256": "0ef5dd73fb5ef1d9dbdd98d340795588b42e81db2a201e5cb56c1079aba905a4"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_17-03-53.jpg",
+   "image_sha256": "67cc925be706294e9935054fc79be2c980b5d4d87deaa4adbfcecf70fa1b36ef",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_17-03-53.txt",
+   "label_sha256": "359c3b6b2f89c0af5067f31bde672ae9f505e2ba25620bbfc910f14392dead99"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_17-04-02.jpg",
+   "image_sha256": "3c5bc0b3cdb7dc29fa646b0405d3c2fa0afa171797337353dd43359df9a5dd46",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_17-04-02.txt",
+   "label_sha256": "17985e8305539d381947af2d50ec195898b9f12f794ae1bde1194fb4c8bf1371"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_17-04-08.jpg",
+   "image_sha256": "7874461364215d1a40aa5704905758789fe7a3928d4cb9642dc486b34b05136f",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_17-04-08.txt",
+   "label_sha256": "8977f09e45f61e2a40f81913c16dc2daa9d6a48886c856dfe60eadd47c3fa527"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_17-06-38.jpg",
+   "image_sha256": "8e69804012552579ec17cb9922570962153adfdf49509a16cccc799cb8af3098",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_17-06-38.txt",
+   "label_sha256": "edb2b9569631e7c181b38168f42b07d14a78614cf07a4c49d656548dacbb03c1"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-23-05.jpg",
+   "image_sha256": "10db13494cb89548f51d7f0a3f414847e3b7434ed836f4f650273f2f02c3618f",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-23-05.txt",
+   "label_sha256": "30aac68acd78904c9ac0b7616f4ffda98667ce7d13fc27be0758118c8a10a09c"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-23-50.jpg",
+   "image_sha256": "cc4e866bc20aebe748bf546656d38faad74709dfda14ba2d70c87f814c379a56",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-23-50.txt",
+   "label_sha256": "6caf23317a80116bbe66f3084cc189f4127e7d7b30a1e6a771d2797f45e51ba7"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-25-43.jpg",
+   "image_sha256": "b015398ba7e7cadd02f6fb73e831df1646399c1d1ac1bf50a5152def2e2526df",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-25-43.txt",
+   "label_sha256": "871fdd76c6855b5f9096c16d10e7c788ec0413dfaedbf11e46e0201408c430cb"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-31-42.jpg",
+   "image_sha256": "9fbc048e051da8ed7f7aea16754054d68bb5a174487468f30c41b6d847fa66c5",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-31-42.txt",
+   "label_sha256": "44b5c11477b867788f2fe558feb41ff48cfbc3e8fe6cb6d102e9d131af2da04c"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-32-06.jpg",
+   "image_sha256": "bf06c35fe8c1379c34c399aa2f7e7e57785dad55bb7be3bec8bcf32fd673a3dd",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-32-06.txt",
+   "label_sha256": "dbf050891dbca1a19931f64811d156bebd03baa5ce4b71b00072d2428e1520d0"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-33-14.jpg",
+   "image_sha256": "677e752a0981bef648bbdea982bf5c12937eb854c068de2cf91d74c035678eb5",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-33-14.txt",
+   "label_sha256": "7e43b8dcd77019df357939a98a78d1d82a6fb526a713962d5d29fb579e795df0"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-34-03.jpg",
+   "image_sha256": "c80f8dd03db821c1e66d918863720716e2ae2aa22b631e9600a52f641ef4cd85",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-34-03.txt",
+   "label_sha256": "a0df73e6c34f607305bbda2125916e15708eb22e6a945ddac0f0655384ab0e81"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-37-17.jpg",
+   "image_sha256": "0339d347cdc8bc5dfd8e4149029dc86fa8b20e21bc46d4a5b2ca313781eff54d",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-37-17.txt",
+   "label_sha256": "dc5acf96d8cd5cc3da62862484f84b79605248bf5a7232004feee78a1f836d89"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-40-00.jpg",
+   "image_sha256": "09bf7e5f9509ef9dc45acf22455980c8ed68458ca5fc3bed461727698a492214",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-40-00.txt",
+   "label_sha256": "fa23cd84937304a6119599a138a3b2a366581008d0b6f1d0c75db92b73b7b065"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-40-08.jpg",
+   "image_sha256": "e4378c641fb7e54e3a68ffee972848959bc13213186b23b9b9fc4edeffd1431a",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-40-08.txt",
+   "label_sha256": "a59a1779e551c2c591ad78e164f889e758118a0412e904bac0f82c793164a55a"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-40-43.jpg",
+   "image_sha256": "c79a14f718085623d70021fb5b6be859c25a853f031f826d5698221b1283e7f2",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-40-43.txt",
+   "label_sha256": "97b6b6e52c76090f150895e55563bd297eb8c5d8d84c39fb9a7f49bcc1d25989"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-40-45.jpg",
+   "image_sha256": "5dadd9469f0567599cf6d54acd27706b771a6f5806a53015f226087cf2ba98ca",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-40-45.txt",
+   "label_sha256": "2011d89ff734fe882ab41e267b97cf7111045ecd1d603908757881cc75285845"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-41-37.jpg",
+   "image_sha256": "5070744cb526b6d9f061ddfb12019409a84a4157e9639fb624e770c2850a6e5b",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-41-37.txt",
+   "label_sha256": "b6989369135ce673b7bfa8fb04dfc2dca4bd28feab0c851017cd91988d5a8074"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-47-56.jpg",
+   "image_sha256": "2f8daeacf76aee81874859f57b8263194a54b83943fbefc12e77506a90cb5a4f",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-47-56.txt",
+   "label_sha256": "e1a6fbc1e28e1ada5c6eb9ab2a19984251eaad8eecdc52b500ce44a9ca41200d"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-49-10.jpg",
+   "image_sha256": "a66a18bb6b98132ad83310bb2b8d13c63629330b92ec80828ad6a354fb8cb22e",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-49-10.txt",
+   "label_sha256": "b3d047d19f91e1efc6a19c84245fdaf2e6c68a971d48a5d6cfd28ef5b3bfc88c"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-52-48.jpg",
+   "image_sha256": "0279307b4347716aeba54b0ae9034b180d273281ccc49032e8b079835a14a31a",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-52-48.txt",
+   "label_sha256": "915cc8b31cb98f62417573a432c7857f0cf7ffb62e2c029b93c52e2092bc5b0d"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-53-31.jpg",
+   "image_sha256": "0372e1c409ef7df8b6dec3acb0912c4bd90cdcbb88e6554411b6e8ced0e1eb1c",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-53-31.txt",
+   "label_sha256": "06d4ec3557bd870f116ed66feb70e7606fa040e48514d0588649a2d377427b87"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-54-07.jpg",
+   "image_sha256": "9d6f31a8b10320a54dfb00a375b2b3f0d6e55c110bb1203df5d165f67205cf6b",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-54-07.txt",
+   "label_sha256": "a54b1a638da39842f761550b2f468b23a6b6783297651d6ef4577504577fda4b"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-54-31.jpg",
+   "image_sha256": "6e49331eb2dbb7544121af98a1734a8b31abdbd9b9c23dc930a223f1147cd509",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-54-31.txt",
+   "label_sha256": "0aa5e36321cdeb04133796e0517a29862e163d54adc785a556d0b9c26f33e7e0"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS-27-Oct_23-58-18.jpg",
+   "image_sha256": "c5fbe9620bc1c8d91b1df386252643550d13832081dbaf65a583083e74597b02",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS-27-Oct_23-58-18.txt",
+   "label_sha256": "8a10a55444be42f1c3950bf59f4c8112f06c41ff2d5c1eccacd332ad41040da3"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_18-15-43.jpg",
+   "image_sha256": "e239a6edcd38d5930e1352119f7f8f866e57f2f8a34c910dff53034cd1e55ea2",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_18-15-43.txt",
+   "label_sha256": "9432d7e26d740325064e0848fcb1fee1888123d5da5548afe40202315b4955fb"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_18-15-49.jpg",
+   "image_sha256": "1e77bd1c22baede650f1627dc1b14dc547ebddb5ee352b78206a2b1eb4b0d7ad",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_18-15-49.txt",
+   "label_sha256": "bff5c655fff436fc4d656dc268f1a5c78bec12d561a5b21e41607f786fe80951"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_18-28-07.jpg",
+   "image_sha256": "ed01918b246586e988128065ec9031bd3998de1ed1c7599b038a7f6295cc2962",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_18-28-07.txt",
+   "label_sha256": "7f6cf600dc10affd9525f49782168c6f81893d2635d6946436c9a3933a26ef2e"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_18-40-01.jpg",
+   "image_sha256": "7acf4871012e6d3cf0b84fbe89248d3692862a85019e927eb3c67c448ee51035",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_18-40-01.txt",
+   "label_sha256": "317f6a6aebd2bf94104a1f94fce0d026539e90d52d33f671dc632367e3aa7e76"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_18-42-52.jpg",
+   "image_sha256": "6ac6bda6f7ac47f3f5d421fde0083edefd7f01b22a1aaad0927c7aa249400258",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_18-42-52.txt",
+   "label_sha256": "b0a9bf4b0faa4598afc199c74b737d309a6d3e3d4d0008ca756bc1f4dd0fe940"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_18-54-35.jpg",
+   "image_sha256": "a7496771b6e8d3eeecfb72da18059c11acf637051b33935a43a1bd340a885bdc",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_18-54-35.txt",
+   "label_sha256": "7e81b7e10d4664640a1067a007e08010ebe7ffb56185acb9606a053ab58b2e93"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_18-55-14.jpg",
+   "image_sha256": "caf6ee2fddb00211f4f55305288b2024c20ad782cebdf0bdcdaccaecff6eea84",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_18-55-14.txt",
+   "label_sha256": "b24e9725958d4120d83aee1e64f98f6c9fe7698b8fb8cca1f56a002e2695c221"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_18-55-39.jpg",
+   "image_sha256": "03c0fed3451304f78f430921b4a9e77428968ea449a989bdf33ba71070d19032",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_18-55-39.txt",
+   "label_sha256": "c6d61e546524f843fdadd957b50386c5b32e03cc48d4b2c2936c6b1856200c8c"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_18-56-28.jpg",
+   "image_sha256": "c39f27c3b0b44530056ca8ec025e819adf80384d46a136866b9820c0c67a8314",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_18-56-28.txt",
+   "label_sha256": "04fc703b78267066e0e46b61f48bfdd23c6939f5beca9f3e09777bfed099044f"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_18-56-41.jpg",
+   "image_sha256": "8a17b3991381fce8bec2b07d35ccf1180fe7ae0db47a2aa1022468724f89b557",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_18-56-41.txt",
+   "label_sha256": "3b8120c27877b8d056b5389eb50b10437d89ae28b659dff980340c66a5f98884"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_19-07-39.jpg",
+   "image_sha256": "b34f49e3c341635dbcd0ae3692ceb481f89508837b1ffbfb6aeab49b94f4b464",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_19-07-39.txt",
+   "label_sha256": "2c1f81b9e31e9673d6a9925ae0080ba554b77aa7a210fa2c0066cbac810d2d27"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_19-07-42.jpg",
+   "image_sha256": "a13701521dc1d5e61224527bf4b12120d572b51e6b623c8d6fea5ac34175ad72",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_19-07-42.txt",
+   "label_sha256": "90c19d6e849a5b8bd0223a449af9cd7d19d95d1eb4c67fc22672172134e09519"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_19-09-13.jpg",
+   "image_sha256": "96dac11b013ab14b2ebf5c6faa1efe4655f877aa9649ac168a404ca307e5604c",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_19-09-13.txt",
+   "label_sha256": "736636c7503bfaa8c7343293fbd9ce3045c70aa0ff729af08a7e81e18f39fbf1"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_19-11-14.jpg",
+   "image_sha256": "b779149c92a200aa5c510ff0ed1d79974260d0ce55210902f38fdd6bb1f63a24",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_19-11-14.txt",
+   "label_sha256": "0ac713a773fb6ece984be579de3d6c8901fc15df1a59682186f746f952cf0fbb"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_19-11-21.jpg",
+   "image_sha256": "b049d835ea4ef810955b63da57fc2281704dd05dd37dd8f6bfdb4cdda3f91cff",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_19-11-21.txt",
+   "label_sha256": "ea914d852b2f7718c06f148fb472843abfa54127dd1c502a9d824b7e68c7e86d"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_19-13-29.jpg",
+   "image_sha256": "1820918368699e302061227944683f68296b96111e51f5e27dee4f57acaa1d44",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_19-13-29.txt",
+   "label_sha256": "552d5a05d97130ed6f6c7cb378bc4738ecf6c14a165fa015a7adaf6f98541f50"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_19-17-39.jpg",
+   "image_sha256": "ccb3d73d8614790ed19f6ea6d27981397fdb835d154b10e04e6ad6047e115da0",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_19-17-39.txt",
+   "label_sha256": "0d6a453c48b31a11dad0d9e297ba946f1cde25f91d032ed32f05eb562063952d"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_19-18-01.jpg",
+   "image_sha256": "b6e5f2596eb052d49f611c2d2b1954245f9c5e053b95b97b6bef05bbfb67524d",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_19-18-01.txt",
+   "label_sha256": "9a01844d3bceadd96eddb19eaf2435841ff85f03c56588330a2249b43606d097"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_19-20-46.jpg",
+   "image_sha256": "f534218c13d6d89d81ae0a2a0ffb28238e6a6767e6ceb9890b3828c78221bfc2",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_19-20-46.txt",
+   "label_sha256": "21daf6dece8f9edcf4755f22dd53df8406a64937e336cd1ea13935b2a53db088"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_19-23-55.jpg",
+   "image_sha256": "b97b233aaad3b014759d7f14856c01e1aa7f9fef9c721c9cda9e6c172e0f3c02",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_19-23-55.txt",
+   "label_sha256": "e485f56ed056466e4a006fbd57c530ead6ce547ab752ff49473e7a8b0abd74d1"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_19-24-00.jpg",
+   "image_sha256": "96c81cbe9ebaa2e8bb2288790ce09265b1a648b4d48dbd39e937a1577adb871a",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_19-24-00.txt",
+   "label_sha256": "394ea055191d0f50384bc4382ba5773d736ab7dba8627e0dc42ec166732559ef"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_20-05-34.jpg",
+   "image_sha256": "891af90c1abce4fa1d9cae64203d1080d7c975dc17ceb319a7deeec04c1f9e4e",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_20-05-34.txt",
+   "label_sha256": "d16bdd5fb0d87664d80ea1e1c70e5a6d1fa65dae31ca9c2608f23a9c5a63e7ec"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_20-07-03.jpg",
+   "image_sha256": "fda980b2b0d260109cf0130cad3293995e51487284fba2ab142734ea96a5e61d",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_20-07-03.txt",
+   "label_sha256": "ab5f10404fb7d88b12dd728981084728a52fa57330c0b71ffac8d7f7c967e58d"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_20-07-05.jpg",
+   "image_sha256": "025c20aa5a8a7d25e2ef7864067803b74efb12c3f926053ebd4757f03332109b",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_20-07-05.txt",
+   "label_sha256": "08467d71d47384ee3a817f8d70c242be8fe27fcc9cb4ef45da8a50a497e34274"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_20-08-55.jpg",
+   "image_sha256": "56b7977b78e56bd579e494d78301a2914e62318efcf5cae18df9684c28a6480c",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_20-08-55.txt",
+   "label_sha256": "ed0b635e8296aa0dce01db8ecce17a8d1d13e7617cccd2568ca6f048ede2d538"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_20-14-28.jpg",
+   "image_sha256": "17262365136779c312fbd9eb7b38a461ac8e45db49c17c34c910fdfad448cbed",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_20-14-28.txt",
+   "label_sha256": "84357e8423e59930f902122eb083ce97f0f54d9caa3c04a033e6cecef025b494"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_20-36-18.jpg",
+   "image_sha256": "65286706dc0ff2890bc6aea42b5826f1ea75955be3dadbd78077e4bdc1bd1bb0",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_20-36-18.txt",
+   "label_sha256": "b1b5d820c791218c75822c3c8735664d41a8f006aa8435a5a54288cc8f1d6593"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_20-45-11.jpg",
+   "image_sha256": "8956ce047008e55dc084d62326d4468fb2072563023d76ac5aa2775c4f928705",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_20-45-11.txt",
+   "label_sha256": "bf1c3dbc45d9189148d0588051d6974e7faeff059b1ab26880fd70125e2088a0"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_20-53-53.jpg",
+   "image_sha256": "6f4850ea4b5f3c9a7cf827af5a81adb11e194b2d239817329f3a85fd35a643b9",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_20-53-53.txt",
+   "label_sha256": "66b1062f461f14905c4f3e82caa916df3f10994b2044da13119dfd0c6284e472"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-00-07.jpg",
+   "image_sha256": "cc62d5a3b0f0f12e59b6a3a9c57ab4953223f48df21f4853aa96efa6e0d4369a",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-00-07.txt",
+   "label_sha256": "7e059806190adf5b5d7d4717bb5213b9836979c00cf857e65e5320169c3074d1"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-02-09.jpg",
+   "image_sha256": "63f9a2583573d74ee3ca6f4f5611e9e19db48a76295f11794a753f5339004c70",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-02-09.txt",
+   "label_sha256": "9f3d9ab2078d792dcd50823008d98ceb7c6aa99eeb4d44e920730024fca86698"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-09-43.jpg",
+   "image_sha256": "489843ccab35bee13775c01ca8c28eb11055c4ca5976b9d472e118730d8ada4a",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-09-43.txt",
+   "label_sha256": "eb9dd7724ed16188b8fbc474924e84d3a5f90953f6d6c36f2e2f7570f71c2750"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-10-21.jpg",
+   "image_sha256": "b9d2b040519402f4acf07a2990760ead4db3094cb0a59a83c1ed963a3ee35054",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-10-21.txt",
+   "label_sha256": "fd5b6b82199c8e87221c4fc2c1d62703996b503971db35b97a88b3acf29b83ed"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-11-55.jpg",
+   "image_sha256": "c7f8d7602f5e047b29f82be62a10c8701ffeb92222aaa36c47e5265dd381d52a",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-11-55.txt",
+   "label_sha256": "1af1880e501b317dec424c452e4d146a5fd2241546251d198dc7e3f74fc51708"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-13-39.jpg",
+   "image_sha256": "b81353084d1e3becc17652380ea4b63fd62dd60c5637398a0fa9b7e3aa15f97e",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-13-39.txt",
+   "label_sha256": "21d2dcc695750d80eba0e1ee8b430d85bb22c887086e35a6f58e913b6f5ceb4e"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-15-45.jpg",
+   "image_sha256": "1873317240cf5ee2a4983f11a587d4f854c7d17cb681b3d925c437d7c72191d1",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-15-45.txt",
+   "label_sha256": "396faac4427bbb7f1992754e68dc22aa655c69ace57495f6949e3344f1add289"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-18-25.jpg",
+   "image_sha256": "26abe624c545609c1f6f706929a9a9e535bd1d9d25a0bb7d1c1bed72c03337ff",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-18-25.txt",
+   "label_sha256": "76609539960c2e43d6445750afefb98697eca460eb7ed9700e36ae602dae2b1a"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-19-21.jpg",
+   "image_sha256": "17fe439cf3d28737748845a1d93c07f53269f0308fc4d2635af1673b3b5b49e4",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-19-21.txt",
+   "label_sha256": "e1f894c206ef54df330ca95b5bccc053cded8142816aec3add534bb803783c69"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-23-27.jpg",
+   "image_sha256": "1d1db611878642d0b91ec24deec552543ba09c8292f494715c1c86b53f031429",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-23-27.txt",
+   "label_sha256": "b0d9e771f5e3c811174fd2eb8e8c91ba0df03761e50e2d394d6ccba4edc02e04"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-31-47.jpg",
+   "image_sha256": "e8de32a27c3bc2bc9c64594558656cde77f2ccc22066f519636f32ddf843c595",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-31-47.txt",
+   "label_sha256": "167d6243927e63a923b1114b63592030e3e6c7aa379dff5afa899d54e4e18064"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-32-23.jpg",
+   "image_sha256": "e610101963ac6678e0cf0e7c82d71f71ed8bdf11e062382efabb520992da502f",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-32-23.txt",
+   "label_sha256": "cb1f382eedaff23dd89d8f275a8399d9d24808307632fde8c42c014005a297b4"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-33-30.jpg",
+   "image_sha256": "959961c67b5644d83a09ac25acccb6137aeff0dddbcf87114c6f85b5c632e8f4",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-33-30.txt",
+   "label_sha256": "16eabc5ec1ab6f72821d0b684e91e6477720c84878c564c3009e7aedf74afad5"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-37-54.jpg",
+   "image_sha256": "d8ea78b235b07fc204dcfec37b5826dd215f36ed7f652f1a7ab2a5218bc7e167",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-37-54.txt",
+   "label_sha256": "b14cbba3cb49e9c1e4466d1bd803fb03b8bc85729b8c43d56482b70aae70a0b2"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-40-00.jpg",
+   "image_sha256": "9240a3c56d9fe2d76fba69e1b19b962bbf74d17721aab3c1d6c01d35fe4ab9d1",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-40-00.txt",
+   "label_sha256": "29e9cee9ca98e2c8e82eca990b2cd6389f6db7b847e615ddf3477813c0b3bcbd"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-46-23.jpg",
+   "image_sha256": "07bf1362857392417b438bffb3b3bf38dff6366d9981d44290e44a3c8d15b470",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-46-23.txt",
+   "label_sha256": "ed0c1e273bca7933c256412d6a57d31d9bf7e094a0270f8482d38b511afb0621"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-47-51.jpg",
+   "image_sha256": "a8f7fec417dbe1b8b5e41537f22bf02dc7c964829080c778945b992a022f372d",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-47-51.txt",
+   "label_sha256": "ac5435474a2a949ce299cd49c181438f68f380c73dcf72774352e773681fa5e9"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-57-10.jpg",
+   "image_sha256": "7dceefe96adf57093377391af07c00eea039bdddf228a4a50207526824a4a695",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-57-10.txt",
+   "label_sha256": "4bb0e13e862d58ff4e2c00386674776bb1257d9875ceb6200b1389137ef551a3"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-58-26.jpg",
+   "image_sha256": "8b38d9e5cec43bd89016507e24e410607e08392e72bc95486c07c37072737fcb",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-58-26.txt",
+   "label_sha256": "2e32dd82776081da9eecab3d96fbdde3ae6761e451cf004677de7ec95d488edc"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_21-59-26.jpg",
+   "image_sha256": "76fe0c97509bde0ae85c4a5a6e80e9608d12de73feef5dcf21b6bff156756119",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_21-59-26.txt",
+   "label_sha256": "b53545bdd30995f60750cbafaaaf2692b33e5de2103e1bd950aa28dc393df8fb"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_22-03-10.jpg",
+   "image_sha256": "b09c02526c096d0a5fdc9d0ed86319ff56045a7ffd07ccf805ed9c30eea8c262",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_22-03-10.txt",
+   "label_sha256": "c1b968eb30e36724415358bbd138b65cf8549e5d9c336a50f93d884c1c3d3448"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_22-03-50.jpg",
+   "image_sha256": "a972c68ad345a9d8fba110ac80f89badf8c782421d0ad7d0188a93cec229a69f",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_22-03-50.txt",
+   "label_sha256": "dda20a2a84d911ffe1458aa7674798de461f81d096c8381007bc988d9a2468c3"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_22-05-42.jpg",
+   "image_sha256": "dbfc99d0c4420a6b6d933e77f422289dbc54b11ee47ed5111bc111bc2fe587f3",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_22-05-42.txt",
+   "label_sha256": "3970187ff9bdcd7f31da9717aa78be7d6fff7045990b24e574d1b3c4f614fc59"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_22-21-03.jpg",
+   "image_sha256": "a5fa1cb45b76bc79915a4bad879f5c26637cd28261f7f85f8eb98787a1c432c6",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_22-21-03.txt",
+   "label_sha256": "b9bad855c1ec215566f1eb82e72262f6f4cf0494dfc620fbb25ec68efac852c6"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_22-30-00.jpg",
+   "image_sha256": "17349941ba87e59ffe9f9cf3505e2545f600df522bd41447304bb069b897e571",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_22-30-00.txt",
+   "label_sha256": "cf50ca14b97a63d78ed6c181eb5c61723b1c71bebf19e22094698cbdb1b4e50b"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_22-38-48.jpg",
+   "image_sha256": "da183d920eb80174a18ecf5d35ad10fb251677a3bb8332730b3adc1c1690f268",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_22-38-48.txt",
+   "label_sha256": "60458b243524f534f7a47aa69d0472e1aa830681fe2f2a18d5a1ed14097f100a"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_22-42-13.jpg",
+   "image_sha256": "f8515b3c865cc88d47534e26e48fb8fce9c64c46182b737f52cbdf7a59939493",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_22-42-13.txt",
+   "label_sha256": "738d616aa30e8bd7ff2fb6408f3371c138a937635efaa5a8248643076b452433"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_22-44-57.jpg",
+   "image_sha256": "f80d5c8e75819ebc3384a3c73b8e45b414fd7f92b253180ac628cb05001402b2",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_22-44-57.txt",
+   "label_sha256": "8c606c7bb7424983771b85549d7d82d85b87d388f8295095062c1d4d3822bc35"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_22-45-31.jpg",
+   "image_sha256": "8f1914a3c7b2c208c7e0945733962b29eb421f3f2d003a13a9bef37f74c94c00",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_22-45-31.txt",
+   "label_sha256": "8e618f3da5461b16b27e6d17835c1d8723cc710cc3ad881135c5f20cd5f4a680"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_22-47-49.jpg",
+   "image_sha256": "16a0cc425415d9ae0858f2eaebbe30ddb20a2198108d749b58947a89199d15ef",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_22-47-49.txt",
+   "label_sha256": "60322031d76bf0d70f38c5bcfe9f1db0565acada21e8039b1c974252aae42022"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_22-48-47.jpg",
+   "image_sha256": "6a08863184a71c357f89cfbbbd5fc05b3165a9d4d6afc0cd5b906877bb8532f6",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_22-48-47.txt",
+   "label_sha256": "df29bbf3f38c88be94abe6a7b528dc12e1f339a29be24007424c9922414cc4df"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_22-53-16.jpg",
+   "image_sha256": "c5b3aba7d79ddc25985be5e5770c9d46711e8a60bc9cc710073b3d2967cea884",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_22-53-16.txt",
+   "label_sha256": "dbf3fdbbbf9f636b4d6e1e2fab589c22fc6731be87de348fd40f8f9e7430dfca"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_22-54-34.jpg",
+   "image_sha256": "2a5781e01193be874a010bb9e29c35d75c3103f5be0cd5bd5a42639b01cf7b3b",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_22-54-34.txt",
+   "label_sha256": "6d0109cdabf6432377bb30ae5cdb19d5d435f903b622ee1c54924095332877a0"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_23-03-25.jpg",
+   "image_sha256": "c2be59bd474a0bc460db56f3903b558550cf831a87b55b580afb0c0072fd944a",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_23-03-25.txt",
+   "label_sha256": "2c398b3b328a83daf47bf8551072a8ce251340f0042ea979d7d29c3b70e0aba4"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_23-06-05.jpg",
+   "image_sha256": "1ce33c3309b82dde4d070538fdc551e41de6cb210cd3ee46c5ce000baae85155",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_23-06-05.txt",
+   "label_sha256": "ac2a1d5a20c64c430feb1358935facd11fc9132a7a3859c3161b9a25fe17cf1b"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_23-06-26.jpg",
+   "image_sha256": "ffc97c2174d199b53a6f9d2dda70138d8f8ac03aecad07b5ebe1147a52b9d8dd",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_23-06-26.txt",
+   "label_sha256": "3979b84bcdf32c6fbf783ff5acdaf4508646b936c597d099fcc8703f496f3a5b"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_23-07-42.jpg",
+   "image_sha256": "bdae2a45e5b3145ca479e18be1a9330d1571a6d1bd945600d0f9e999740f3b09",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_23-07-42.txt",
+   "label_sha256": "1dec64cb25a57f2b2b196a804a85b7656332973036a44dff6fe1196dd9f76ef8"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_23-16-57.jpg",
+   "image_sha256": "5015bfaa031be78d546e717e702bbbadfc37bbd3e6b7713258ed1bacfde4f1f7",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_23-16-57.txt",
+   "label_sha256": "5ddcce54bcd54e84a20191a9f9ce043ccf9a25b4e3481936bd5008756d4c0466"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_23-24-40.jpg",
+   "image_sha256": "1bf494f7f686847d310bdda3dfe166fd4efaed067a6325925d4e5f247fa53dc1",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_23-24-40.txt",
+   "label_sha256": "85ac5114c08b3eb5be5016382f7a69f91df4d359c8f53dcd9845fa5dd4297d34"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_23-28-39.jpg",
+   "image_sha256": "958c15a4c81570ac9954bc36629c3a20203e4fcab3d3ebb2f971bc8850a9bc73",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_23-28-39.txt",
+   "label_sha256": "a8e4ad6182d7c2f44bab47c86554c7a2866833cb4552db24b05612ae8293b3c2"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_23-29-00.jpg",
+   "image_sha256": "58da4edaf4b6c869c098d6f98043126c89a3f63875fee4a094615a3e47d4b19e",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_23-29-00.txt",
+   "label_sha256": "8550f7805ad92ec709f74955f108817ef2be13b1134b64b197202722e489588c"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_23-35-39.jpg",
+   "image_sha256": "9aa9151971ecc0ad623af58b38dd68cdb8c3d3a079cc586f23e4f9d0171dac06",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_23-35-39.txt",
+   "label_sha256": "b6efe72198e4cf3c6c2647e19cc0776de607ea846cb942f8fceb4a742d875249"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_23-38-41.jpg",
+   "image_sha256": "3c728c1d8b5ede537d8915e615b1348e257df5d184d6fad633e3370993060187",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_23-38-41.txt",
+   "label_sha256": "cb3a267c2635621cf72658707a1b45158f61b33728b7a966ba094f01d7bb4d3e"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_23-42-57.jpg",
+   "image_sha256": "561eefd0b49c550ec18fff3f44e3b335ccc662e26e3582760b7016391a94644e",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_23-42-57.txt",
+   "label_sha256": "ec936bb245c2b2d92fbe03df01d5e5f3b37c8fbe8c4c1bdf9bf17f998f72176d"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_19-Oct_23-58-49.jpg",
+   "image_sha256": "6e912ee5628dc2f3c4576a495f1108d8c01023e67c3fbb56a984aed33d768ef7",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_19-Oct_23-58-49.txt",
+   "label_sha256": "b253c24ac7bdd4487c198fc7ceca028db3021825a63a5a899c47095ce27c52cf"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_00-01-40.jpg",
+   "image_sha256": "5abfad3151206fbc9ed8c314e43929d8483cdb11819e34573d0ff848b23cbe5f",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_00-01-40.txt",
+   "label_sha256": "e5c2fd28b73f6f115b63ab5bd548dd690127ae8e7af3143814580ca9a43c0f24"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_00-02-19.jpg",
+   "image_sha256": "4d220882cd6fa73aa820d3f3c8d880e9b67e931432a07cb3467ec62e8e69966b",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_00-02-19.txt",
+   "label_sha256": "7c603870e19e7b197c82fc04f7494b77cb4a6d490e21357a989b5e9274ea42f3"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_00-04-38.jpg",
+   "image_sha256": "25815cbeafcb33ec5a8b6c6f82fce3c0679c0823f746c4a01ca8b5dbfaaf5fc6",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_00-04-38.txt",
+   "label_sha256": "6d01e493c682b4f4894d2baaf435f323ee1e8f29a6a28081bdeb3f85f9c35798"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_00-05-03.jpg",
+   "image_sha256": "f99d94512793c6360b75a6742e940d42168322057d3328a07c07041fd6287b85",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_00-05-03.txt",
+   "label_sha256": "5f3c82a535cb2730bf8eabbdc05ebee29d68ffa97b8bdc455804a63086d9a4b3"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_00-12-13.jpg",
+   "image_sha256": "b69051c5335179db24509af1627bb2080aa6773e1ac099ca922e67d51b8e61e5",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_00-12-13.txt",
+   "label_sha256": "d135810ee251651226870bd05c0bf3bcb1d3e7b190708c32f67c7ed54fb3e0ad"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_00-12-16.jpg",
+   "image_sha256": "da10638ca5250b58a0deb6de9c6f170b8c73e4ba6afd5ea9b807668eebe19bbf",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_00-12-16.txt",
+   "label_sha256": "c8c217e52519d22a89b3d038ac4e214c187e2e6592b63fff5dd06c354a1163b5"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_00-16-47.jpg",
+   "image_sha256": "e7580b6eb126d28719bb57d9a917b9151a07679c568742e91d06d6b430dec1d1",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_00-16-47.txt",
+   "label_sha256": "2a52c3ce99ad782a4cf9568cf4056dc6689f4a28e4dd68c8e2522930d77a5eb3"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_00-22-24.jpg",
+   "image_sha256": "68e74891c349dc35d3772d9a8b49d10ced806c808de71d9aad5b43f0d758e265",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_00-22-24.txt",
+   "label_sha256": "514784571341df670d4a5e36de86d89f7d1ce3dfea770da2d8310a4ec712880a"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_00-29-43.jpg",
+   "image_sha256": "ba91b369d4c2771cf5c2f9c7490df9b6c40e11c56ec6bc817f8409e69f1e5476",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_00-29-43.txt",
+   "label_sha256": "466be434b3f2dbba4d91452a422f96a3538ddd67ea81cce666f465aca33f557c"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_00-44-20.jpg",
+   "image_sha256": "1b4d40c03438e3b027e159696fe8ad6043599bee80d84321758c5340c3364241",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_00-44-20.txt",
+   "label_sha256": "2b55779a83364f17c7547ea5b3d9d42702ef7f7aa23a05753efbe6b652a4564c"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_00-44-36.jpg",
+   "image_sha256": "02ec5001716ff9371dcd8c7e7de2cc62a5de4e5deb4d85d773884edaad12b8a4",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_00-44-36.txt",
+   "label_sha256": "6a351e87b83c5b70e6ab83854f71a0fdf219337c50d2446ef72bd9965039f8b5"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_00-46-04.jpg",
+   "image_sha256": "ad4301d1ecdad54cbe7d4f9b99273444f325e0f9b4ffba21f1cf522d0e550c5f",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_00-46-04.txt",
+   "label_sha256": "d70f15f96680e18ec2b3bb8e68d6cb7669aecbeb5fef502cd4768a11e8ccb67e"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_00-47-09.jpg",
+   "image_sha256": "7ce57877073998840defcd9de143245f9f81a99bd90c6f6119e98d5e68ce9352",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_00-47-09.txt",
+   "label_sha256": "b852d8fd729f3bf2d2bde5d10f45397aeff453bc84a7ace244290fa8f873e438"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_00-56-08.jpg",
+   "image_sha256": "3c19fa5d70316501ebc0b9a2246573e88f5436f1611d92bbdb94000ab72dd8ba",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_00-56-08.txt",
+   "label_sha256": "a5f55dbbd686ec00d02dcc87dfef95b02d387a8aaa9d9fe773d80a7e5af4da22"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_01-02-55.jpg",
+   "image_sha256": "ed3693138ce67f3c1fbcdc292921b793ee693cbed78982a0d81e4d0c1027c2e5",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_01-02-55.txt",
+   "label_sha256": "6a15848e45e196402cb2b5551f40a13140ddef7619d0f3d2021caa342e6ebea7"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_01-03-36.jpg",
+   "image_sha256": "a209bd9730d9ae884f941b1012c110fd69b27e5976fe4bd10b961eb4a71abc5b",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_01-03-36.txt",
+   "label_sha256": "e30927167087062ff7a49a1c83857938e496d88be2ac0e50519cc4ffbadc1d49"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_01-09-32.jpg",
+   "image_sha256": "0970320228e67f4b46383c27091f1f391321fed9de5774ccfa8d0df016df2872",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_01-09-32.txt",
+   "label_sha256": "759abaaef6f90304031967193e1599ff3835b5aeb3369ac674e877e9c591f117"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_01-11-02.jpg",
+   "image_sha256": "2d2ae9e736486d5e2322bb786a6fbda3b571a832ddc5607adf22e39041923d48",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_01-11-02.txt",
+   "label_sha256": "d8eb2e8639ec67e8af26b37553e5840005995076f5526d488b739c7be8ce57b2"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_01-11-16.jpg",
+   "image_sha256": "dc35a488809292fb685fd2774e6d954a24ebecf50adbba9e67aba1f7fa8abcdf",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_01-11-16.txt",
+   "label_sha256": "89376f215251eb3d12a135e3caa988637741fe590c31f97fddd46dc0b5ab90d6"
+  },
+  {
+   "image": "data/processed/waste_multisource_v3/images/val/warp_prepared_data_all_MGS_20-Oct_01-12-57.jpg",
+   "image_sha256": "377f9413809ea090682edab2fa6e5be3f4bc5b51d5fac7a53624885a6a1bab42",
+   "label": "data/processed/waste_multisource_v3/labels/val/warp_prepared_data_all_MGS_20-Oct_01-12-57.txt",
+   "label_sha256": "62816d8604aaf11ab62c3b27c589c04dc8061dc34e1faaea15512301b9555cd8"
+  }
+ ],
+ "lock_sha256": "03b30cad09c8e02699955df31e20002e0d01856321f2a335975055ebd6d869d7",
+ "created_at": "2026-12-01T16:00:20+00:00"
+}

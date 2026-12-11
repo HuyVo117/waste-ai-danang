@@ -2,6 +2,9 @@
 
 > **Capstone Project**: Hệ thống nhận diện rác thải và gợi ý tái chế dựa trên Trí tuệ Nhân tạo.
 
+> **Mới clone về?** Đọc [docs/ONBOARDING.md](docs/ONBOARDING.md): cài đặt, những thứ không có trong Git, quy tắc làm việc, việc đang mở.
+> Bản phát hành đầu tiên: `v0.1.0` (11/12/2026), bản đã demo ngày 05/12.
+
 ## Trạng thái nhánh thử nghiệm — 10/11/2026
 
 - UI chính dùng YOLO chín **nhóm vật thể**, có bounding box và card; không tự suy

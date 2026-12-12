@@ -1,0 +1,11 @@
+{
+  "dataset": "The Garbage Dataset (GD), Kaggle sumn2u/garbage-classification-v2, version 12",
+  "license": "MIT",
+  "downloaded": "2026-12-12",
+  "local_path": "data/raw/kaggle_garbage_v2/garbage-classification-v2.zip",
+  "zip_sha256": "af6999d71c5bdf64e19030fe4d8a40086d36b2c3abda5d0fc93fc5069967efaf",
+  "content": "36,777 files = 13,348 images x 3 folders (original/, standardized_256/, standardized_384/); 10 classes, image-level labels only, no boxes",
+  "duplicate_check": "All 756 original/battery images are near-duplicates (dHash, 4 rotations, Hamming <= 4) of images already used by the battery classifier v2 (Kaggle 12-class garbage.zip) or of test_hazard_v1 candidates; a 150-image sample is at distance 0 from the old Kaggle battery folder, i.e. the same photos. Some of them sit in the v2 val/test splits.",
+  "decision": "Not used for training. It adds no new battery images, would leak v2 val/test into train, and cannot train the YOLO detector (no boxes).",
+  "note": "dHash at Hamming <= 4 also matches some unrelated plain-background images (e.g. 9/150 plastic images vs old battery images), so it over-filters negatives; irrelevant here since no positives remain."
+}

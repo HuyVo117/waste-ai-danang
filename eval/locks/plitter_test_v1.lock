@@ -1,0 +1,754 @@
+{
+ "name": "plitter_test_v1",
+ "names": [
+  "bottle_jar",
+  "can",
+  "cup",
+  "carton",
+  "cap_lid",
+  "bag_film_wrapper",
+  "paper",
+  "cigarette",
+  "other_litter"
+ ],
+ "source_data": "data/processed/plitterstreet_test_v1/dataset.yaml",
+ "split": "test",
+ "exclusions": null,
+ "excluded": 0,
+ "items": [
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010102_200.jpg",
+   "image_sha256": "3b243b6d6a3faa027451762984bd0ac08d4890b550e8ae1855ee923da688d273",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010102_200.txt",
+   "label_sha256": "7c5ced2fbea79c59f443b5b51c10117e6df2d7976dec354a06250e9d3b6d2f3a"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010102_247.jpg",
+   "image_sha256": "e10c7e0fec8dffd4f4dfe6214e9b63384fe6f6cb259ffb1e64447540245d1fde",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010102_247.txt",
+   "label_sha256": "7eaf03478384c7b444d0ae45f6a15a82d2666a219ea3cda7134d41cdb63a119a"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010103_103.jpg",
+   "image_sha256": "1a7a579c34ad555a03d1bc25b85fa61ae142ec247d7e8048e55b5e26cf580de9",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010103_103.txt",
+   "label_sha256": "ff7a7e976d2c020ef90207e6c1c3328e4b17a14a78aa2b982be92369be3934ff"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010104_376.jpg",
+   "image_sha256": "d800de48445b21c661357e8e8d9525aec09b7840609cadf1336a9ff9ef958cfa",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010104_376.txt",
+   "label_sha256": "7fb303fa73073859080ddca566605079cdb7d5785027372106ee26d2f4c90806"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010104_382.jpg",
+   "image_sha256": "3e092dd160b98fc780090f8a8cf4d6acf639d44ccfea5104341ae35a6db862ce",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010104_382.txt",
+   "label_sha256": "fc7179239a66af3a41787e35550688b6569e94943db60359a72e3ff16de5b0fc"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010104_384.jpg",
+   "image_sha256": "74e58932c564498f1d81783cac5f1cedc9c4b6656a4f95dd0cbb9d7254bf0482",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010104_384.txt",
+   "label_sha256": "8d0d3cfd8d0b7c08a7883d40d3c197acb17a4a976415a834215b2ef57e21d6ad"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010106_0.jpg",
+   "image_sha256": "3df2988206b40fcf031a1a97cb4111762d586d67e70e6bca955c42d6c09a49c3",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010106_0.txt",
+   "label_sha256": "0a2c9e68ea41656db5071de624c6150e8ae7a9f3f63f401b9587f8519eade01a"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010107_176.jpg",
+   "image_sha256": "499b38fdfc8bbf59dc889ea322df6245469abc272c4bd06a77edb06bbb8a0043",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010107_176.txt",
+   "label_sha256": "fa4e247e5008fc7c0c1f9e8c5ba396761d0fb8390ceec66428dc7a0f817a6600"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010110_208.jpg",
+   "image_sha256": "a63dd873dfb98df3fcb2f157febd369286d943050c26b390db2625a9f230ad8d",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010110_208.txt",
+   "label_sha256": "aa9ca91b6fc828a136bc5182a1a2f286252386450af0b2ef69ee260bab9c0f43"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010110_54.jpg",
+   "image_sha256": "2e997a8198e18bcda1496276270ec1aeab4daadc04f51ee4050c7b05c7c3d196",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010110_54.txt",
+   "label_sha256": "1f46eee85f82c1100d72d546a10698e451dbc1de82ead5badc68d127767b4ef0"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010111_40.jpg",
+   "image_sha256": "8e0f290bb91fd936f8df2dad241e016e51322aa427a38724ec17c5f24d95082c",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010111_40.txt",
+   "label_sha256": "f3fb51ccd14a9de5b9c43d8a271f5c80ea841565d48fa1dafd6e87a559ae194e"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010111_46.jpg",
+   "image_sha256": "efe6fca2dc3b10299c91b66cbdb6824e713c53a24e1fa132d5044f1481e6f30a",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010111_46.txt",
+   "label_sha256": "9dbb178ba7706e42d4bfb81e82e64aefdcf04815fc864e64aabb0942e137b89e"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010112_403.jpg",
+   "image_sha256": "03805f86f2a660150b9de9823c48261fa95a0f25ed07a5c893283ea7d721e1e8",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010112_403.txt",
+   "label_sha256": "ffa608ba3e175886ffe16229765d7cabfc036c43d00774a08cee6c6193f15d59"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010116_219.jpg",
+   "image_sha256": "c1537734d7d13cbb7ca0e10449b1bf05e47682377f468805bec1643705d86f5d",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010116_219.txt",
+   "label_sha256": "179a155949e54bcb6c0b67e375fa63a41ee201147ce69afba8220f2bea064c5d"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010118_55.jpg",
+   "image_sha256": "96a987e7af5c411068c32b73811c7bfca0270b067cdaa62c62dcc4fff1e6590b",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010118_55.txt",
+   "label_sha256": "c00e104ca0909e99404cee4b2d15331b02218d6854bd629e6d82b87c7d91bd99"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010118_88.jpg",
+   "image_sha256": "f063337afeea52d8f0585c95ce85e81f47962cf0c3fe6015c12e0586a2e431d4",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010118_88.txt",
+   "label_sha256": "6261416a4e582eabd17e4add2f32d3b90d98865b5ae6499bde3c3093c9cb709f"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010119_287.jpg",
+   "image_sha256": "5ccc568ecc7647e795ce2e80fb518f15185a419114021966808b636029f5a858",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010119_287.txt",
+   "label_sha256": "591377a33cb4292806011c228bfbf0aeeb4ccd19f4bb0d9b653106809d383b3a"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010119_325.jpg",
+   "image_sha256": "1e9cdcf8f9c94863e54b1892fd08dadbce2ca5f4a1ba9c4fae836aad7c2a60fb",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010119_325.txt",
+   "label_sha256": "fa78904a6fe86c91fbe093a8f6e820cd8ac4a53970164842d6e6a9d4394730d1"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010119_445.jpg",
+   "image_sha256": "5625ca3784d2747e94ae2bb492b369e57862f77ed8b4730fed2ee60cd9589c3a",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010119_445.txt",
+   "label_sha256": "b28b5d71be5d7b203bb69f014503ddcd3540c41fb694c22353808cd6f470a913"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010123_228.jpg",
+   "image_sha256": "9825e6aa559afec345aab4f9d761386bf74eee31ece697d998cf46007893d0e3",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010123_228.txt",
+   "label_sha256": "18b26a18621740d2a210c88b29164aa7d4023fdbcf7221711c8cd5ecd3c8876e"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010124_106.jpg",
+   "image_sha256": "4cc3d87363dd5e42ae7b68353781f3511614e41b67b1d4f9fd4b8456deca8cda",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010124_106.txt",
+   "label_sha256": "afbbe7f431aa98c5631a303531ba6ffd4972a7fef1a17e82ed50dee022c01d3a"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010124_128.jpg",
+   "image_sha256": "7067b48b55789967866fc8f39bc25307e2e48def02ce283cc6121cf9ae1534be",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010124_128.txt",
+   "label_sha256": "f4804eea5bf88756a8909a9ee1776ea3282dc5bc0fd0d69d872392ca54c7505a"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010124_38.jpg",
+   "image_sha256": "9a015d7cf61677e9c8d1f01c80eb1a874f7a5c433443e114168a5b9b09e63a0b",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010124_38.txt",
+   "label_sha256": "1e721613b905c9b21c1a98b5fd12b78fcdc7a9f4beef7937d69696e5c2521bbc"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010126_10.jpg",
+   "image_sha256": "eed8af1343ee647fd153de4c0dfb97891a7455852307ca7155fcf09f4977be93",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010126_10.txt",
+   "label_sha256": "4c316539aca3b9703f737e93e71faaa8b1444999734fd7ce03829fe70387962b"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010126_143.jpg",
+   "image_sha256": "50cc1e38ed8dcaab929cbb6bcb5929fe4780bb19b5f35b23b075291e09f9cb51",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010126_143.txt",
+   "label_sha256": "1bed5c24add99aa13358bcdb65963c1bbfd6e0892539e74a9f570b843864ad6c"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010126_68.jpg",
+   "image_sha256": "11f384537d9732b3939a2e9fabc582a0bc683613d478dd796327eb95645f4255",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010126_68.txt",
+   "label_sha256": "6761dfc00d7b77efa32205d80d24a9d56ca00a1f8c98492986a613814ad6da0e"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010127_120.jpg",
+   "image_sha256": "ac50728e1afb4c34ed193f0ca6adc2ab24c0d5da45b268f33159640fe9d56730",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010127_120.txt",
+   "label_sha256": "d2e9dd3de7b00d6bfde71c5fb3ecff31ee7e9fe176e9065121a80b239652441b"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010128_126.jpg",
+   "image_sha256": "21a528dc5bb474e1bf4f7803973d0c49d84aaaec8af2711af8ccf5726d43b286",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010128_126.txt",
+   "label_sha256": "f7331c722f22efdf1bd97de4e1987f044a3a7f5d5938d86f260dfbd0d0d66f3e"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010128_223.jpg",
+   "image_sha256": "182ea571d85967e686361ae03896ce95005e567eafb1d7d266cf7cc7bfd16da1",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010128_223.txt",
+   "label_sha256": "c30e6127c79b6ee5a7fed2e1626844ff755e62c6e22d1c49572936db0d020567"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010128_319.jpg",
+   "image_sha256": "67a4eaa65655d6b39b1710235b2e5d381e3d9fdc50c94918e75fdb1763d05d1e",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010128_319.txt",
+   "label_sha256": "9405b39155a5143b85394d1ba0b56ec35a7b5abc1fdb63664862cd362d69353a"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010132_148.jpg",
+   "image_sha256": "ef16d56eff16c4efdebfc7559cf4ac24c33e753ea6ebc169ef3a018c408b2a8a",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010132_148.txt",
+   "label_sha256": "5efdff51cc2e103135ad8f02e1117def83ba767f19205b59d5d9bfd484b931db"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010132_361.jpg",
+   "image_sha256": "1bf6cd0c8657f2ce528a6294957b45cb122f7b87b270bea4062b27c4dfb0581f",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010132_361.txt",
+   "label_sha256": "97dfd0834c9db5c4ee92d1dcea6c215b5495c168f6995555bebe0a9c7e41b76a"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010132_421.jpg",
+   "image_sha256": "8e7f449cac1bcbaf206028bdc8cd7908f62bb670b2682bc9177e067688167a55",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010132_421.txt",
+   "label_sha256": "d32fcfa2251d8112e9446a6216cbd07d7dec0b26d9e54090c64a6b91c0ba8c99"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010135_199.jpg",
+   "image_sha256": "909b6fb6307e1a05fb579aae552f2a440735862556b86b67c1ffc8d55a3792d5",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010135_199.txt",
+   "label_sha256": "40c1febfcf6aa4d0bfe3e18ec57d2cad9d6f5ea070d6dc5d71a43ac6da7ee1e6"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010135_305.jpg",
+   "image_sha256": "f94f9bc642c3a2cd903a6dbeb196cd9e7bfe653fc3988ddd0447b0a74a8fd680",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010135_305.txt",
+   "label_sha256": "62e6039d13d549559dfb331c87b0279e3ed851daa37caba248712129dc96b22e"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010135_58.jpg",
+   "image_sha256": "4d736c7b5c8534ca511a12bb55ac2e747f2e22c90914fa81b25ca32ba07bdb6a",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010135_58.txt",
+   "label_sha256": "e8d4ddeb1a88078482d3d67e62e09780a29e3ddf4e9c6c9cf937aca26df1327b"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010136_471.jpg",
+   "image_sha256": "88bbcf1763e05a85952b8ef82f198cde8ddeec5c0c1e631b0a1ada563e0015d0",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010136_471.txt",
+   "label_sha256": "6673bbe5b6a91c5e6759169e4db931a1ed170b407bb486dbc55b791aede4415e"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010137_365.jpg",
+   "image_sha256": "86664bf9214db6b76189c3e277c1c96a9a085270111407d44e7a8a6001bdeb12",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010137_365.txt",
+   "label_sha256": "dec81af9e77c5795b79ac8eff45a9ac685a7261b763e20a2bd2c757ee37dcf92"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010137_475.jpg",
+   "image_sha256": "42d5cf5c29f4a16df821af5ec72491b1a3f2790b2fb813356ecde1dff11629a7",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010137_475.txt",
+   "label_sha256": "a4d73361d1893c8ad6abb05e22059c056f9408692e447d10fc37f57eb75cc12c"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010137_530.jpg",
+   "image_sha256": "e1338f04864cd2235b4292c925a19aba06c0b754672fab1c13a8114cd0c0bdbc",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010137_530.txt",
+   "label_sha256": "22926d1bc3733d222e1db64b183f316bc22093f184329a68bfedc14d33447a47"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010138_221.jpg",
+   "image_sha256": "6f01b514ccf8f232e93388fa2f159949eaf979484dd21a5e18fc4dfbb1dfc098",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010138_221.txt",
+   "label_sha256": "3cd48d95a1b2f14c2297b0a6f4a58adbf8ac247bd80a90fb13df35d847ec6ae9"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010141_256.jpg",
+   "image_sha256": "e32429ea517015fa3cee9627178bc164166f9076b3eb424b21273e25cf682bcc",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010141_256.txt",
+   "label_sha256": "be53fd4a6e9027c73d48fbad9dd9ac07d5db24ee89192bc1c45a32b81fb75c79"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010143_21.jpg",
+   "image_sha256": "836291d77999bbc2e40481418de18beeb810b468bec135cbee38d178722bac10",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010143_21.txt",
+   "label_sha256": "7dfea38353f28646b35650a8dcf5cbd541f8db138077b80e2ed8343707aad539"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010143_321.jpg",
+   "image_sha256": "b4e6f32d104468668fe24828fa619b87ce072cf654a8c6db4db17e94b93c35a2",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010143_321.txt",
+   "label_sha256": "95af51ee3e50b1872c745a1df67f0c75f44bcefc692af6fd6fab375f20666b3b"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010143_480.jpg",
+   "image_sha256": "c926ff39edadf00924f9ae16798b2e84c33aabca5efadf8544cdbbdc7ed9f6ba",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010143_480.txt",
+   "label_sha256": "e8c122fbf60209745ff770b2c0c9c771daa558640beb0b72ef6cf378f91ddf89"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010146_390.jpg",
+   "image_sha256": "6fa50ea14dc801255184b9cb5a7651f49aa5a4d151ef3a6d042179e135ea72a5",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010146_390.txt",
+   "label_sha256": "75259fcd220c182b4f61a2b42d0289e8c65dc4b00c79c4c7f13bd5484aac029d"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010146_447.jpg",
+   "image_sha256": "3f531444a3cfcb7f50d1045e19318cb809849f0341a07115871d95db63c9e53d",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010146_447.txt",
+   "label_sha256": "9c076c6718d6ae49d97e10ec1484e6b4f426cac4299250ea416f59df309f27e8"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH010148_46.jpg",
+   "image_sha256": "11ac5c98b53c59df09a9f89e2c19f938ce27a8b0bc81f8db3a3a915cefd9be43",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH010148_46.txt",
+   "label_sha256": "bc0946ea13bb511ed7c63b0bbd886578c3258a8860943defdfd9c8824fad4b64"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH020101_75.jpg",
+   "image_sha256": "7db0349136d5f6b678ee0a1a0a17b76c02ed98d2a89ae68c84e4a4997dbfd61e",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH020101_75.txt",
+   "label_sha256": "2b2e310486977e28d007030f462ff29d63d2f675e34a99b72e83136b6e8b86a7"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH020103_19.jpg",
+   "image_sha256": "3fbe7ce4e5a6c4b2c156bc6a17ada0323fe491d60a8a49a2d738ddef8f0eff15",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH020103_19.txt",
+   "label_sha256": "6791e315483cf464c9a3baec73988281ba8502743633c3b915b43ce6289b5e0f"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH020103_223.jpg",
+   "image_sha256": "2ffb9d03d41f4f1d648fef527c206cc31723a00313e30719b7c4f9767d5449a2",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH020103_223.txt",
+   "label_sha256": "839a7bbfc26af62e9df76b6a9ced2ff64abb3158c4f3e20261c44e021aa2ccfe"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH020104_414.jpg",
+   "image_sha256": "949ef41813370a9d7d55cfd05f392defd91b3b9a9abcdfcec637498c45142082",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH020104_414.txt",
+   "label_sha256": "6ea4e858229c67ac46fd42675adf1a1fa87683337df3c85df3fe887ea65f5e09"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH020106_176.jpg",
+   "image_sha256": "66635f15e3e1fe8d59aa0caadf380a3c0c6884ad44dd0985d3ca09fd20f412a6",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH020106_176.txt",
+   "label_sha256": "5c86a05d8894e213062bad230896747d55bf0b40652135a1f3e20f8ff4e584e2"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH020109_162.jpg",
+   "image_sha256": "8ce41cfa53fe0e13e41173e56783a41f0c6b2d63a652698ae5b6415d6a0774e0",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH020109_162.txt",
+   "label_sha256": "916de126f34882225d953cd27f10e23467ecb242d64ddcbec1c83a29ab8442f0"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH020114_248.jpg",
+   "image_sha256": "0cac2a9b48036a01bc21d3f4439b850b65899aba51ebeef92f0b68748c4b860b",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH020114_248.txt",
+   "label_sha256": "8a2c9aabb511d2561b03f126312fe908abc14e04d04aef9ec28ea80abf318b8f"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH020124_124.jpg",
+   "image_sha256": "7b5c3af387b483663a165176116f667dbeedf5e0e1c35f5bf5bab9d3018f333c",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH020124_124.txt",
+   "label_sha256": "faf1852981b028691e15a9c317301233424012a0d90334348bce195f7d422483"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH020127_249.jpg",
+   "image_sha256": "b7ed36dd3c6dcce4510d440f52d4d19d0b47acaa0cebbd0f487335936ed90cbe",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH020127_249.txt",
+   "label_sha256": "ea6fff1a19683312f1bdc2a39f67cb894adb32cd11a227136688094a18ac9d8a"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Chiangrai_2021_GH020135_137.jpg",
+   "image_sha256": "4b0bcb35a6b0ef5247158b34176f6bba5fa9d637b2380d73ee28fdf06b2fd95d",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Chiangrai_2021_GH020135_137.txt",
+   "label_sha256": "196fabf319a9b5f42fa4cc77d5c8c3d42b4c0d53ca0ce69dfc96d259d0d37024"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Hanwella_2022_GX010104_554.jpg",
+   "image_sha256": "25a0c37f7c7c0fe896a9c5b402666cb06feaa55814429ab0dd396c6eb33c3d4b",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Hanwella_2022_GX010104_554.txt",
+   "label_sha256": "26e7681c67dce29cdad107f23ef0ee61abcad2a888693cb235c8e5669a24b8cb"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Mawanella_2022_GX010144_108.jpg",
+   "image_sha256": "d2bb2e51592a003604a3566941e4824c3997e5392378ebaca93ae16e19a79122",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Mawanella_2022_GX010144_108.txt",
+   "label_sha256": "06bae6582c793d81e39fa332b989c45fadb8427ef1dac12b1bcb1edec8e3a13e"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Mawanella_2022_GX010144_350.jpg",
+   "image_sha256": "39cb18206e842d478f40367a41c52b89463675e2ad8282dcb32bd2b19639ba97",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Mawanella_2022_GX010144_350.txt",
+   "label_sha256": "63719fed803abc028043e9d6e5e552bdf8d78d2476ee5af752280f373695d728"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Mawanella_2022_GX010144_6.jpg",
+   "image_sha256": "02e36bdb3b2195f54ae9e7be654245470d1a07dc84f943c728a0550cf2fb7be3",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Mawanella_2022_GX010144_6.txt",
+   "label_sha256": "7fb6ef74938168b08dbbca3d414e7c52569a822f3987eda88ab719fe4bcddf62"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Mawanella_2022_GX010146_131.jpg",
+   "image_sha256": "6ac4ad46cf78b8617445ab6f0600a7cd9ddb9ec6ddf59ef2b6bc9ec45b9a7df7",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Mawanella_2022_GX010146_131.txt",
+   "label_sha256": "63f56545a725b576a0dc6200de9a8e84a97a7c1924345f88bda798bf9e765eb8"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Mawanella_2022_GX060155_346.jpg",
+   "image_sha256": "d5231afb92e506855ffaa230b80762c68e9dbfefab1e4b84f95a9042c1d6fdd7",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Mawanella_2022_GX060155_346.txt",
+   "label_sha256": "4aa050638be2bed64b82cb637a4d99b885a8e6ae448f78980220a635fd120bd4"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX014614_4.jpg",
+   "image_sha256": "b504fe3c9a9fa2fa67478052e12953db06e552d90381a7cfef29dabe2a400bb3",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX014614_4.txt",
+   "label_sha256": "506120e681ef0b6c63c6eff070e9e492dabcaa69179a82a66119a68d5843a67a"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX024614_214.jpg",
+   "image_sha256": "3fbc3a9e7e9ff8653054d8e38b9d9b3c7cec16508e606a2f0f09f578e658cd9c",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX024614_214.txt",
+   "label_sha256": "0082ca5113bd5de82859567fd1234357bbb13ad5e6aba7e5998e6096a634ca24"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX024614_282.jpg",
+   "image_sha256": "a9a6ba2daf863d9292fe21ba68eec23986353354c2840b661c227d9a3eae1ee6",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX024614_282.txt",
+   "label_sha256": "345548b0677ead21ad338d9a8ab6f83f356143cc0976129c65ab177ec6042f9b"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX034613_16.jpg",
+   "image_sha256": "65fc42e9ec2fae79e1b5f0e99cbf600527dfd204a5ccec820da0676f1e003edb",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX034613_16.txt",
+   "label_sha256": "13e2bd05a82698460737fa09e335d558aaf7f93c60a4793c16d7bd8336a37fb9"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX034614_24.jpg",
+   "image_sha256": "176bbe7d85c7fba0b548f2acfb74192a7173fd9607686cfceae6f9c810c3cf04",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX034614_24.txt",
+   "label_sha256": "9f3b24488355d30c7f9544760199c8045a5d358906273f1693cef7e01bda641c"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX034614_260.jpg",
+   "image_sha256": "1ae5eca0504cb9af228ca3984ac52493299d4cd771d7ac17468524bf667f26da",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX034614_260.txt",
+   "label_sha256": "07b7fca7570afc677b0838433562b81f255f591239cddeee9f835d886b92e5ca"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX044614_0.jpg",
+   "image_sha256": "56e09262a8864b95421b1a99ab3bfe2165db45249a99e4ad2f160797109baa85",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX044614_0.txt",
+   "label_sha256": "5b431119f97935d8e86f10c534ae605053f5e427e0c7881854b90b1b0ebb0900"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX044614_174.jpg",
+   "image_sha256": "ac68dbd9464c8a4927af8db51116e9543c51337a1620bca7255b9d012b0e7bc3",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX044614_174.txt",
+   "label_sha256": "79ed84f653a71c637fb46311f6055e54c41c4e27c968951cbbbeee40dd0d42d3"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX044614_59.jpg",
+   "image_sha256": "af57218e76a5e3cc22e0b182c177d2ee521fbc3e7f32dd7226f021547aeb057b",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX044614_59.txt",
+   "label_sha256": "908498e75f6c32a29f2f114cb48d1708cdb5625c63bb08d3989ef21fa1195e44"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX054613_265.jpg",
+   "image_sha256": "ab0a971c7f2fb1bb7c7f017f3f231c8665b9eb6b9238b8773f794f914084a972",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX054613_265.txt",
+   "label_sha256": "c85fdf694452a8c19fac8ff8969a24f253f3768ceaccdca6a715d6e17b0b0b76"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX074613_170.jpg",
+   "image_sha256": "647342c12a22191d297b2772eb3b29b463cf97f0bdc86afd4990283bb1b41b85",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX074613_170.txt",
+   "label_sha256": "20dcf63da871868779399710a17022a8e86302e5e3d5c48e9665aa807a70b30c"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX074613_284.jpg",
+   "image_sha256": "226196f0881c5159f26a10e5a46d98d4cc0cbfcb99b24649fc2f7cb3d68c6171",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX074613_284.txt",
+   "label_sha256": "377ded949bd08881e1d59dad1a0fe8b798e7ac856f2546e9f7112f1e1e66b72f"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX074613_295.jpg",
+   "image_sha256": "875ea212d8913092cdda9f510ac25950a92e36cd00164e6e54636f78b65a0b24",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX074613_295.txt",
+   "label_sha256": "3a8e4fe62e6572047035ebc7324ff308ee8811f000ca6650e0bb535ba15b92bc"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX074614_258.jpg",
+   "image_sha256": "2178a62d7cc7edb0ee2c5f04b40972ef3c0452caaf5f04cfd0fd42bf353c640e",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX074614_258.txt",
+   "label_sha256": "c2ccc7ba31ace6158e2aefe57b1508ead21dd86b427ba50dc791a4df7e15741e"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX084613_208.jpg",
+   "image_sha256": "0201087c96515a84379861f448e6331072966fd33b5903982ea1b6043fb18d04",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX084613_208.txt",
+   "label_sha256": "7d9a7b8827e996ed926b2b9bafbc6fd026f2731f194565d375f61d53292e5b5d"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX084613_66.jpg",
+   "image_sha256": "8388ae6d09f2a7d22e11def8298216539940d3c606bca6997c061a25b3a70e7b",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX084613_66.txt",
+   "label_sha256": "3cc5b656ec34a7411c3d4ce75e47dd8da1038ffa6c16a133848a0084f16021f2"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX084614_133.jpg",
+   "image_sha256": "6020c197a9a7ca133f595819247a5f22da4d63088990be5ebad2288bef8fe09a",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX084614_133.txt",
+   "label_sha256": "70a8a6038ad9b095f60313e2640301af47e16a7ecf4f45aa02d41e63ceb73e3a"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX094614_295.jpg",
+   "image_sha256": "341087cca15b041597b152768846858769a16f0d3d8cdeabe01b401d10b2c07d",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX094614_295.txt",
+   "label_sha256": "90a0f66e41ca7abe957b06f0ecd931f54e5b4294a0e09a1f5884ec716810d030"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX104613_288.jpg",
+   "image_sha256": "5f0191836b29e680cb26a20a7612514946ad1f31e0a00b976f02675a10565e79",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX104613_288.txt",
+   "label_sha256": "5771d7c69a86052689fcfef9fbbb4732f63fb57afdc47f639e1cd71f06718abb"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX104614_226.jpg",
+   "image_sha256": "069fd458c42f7833cf4899048b5747b668034a9e02131d4cfd26a3db08e8cf8c",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX104614_226.txt",
+   "label_sha256": "a351563a98b198f5d456e3774bc1ba8e4ffa0e58a2d0000d4d425037996fb4be"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX104614_79.jpg",
+   "image_sha256": "4302a39a0e8d329a44438999eb770f5d0f9c8438856232566ce1f156fb79b8a9",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX104614_79.txt",
+   "label_sha256": "82269b9cfae33c68fdc84aa0b8cb535cce4b0b9fe3d22f46dcfee3405366a2d8"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX114613_12.jpg",
+   "image_sha256": "23abde245c548d64ca4af01d8419036e24ed18bf4345daffe7f64ac94d06c7e5",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX114613_12.txt",
+   "label_sha256": "1dba5ba9e933c16bf8edc021fd160e364a57321bf8e9f1ef4f8669d59614a39d"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX114613_237.jpg",
+   "image_sha256": "c950c356e0262c2acbe31c85f00c24636041ec5abace8176adc4a649564708df",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX114613_237.txt",
+   "label_sha256": "1a30ec47c4486a1e708286985b3f065aa92965443a39fd3cc48314c2c8a38374"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX114614_173.jpg",
+   "image_sha256": "ce474cfb3bf848ff2d31ae61553d8afdfdec7ec58fad16c722da608717fedce4",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX114614_173.txt",
+   "label_sha256": "9b15cc2902b85c74bfa5af59e6a9ff3dd08b74a36792472dce98c1683dd7d7c9"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX124613_71.jpg",
+   "image_sha256": "6bcaffd69fd688d3e4a6831c7e173b8136ac2c4b287481d4fb2ab2d2bb7625ab",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX124613_71.txt",
+   "label_sha256": "bdf9bbcd9323c3d62366904a63b060d9331bf44463438e92c170d2aafc3d545a"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX124614_65.jpg",
+   "image_sha256": "e639326f7fbee25f85575781e3d54f861cdd543666e643b6c8019dae7e990c1b",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX124614_65.txt",
+   "label_sha256": "97a5b91f963517aa95b53cda38fd616fed64e3e075fd42b001e92016a818b94f"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX134613_271.jpg",
+   "image_sha256": "af04e0052cc8e761927a086436af76e8177982ee5177500f68abc8f0b88f5f5d",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX134613_271.txt",
+   "label_sha256": "6c9af72a633c6d5cd3116c67ba127de5fba142dcfd415e9dc55d69cf521971c8"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX144613_65.jpg",
+   "image_sha256": "37c8ffaa1399d5a12758d9aec9f933176cab131d21ea6a17807e6c887e368715",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX144613_65.txt",
+   "label_sha256": "80967b67c1c596db0bf8c535521ea2e205bd524e57d00c7e1ba5182d868a42ef"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX154613_176.jpg",
+   "image_sha256": "52873da74ce50a0abe06d686e6c1f031bef721a00ee2d1213c275e4556186030",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX154613_176.txt",
+   "label_sha256": "d2d085ac7e946005725a2bb134768414b69b02938fc6ee507ef6c2992cbdce88"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX174613_18.jpg",
+   "image_sha256": "2a34fb19ce20988e64c4c78edf64514024b3832a9cdb418f7d0a6b1fe2f5fe50",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX174613_18.txt",
+   "label_sha256": "0e7d68b36a1ab2f47297988356f78f52a586d0b8fd5b352518cdd898b805a205"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX184613_240.jpg",
+   "image_sha256": "3ef0ae4b3c337c899de6827bc9b4ede15a335ab9f962e66d00ae1760cc560bb8",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX184613_240.txt",
+   "label_sha256": "20604afdaae54c7bcb14eac0d43012e18ea42fd42e4ceb92a6d3a808a0d22121"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX184613_252.jpg",
+   "image_sha256": "6a6af14ebfba01623bf98da68b326cf6bd6b2738d9ccc30db3481c6e23ca3693",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX184613_252.txt",
+   "label_sha256": "e141ab4a768ac4a051f77f3b47e350c2ef0d5bd3c88916dcf2a84bf808d99efb"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX184613_265.jpg",
+   "image_sha256": "448386a6022cf08d71c2b206dd6cd776c041ed8b4527f399e01c4f95dbea23ac",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX184613_265.txt",
+   "label_sha256": "26518e0e343396265ad6db9e3ccffcd519fea1c88306bf238f48a49839a6cc8d"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX184613_266.jpg",
+   "image_sha256": "2e835a03a0d7829b293591f5c3850ef8c45b1fbb0ef2dbfcb1c2cad0a82511de",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX184613_266.txt",
+   "label_sha256": "5e6b815e5b7a4894fef72514506f0f6d4a53a2e76a9489e7c5c149aa41672710"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX184613_32.jpg",
+   "image_sha256": "ade1191784991dc002a08b839bd1396d30dc5d23f613269beeb2dd25c9d7a60b",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX184613_32.txt",
+   "label_sha256": "d354fc61c5684b6c0a935ec4b473c7ef4afd9084ef803b3d5e4b1f43c810826a"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX194613_147.jpg",
+   "image_sha256": "7790d513559c2ef79746010484ec0791ee778ec47600d4a0206cb6613a2c985f",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX194613_147.txt",
+   "label_sha256": "2b5f4913429b84dfbb93ea3ce25af2074e44d1e4b7964471f9e02b2f612b0fa0"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX194613_171.jpg",
+   "image_sha256": "080dc9500ae8dbbaf02e1bca3260c1b844e9e299d5eaf14977c6ce60a31702f4",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX194613_171.txt",
+   "label_sha256": "5b2a6673748710b849956eafb4d09d9b0e8f9ac918ad2ba306c1a9b9fe37db60"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX194613_180.jpg",
+   "image_sha256": "2ec1a5609e0ecf7ea5d22774ce0b20c956d5a1c5e6bc069a7da2bcab9e552e3e",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX194613_180.txt",
+   "label_sha256": "ba41bacf5654a67426a37f09baa33612c6e068c04eb9a727c3a7d733bd344be5"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX194613_293.jpg",
+   "image_sha256": "3ab781c1e0e805414b9d33cb070e0b23dce98e38a9ef6078bb3a35f54381df2f",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX194613_293.txt",
+   "label_sha256": "f1e665bcf476e52c6ea9ea5559906e3d2b3560d1ad221bcfa78753cea90c94d0"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX204613_143.jpg",
+   "image_sha256": "cf9d431e2118479760d35d6c5059d9838d830ec2dd3b535e798682474022babb",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX204613_143.txt",
+   "label_sha256": "e7a8b7c6685391471cc5db88ac95330c93361b9fdfe351e474028e717836b534"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX204613_153.jpg",
+   "image_sha256": "9952650ba98ae4cdaa05efdbc5463176088004ac647eeba53a2a048f74171699",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX204613_153.txt",
+   "label_sha256": "6da9a041e120c64ebaa0299354ba2f4fa1b5f10f5f0957b9694e82053ff703a4"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX204613_279.jpg",
+   "image_sha256": "66b8800fc3fb611a7c2d60c0d325d2e19f17f48289e6d362699710791ae39c9c",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX204613_279.txt",
+   "label_sha256": "074dc49ae53dfd416e76e9e0cea0bc726a6f842a2957f2211f01eee9d0e8ba89"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX204613_70.jpg",
+   "image_sha256": "a72fe3d3e5f8d5cd1a8743491e0772f95e3dff78c7c210ce02f80f363b1774aa",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX204613_70.txt",
+   "label_sha256": "f667533cc8b817ef69105036c7400420def7f15006cbb8a32b89ab217dd7cc4e"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX204613_79.jpg",
+   "image_sha256": "45161fdec3507f38999b454c79ceda198cd09fe445e3fac60006f8f7e71f9918",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX204613_79.txt",
+   "label_sha256": "2eec5208125e6cb79e157ade87d2f8bc836eac662e521a7f72ad01c3395ef584"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX234613_121.jpg",
+   "image_sha256": "90d1351b301c1f713d61fe00248a84fea21539ab3fbe3835ccb8e6d6bf0fa271",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX234613_121.txt",
+   "label_sha256": "85989790f47de6cfd6334e108cf180373d97af50eb9138d348bd0ae49cfd510a"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX234613_72.jpg",
+   "image_sha256": "ef8b03ccc7d7b79a7fdfe5f70c2877f4038253f546a708da0f15f7f122e3014e",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX234613_72.txt",
+   "label_sha256": "43d5dde39b31c60cab6d7ffef5e531aa0283ee4985d1e2e02e4ec50dacca7e4c"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Rangsit_2021_GX254613_129.jpg",
+   "image_sha256": "496e6ddac18dfb7ccabc351394012bb9a92cfe2c98e8f371cdb2e5e90f8963a6",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Rangsit_2021_GX254613_129.txt",
+   "label_sha256": "74ec45ff4f8745f0e25ce0bbf52f481edf379f121d5df52c0f0dd179960d8161"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Taladthai_2021_GX014430_079.jpg",
+   "image_sha256": "ee137b75c51d70f75576bdd34d01f0a5088adaea1743b8a4d56fbf8c78e3f809",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Taladthai_2021_GX014430_079.txt",
+   "label_sha256": "350beb04f7e5bf5e3638f2a0e886c79ff7bc76fcf6f72572eab365c425b664c4"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Taladthai_2021_GX024430_113.jpg",
+   "image_sha256": "eade7bf7203e48c5e886e9e0e0bb590c3b2c68c49d3c144d749d068025a036de",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Taladthai_2021_GX024430_113.txt",
+   "label_sha256": "d369e69773912202f8e4e1142f018495237c045f4d4028097a0220ed061f9c4f"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Taladthai_2021_GX024430_289.jpg",
+   "image_sha256": "c9000e14e01c70e0b8dddca4a95b6e061429a8880cf4e9643edb088bb0723630",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Taladthai_2021_GX024430_289.txt",
+   "label_sha256": "dcf784063cfc5653fae008dbf045c885656c3fca45e1d1152e5a078cc30a97a2"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Taladthai_2021_GX024430_299.jpg",
+   "image_sha256": "bc285e42b02f440360894855c20a918003696fed6a91ce45fc47c41c780df7b1",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Taladthai_2021_GX024430_299.txt",
+   "label_sha256": "e7b20eac51c57259b50220359fcf81f392ad22fb1a012bc423265b94a2e70f87"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Taladthai_2021_GX034429_004.jpg",
+   "image_sha256": "8886ad42057949d378ae0c042b580145af94d3d62deb2bf10ec9876494b153ae",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Taladthai_2021_GX034429_004.txt",
+   "label_sha256": "63fab2ae0ade4e3ecf4cd731c3f5effa99f46cd6c6d2aa1970b2b4cf381555fe"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Taladthai_2021_GX034429_102.jpg",
+   "image_sha256": "1ef1f8f604e3428e042f71d3dd8b3f16e0b4f345cb29ca76e5a6abeb9b906356",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Taladthai_2021_GX034429_102.txt",
+   "label_sha256": "8efdaadafd2f8c561e7eff977d124f434cce8c797b0f7322415f84d55a018506"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Taladthai_2021_GX034429_111.jpg",
+   "image_sha256": "eba4a361bd0355a8fad8f5e9715939c8fcac75a261d9c878f213c98a79027c93",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Taladthai_2021_GX034429_111.txt",
+   "label_sha256": "fb1da3f59bbe2825d6f124a4c9e23cdb860ad243698d488152642435f9379759"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Taladthai_2021_GX034430_090.jpg",
+   "image_sha256": "ff24357999eb0a543ea4cb5b026d70b31be635d5f98d3467b03ec36247f0730f",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Taladthai_2021_GX034430_090.txt",
+   "label_sha256": "822a9caeb7873886fdae9bfb82c90bf5a5b20f847bc5290a39bbdd8ebaa9e412"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Taladthai_2021_GX044429_106.jpg",
+   "image_sha256": "87b2cf9815b7d56af1c5d7d2e558cec7587a9e778fdf3be3d5c741b350fb8fe0",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Taladthai_2021_GX044429_106.txt",
+   "label_sha256": "e4bcc456a8322949e97df1a5a81fe28f8a33d581d64915b5ee6f86248f76009e"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Taladthai_2021_GX054430_183.jpg",
+   "image_sha256": "d91ee0502d65dbc51fd91b9351f7317f82e785da17455aa7b9f973c599e2e69d",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Taladthai_2021_GX054430_183.txt",
+   "label_sha256": "e9a8f9a5e488dbe6fe1e3047e43e214e823b1703410a8d07070701a4a5c1badb"
+  },
+  {
+   "image": "data/processed/plitterstreet_test_v1/images/test/plitter_Ubon_2022_GH010237_398.jpg",
+   "image_sha256": "1e643dc55b52c7f822885c29c41204b477450eff9142782420f0f0ebfb272991",
+   "label": "data/processed/plitterstreet_test_v1/labels/test/plitter_Ubon_2022_GH010237_398.txt",
+   "label_sha256": "82fcbc04bddacfe8f6aae7572095677485a394489c138588afe2a240cb35a391"
+  }
+ ],
+ "lock_sha256": "e52156ce529921334825a078fffb8ba31919c808eb5fcc29f7a29cc468327534",
+ "created_at": "2026-12-12T10:08:26+00:00"
+}

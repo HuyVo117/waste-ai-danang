@@ -51,6 +51,7 @@ def main():
     parser.add_argument("--name", required=True)
     parser.add_argument("--batch", type=int, default=4)
     parser.add_argument("--workers", type=int, default=0)
+    parser.add_argument("--imgsz", type=int, choices=[640, 960], default=640)
     args = parser.parse_args()
     from ultralytics import YOLO, settings
     import torch
@@ -85,7 +86,7 @@ def main():
     initial_checkpoint_hash = sha256(model_cache / args.model)
     torch.cuda.reset_peak_memory_stats()
     started = time.perf_counter()
-    model.train(data=str(data_path), epochs=args.epochs, imgsz=640, batch=args.batch,
+    model.train(data=str(data_path), epochs=args.epochs, imgsz=args.imgsz, batch=args.batch,
                 device=0, workers=args.workers, amp=True, seed=42, deterministic=True,
                 optimizer="AdamW", lr0=.001, lrf=.01, cos_lr=True,
                 patience=10, close_mosaic=min(3, args.epochs), plots=False,
@@ -95,7 +96,7 @@ def main():
     best_path = run_dir / "weights/best.pt"
     trained = YOLO(str(best_path))
     # Validation only. The reserved test images remain unopened by this script.
-    validation = trained.val(data=str(data_path), split="val", imgsz=640,
+    validation = trained.val(data=str(data_path), split="val", imgsz=args.imgsz,
                              batch=args.batch, device=0, workers=0, plots=False,
                              project=str(run_dir), name="validation", verbose=False)
     per_class = []
@@ -106,18 +107,18 @@ def main():
     # Warm up, then time full model.predict calls on validation inputs only.
     val_paths = [dataset / item["image_file"] for item in manifest if item["split"] == "val"]
     for index in range(5):
-        trained.predict(str(val_paths[index % len(val_paths)]), imgsz=640, device=0, verbose=False, save=False)
+        trained.predict(str(val_paths[index % len(val_paths)]), imgsz=args.imgsz, device=0, verbose=False, save=False)
     timings = []
     for index in range(30):
         torch.cuda.synchronize()
         tick = time.perf_counter()
-        trained.predict(str(val_paths[index % len(val_paths)]), imgsz=640, device=0, verbose=False, save=False)
+        trained.predict(str(val_paths[index % len(val_paths)]), imgsz=args.imgsz, device=0, verbose=False, save=False)
         torch.cuda.synchronize()
         timings.append((time.perf_counter() - tick) * 1000)
     timings.sort()
     summary = {"run": args.name, "model": args.model, "initial_weights_sha256": initial_checkpoint_hash,
                "best_checkpoint": str(best_path), "best_checkpoint_sha256": sha256(best_path),
-               "epochs_requested": args.epochs, "seed": 42, "batch": args.batch, "imgsz": 640,
+               "epochs_requested": args.epochs, "seed": 42, "batch": args.batch, "imgsz": args.imgsz,
                "gpu": torch.cuda.get_device_name(0), "train_seconds": train_seconds,
                "peak_allocated_vram_mib": torch.cuda.max_memory_allocated() / 1024**2,
                "validation_metrics": {k: float(v) for k, v in validation.results_dict.items()},

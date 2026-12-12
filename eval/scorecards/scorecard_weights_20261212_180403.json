@@ -1,0 +1,267 @@
+{
+ "created_at": "2026-12-12T11:03:41+00:00",
+ "model": {
+  "weights": "runs/waste_pilot/yolo26n_v4_640/weights/best.pt",
+  "sha256": "e466e06c6389737bf1e696e9530c2d2d809fbdf81dcb5d2ef6cfd8b8eb829598",
+  "names": [
+   "bottle_jar",
+   "can",
+   "cup",
+   "carton",
+   "cap_lid",
+   "bag_film_wrapper",
+   "paper",
+   "cigarette",
+   "other_litter"
+  ]
+ },
+ "config": {
+  "imgsz": 640,
+  "device": "0",
+  "pred_conf": 0.001,
+  "nms_iou": 0.7,
+  "operating_conf": 0.25,
+  "bootstrap": 1000,
+  "seed": 0,
+  "ap": "101-point, greedy one-to-one IoU matching (Ultralytics recipe)"
+ },
+ "environment": {
+  "python": "3.14.4",
+  "torch": "2.14.1+cu126",
+  "ultralytics": "8.4.208",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+ },
+ "code": {
+  "git_commit": "21684b9a2ceb4c62e1a1ce70904fb11d4d1463d5",
+  "working_tree_dirty": true
+ },
+ "test_sets": {
+  "smoke_v3_val": {
+   "lock": "eval/locks/smoke_v3_val.lock",
+   "lock_sha256": "03b30cad09c8e02699955df31e20002e0d01856321f2a335975055ebd6d869d7",
+   "images": 267,
+   "objects": 824,
+   "map50": 0.22101322763874853,
+   "map50_ci95": [
+    0.18128223744239313,
+    0.28843161433265374
+   ],
+   "map50_95": 0.16641110285997557,
+   "map50_95_ci95": [
+    0.13087361656062063,
+    0.22672717939489206
+   ],
+   "per_class": {
+    "bottle_jar": {
+     "gt": 382,
+     "ap50": 0.6396213169828333,
+     "ap50_ci95": [
+      0.5916465755660972,
+      0.6915537795996547
+     ],
+     "precision@0.25": 0.5700483091787439,
+     "recall@0.25": 0.6178010471204188
+    },
+    "can": {
+     "gt": 54,
+     "ap50": 0.211255082079417,
+     "ap50_ci95": [
+      0.0991929839366287,
+      0.31910739911026903
+     ],
+     "precision@0.25": 0.18461538461538463,
+     "recall@0.25": 0.2222222222222222
+    },
+    "cup": {
+     "gt": 8,
+     "ap50": 0.37399763858446805,
+     "ap50_ci95": [
+      0.04680934309425658,
+      0.8286380952380947
+     ],
+     "precision@0.25": 1.0,
+     "recall@0.25": 0.125
+    },
+    "carton": {
+     "gt": 62,
+     "ap50": 0.31815219935982036,
+     "ap50_ci95": [
+      0.1996315840259178,
+      0.4475478725268847
+     ],
+     "precision@0.25": 0.1893491124260355,
+     "recall@0.25": 0.5161290322580645
+    },
+    "cap_lid": {
+     "gt": 28,
+     "ap50": 0.05715056192131037,
+     "ap50_ci95": [
+      0.007063512941569369,
+      0.15000188130765532
+     ],
+     "precision@0.25": 0.16666666666666666,
+     "recall@0.25": 0.03571428571428571
+    },
+    "bag_film_wrapper": {
+     "gt": 20,
+     "ap50": 0.21562686884039511,
+     "ap50_ci95": [
+      0.0816541962390833,
+      0.44030736212373134
+     ],
+     "precision@0.25": 0.2,
+     "recall@0.25": 0.35
+    },
+    "paper": {
+     "gt": 9,
+     "ap50": 0.034887438731069226,
+     "ap50_ci95": [
+      0.0034862671057989823,
+      0.16824072319169214
+     ],
+     "precision@0.25": null,
+     "recall@0.25": 0.0
+    },
+    "cigarette": {
+     "gt": 61,
+     "ap50": 0.062142200433182575,
+     "ap50_ci95": [
+      0.011677059597180694,
+      0.18122035440740572
+     ],
+     "precision@0.25": 1.0,
+     "recall@0.25": 0.03278688524590164
+    },
+    "other_litter": {
+     "gt": 200,
+     "ap50": 0.07628574181624093,
+     "ap50_ci95": [
+      0.04661226385135809,
+      0.15968007798447723
+     ],
+     "precision@0.25": 0.42105263157894735,
+     "recall@0.25": 0.04
+    }
+   },
+   "small_object_recall": 0.008064516129032258,
+   "small_objects": 248,
+   "negative_images": 3,
+   "fp_per_negative_image": 0.0,
+   "model_ms_per_image": {
+    "p50": 5.960017000688822,
+    "p95": 6.985423399601132,
+    "scope": "Ultralytics preprocess+inference+postprocess, batch 1, excludes disk read"
+   },
+   "ultralytics_val_reference": {
+    "map50": 0.2189529384342869,
+    "map50_95": 0.16466445121128853
+   }
+  },
+  "plitter_test_v1": {
+   "lock": "eval/locks/plitter_test_v1.lock",
+   "lock_sha256": "e52156ce529921334825a078fffb8ba31919c808eb5fcc29f7a29cc468327534",
+   "images": 122,
+   "objects": 193,
+   "map50": 0.2708689447551967,
+   "map50_ci95": [
+    0.1837307869440068,
+    0.4427068023203252
+   ],
+   "map50_95": 0.16435505229055647,
+   "map50_95_ci95": [
+    0.10295006285450843,
+    0.28661838466607986
+   ],
+   "per_class": {
+    "bottle_jar": {
+     "gt": 29,
+     "ap50": 0.20377520793409062,
+     "ap50_ci95": [
+      0.09529528118912538,
+      0.3591845744722575
+     ],
+     "precision@0.25": 1.0,
+     "recall@0.25": 0.034482758620689655
+    },
+    "can": {
+     "gt": 0,
+     "ap50": null,
+     "ap50_ci95": null,
+     "precision@0.25": null,
+     "recall@0.25": null
+    },
+    "cup": {
+     "gt": 3,
+     "ap50": 0.3387658227848101,
+     "ap50_ci95": [
+      0.006399808726220017,
+      0.995
+     ],
+     "precision@0.25": null,
+     "recall@0.25": 0.0
+    },
+    "carton": {
+     "gt": 0,
+     "ap50": null,
+     "ap50_ci95": null,
+     "precision@0.25": null,
+     "recall@0.25": null
+    },
+    "cap_lid": {
+     "gt": 0,
+     "ap50": null,
+     "ap50_ci95": null,
+     "precision@0.25": null,
+     "recall@0.25": null
+    },
+    "bag_film_wrapper": {
+     "gt": 150,
+     "ap50": 0.537669494976759,
+     "ap50_ci95": [
+      0.45457200580693646,
+      0.6319432576178435
+     ],
+     "precision@0.25": 0.5813953488372093,
+     "recall@0.25": 0.5
+    },
+    "paper": {
+     "gt": 0,
+     "ap50": null,
+     "ap50_ci95": null,
+     "precision@0.25": null,
+     "recall@0.25": null
+    },
+    "cigarette": {
+     "gt": 0,
+     "ap50": null,
+     "ap50_ci95": null,
+     "precision@0.25": null,
+     "recall@0.25": null
+    },
+    "other_litter": {
+     "gt": 11,
+     "ap50": 0.0032652533251270716,
+     "ap50_ci95": [
+      0.0007391434055018242,
+      0.01381186475186442
+     ],
+     "precision@0.25": 0.0,
+     "recall@0.25": 0.0
+    }
+   },
+   "small_object_recall": 0.3333333333333333,
+   "small_objects": 69,
+   "negative_images": 0,
+   "fp_per_negative_image": null,
+   "model_ms_per_image": {
+    "p50": 6.407457500245073,
+    "p95": 7.180250100918784,
+    "scope": "Ultralytics preprocess+inference+postprocess, batch 1, excludes disk read"
+   },
+   "ultralytics_val_reference": {
+    "map50": 0.27010699913400626,
+    "map50_95": 0.16321739684604278
+   }
+  }
+ }
+}

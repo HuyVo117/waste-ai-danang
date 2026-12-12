@@ -48,6 +48,18 @@ scripts/run_demo.sh        # build giao diện, chạy app và API ở cổng 80
 - Kịch bản demo: `docs/DEMO_CHECKLIST.md`.
 - Xem dữ liệu hệ thống đang lưu: `backend/.venv-linux/bin/python scripts/show_db.py`.
 
+### Gắn nhãn tay (trang `#/label`)
+
+```bash
+backend/.venv-linux/bin/python scripts/train_pool.py init        # tạo data/train_pool (9 lớp)
+backend/.venv-linux/bin/python scripts/train_pool.py prepare --src <thư mục ảnh> --session "<ngày, ai chụp, ở đâu>"
+```
+
+- Mở `http://localhost:8000/#/label`, nhập tên, chọn tập, kéo chuột khoanh từng vật, chọn nhãn rồi bấm Lưu. Nhãn được lưu dạng YOLO vào `labels/`, nhật ký người gắn ghi trong `label_log.jsonl`.
+- Phím tắt: 1–9 chọn nhãn, Delete xóa box, Enter lưu rồi sang ảnh tiếp theo.
+- Trang tự nhận mọi thư mục `data/*/classes.txt`. Ở đây gắn được cả `vn_selfshot_test` vì trang không hiện gợi ý của model. Ảnh đã khóa trong `eval/locks` thì chỉ xem được.
+- Không đưa ảnh dùng để demo vào `train_pool`. Chỉ train lại từ các nhãn này khi đã được duyệt.
+
 ## 4. Đọc trước khi sửa
 
 1. `AGENTS.md` và `docs/handover/AGENT_RULES.md`: quy tắc làm việc.

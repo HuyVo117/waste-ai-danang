@@ -7,6 +7,7 @@ import ClassifyPage from './ClassifyPage.jsx';
 import CollectPage from './CollectPage.jsx';
 import DisplayPage from './DisplayPage.jsx';
 import HistoryPage from './HistoryPage.jsx';
+import LabelPage from './LabelPage.jsx';
 import { EvalPage, ModelPage } from './InfoPages.jsx';
 import MapPage from './MapPage.jsx';
 import { CloseIcon, MenuIcon } from './icons.jsx';
@@ -25,6 +26,7 @@ const NAV = [
   ['collect', 'Thu gom và nguy hại'],
   ['eval', 'Đánh giá'],
   ['model', 'Về model'],
+  ['label', 'Gắn nhãn'],
 ];
 
 export default function DemoApp() {
@@ -127,6 +129,7 @@ export default function DemoApp() {
       {route.page === 'collect' && <CollectPage />}
       {route.page === 'eval' && <EvalPage />}
       {route.page === 'model' && <ModelPage />}
+      {route.page === 'label' && <LabelPage />}
     </main>
     <footer className="colophon">
       <p>Bản thử nghiệm của đồ án tốt nghiệp. Kết quả là gợi ý của model, không xác nhận một vật là an toàn. Pin và rác y tế luôn giữ riêng.</p>

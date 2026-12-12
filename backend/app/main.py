@@ -49,6 +49,7 @@ from backend.app.yolo_routes import router as yolo_router
 from backend.app.decision_routes import router as decision_router
 from backend.app.pairing import router as pairing_router
 from backend.app.demo_routes import router as demo_router
+from backend.app.label_routes import router as label_router
 from backend.app.lan_access import AccessCodeMiddleware
 from backend.app.image_input import decode_image, MAX_UPLOAD_SIZE_BYTES, ALLOWED_FORMATS
 from backend.app.model_status import (
@@ -461,6 +462,7 @@ app.include_router(yolo_router)
 app.include_router(decision_router)
 app.include_router(pairing_router)
 app.include_router(demo_router)
+app.include_router(label_router)
 app.add_middleware(AccessCodeMiddleware)  # no-op unless WASTE_ACCESS_CODE is set (scripts/run_demo.sh)
 
 @app.get("/api/health", response_model=HealthResponse, summary="Service & Model Health Check")

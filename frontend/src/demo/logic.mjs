@@ -63,7 +63,7 @@ export function binText(bin) {
   return `${bin.label_vi} (nhóm ${bin.law_group}${sub})`;
 }
 
-export const PAGES = ['classify', 'display', 'history', 'map', 'collect', 'eval', 'model', 'legacy'];
+export const PAGES = ['classify', 'display', 'history', 'map', 'collect', 'eval', 'model', 'label', 'legacy'];
 export const DEFAULT_CITY = 'danang';
 
 export function hashRoute(hash) {

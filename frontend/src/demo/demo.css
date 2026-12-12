@@ -328,3 +328,26 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16
 .ov-toggle { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0 4px; font-size: .95rem; max-width: var(--measure); cursor: pointer; }
 .ov-toggle input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--ink); }
 .ov-toggle .muted { font-size: .88rem; }
+
+/* ---------- hand labelling (#/label) ---------- */
+.label-bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; margin: 12px 0; }
+.label-bar label { display: grid; gap: 4px; font-weight: 500; }
+.label-bar select, .label-bar input { min-height: 40px; padding: 6px 8px; }
+.label-grid { display: grid; gap: 16px; }
+.label-list { list-style: none; margin: 0; padding: 0; max-height: 40vh; overflow-y: auto; border: 1px solid var(--rule); border-radius: 6px; }
+.label-list button { width: 100%; text-align: left; padding: 6px 10px; border: 0; background: none; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.label-list button.active { background: var(--confirm-bg); font-weight: 600; }
+.label-classes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.label-classes button { padding: 6px 10px; border-radius: 6px; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.label-classes button.active { border: 2px solid var(--ink); background: var(--confirm-bg); font-weight: 600; }
+.label-stage { position: relative; user-select: none; width: fit-content; max-width: 100%; }
+.label-stage img { display: block; max-width: 100%; max-height: 72vh; width: auto; height: auto; border-radius: 6px; }
+.label-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+.label-box { fill: rgb(122 167 255 / 12%); stroke: #1d5fd1; stroke-width: 2; cursor: pointer; }
+.label-box.selected { stroke: var(--confirm-line); stroke-width: 4; }
+.label-box.draft { stroke-dasharray: 6 4; pointer-events: none; }
+.label-boxes { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
+.label-boxes li { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.label-boxes li.active { font-weight: 600; }
+.label-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (min-width: 900px) { .label-grid { grid-template-columns: minmax(220px, 1fr) 3fr; } .label-list { max-height: 75vh; } }

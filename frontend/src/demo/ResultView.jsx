@@ -55,6 +55,7 @@ function Tag({ object, index, selected, onSelect, onResolve, city, onFeedback, f
         <b>{p.name_vi}:</b> {binText(p.bin)}{p.howto ? `. ${p.howto}` : ''}</li>)}</ul>}
       <p className="tag-message">{d.message_vi}</p>
       {d.instruction_vi && <p className="tag-howto">{d.instruction_vi}</p>}
+      {d.journey_vi && <details className="more"><summary>Bỏ đúng thùng rồi, vật này đi đâu?</summary><p className="small">{d.journey_vi}</p></details>}
       {d.item?.note && <p className="tag-meta">Cách xếp: {d.item.note}</p>}
       {d.item?.detail_unverified && <p className="tag-meta">Chưa đọc rõ trên tờ hướng dẫn: {d.item.detail_unverified}</p>}
       {d.questions?.length > 0 && <Questions decision={d} onSubmit={submit} busy={busy} city={city} />}

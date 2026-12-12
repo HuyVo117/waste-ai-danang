@@ -42,6 +42,7 @@ class Decision(BaseModel):
     material_alternatives: list[str] = Field(default_factory=list)
     bin: Optional[dict] = None
     instruction_vi: Optional[str] = None
+    journey_vi: Optional[str] = None     # what happens after the right bin (configs journey_vi)
     questions: list[Question] = Field(default_factory=list)
     message_vi: str
     thresholds_provisional: bool = True
@@ -74,6 +75,8 @@ def _load(config_path: str, mtime_ns: int):
                 raise ValueError(f'adapter maps {src} to unknown group {dst}')
     if set(cfg['material_to_bin']) != set(materials) or set(cfg['material_to_kb']) != set(materials):
         raise ValueError('material_to_bin / material_to_kb must cover exactly the taxonomy materials')
+    if set(cfg['journey_vi']) != set(cfg['instructions_vi']):
+        raise ValueError('journey_vi must cover exactly the instructions_vi keys')
     t = cfg['thresholds']
     if not (0 < t['accept_confidence'] <= 1 and 0 < t['hazard_confidence'] <= 1 and t['min_box_side_px'] >= 0):
         raise ValueError('invalid thresholds')
@@ -127,7 +130,7 @@ def hazard(kind: Literal['battery', 'medical'], group=None, reasons=None):
     label = group['label_vi'] if group else None
     return Decision(state='HAZARD', reasons=reasons or [kind], group=group['name'] if group else None, group_label_vi=label,
                     bin={'id': 'hazardous', **e['cfg']['bins']['hazardous']},
-                    instruction_vi=e['cfg']['instructions_vi'][kind],
+                    instruction_vi=e['cfg']['instructions_vi'][kind], journey_vi=e['cfg']['journey_vi'][kind],
                     message_vi=('Nghi có pin: không bỏ vào thùng thường.' if kind == 'battery'
                                 else 'Nghi rác y tế: không chạm tay trần, không bỏ vào thùng thường.'))
 
@@ -184,6 +187,7 @@ def _accept(group, material, alternatives, reasons):
     return Decision(state='ACCEPT', reasons=reasons, group=group['name'], group_label_vi=group['label_vi'],
                     material=material, material_label_vi=_material_label(material), material_alternatives=alternatives,
                     bin=_bin(material), instruction_vi=e['cfg']['instructions_vi'][material],
+                    journey_vi=e['cfg']['journey_vi'][material],
                     message_vi=f"Vật liệu: {_material_label(material).lower()}." + note)
 
 

@@ -68,3 +68,15 @@ instructions_vi:
   residual: "Bỏ vào túi/thùng rác khác."
   battery: "Giữ nguyên hình dạng, không tháo rời, không đục/ép/đốt; mang tới điểm thu gom pin."
   medical: "Không chạm tay trần; không bỏ vào thùng thường; báo đơn vị thu gom/y tế địa phương."
+
+# "Waste journey": what happens after the right bin. General process descriptions only, no figures
+# (the report cites sources for any number). Shown under each result; not used by any decision.
+journey_vi:
+  plastic: "Nhựa sạch được đưa về cơ sở tái chế: phân theo loại nhựa, cắt mảnh, rửa, nấu chảy thành hạt nhựa để làm sản phẩm mới (chai PET có thể thành sợi vải). Nhựa bẩn hoặc lẫn rác thường bị chôn lấp hoặc đốt."
+  paper: "Giấy được ngâm nghiền thành bột, lọc mực và tạp chất rồi xeo thành giấy, bìa mới. Giấy dính dầu mỡ hay thức ăn làm hỏng mẻ bột nên bị loại."
+  metal: "Lon nhôm, sắt được ép khối, nấu chảy rồi đúc lại thành kim loại mới; nhôm tái chế được nhiều lần."
+  glass: "Thủy tinh được phân theo màu, nghiền vụn rồi nấu chảy cùng nguyên liệu mới để làm chai lọ mới."
+  food: "Rác thực phẩm có thể được ủ thành phân bón (compost) hoặc xử lý sinh học. Để lẫn vào rác khác, nó làm bẩn cả phần tái chế được."
+  residual: "Rác còn lại thường được đốt (có nơi đốt để phát điện) hoặc chôn lấp. Phân loại đúng giúp phần này nhỏ lại."
+  battery: "Pin được thu gom riêng và giao cho đơn vị xử lý chất thải nguy hại để thu hồi kim loại, tránh kim loại nặng và hóa chất ngấm vào đất, nước. Pin lithium bị ép trong xe rác có thể gây cháy."
+  medical: "Rác y tế được thu gom riêng và xử lý bằng lò đốt hoặc thiết bị khử khuẩn chuyên dụng, để không lây bệnh cho người thu gom."

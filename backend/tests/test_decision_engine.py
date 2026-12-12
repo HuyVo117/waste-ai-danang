@@ -32,6 +32,7 @@ def test_accept_uses_mapping_table(group, state, material, bin_id):
     d = de.decide(group, .9, BOX)
     assert (d.state, d.material, d.bin['id']) == (state, material, bin_id)
     assert d.bin['law_group'] == (1 if bin_id == 'recyclable' else 3) and d.thresholds_provisional
+    assert d.journey_vi and d.instruction_vi
 
 
 def test_confirm_questions():
@@ -58,6 +59,7 @@ def test_review_never_gives_a_bin(kwargs, reason):
 def test_hazards_override_everything():
     d = de.decide('can', .99, BOX, battery_suspected=True)
     assert d.state == 'HAZARD' and d.bin['id'] == 'hazardous' and 'battery_branch_positive' in d.reasons
+    assert 'thu gom riêng' in d.journey_vi
     # battery override even for low confidence / tiny / other_litter
     assert de.decide('other_litter', .1, [0, 0, 5, 5], False, True).state == 'HAZARD'
     assert de.decide('medical', .8, BOX).state == 'HAZARD'

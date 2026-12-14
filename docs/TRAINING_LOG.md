@@ -1,0 +1,25 @@
+# Nhật ký train
+
+File này được sinh tự động bằng `scripts/training_log.py` từ `runs/` và `eval/scorecards/`; đừng sửa tay.
+Bản CSV để vẽ biểu đồ: `eval/training_runs.csv`. Số đo lấy từ `eval/run_eval.py` trên các tập đã khóa bằng hash,
+ngưỡng 0,25; khoảng trong ngoặc là CI95 bootstrap. Ô trống: chưa đo trên tập đó.
+
+## Detector (9 nhóm vật thể)
+
+| Lần train | Ngày | Model | Ảnh | Epoch (chạy/đặt) | Ảnh train | Phút | mAP50 Val đã khóa (267 ảnh, 75% băng chuyền) | mAP50 Lề đường (122 ảnh) | Recall vật nhỏ lề đường | ms/ảnh | Demo |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `yolo26n_multisource30_v1` | 10/11/2026 | yolo26n | 640 | 30/30 | 1655 | 23 | 0.264 [0.209–0.348] | 0.119 [0.093–0.184] | 0.043 | 6.6 | đang chạy |
+| `yolo26n_v4_640` | 12/12/2026 | yolo26n | 640 | 28/30 | 2451 | 18 | 0.221 [0.181–0.288] | 0.271 [0.184–0.443] | 0.333 | 6.4 |  |
+| `yolo26n_v4_960` | 12/12/2026 | yolo26n | 960 | 30/30 | 2451 | 36 | 0.245 [0.199–0.327] | 0.280 [0.229–0.424] | 0.406 | 7.3 |  |
+
+### Thay đổi ở từng lần
+
+- `yolo26n_multisource30_v1`: Model demo gốc. 1.655 ảnh train: WaRP (băng chuyền) 1.000, TACO 600, ảnh đường phố không rác 55.
+- `yolo26n_v4_640`: v4: bỏ 291 ảnh TACO thiếu giấy phép, thêm 1.087 ảnh pLitterStreet (lề đường Đông Nam Á).
+- `yolo26n_v4_960`: Như v4-640, ảnh 960 px để thấy vật nhỏ.
+
+## Bộ sàng lọc pin (battery / not_battery)
+
+| Lần train | Ngưỡng | Precision test | Recall test | Ảnh train/val/test | Trạng thái |
+|---|---|---|---|---|---|
+| `yolo26n_cls_multisource_v2` | 0.95 | 0.998 | 0.981 | 2404/646/760 | experimental_development_only |

@@ -48,6 +48,11 @@ scripts/run_demo.sh        # build giao diện, chạy app và API ở cổng 80
 - Kịch bản demo: `docs/DEMO_CHECKLIST.md`.
 - Xem dữ liệu hệ thống đang lưu: `backend/.venv-linux/bin/python scripts/show_db.py`.
 
+### Sau mỗi lần train
+
+- Đo trên các tập đã khóa: `backend/.venv-linux/bin/python eval/run_eval.py run --model <best.pt> --imgsz <640|960> --lock eval/locks/smoke_v3_val.lock eval/locks/plitter_test_v1.lock`.
+- Thêm một dòng ghi chú vào `NOTES` trong `scripts/training_log.py`, rồi chạy script đó để cập nhật `docs/TRAINING_LOG.md` và `eval/training_runs.csv`. Báo cáo lấy số từ đây.
+
 ### Gắn nhãn tay (trang `#/label`)
 
 ```bash

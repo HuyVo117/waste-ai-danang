@@ -46,19 +46,20 @@ def refuse_evaluation_sets(dataset, manifest, root=ROOT):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, required=True)
-    parser.add_argument("--model", choices=["yolo26n.pt", "yolo11n.pt"], default="yolo26n.pt")
+    parser.add_argument("--model", choices=["yolo26n.pt", "yolo26s.pt", "yolo11n.pt"], default="yolo26n.pt")
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--name", required=True)
     parser.add_argument("--batch", type=int, default=4)
     parser.add_argument("--workers", type=int, default=0)
     parser.add_argument("--imgsz", type=int, choices=[640, 960], default=640)
+    parser.add_argument("--patience", type=int, default=10)
     args = parser.parse_args()
     from ultralytics import YOLO, settings
     import torch
 
     settings.update({key: False for key in ("sync", "wandb", "comet", "clearml", "mlflow", "dvc", "tensorboard") if key in settings})
-    if not 1 <= args.epochs <= 30:
-        raise SystemExit("Pilot is limited to 1-30 epochs")
+    if not 1 <= args.epochs <= 150:
+        raise SystemExit("Epochs must be 1-150")
     if args.batch < 1 or args.batch > 8:
         raise SystemExit("Pilot batch must be 1-8")
     if not args.name or Path(args.name).name != args.name or args.name in (".", ".."):
@@ -89,7 +90,7 @@ def main():
     model.train(data=str(data_path), epochs=args.epochs, imgsz=args.imgsz, batch=args.batch,
                 device=0, workers=args.workers, amp=True, seed=42, deterministic=True,
                 optimizer="AdamW", lr0=.001, lrf=.01, cos_lr=True,
-                patience=10, close_mosaic=min(3, args.epochs), plots=False,
+                patience=args.patience, close_mosaic=min(3, args.epochs), plots=False,
                 cache=False, project=str(ROOT / "runs/waste_pilot"), name=args.name,
                 exist_ok=False, save=True, val=True, verbose=False)
     train_seconds = time.perf_counter() - started
@@ -118,7 +119,7 @@ def main():
     timings.sort()
     summary = {"run": args.name, "model": args.model, "initial_weights_sha256": initial_checkpoint_hash,
                "best_checkpoint": str(best_path), "best_checkpoint_sha256": sha256(best_path),
-               "epochs_requested": args.epochs, "seed": 42, "batch": args.batch, "imgsz": args.imgsz,
+               "epochs_requested": args.epochs, "patience": args.patience, "seed": 42, "batch": args.batch, "imgsz": args.imgsz,
                "gpu": torch.cuda.get_device_name(0), "train_seconds": train_seconds,
                "peak_allocated_vram_mib": torch.cuda.max_memory_allocated() / 1024**2,
                "validation_metrics": {k: float(v) for k, v in validation.results_dict.items()},

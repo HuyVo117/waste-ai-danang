@@ -1,6 +1,7 @@
 """Run a local bounded YOLO pilot without replacing the production classifier."""
 
 import argparse
+import csv
 import hashlib
 import importlib.metadata
 import json
@@ -53,6 +54,7 @@ def main():
     parser.add_argument("--workers", type=int, default=0)
     parser.add_argument("--imgsz", type=int, choices=[640, 960], default=640)
     parser.add_argument("--patience", type=int, default=10)
+    parser.add_argument("--resume", action="store_true", help="continue an interrupted run from its last.pt (same arguments)")
     args = parser.parse_args()
     from ultralytics import YOLO, settings
     import torch
@@ -79,7 +81,10 @@ def main():
             if len(values) != 5 or not 0 <= int(values[0]) < 9 or any(not 0 <= float(v) <= 1 for v in values[1:]):
                 raise SystemExit(f"Invalid YOLO label: {item['label_file']}")
     run_dir = ROOT / "runs/waste_pilot" / args.name
-    if run_dir.exists():
+    last = run_dir / "weights/last.pt"
+    if args.resume and (not last.is_file() or (run_dir / "pilot_summary.json").exists()):
+        raise SystemExit(f"Nothing to resume in {run_dir}")
+    if run_dir.exists() and not args.resume:
         raise SystemExit(f"Run already exists; choose a fresh name: {run_dir}")
     model_cache = ROOT / "checkpoints/yolo_pretrained"
     model_cache.mkdir(parents=True, exist_ok=True)
@@ -87,13 +92,18 @@ def main():
     initial_checkpoint_hash = sha256(model_cache / args.model)
     torch.cuda.reset_peak_memory_stats()
     started = time.perf_counter()
-    model.train(data=str(data_path), epochs=args.epochs, imgsz=args.imgsz, batch=args.batch,
-                device=0, workers=args.workers, amp=True, seed=42, deterministic=True,
-                optimizer="AdamW", lr0=.001, lrf=.01, cos_lr=True,
-                patience=args.patience, close_mosaic=min(3, args.epochs), plots=False,
-                cache=False, project=str(ROOT / "runs/waste_pilot"), name=args.name,
-                exist_ok=False, save=True, val=True, verbose=False)
+    if args.resume:  # Ultralytics restores data, epochs, optimizer state and RNG from last.pt
+        YOLO(str(last)).train(resume=True)
+    else:
+        model.train(data=str(data_path), epochs=args.epochs, imgsz=args.imgsz, batch=args.batch,
+                    device=0, workers=args.workers, amp=True, seed=42, deterministic=True,
+                    optimizer="AdamW", lr0=.001, lrf=.01, cos_lr=True,
+                    patience=args.patience, close_mosaic=min(3, args.epochs), plots=False,
+                    cache=False, project=str(ROOT / "runs/waste_pilot"), name=args.name,
+                    exist_ok=False, save=True, val=True, verbose=False)
     train_seconds = time.perf_counter() - started
+    if args.resume:  # results.csv "time" is cumulative across the interruption
+        train_seconds = float(list(csv.DictReader((run_dir / "results.csv").open()))[-1]["time"])
     best_path = run_dir / "weights/best.pt"
     trained = YOLO(str(best_path))
     # Validation only. The reserved test images remain unopened by this script.

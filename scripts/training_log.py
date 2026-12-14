@@ -20,8 +20,8 @@ NOTES = {
     'yolo26n_multisource30_v1': 'Model demo gốc. 1.655 ảnh train: WaRP (băng chuyền) 1.000, TACO 600, ảnh đường phố không rác 55.',
     'yolo26n_v4_640': 'v4: bỏ 291 ảnh TACO thiếu giấy phép, thêm 1.087 ảnh pLitterStreet (lề đường Đông Nam Á).',
     'yolo26n_v4_960': 'Như v4-640, ảnh 960 px để thấy vật nhỏ.',
-    'yolo26n_v5a_960_e80': 'Như v4-960, train 80 epoch (v4 chạy hết 30 epoch mà điểm còn tăng).',
-    'yolo26s_v5b_960_e60': 'Như v4-960, model lớn hơn (YOLO26s), 60 epoch.',
+    'yolo26n_v5a_960_e80': 'Như v4-960, đặt 80 epoch, dừng sớm ở 67 (v4 chạy hết 30 epoch mà điểm còn tăng).',
+    'yolo26s_v5b_960_e60': 'Như v4-960, model lớn hơn (YOLO26s), đặt 60 epoch, dừng sớm ở 39 (tốt nhất epoch 19). Bị ngắt 2 lần (epoch 14, 29) và chạy tiếp bằng --resume.',
 }
 
 
@@ -44,6 +44,12 @@ def scorecards():
     return cards
 
 
+def wall_seconds(results: Path) -> float:
+    """results.csv 'time' is cumulative but restarts at 0 after --resume: add up each segment's last value."""
+    times = [float(row['time']) for row in csv.DictReader(results.open())]
+    return sum(t for t, nxt in zip(times, times[1:] + [0.0]) if nxt < t)
+
+
 def detector_rows():
     deployed = load(ROOT / 'backend/app/yolo_detector_manifest.json')['checkpoint_sha256']
     cards, rows = scorecards(), []
@@ -55,7 +61,7 @@ def detector_rows():
         row = {'run': run_dir.name, 'date': datetime.fromtimestamp(results.stat().st_mtime).strftime('%d/%m/%Y') if results.exists() else '',
                'model': s.get('model', '').replace('.pt', ''), 'imgsz': s.get('imgsz'), 'epochs': epochs,
                'epochs_requested': s.get('epochs_requested'), 'train_images': (s.get('image_counts') or {}).get('train'),
-               'train_minutes': round(s['train_seconds'] / 60) if s.get('train_seconds') else None,
+               'train_minutes': round(wall_seconds(results) / 60) if results.exists() else None,
                'deployed': sha == deployed, 'sha256': sha, 'note': NOTES.get(run_dir.name, '')}
         for key, _ in SETS:
             card = cards.get((sha, key))

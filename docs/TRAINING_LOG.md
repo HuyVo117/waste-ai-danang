@@ -9,16 +9,18 @@ ngưỡng 0,25; khoảng trong ngoặc là CI95 bootstrap. Ô trống: chưa đo
 | Lần train | Ngày | Model | Ảnh | Epoch (chạy/đặt) | Ảnh train | Phút | mAP50 Val đã khóa (267 ảnh, 75% băng chuyền) | mAP50 Lề đường (122 ảnh) | Recall vật nhỏ lề đường | ms/ảnh | Demo |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `yolo26n_multisource30_v1` | 10/11/2026 | yolo26n | 640 | 30/30 | 1655 | 23 | 0.264 [0.209–0.348] | 0.119 [0.093–0.184] | 0.043 | 6.6 | đang chạy |
-| `yolo26n_v4_640` | 12/12/2026 | yolo26n | 640 | 28/30 | 2451 | 18 | 0.221 [0.181–0.288] | 0.271 [0.184–0.443] | 0.333 | 6.4 |  |
+| `yolo26n_v4_640` | 12/12/2026 | yolo26n | 640 | 28/30 | 2451 | 17 | 0.221 [0.181–0.288] | 0.271 [0.184–0.443] | 0.333 | 6.4 |  |
 | `yolo26n_v4_960` | 12/12/2026 | yolo26n | 960 | 30/30 | 2451 | 36 | 0.245 [0.199–0.327] | 0.280 [0.229–0.424] | 0.406 | 7.3 |  |
-| `yolo26n_v5a_960_e80` | 14/12/2026 | yolo26n | 960 | 67/80 | 2451 | 81 | 0.270 [0.222–0.355] | 0.280 [0.243–0.388] | 0.449 | 9.3 |  |
+| `yolo26n_v5a_960_e80` | 14/12/2026 | yolo26n | 960 | 67/80 | 2451 | 81 | 0.270 [0.222–0.355] | 0.280 [0.243–0.388] | 0.449 | 7.3 |  |
+| `yolo26s_v5b_960_e60` | 14/12/2026 | yolo26s | 960 | 39/60 | 2451 | 73 | 0.295 [0.247–0.375] | 0.351 [0.240–0.527] | 0.435 | 7.9 |  |
 
 ### Thay đổi ở từng lần
 
 - `yolo26n_multisource30_v1`: Model demo gốc. 1.655 ảnh train: WaRP (băng chuyền) 1.000, TACO 600, ảnh đường phố không rác 55.
 - `yolo26n_v4_640`: v4: bỏ 291 ảnh TACO thiếu giấy phép, thêm 1.087 ảnh pLitterStreet (lề đường Đông Nam Á).
 - `yolo26n_v4_960`: Như v4-640, ảnh 960 px để thấy vật nhỏ.
-- `yolo26n_v5a_960_e80`: Như v4-960, train 80 epoch (v4 chạy hết 30 epoch mà điểm còn tăng).
+- `yolo26n_v5a_960_e80`: Như v4-960, đặt 80 epoch, dừng sớm ở 67 (v4 chạy hết 30 epoch mà điểm còn tăng).
+- `yolo26s_v5b_960_e60`: Như v4-960, model lớn hơn (YOLO26s), đặt 60 epoch, dừng sớm ở 39 (tốt nhất epoch 19). Bị ngắt 2 lần (epoch 14, 29) và chạy tiếp bằng --resume.
 
 ## Bộ sàng lọc pin (battery / not_battery)
 

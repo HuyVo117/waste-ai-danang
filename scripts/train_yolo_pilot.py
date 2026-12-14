@@ -102,8 +102,9 @@ def main():
                     cache=False, project=str(ROOT / "runs/waste_pilot"), name=args.name,
                     exist_ok=False, save=True, val=True, verbose=False)
     train_seconds = time.perf_counter() - started
-    if args.resume:  # results.csv "time" is cumulative across the interruption
-        train_seconds = float(list(csv.DictReader((run_dir / "results.csv").open()))[-1]["time"])
+    if args.resume:  # results.csv "time" restarts at 0 on resume: add up each segment's last value
+        times = [float(row["time"]) for row in csv.DictReader((run_dir / "results.csv").open())]
+        train_seconds = sum(t for t, nxt in zip(times, times[1:] + [0.0]) if nxt < t)
     best_path = run_dir / "weights/best.pt"
     trained = YOLO(str(best_path))
     # Validation only. The reserved test images remain unopened by this script.

@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_RUN = ROOT / 'runs/waste_pilot/yolo26n_multisource30_v1'
+ARCHITECTURES = {'YOLO26n': 'yolo26n.pt', 'YOLO26s': 'yolo26s.pt'}   # manifest architecture -> pretrained file the run started from
 MANIFEST_PATH = Path(__file__).with_name('yolo_detector_manifest.json')
 MAX_DETECTIONS = 100
 INFERENCE_LOCK = Lock()
@@ -169,7 +170,7 @@ def validate_manifest(manifest):
     for key in ['checkpoint_sha256', 'summary_sha256', 'dataset_yaml_sha256']:
         if len(manifest[key]) != 64 or any(c not in '0123456789abcdef' for c in manifest[key]):
             raise ValueError('Invalid artifact digest')
-    if manifest['imgsz'] != 640 or manifest['architecture'] != 'YOLO26n':
+    if manifest['imgsz'] not in (640, 960) or manifest['architecture'] not in ARCHITECTURES:
         raise ValueError('Unsupported model architecture/input size')
 
 
@@ -190,7 +191,7 @@ def inspect_artifact():
         if ([r['class_id'] for r in sorted(summary['per_class'], key=lambda r: r['class_id'])] != list(range(9))
                 or names != [r['class_name'] for r in manifest['class_mapping']]
                 or summary['best_checkpoint_sha256'] != manifest['checkpoint_sha256']
-                or summary['run'] != manifest['model_id'] or summary['model'] != 'yolo26n.pt'
+                or summary['run'] != manifest['model_id'] or summary['model'] != ARCHITECTURES[manifest['architecture']]
                 or summary['dataset_yaml_sha256'] != manifest['dataset_yaml_sha256']
                 or summary['packages']['ultralytics'] != manifest['training_ultralytics_version']
                 or summary['imgsz'] != manifest['imgsz']):

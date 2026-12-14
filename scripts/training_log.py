@@ -21,7 +21,7 @@ NOTES = {
     'yolo26n_v4_640': 'v4: bỏ 291 ảnh TACO thiếu giấy phép, thêm 1.087 ảnh pLitterStreet (lề đường Đông Nam Á).',
     'yolo26n_v4_960': 'Như v4-640, ảnh 960 px để thấy vật nhỏ.',
     'yolo26n_v5a_960_e80': 'Như v4-960, đặt 80 epoch, dừng sớm ở 67 (v4 chạy hết 30 epoch mà điểm còn tăng).',
-    'yolo26s_v5b_960_e60': 'Như v4-960, model lớn hơn (YOLO26s), đặt 60 epoch, dừng sớm ở 39 (tốt nhất epoch 19). Bị ngắt 2 lần (epoch 14, 29) và chạy tiếp bằng --resume.',
+    'yolo26s_v5b_960_e60': 'Như v4-960, model lớn hơn (YOLO26s), đặt 60 epoch, dừng sớm ở 39 (tốt nhất epoch 19). Bị ngắt 2 lần (epoch 14, 29) và chạy tiếp bằng --resume. KHÔNG dùng: trên 12 ảnh demo chụp cận chỉ nhận đúng 3/12 (model cũ 11/12, v5a 9/12): overfit, mất khả năng nhận vật chụp gần; hai tập đã khóa không có ảnh cận nên không thấy lỗi này.',
 }
 
 

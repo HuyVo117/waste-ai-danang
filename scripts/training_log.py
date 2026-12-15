@@ -15,12 +15,14 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SETS = [('smoke_v3_val', 'Val đã khóa (267 ảnh, 75% băng chuyền)'), ('plitter_test_v1', 'Lề đường (122 ảnh)')]
+SETS = [('smoke_v3_val', 'Val đã khóa (267 ảnh, 75% băng chuyền)'), ('plitter_test_v1', 'Lề đường (122 ảnh)'),
+        ('closeup_test_v1', 'Chụp cận (160 ảnh, chai và lon)')]
 NOTES = {
     'yolo26n_multisource30_v1': 'Model demo gốc. 1.655 ảnh train: WaRP (băng chuyền) 1.000, TACO 600, ảnh đường phố không rác 55.',
     'yolo26n_v4_640': 'v4: bỏ 291 ảnh TACO thiếu giấy phép, thêm 1.087 ảnh pLitterStreet (lề đường Đông Nam Á).',
     'yolo26n_v4_960': 'Như v4-640, ảnh 960 px để thấy vật nhỏ.',
     'yolo26n_v5a_960_e80': 'Như v4-960, đặt 80 epoch, dừng sớm ở 67 (v4 chạy hết 30 epoch mà điểm còn tăng).',
+    'yolo26n_v6_960': 'Kế hoạch docs/KE_HOACH_CAI_TIEN_DETECTOR.md: tập v5 = v4 + 800 ảnh Drinking Waste (chai, lon chụp gần, CC0) + nhân đôi TACO; chọn checkpoint trên 10% cắt từ train, không còn dùng tập val đã khóa.',
     'yolo26s_v5b_960_e60': 'Như v4-960, model lớn hơn (YOLO26s), đặt 60 epoch, dừng sớm ở 39 (tốt nhất epoch 19). Bị ngắt 2 lần (epoch 14, 29) và chạy tiếp bằng --resume. KHÔNG dùng: trên 12 ảnh demo chụp cận chỉ nhận đúng 3/12 (model cũ 11/12, v5a 9/12): overfit, mất khả năng nhận vật chụp gần; hai tập đã khóa không có ảnh cận nên không thấy lỗi này.',
 }
 
@@ -63,6 +65,8 @@ def detector_rows():
                'epochs_requested': s.get('epochs_requested'), 'train_images': (s.get('image_counts') or {}).get('train'),
                'train_minutes': round(wall_seconds(results) / 60) if results.exists() else None,
                'deployed': sha == deployed, 'sha256': sha, 'note': NOTES.get(run_dir.name, '')}
+        check = ROOT / 'eval/demo_checks' / f'{run_dir.name}.json'
+        row['demo_photos'] = '{hits}/{total}'.format(**load(check)) if check.exists() else ''
         for key, _ in SETS:
             card = cards.get((sha, key))
             row[f'{key}_map50'] = round(card['map50'], 3) if card else None
@@ -100,13 +104,13 @@ def main():
              'ngưỡng 0,25; khoảng trong ngoặc là CI95 bootstrap. Ô trống: chưa đo trên tập đó.', '',
              '## Detector (9 nhóm vật thể)', '',
              '| Lần train | Ngày | Model | Ảnh | Epoch (chạy/đặt) | Ảnh train | Phút | ' + ' | '.join(f'mAP50 {label}' for _, label in SETS)
-             + ' | Recall vật nhỏ lề đường | ms/ảnh | Demo |',
-             '|' + '---|' * (10 + len(SETS))]
+             + ' | Recall vật nhỏ lề đường | ms/ảnh | 12 ảnh demo | Demo |',
+             '|' + '---|' * (11 + len(SETS))]
     for r in rows:
         cells = [f"`{r['run']}`", r['date'], r['model'], fmt(r['imgsz']), f"{fmt(r['epochs'])}/{fmt(r['epochs_requested'])}",
                  fmt(r['train_images']), fmt(r['train_minutes'])]
         cells += [f"{fmt(r[f'{k}_map50'])} [{r[f'{k}_ci95']}]" if r[f'{k}_map50'] is not None else '' for k, _ in SETS]
-        cells += [fmt(r['plitter_test_v1_small_recall']), fmt(r['plitter_test_v1_ms'] or r['smoke_v3_val_ms'], 1), 'đang chạy' if r['deployed'] else '']
+        cells += [fmt(r['plitter_test_v1_small_recall']), fmt(r['plitter_test_v1_ms'] or r['smoke_v3_val_ms'], 1), r['demo_photos'], 'đang chạy' if r['deployed'] else '']
         lines.append('| ' + ' | '.join(cells) + ' |')
     lines += ['', '### Thay đổi ở từng lần', ''] + [f"- `{r['run']}`: {r['note'] or '(chưa ghi chú)'}" for r in rows]
     lines += ['', '## Bộ sàng lọc pin (battery / not_battery)', '', '| Lần train | Ngưỡng | Precision test | Recall test | Ảnh train/val/test | Trạng thái |', '|---|---|---|---|---|---|']

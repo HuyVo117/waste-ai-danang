@@ -1,0 +1,982 @@
+{
+ "name": "closeup_test_v1",
+ "names": [
+  "bottle_jar",
+  "can",
+  "cup",
+  "carton",
+  "cap_lid",
+  "bag_film_wrapper",
+  "paper",
+  "cigarette",
+  "other_litter"
+ ],
+ "source_data": "data/processed/closeup_test_v1/dataset.yaml",
+ "split": "test",
+ "exclusions": null,
+ "excluded": 0,
+ "items": [
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan773.jpg",
+   "image_sha256": "5d3977a2f9497762b671ad839fa4226c7778885b67986e917f6c6ce87a1c68d5",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan773.txt",
+   "label_sha256": "f56bd1db1768a3d9ed893cd89a8b21c24d7f6e515043f43f27c3152070d3a0f5"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan774.jpg",
+   "image_sha256": "0a3dbe9b5bcf8018a4b0589ca4def084e59890da0f830e3ad94a8ddb065e3a26",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan774.txt",
+   "label_sha256": "1da9ad86cbeb9afdc2afd490f1deca8f0070026caa4652d96c2d192e8415a5f4"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan775.jpg",
+   "image_sha256": "a44f7a8b726bbe4af22b93a9fed0d0b34dfcfdef9baef2b090660f1722760d9a",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan775.txt",
+   "label_sha256": "d5b6cab2c4852564bb8a8f1ba3ddb2d9c99433f07e5429cf76d39dd296129920"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan776.jpg",
+   "image_sha256": "0511732c3d72e673bad6794db7caf5a1c85dcfd82e85e961539ad3d58ecaedd4",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan776.txt",
+   "label_sha256": "8606c83572543ea5e4c28caad866261ed85d0acf5369ef98fc6776502e7ee84f"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan777.jpg",
+   "image_sha256": "a648b2709e615fe9eb44e04cd3e3fc423b007de3acc9a70986a858c20c6c44fd",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan777.txt",
+   "label_sha256": "e771aec6b2fe2f1c2aaaa0910748e1661ed8bce7ec7bfef2fccc850db0bdebea"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan778.jpg",
+   "image_sha256": "3a7df63cebab2e986328d712d0833e73e95ec261879008fb6d24e49b613aa4cc",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan778.txt",
+   "label_sha256": "7820956f7a5de606ebb921ceca50f29c366802412d32cd50f7bbdacd4e04e1ec"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan779.jpg",
+   "image_sha256": "6b59aca7c7058a2ce38639a4c94149850d2ac0356bd4e902028fbafb4bd8a4e8",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan779.txt",
+   "label_sha256": "a25a4df167f3ef556bb11f2d0accd908546a476854d8538db9b3632153cdcac7"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan780.jpg",
+   "image_sha256": "9e95341dc2cf0f15c12c6a68fceafb4d70e1ba5811aa1ce2805b9845bf12bf30",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan780.txt",
+   "label_sha256": "b9c5f5d9f07e0e4bf25b6516552c26f79732010a8b28426c9813a10ed2198fdf"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan781.jpg",
+   "image_sha256": "64150e204a9795efe8a41067206b3bfd648fa5fe3b96bd1ec6530678ef0e15c5",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan781.txt",
+   "label_sha256": "2eba535d7fa733c8c0582812afc9c894df8b687d8215867d2ba9d891cd490811"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan782.jpg",
+   "image_sha256": "a48fdcf7537c3e5ac23c2b020524c28f4d9f8de39ed23a64eaa228a02509d4f1",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan782.txt",
+   "label_sha256": "9378c4ddce726057079d4e1adc121062ad6ccd51d807f2fa49bc52b36991c95a"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan783.jpg",
+   "image_sha256": "b075e2328ada98aecdb6611280b956dc499c70a44072271b3ae83fc35a201428",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan783.txt",
+   "label_sha256": "41140804825783e9ac0209485d59126b325588c123184fa01465c91122d39c48"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan784.jpg",
+   "image_sha256": "9bad5680d2992076eb0a40348a13afd36b635bba16d1e39e7923c5625ad612a9",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan784.txt",
+   "label_sha256": "8636c1a4e76422af4996d9b8ed9313c50f3f8965ea29820b9569e4a8bf25dda6"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan785.jpg",
+   "image_sha256": "e925344a190e1d0c4feaec8ca52b02b9ce0472d36189c037ccae968ab326940d",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan785.txt",
+   "label_sha256": "2d1ddd61e43f106c092cd0bc3f2b4eb36eac58900453ed9e375db1154fba58d5"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan786.jpg",
+   "image_sha256": "fee129261081dff71a278762a0854f12d470776b77af380751f7888f1ec7f1e2",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan786.txt",
+   "label_sha256": "78ddb2ff744d6e8eb79c0b2e23897c7fdc98637f6e3ceba11ea50a79738f15e7"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan787.jpg",
+   "image_sha256": "e1c1a55c36ce158a1d88604355e9d8e03a37ecb8c9790d6e9dd4271f8298bea6",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan787.txt",
+   "label_sha256": "f7a8a57f0d47b45c4b027cb7dbde4dade25deb3cb8bc0f7f413aa3bbfa19bcf3"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan788.jpg",
+   "image_sha256": "a9d712895da10028e7e7a1984e35c4cf97c11b05304a2ebe58d4258a2e860969",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan788.txt",
+   "label_sha256": "4be22eff3975be3112c67337093d870e8e968a45f9d53b8a9471a1ac673874b6"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan789.jpg",
+   "image_sha256": "70b72522b4c38eb1bfc08aa64bdfb0a1485d944b9e2a1cc72281efe7193b8a5e",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan789.txt",
+   "label_sha256": "986b7be8dad58d4464ec61fe84bf52be826bd535579b2afddbdb62cfecd80a8d"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan790.jpg",
+   "image_sha256": "1a065951885948d3ed5b81faf1dbeb5d3d31949796acae4bd5adf1bf00c00aa7",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan790.txt",
+   "label_sha256": "cad2a2eac5becc7885ad281e8fa6260b67a3bfc73a38612925d7a3658c53a0a4"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan791.jpg",
+   "image_sha256": "a0a9ef503094f7fc0e75131c0eb8b7debadeab71b207ee91f3c172073e5bbb3e",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan791.txt",
+   "label_sha256": "731f699e5bcbf562d039f55dc876892a43c0dd329cd451e51a43cbf4b6a6befc"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan792.jpg",
+   "image_sha256": "105df92f6765cc4d5b83077f458ebfba618767cb48f91239c79d80909fa1a6cd",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan792.txt",
+   "label_sha256": "83ddf350502f3a05adb41c717f5beaf514a55820c938590e085c6e914349357c"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan793.jpg",
+   "image_sha256": "1cef044e35fd8782688a8f06c0dfa3c990ead4766e604df69a393c29090b0bb4",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan793.txt",
+   "label_sha256": "638d1cd7d0634d3decae145992d0fca62439b63ebe4dc84411181f239df9f470"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan794.jpg",
+   "image_sha256": "fdefeba349592505562321aca32f3be0b75a3bcc3ce13bd49191636e20e7520c",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan794.txt",
+   "label_sha256": "0aee4ee6b433f138191546f44aa2dc133e174f77ce841941e499e451e8b0bde2"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan795.jpg",
+   "image_sha256": "6f855d906669f0dc6a3123ec3ae84d1bb0312810657ff8729f566c796db48f62",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan795.txt",
+   "label_sha256": "f776c84de7845da7413d4951dbe074da96a0ab66d8657427984af9b1b5537475"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan796.jpg",
+   "image_sha256": "1dcbc0cdb2b1943734db9a585c5ae7c78a4494cfb1d265d30f80cf521e746d6d",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan796.txt",
+   "label_sha256": "2fb83cd5e5c089e670107188def38f157ad146818a55eb4cf9a795538ef87844"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan797.jpg",
+   "image_sha256": "85ebde857db4447f66db66aba3cbddd6a5efd6b67a4f50b5a9f1543b8050b608",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan797.txt",
+   "label_sha256": "6b19e220cc30d7bfaf9e5f11d025c0995721c841de769f523a1a1db144d63599"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan798.jpg",
+   "image_sha256": "037b3ff0bc8dacb4137b7326b269c9d91cc48226e03c28d5f299f36869af5b5c",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan798.txt",
+   "label_sha256": "86602f062b670263b5cd03ac28eccc4501738fcf8cfa50ceef58d8a25102d0fa"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan799.jpg",
+   "image_sha256": "81bc1d9fcce111c5508931b1eb8aa85f98d1be4c624ef672f15d73a1e022ecef",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan799.txt",
+   "label_sha256": "70cc3fa549123c257d331fa5ae1e0f8a0b118e0bd8f60d28b49d4c10199cf7dd"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan800.jpg",
+   "image_sha256": "ab20c8a17780a88982e3bfb1e6b8ce820fdd52e04de9b3e6977aef1b8ea76294",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan800.txt",
+   "label_sha256": "258fe9062491a33eb4dc957157b8dfdc3f7647e9470566b2bb835c56a9830291"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan801.jpg",
+   "image_sha256": "5aabbe07488d29540ab05f595a19adcc389e350afaa5b926e7f9e7d6128e1c59",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan801.txt",
+   "label_sha256": "8a404b6340a55c5d0242c528d742ecb95fc3dad38e3d220acf969fd39011048f"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan802.jpg",
+   "image_sha256": "192115ef8d507a28f78542b3a89bd232edca6907d454c56a35c9a61ea6f1dcc1",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan802.txt",
+   "label_sha256": "8014b604ffbb601d81210af5f8bf4a6d71cd211d9e2e2ea3793b5b1686d912c1"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan803.jpg",
+   "image_sha256": "bda340e9513d7a23700167cecd2424ad1a0ded79f1d21e89300b2d729adabdb1",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan803.txt",
+   "label_sha256": "3be0cb263d5944f3ca40b504990498eb9e7d8e5558a6c881a4166920bc5c9a90"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan804.jpg",
+   "image_sha256": "b04b9593c964910f2bc016760371fa2cfd569f70faf0ff9c4519d9c65cec01f6",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan804.txt",
+   "label_sha256": "bc5021db18f7b7b2c92713e0f4de7eeefc5108c6bfb2d8e8fd8a88feaba13db0"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan805.jpg",
+   "image_sha256": "1fe819a6683b67528558da5ee80510f0815bae293d95e7d1d81fdedb474ea3bf",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan805.txt",
+   "label_sha256": "71a50e3a80b2824054b0c48def947fab822afd30c78421a3a52a4590542be14a"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan806.jpg",
+   "image_sha256": "0a2a0126ed24a5819f4024cd0ad187d48b4668717e0817f9e5f5f46ff39a4b30",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan806.txt",
+   "label_sha256": "9a69848537c4e85ecb58c6f4e80a9c1336b2eb2bce689dd6d4fd8392737a1eb1"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan807.jpg",
+   "image_sha256": "1cd4cccb112b5ab9837244e2b4f8be54da267729fc4dc31f24face933c447900",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan807.txt",
+   "label_sha256": "48c73f41630a375ec1ad6c0a113ac5c060a2360b1c653f5352a08e2551e09e40"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan808.jpg",
+   "image_sha256": "dbd6d312efbf59806548e0dd4802252fdff24bebb8d268ca02b9a18bc2ef9f0b",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan808.txt",
+   "label_sha256": "8a1475decc2bb5ddbada7c8eb84f8fc94555e52b8655f528dc24a533c260220a"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan809.jpg",
+   "image_sha256": "5f434f5470e21cd96cce527484ee933c6641894355ff2da59512a516975ea124",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan809.txt",
+   "label_sha256": "cd93a48e8550d1e6de12d19c8f22393f5655808f0a255be6e0984654e8c3ff92"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan810.jpg",
+   "image_sha256": "d36f3637c2965678fbf99fc2056bc32d4df1125275e4feb425bfb1021271888d",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan810.txt",
+   "label_sha256": "47f613151dd45bdb57f5cb8b5190d374290b71ed0ebb757763a3534b2cbcda3d"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan811.jpg",
+   "image_sha256": "bdbcb89d42b3812844ae208173a602b2fa0120cad0beed79030557d758324847",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan811.txt",
+   "label_sha256": "82f7be5f789e97eeda20916ee4eb78da556ad9819a1b4f15a61d182e6831278b"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_AluCan812.jpg",
+   "image_sha256": "24d8feed8c7fbc25d8891c8b7726aacd99a4c3f103c988ec146c40b9033fcd20",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_AluCan812.txt",
+   "label_sha256": "d726a71fbb314fd44be24b5328beeeb401bfa713f60db5938d76ea39381a1114"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1115.jpg",
+   "image_sha256": "766ebb37bf682c1a85564098806957ed195bece0b7df78475196fe65059e7253",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1115.txt",
+   "label_sha256": "1e61a7c9090ce1dcbd3a5dadf7cdbeee7524b5616f06d2d6ca97e81221d97a78"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1116.jpg",
+   "image_sha256": "7327685a285be651a11096b54ee849a42a9894c038a44c803a7997e5b540ca2f",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1116.txt",
+   "label_sha256": "66731e4da1aaa804510aa48b47c470eeb96bf8ecb9f3ca014f608912fb308d7b"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1117.jpg",
+   "image_sha256": "a4974260056fc54d4c755fa1134628d0b861ff4f8d1a31a3719c847399560adf",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1117.txt",
+   "label_sha256": "28708a154b4bc4f69ef413bbe5f3256c94c8ed22c36b8c3e2fdf690261cc591f"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1118.jpg",
+   "image_sha256": "21148fc0bb6a91abd9fef2a7ef247903ffd4ae9e7c05e1b6d15728b57e4f72a1",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1118.txt",
+   "label_sha256": "c6b84e81f9cba6e9c150aabd30df4e5fccee7a1f7ceaade2cce58029c791a013"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1119.jpg",
+   "image_sha256": "3596f548e1676d316aa1fc7bb3e77d031dc28c364c4434bd550e0a00d5782e26",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1119.txt",
+   "label_sha256": "73547107a29aaabdab04e4e3b1e124a5ca27392feeaf09adde1c0bf6c84a0da1"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1120.jpg",
+   "image_sha256": "cd062b076a8305ea2a86b611ecbc74884cccb5c493ec094529f1c4e0d23c9fe5",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1120.txt",
+   "label_sha256": "d3db059a9cb36cd69eec5b979dec00b3abaeb12c51a7544d2e16b1992e31eeb6"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1121.jpg",
+   "image_sha256": "5c9a948302941b45179ddabd5284ed662748efef4d42250149afd32e6ed15637",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1121.txt",
+   "label_sha256": "37af3bae4d46d374f8b9ad3d91ebbed2f509bc99b9d6a70b6d6d01f436fec6a1"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1122.jpg",
+   "image_sha256": "d1aceb520442e4485abda7c704a832039e725b667f27fcafde815ed94fa36f0e",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1122.txt",
+   "label_sha256": "f3fe6360c9bdcecdbd2ee4dadf83b2ffb1fd9f3994863d9da60978279c4dffa8"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1123.jpg",
+   "image_sha256": "0bdd4cd093e6d9f2bf90f41ef2cc3455e4a723a0787b3397673005406797f6d7",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1123.txt",
+   "label_sha256": "50ea86d622c6541cf69b2870e89b84b85ea8b9622f18b13eeadbaafbd27ae36e"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1124.jpg",
+   "image_sha256": "896c3ebc8506bed7ca25e016acecbe55d1d71b5c429e7f781c2ddda0a6f0f0af",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1124.txt",
+   "label_sha256": "07e96f0aa063ef00455a3a74ba0e6f8d7e7a539e2de8849aee59ed464d846689"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1125.jpg",
+   "image_sha256": "2d963dd456195f10389dd25acbb05fb68ce00fd7f7dcbc0dd93cb7e5dc968914",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1125.txt",
+   "label_sha256": "5a56f3d516b11bb24206364318c4c61754c189e95de88bd66c65e74af7a968c4"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1126.jpg",
+   "image_sha256": "50d0dfec933cfae31942d47f9cd6753baf61fe27bc89009acbf3d6f9689d0808",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1126.txt",
+   "label_sha256": "9550d8604badcec9f02ea128dc1eee0fcc20d777ca54b2e98d45c5c8361be1a1"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1127.jpg",
+   "image_sha256": "fc073118d7d0475ea3132542bcec2b3ccde7dbdfe39f198edc8aaa04b1aab974",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1127.txt",
+   "label_sha256": "b498d0bed12d6e88075d2f4ef2bfdf037cdf68ceab6c80365fe20d47d194fbf9"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1128.jpg",
+   "image_sha256": "37f259346b4613790c1805b387e22b32ed72831e7652954130efe67c6b163b9b",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1128.txt",
+   "label_sha256": "6bcb1a560377be03fd051a4516e3732f6e5b50ba05d42f6df347b48e44b1e962"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1129.jpg",
+   "image_sha256": "9a3effc7d3485f0694ff456fbe932dbf44d2819dcd8639648c2fff3f41f3ae35",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1129.txt",
+   "label_sha256": "698ba413e4047ca3211c3a12072b402e425e68adc9bd48263f8983cdfd9d4b14"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1130.jpg",
+   "image_sha256": "9402525f3ca6d7d7ff87b974521641242e4059ac788f5c853977ae09b7d76533",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1130.txt",
+   "label_sha256": "e1b47666bf82a236766e16eda7a0b5ff98eecfdd45300bbf2756788593166150"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1131.jpg",
+   "image_sha256": "537657ce3278b05869f4670639cbb719064b1af0af923248218856f27c178ae0",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1131.txt",
+   "label_sha256": "b3f2524bb17444ee9c55c1c6eb9fd0b4fd2aa1432c0ac03c84dad158ffbd0ba5"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1132.jpg",
+   "image_sha256": "50b8cf8ad589303352c8b75e90b5d63228227aa5be22eca6eeee15fff510fcc2",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1132.txt",
+   "label_sha256": "31f10fac4d8b4d533153ee0936844f42a18c7d3b662f25e4bad9f025a710a4ab"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1133.jpg",
+   "image_sha256": "28c8724ba25bac0c3c3c242705e870e0c1bf1c6f7349213406b1817eb216b70b",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1133.txt",
+   "label_sha256": "234d9c42120a89db1b2bbb7e7bbca079129ad0e3e82a1c871a485e3cd0a45092"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1134.jpg",
+   "image_sha256": "d186996b7d4c0fbefd0499238c40a98c3034af9fab398fa10d9ea63e56c02630",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1134.txt",
+   "label_sha256": "c4fca71de664ba058ad02b7b546e0aa09a33910b99686aeefea75ed0ceed95d8"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1135.jpg",
+   "image_sha256": "0440925b44ad665525d7f5befe5c8ee08c6092ba094a77c26e4fe75f7a87e968",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1135.txt",
+   "label_sha256": "766939d54f5d90e2b102f29ee21f8548eac122a989cee641d296fec2e7f9a3fc"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1136.jpg",
+   "image_sha256": "8f9aa4e718cf97aabbfd4c51e953baae2852d4a10eee41e4164d90d6a6d4f896",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1136.txt",
+   "label_sha256": "a02eeca41ec8e510d2e4017c0d523cf519f78dfa382633486403601379e0a168"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1137.jpg",
+   "image_sha256": "330e3a7ce83a79a5c4ea2f0ff931a344aee8c32bd1f073116829b0c9623b7bc3",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1137.txt",
+   "label_sha256": "4fe85ae59a26abd23cfa9ebfee3451acce043c079399a26fa4189f14b4b653c3"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1138.jpg",
+   "image_sha256": "d2fb2d940375d03f76f3039e5e3d60fac13a7641b669a45575159dcdfb7fc34f",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1138.txt",
+   "label_sha256": "3728db1cb666f39db8e0e1057478c219bc3abb6b75c68d7f0814b207a24677d9"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1139.jpg",
+   "image_sha256": "aaa1495713d0713885d0d5edd4e1fb16dcf791edfe1b57b87c7b7279b9a04930",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1139.txt",
+   "label_sha256": "df5529cdf431607792b013c20a61f2b5ec97308dd7d42786372274af1b7f1b7a"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1140.jpg",
+   "image_sha256": "c401c0b999d8ca206ee6e87e0caf0cddc263253339f6fb9b4e77f465e5edc5aa",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1140.txt",
+   "label_sha256": "f3831bc170037ebae232bc5736d3e283c2abe7af6d6bd74db7d7c7cfe0bf071f"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1141.jpg",
+   "image_sha256": "28d9d663990eacf4297eef6821fbcd4f226001f952ca637bdae15c990e6b310a",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1141.txt",
+   "label_sha256": "cd80b21947a4807e6dccb72c70d1aab5f7fd765d1e70bb8ba26b66179e0e2698"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1142.jpg",
+   "image_sha256": "55ed454cbef8b5877e3a8fc42028db9e16ba363e550709b5c927b40ec7e1cbd7",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1142.txt",
+   "label_sha256": "896849652ea9e9fb3464d09bb91a67d93728be3085de024cd4d4b94150eb8051"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1143.jpg",
+   "image_sha256": "0b47e6e1b32f4e31c5f527d445703c8e0161d7eaa8a6c140a28fb93ded30dcae",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1143.txt",
+   "label_sha256": "305cb5dad73ef5798b92975a0ea059ac22484d00b8043661cfcccea64bd2b5ee"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1144.jpg",
+   "image_sha256": "918befef5c9411acadabbb0ac79c02eeb3e053de8541d181772f5b8e7cdb8772",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1144.txt",
+   "label_sha256": "dced3a46f61522c3c064d96fe91e7116111f52847848f6d8b3aecd59aad06929"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1145.jpg",
+   "image_sha256": "501c81394249c336471535de437b2aadd8178769b3426fc18d221847e449b277",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1145.txt",
+   "label_sha256": "f50cb33959e7b17aa50ab55ee09cefb7a786cae684a8dbd9383d86f6d19e2813"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1146.jpg",
+   "image_sha256": "e74b887035cdc63e508d00d5f489cafc99ad1744ace7319956398576e2b5dffc",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1146.txt",
+   "label_sha256": "b3303921832106d9c67c5529d79fda39339460719bf30feea5872e2b06e005c3"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1147.jpg",
+   "image_sha256": "16f8e653b869437dc22a170e3979a4258de4be8257c745b93fa57040b4172ddd",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1147.txt",
+   "label_sha256": "4b70a18e9339419565fedf10c7bf79455982da417362c82e8b65e406f88e82b7"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1148.jpg",
+   "image_sha256": "32220aafb5e9c96d13093474ade88b4d7932675261ba40eeed4d3439970a0ce8",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1148.txt",
+   "label_sha256": "6816782a8a75e2d0cbc4c238005733c5da29e462b7b92af7817b866a07cbe886"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1149.jpg",
+   "image_sha256": "c9ff12fb000834436523719e0c0022eba0a65cd25719414c8b226185ac446c26",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1149.txt",
+   "label_sha256": "0da4429df5357bc8901b6f155d76893cd04eb571b62708c2b27eac9ca0dbef6b"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1150.jpg",
+   "image_sha256": "04530988a15a7e2246d962c3f910704b1bbbca0933930c1b11a9ec84b0f40c21",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1150.txt",
+   "label_sha256": "4b4c88c9f46353554501355d4fabfebe92e7fb5a0a9f763bba8f44dfe286b076"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1151.jpg",
+   "image_sha256": "501eb81bdb12b4a4e650cf914a8b0d78ab67bbd81cea5f49e9df9eec766099a1",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1151.txt",
+   "label_sha256": "e7fa530d7f2ed2a4beca91e5a5156aea731c15df2d5017cf70370271a5ab37d1"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1152.jpg",
+   "image_sha256": "91ddeda083497175d69490940d90f418a24fc769975746b2ca030279c79bdf90",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1152.txt",
+   "label_sha256": "4ccb514dd1d4ede29af8e4cb0320ecde90692d082ded33d37a8d2b024d05695b"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1153.jpg",
+   "image_sha256": "c3bae4537e68d17946dceff5eadd1746dbbe0ea65859eae313825b10650269c9",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1153.txt",
+   "label_sha256": "ae64b980019acad017002059ef0381fd80d1c58ccd34b1dbdfbccaa355fc376b"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_Glass1154.jpg",
+   "image_sha256": "9c303bb03e14fbdf292cc4b9ae956d2e1ecccce14a03b3743c303c0731d81cb2",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_Glass1154.txt",
+   "label_sha256": "6614cc5a267fec94bc86748213381a8ee4a7b719e660dd8fc97d6506a5bebc2f"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM207.jpg",
+   "image_sha256": "bb915b0142cd8e20a56e94ec8a4d54457efca7bee58f2a61f9f5e582c78b1fc6",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM207.txt",
+   "label_sha256": "26b988d4b1d7cdf26a8de5e134edb420d6abb32e0c9cc2e34aad64e2b267c9aa"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM208.jpg",
+   "image_sha256": "8c7927a6fb6b4e14270ada5eae6527e83825fd3d62ada55f4722861ad44fb5cb",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM208.txt",
+   "label_sha256": "5888a5bf012d3bd218cf485f9f87e5e1a1402d3491248e4ba4ca1f41cbb58afb"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM209.jpg",
+   "image_sha256": "2573b5f845ec4557d8ef6d7f188a0e08e7424f4db83e0f7572904e3916567a44",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM209.txt",
+   "label_sha256": "34ded0fac341eea80e245acd6414be3ca9a58556bc04db0dc124124aefd76216"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM210.jpg",
+   "image_sha256": "db34e0aee98548f22d63c27cc4dbe8cb99080ea458901bfb13380dba3eef3a5d",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM210.txt",
+   "label_sha256": "2b10d44856c7396936a43e4e30fb941e3f72439f7c5d16c7a331ed6011e36a2d"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM211.jpg",
+   "image_sha256": "314cf9f2e9eaa09fc1657353955a599bc7adf07deb41e3bfcc2c301c29412fdb",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM211.txt",
+   "label_sha256": "550b11ee8c1989a603044d272a77211a876a19c7624e5499dcada5161555e967"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM212.jpg",
+   "image_sha256": "a290fbb4713c60e22b8b7ca2f714ba0af286aa8156e592714f96fae43d893c08",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM212.txt",
+   "label_sha256": "011715851bd5bb3745ad4f4d19bb0b2654066309c0b03d5f3a318e35bb9c6771"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM213.jpg",
+   "image_sha256": "5ba17e30c10d8da02e4e013093ca3a8f06e76ca27068d182f34ec370e3130eec",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM213.txt",
+   "label_sha256": "3c653d42ed182ee85cccaab7c0a6311d2b7638b62d64f661725dddfd78bd5e28"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM214.jpg",
+   "image_sha256": "327d531d25afce7904c6df17054fad96b418c806b03db2b5bf7826c3495ed53f",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM214.txt",
+   "label_sha256": "ae0aff4d83562de0de385d6319d265cc0d0e6ccd4dc1e333209c5f4ef53040f9"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM215.jpg",
+   "image_sha256": "5c7777a9664f1559c74ef14345062df154d9d5e8a9186420143170571a0b3f40",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM215.txt",
+   "label_sha256": "1f493189811e17b94a84e63c780b1fcc0b79bdf0d5d3e9deaab47271363707d0"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM216.jpg",
+   "image_sha256": "27cab8bff1219a06d936f9d1985bc70a7e76321492cce7d434be1f6ae4397813",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM216.txt",
+   "label_sha256": "4d8219209ea07da283e3b4aaf06d252633466ad543b8220dbd12be5ecda720ad"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM217.jpg",
+   "image_sha256": "df4f02877510988f6e2267fdb48ab961899624bec7294e2ea500c81384fde947",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM217.txt",
+   "label_sha256": "56a6b75bd3b787c8301c035c4a38417e5e6ec5cdfbc8da269513aefa00687f6a"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM218.jpg",
+   "image_sha256": "b09548ac7cc4455f5d330e3fde181dbfa1b9dddd3dd6d74fa5064a9e07fe33e0",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM218.txt",
+   "label_sha256": "20bafc89d048adae8abe1c2246a610eba49cef746f6f37c9c0edbae1c61a94c2"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM219.jpg",
+   "image_sha256": "04942a08f1d900a76ed62d0b63da9bcf094ab4ca41b0103b87d67801e0977e48",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM219.txt",
+   "label_sha256": "5f357baf95d247ea44efa3e5d7127546ecb81d80d79f23ac8034b94a70cc393c"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM220.jpg",
+   "image_sha256": "d6435fec3c1c876d39a4a4e4e025a94e2cb16856f19a3a9bf047ce18621a4ca6",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM220.txt",
+   "label_sha256": "792d4a04d074d8eefc0268a24b8f2792988bc156872fe3bf332076946d9c669c"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM221.jpg",
+   "image_sha256": "38f961bff26f9e061b4313037cfa304fa84fdd09df27080554f0bb28c9216111",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM221.txt",
+   "label_sha256": "c1b4326178032bd9b37618f663a9622b27fe8dba841f921d36a4ed32198a9bf3"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM222.jpg",
+   "image_sha256": "cc5c7281258db738d4eac3a87603d26681f13bac88d5c700303b42de1eea8694",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM222.txt",
+   "label_sha256": "6f14491005d7f86bdacafb058da602c3d510eff8cc16b0e6655be9be26ce3c0a"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM223.jpg",
+   "image_sha256": "656bd981e8b871bc472fd4dd21109058ef4838d3c75adc31d103df7c92db7c90",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM223.txt",
+   "label_sha256": "c0c2760fbdb7400f6c261b8169d20454a98d9e1104ab72d3b0f6008098003494"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM224.jpg",
+   "image_sha256": "c614fc17c4387d90d4972ec53b7329c6951b50f432248e6ea64109ca7ec38517",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM224.txt",
+   "label_sha256": "f936fbd82069c01d4e89603cb05ce0ec5d213f931f58c10a8ba5da69706f55c3"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM225.jpg",
+   "image_sha256": "fa24a4e6da96ca88d1792f330f2fe105b7331f8425edb74b3839fd250174c248",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM225.txt",
+   "label_sha256": "5d7cccde4bf3fed38ee41eacef0757e26334b448440649d46ddbee8266ff6240"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM226.jpg",
+   "image_sha256": "757cbe254598ac4504df1c1290bcda660cc5bb68f1a79f46f647efac0d47b64a",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM226.txt",
+   "label_sha256": "e45a82690d55b647f813f79516598cb1d9550bb571c812276470113e7d221779"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM227.jpg",
+   "image_sha256": "f692cc7ff12fb5d8226cd591188da644df7cb1457aa3211a663f39caee0592bf",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM227.txt",
+   "label_sha256": "e00edb4ee39fd5a0334bec0d7d842b1499538a59c98f2036579eeb0ac456e64b"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM228.jpg",
+   "image_sha256": "6147436cd804d460ab26f1b198cbd572bd6c22b4e4a2b0ce8c1105f5a32b9b6a",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM228.txt",
+   "label_sha256": "a8d96c3aca82fbb50f953ce36ea5b1be79efbc3a35cf5ca3c9e763e6fa38412b"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM229.jpg",
+   "image_sha256": "cda8e53ce6121c562a83ad6771c4b53eefb7c8160572975c34ee031192002924",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM229.txt",
+   "label_sha256": "1c025cf22715d112220d4b857fd38e9da2af834027c5a367182b1a6f88ce655f"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM230.jpg",
+   "image_sha256": "8a0b77b2fcc564002386f0d5e36192b5f346eaa218ef1144c2160f5f52773955",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM230.txt",
+   "label_sha256": "c5e9cc16826529afc0bd69a0c80969ad4c27ae36d488c174649a83615aea4b85"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM231.jpg",
+   "image_sha256": "335c207f35dc02586790cf1aa604109ed4690ce90398ada21eb7379ec3b1c1fc",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM231.txt",
+   "label_sha256": "f427956f519e04beaac1bbd6e569f635408ef1b1d1895872c15c9e35d44d389f"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM232.jpg",
+   "image_sha256": "2ce6e02af0688b13b95850b3b88f279befe0c5c46f47df208f947ad6c61b99ce",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM232.txt",
+   "label_sha256": "505643ecedb71ae04b386d56528d93172f3246ddac652f6f19c0ef0f96401d8f"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM233.jpg",
+   "image_sha256": "507143900c6c585a1b13880f892a038b326d24599ba7abcdafabc775e6bd2db2",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM233.txt",
+   "label_sha256": "a1a08e2e585e44bb24d0d487a36bc93aaaaafc0efd49d03b2d1ea35a1e009d62"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM234.jpg",
+   "image_sha256": "5e4c407987e86d54c90d8926118534ca121291b837c266f9885edfa6ac9aa1d9",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM234.txt",
+   "label_sha256": "280d1ccb2524d5294bf5090b08ef3ddbe8612ed10f941c1c1e84467b0fa79827"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM235.jpg",
+   "image_sha256": "4d2ffe7f6eccfcd82f5a1bd67f583681d57416eab54f24ef7870e57d4792d990",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM235.txt",
+   "label_sha256": "575d6a382058cd9bcb906c9290378ebff5f4352224a7543d382d9ce16b8f2e4f"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM236.jpg",
+   "image_sha256": "927214c0ca9385d72a05f1be283a77a07f1aa5c9fb14cf928717ee21bb907dbe",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM236.txt",
+   "label_sha256": "6ada457b79719e0dec1eace72a6ae43ed025a677289316469de1de52c12e4396"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM237.jpg",
+   "image_sha256": "ba4f6812bda6c7e8769051342e4deac9c942080b064b842ea6d79468a115f101",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM237.txt",
+   "label_sha256": "e79307558dede115aa2197943751666f017e89b447571be5dab5bd8ae30d02f0"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM238.jpg",
+   "image_sha256": "ba4f6812bda6c7e8769051342e4deac9c942080b064b842ea6d79468a115f101",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM238.txt",
+   "label_sha256": "2cc6cdbc362283fc4fa1e620bee0a8254a11e6214b86457f3da63b3d396e4277"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM239.jpg",
+   "image_sha256": "3c580226dc94ebeb72786d22949a3a55d15ea44f874cbdd7ed889c3a02fe4957",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM239.txt",
+   "label_sha256": "0994c6212d122488b984ddce678b43ae8593ace21771ceee1b1addf2868ee6f1"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM240.jpg",
+   "image_sha256": "475f8b5a0bdf575720b87837bc9966170ef1e2f61779a588d9cfaada5280a607",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM240.txt",
+   "label_sha256": "0f107a3b6ea2bc756aa7129012fec595a5739443524998e8e00f1b546987310d"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM241.jpg",
+   "image_sha256": "cf2f989e0d1a4fc7d5fcd36b5367cae91929dc07695779451acc5b132b46e624",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM241.txt",
+   "label_sha256": "856c328880d841f8acddaa7395e93ddd3de7baeee15007d239b37129401bc1dd"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM242.jpg",
+   "image_sha256": "5f184b12d542c78aa3c8b4d2ce29d3327a4bbd5ae7a5bf0d52c03697f107ba90",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM242.txt",
+   "label_sha256": "19b61c4bd97a5556df9f1b5836481e0bfb949d0c9b64de2c723b9c44dcd9b895"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM243.jpg",
+   "image_sha256": "5fbefd9b80bead3c96444b8bc9534e09fa721e99626ecc0eeb8555e2cd3b5040",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM243.txt",
+   "label_sha256": "44dc4fd382b44c9557ea989b6889dee608c8465cb9f0c7db88fba7031843cf61"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM244.jpg",
+   "image_sha256": "fa3bf1412d5c670491b01a626f21b5abf78f33f78e4dc27f376f3163061beba2",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM244.txt",
+   "label_sha256": "7e590386e60c9c593d2ccb6907ec695ff88d3048edac875ea91c37b7b35da0f8"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM245.jpg",
+   "image_sha256": "08d9a29492aa263624323bffbf41d6aaf2765c83ed878fe78323c35b07d27945",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM245.txt",
+   "label_sha256": "d32a4e8cb9a9ea41ed0337040d33d6506d14088a031a390486347172b4ef9846"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_HDPEM246.jpg",
+   "image_sha256": "f0ee5177e4b0c3bd1f55dfc73f7661c81a1714f6a8c86498043c4f4026616254",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_HDPEM246.txt",
+   "label_sha256": "7a8fb1f23380e2065c4c113a09f6ad1b851f459be932a1a5d81d6d298bc41ae3"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET413.jpg",
+   "image_sha256": "d41ebed2a432212ac9a10a13048b8b0e7bc8c1340e17dc0b8c17526552bd4ad1",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET413.txt",
+   "label_sha256": "eff211e649dc30a1d9a905c581bc4c36fa1e3138f8aefbe2970ec0f1fbab7a28"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET414.jpg",
+   "image_sha256": "e523647cc2d69f2156230b11485ee481022031912480aaa221e941640632a4a2",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET414.txt",
+   "label_sha256": "64952f3b8a0b8c36af02a04737eb9346a06a35ba695005ebb90626f88d2c0253"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET415.jpg",
+   "image_sha256": "a4c82485285211c0faaa0898c1d10c5645c7b4aa80311d29b49a5ad725a08c37",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET415.txt",
+   "label_sha256": "4e8fca50873e2044634d9adc25c274f637327953d1b1b6d57e2f1b5dd4321620"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET416.jpg",
+   "image_sha256": "2da5b03defe9dafa4763d82309ef0139570822f0d286eb1d845e681ec4f50799",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET416.txt",
+   "label_sha256": "dd2db558d32b0a734a73c944572b415d33e36f03a69c133820a32eb24e9e59ff"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET417.jpg",
+   "image_sha256": "1e24c94b1a09808b9aefe3c80b9867d98e3d35cfc9c08e02411175e0b63bc0d0",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET417.txt",
+   "label_sha256": "d596ead5a59c0f5193e5fb85f636625cea9eecfadc4a3495369b470d97eb2c00"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET418.jpg",
+   "image_sha256": "adb2f1fe57db97eb73b0adadec3deb8201e8f266218525842ba6584612d104a7",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET418.txt",
+   "label_sha256": "c8b53a0beec6b46ad65727a2b24f11b333d5b7ab1831e2c215bf28103dc3215c"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET419.jpg",
+   "image_sha256": "545c27af9e2bf53ef45af095c35b1dd8d554ff300815b881281510ca43fb9acc",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET419.txt",
+   "label_sha256": "bc42bc08cce8801fce6390a8394331e3082eb8fd80627dbcbdafcf4ad2446c5c"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET420.jpg",
+   "image_sha256": "c8e74701a38d78141c219b1485998e9b827327a49cead04963a9c4925dd31dc0",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET420.txt",
+   "label_sha256": "7d671eac0a1c5ff22901223e3340bfbab1bc18b4c172d553f8f2650a3acc7603"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET421.jpg",
+   "image_sha256": "0eb484752ee501f3dc9614952ba8e89cccf3a560c8ec918ebc41ab5cb43eadd5",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET421.txt",
+   "label_sha256": "2db2b88aaa913ef5b0b7c0cf9fa2a576bdfa83497add523369414683e0346dc7"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET422.jpg",
+   "image_sha256": "59ed789a1c77c9b69f1982c1fdfa10838306192606fc2df83379818f89809640",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET422.txt",
+   "label_sha256": "13112d89cbbe746f9c5e01532849add0c4824105e3759c8a5d68aca1ff22b443"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET423.jpg",
+   "image_sha256": "46b907bb529e7fa0ef8f37e5349adbdbb37c63b19281137749d3ba3e98b5caac",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET423.txt",
+   "label_sha256": "fdb543334bfe65a5a12b6208e434549850a2ae99ccf8065d83e28a7fb57eca24"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET424.jpg",
+   "image_sha256": "3dcfe6c12491752e7702bbd84f1a4f67ab57ea01517e5f06d76c539f66276aeb",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET424.txt",
+   "label_sha256": "00cce5fe4cd2e171795f45143823eb3f3aa9e915cfc0e17426dd61570f14408c"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET425.jpg",
+   "image_sha256": "3926f9e6e34fa0ebd95756a91d891fc414dfc7c8d2cf05f594b412887ec06bc9",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET425.txt",
+   "label_sha256": "dbf8e4181ede9a4798331ed78ab8b3714f78cfbd209faf65758a0e556ef56fb0"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET426.jpg",
+   "image_sha256": "4eaac98cdc0e4748e50e465f9b8343d7b552c807db0e31dda9579a3c3947eded",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET426.txt",
+   "label_sha256": "4fc7799430b7d6549dda22eeb5111d0dfa78ba905d8a32ba7a0e888532d7ce90"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET427.jpg",
+   "image_sha256": "f993000131fdd43ba2ad03193cb391079d658c9124ed3362a60036517027100f",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET427.txt",
+   "label_sha256": "fb6509911dfbfc5f9cc4d828bac8af7702b7fbab31086da85d9c455d3d03eef1"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET428.jpg",
+   "image_sha256": "1ae01e9e8ee4b3e257a71dfd6dca850a79eca91a4b98552b5b51c0417e824603",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET428.txt",
+   "label_sha256": "ba8cf3538b78c828e937877f4a3f521a8661336c5a5681a9f921cc7f06f1de13"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET429.jpg",
+   "image_sha256": "6e937c4098707de5116f8b856343e6002cb6a6f96dce58183d2b842135f34a4e",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET429.txt",
+   "label_sha256": "45825b01776d8a560b98fa3bff53d05175c8d6982017abff488beeb8206f64c1"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET430.jpg",
+   "image_sha256": "badaa94009e92691f81cf1d3f9eabd17d5c3af8735c5729c3f7e45d47645aa04",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET430.txt",
+   "label_sha256": "204ce05e895cbb3cb99ce83e1aaa2716a045a0e09bf038a325c9e704f292ac1c"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET431.jpg",
+   "image_sha256": "fd0f64925f42029150da786e0ab992f95a36d031ffbf94a981c8db80eec21ffb",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET431.txt",
+   "label_sha256": "c96fe8174be94f3c94b25f824a83a133738cb54588b18f97e99953569f3d4bd5"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET432.jpg",
+   "image_sha256": "6676cda853ed6d9781597a09ac9f3b93611c3468423652154f39997a56d3cde8",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET432.txt",
+   "label_sha256": "9b401d9407108be323f2523719721009172bca9d58461f641bbb277c307c924a"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET433.jpg",
+   "image_sha256": "04d1e5edd768406e9017c18c27848e58c8519f26a50a41aa69b334ce8e4be66b",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET433.txt",
+   "label_sha256": "ab7b6cd4df55b9a002d2f223ffd9442b6924de92f32e55948b483a1a707088dd"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET434.jpg",
+   "image_sha256": "207cd2914bbf16372c5c886daedd842cf0cfcddd9934353a6119c049121b1489",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET434.txt",
+   "label_sha256": "816fe5d9b74ea0a227e6e697a789a50fcfad0b0a9f88af15e851ec9a62489334"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET435.jpg",
+   "image_sha256": "0c44aa2cdc91f31112be8bf84606c809e9443dbb9af4a1a46ecd0d712ed040cd",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET435.txt",
+   "label_sha256": "0417632e99420d0e3e6958bdba9afd3cd3b36fc9c66a298bbdfe8e9fd62be4e6"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET436.jpg",
+   "image_sha256": "738ab74b0a74ea1bd45770c5df0999ccef3be3c516abdcb0be645e0b53a61fba",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET436.txt",
+   "label_sha256": "1d8f471cd1b7fc99efdb78367b6aa84e9e2b715934ecb8993c3274e65ee3608f"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET437.jpg",
+   "image_sha256": "e8e61303a41e5574bd023fc803643e47376deb07bb7d7b4e790ecf2d283088f7",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET437.txt",
+   "label_sha256": "4365afb3397560642fd14f610ab7504b3f9f36a16e7904a2d5a42f1337745e0c"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET438.jpg",
+   "image_sha256": "c3f28c4cde2f9699cb6f85756f332ead3b2b21602e354d64f4970f010965294b",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET438.txt",
+   "label_sha256": "353e60816e78844675e4c3beb7522972d243f8ea2e7843e7f753bd068fb6ec1a"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET439.jpg",
+   "image_sha256": "e287690c8832fa31c697723def9369f5b99726afc08ce81a6fae83c20a4112c0",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET439.txt",
+   "label_sha256": "24472db982a5252c1aec0d64b7f8623c0e45a3fedf75f2f1c2b1c3e77b18c3f3"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET440.jpg",
+   "image_sha256": "0b4e5e5976c83287da602fe7469d7697b660ce475a26501e45d8643d9a5ec0cc",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET440.txt",
+   "label_sha256": "eb1f5a56e7fc4625fee21e8a75c09c7b7e0eee0ab3ced6735628d2f1d595a36b"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET441.jpg",
+   "image_sha256": "7e3995304311da25268a2d282ba5a261e176d07a5609439a93f23bcd4a6e1d34",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET441.txt",
+   "label_sha256": "590be3e49de09f0a0d9c1964d22023102ebcaf91dc3a65876b43b60574a0678c"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET442.jpg",
+   "image_sha256": "ffdcfc67cb8550eb4ac7bfdd8741755cfb393e6d10187abd4d558f4523ab3767",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET442.txt",
+   "label_sha256": "82c7a46782c58a5543425d0dd488dff4a151e0b6a34b9eb16c40d521ced8a0e1"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET443.jpg",
+   "image_sha256": "b20d025ea3a551989bf80a7b85cf575b69f2bd5c9f35bb9b70fac374e1049019",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET443.txt",
+   "label_sha256": "29411ffce841fa876b33cb485caae1387255a0d307c0faede0bf37f4b5da7e78"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET444.jpg",
+   "image_sha256": "36e09b4fbc4c44ea17186eacca4386ff5a37f2969805fa6181e4606d65b880e3",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET444.txt",
+   "label_sha256": "a59df303e05e5fc0747e9542ed2107071ba3c736f0c4e2922de32becccbb2d54"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET445.jpg",
+   "image_sha256": "cc4b0783f773fee74b92e30fda5d57f902745df340d4db0efe1197f38bfdea5c",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET445.txt",
+   "label_sha256": "faea9919c4342b0289b12f722d7db9ef25e0803a98fb080bf49d0101d75fbb79"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET446.jpg",
+   "image_sha256": "f85151a390e43c6182e81095c6307e8853f53424b3cc4478c064146afec0d19e",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET446.txt",
+   "label_sha256": "0fda70c7993f653dde851b753947474ae14abfdf5411d56fceab394d6da05988"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET447.jpg",
+   "image_sha256": "9c0e6f73cc9d5cf7a9f8db9bae92f4765aec0079e1a0b291f5f277e385801856",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET447.txt",
+   "label_sha256": "a05896cffe436ae5d32f0dd72d35679ed15c193522f7343f14a0195195f33ffd"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET448.jpg",
+   "image_sha256": "783395c11a5daab7e80302d546aac54b932b4bbe5f1c02fca4c5f546d689b2ff",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET448.txt",
+   "label_sha256": "d0d80d41386fdfeacd08917eaee1d977b16f90780f1b8f12242b204759e214c9"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET449.jpg",
+   "image_sha256": "79f242fca1ae1510b9306352d1af29838d1ac8673de7100ae9bec8a7621de30c",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET449.txt",
+   "label_sha256": "367743ce1dbc1a92ec0491cd4a9546f2ac6136537ec8c373c848e2bff729181b"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET450.jpg",
+   "image_sha256": "807833a2ce3efb2192ef2eb85c4c19d2d3d880e19b0b1473a9818761033f7641",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET450.txt",
+   "label_sha256": "70be74b8fc95421c97811694e2db877ba67366a8a0b11f5370431a70111f1d11"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET451.jpg",
+   "image_sha256": "ad87e397e0a5a7131b32a119c74600d00ff2f16abd3f660e85e4c7d1e4a7d838",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET451.txt",
+   "label_sha256": "fe49eba0561abf78862474e57a4187464abc34332ec8d638e14ecc530baa5502"
+  },
+  {
+   "image": "data/processed/closeup_test_v1/images/test/dw_PET452.jpg",
+   "image_sha256": "c89200c6efe2e575f897b6ec0a2a8b0fd148d1a08b9e128dd9215772177eb73c",
+   "label": "data/processed/closeup_test_v1/labels/test/dw_PET452.txt",
+   "label_sha256": "31266be9c3610078fb576c446f7d5f94e81f2e117bf4ba5d57176ac09748ada5"
+  }
+ ],
+ "lock_sha256": "714c7b622f3d91d9a50cde066c470476ba226899287abd4665a6cc7010ea081b",
+ "created_at": "2026-12-15T19:29:31+00:00"
+}

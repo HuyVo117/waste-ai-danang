@@ -1,0 +1,112 @@
+# Kế hoạch cải tiến detector (16–18/12/2026)
+
+**Mục tiêu của đồ án.** Hệ thống nhận một ảnh, khoanh từng vật rác (phát hiện), gán mỗi vật vào một trong 9 nhóm (phân loại), rồi Decision Engine chỉ thùng bỏ. Kế hoạch này chỉ cải tiến phần phát hiện và phân loại của YOLO. Decision Engine, giao diện và cách dùng giữ nguyên.
+
+**Hạn chót:**
+- 18/12: đóng băng model;
+- 19/12: đóng băng tính năng;
+- 22/12: đóng băng code;
+- khoảng 26/12: bảo vệ.
+
+Mọi lần train đều ghi vào `docs/TRAINING_LOG.md`.
+
+## 1. Hiện trạng: các số đo đã có
+
+| Model | Val đã khóa (267 ảnh) | Lề đường (122 ảnh) | Ảnh demo chụp cận (12 ảnh) |
+|---|---|---|---|
+| Đang chạy demo (YOLO26n, 640 px) | 0,264 | 0,119 | 11/12 |
+| v5a (YOLO26n, 960 px) | 0,270 | 0,280 | 9/12 |
+| v5b (YOLO26s, 960 px) | 0,295 | 0,351 | 3/12 |
+
+Hai cột đầu là mAP50 tính theo `eval/run_eval.py`. Cột cuối đếm số ảnh có nhãn đúng, không phải mAP.
+
+## 2. Vấn đề (đã kiểm chứng trên dữ liệu, 16/12)
+
+1. **Thiếu ảnh chụp cận.**
+   - Trong 6.258 box train của v4, chỉ 2% chiếm hơn 10% khung hình.
+   - Diện tích vật (trung vị, so với khung hình): WaRP 2,9%, pLitterStreet 0,14%, TACO 0,5%.
+   - Người dùng thật chụp cận bằng điện thoại, nên model càng học vật nhỏ ở xa thì càng nhận kém vật to ở gần.
+2. **Model lớn bị overfit.** v5b (YOLO26s) có loss train giảm tới cuối, nhưng điểm val dừng tăng từ khoảng epoch 19. Với khoảng 2.500 ảnh, model nano khái quát tốt hơn và chạy nhanh hơn trên CPU (demo chạy CPU).
+3. **Đánh giá có điểm mù.**
+   - Không tập đã khóa nào có ảnh chụp cận, nên lỗi của v5b không lộ ra trong mAP.
+   - Tập val đã khóa cũng là tập script train dùng để chọn checkpoint và dừng sớm, nên điểm báo cáo trên tập này bị lạc quan.
+4. **Lớp ít dữ liệu:** nắp, giấy, đầu lọc thuốc lá, cốc. Nguồn chính của các lớp này là TACO, mà 291 ảnh TACO đã bị loại vì thiếu giấy phép.
+
+## 3. Nguyên tắc
+
+- **Sửa cách đo trước khi sửa model.** Tách riêng "tập chọn checkpoint" (cắt từ train) và "tập báo cáo" (đã khóa, không bao giờ dùng để chọn). Thêm một tập chụp cận đã khóa.
+- **Mỗi lần train đổi ít yếu tố, ghi rõ đã đổi gì.** Dùng model YOLO26n, trọng số pretrained COCO, cùng seed 42.
+- **Chỉ thay model demo khi đạt điều kiện ở mục 6.**
+- **Dữ liệu ngoài** phải có box, có giấy phép rõ, và được lọc ảnh trùng với mọi tập đánh giá.
+
+## 4. Các bước
+
+| # | Việc | Người làm | Lệnh / đầu ra | Thời gian |
+|---|---|---|---|---|
+| 1 | Tải Drinking Waste (Kaggle, CC0): ảnh chai và lon chụp cận bằng điện thoại, box YOLO | Claude | `data/raw/drinking_waste/` + SHA-256 | 5 phút |
+| 2 | Chia Drinking Waste: khoảng 150 ảnh làm **tập chụp cận đã khóa** `closeup_test_v1`; phần còn lại làm ứng viên train. Chia theo nhóm để các ảnh chụp cùng một vật không nằm ở hai bên. Lọc ảnh gần trùng (dHash) với mọi tập. | Claude | `scripts/build_waste_multisource_v5.py`, `eval/locks/closeup_test_v1.lock` | 15 phút |
+| 3 | Dựng tập train v5 (chi tiết bên dưới bảng) | Claude | `data/processed/waste_multisource_v5` | cùng bước 2 |
+| 4 | Đo các model đã có trên tập chụp cận để làm mốc so sánh: model demo, v5a, v5b | Claude | `eval/run_eval.py run ... --lock eval/locks/closeup_test_v1.lock` | 5 phút |
+| 5 | Train **v6**: YOLO26n, 960 px, 80 epoch, dừng sớm sau 20 epoch không tiến bộ | Claude | `scripts/train_yolo_pilot.py ... --name yolo26n_v6_960`, chạy bằng `systemd-run` để không bị ngắt | khoảng 1,5 giờ |
+| 6 | Đo v6 trên 3 tập đã khóa và 12 ảnh demo, cập nhật nhật ký | Claude | `docs/TRAINING_LOG.md` | 10 phút |
+| 7 | Quyết định theo mục 6; nếu đạt thì đổi model demo theo mục 7 | Claude, nhóm duyệt | manifest, test, kiểm tra trên trình duyệt | 30 phút |
+| 8 | **Song song (nhóm):** chụp ảnh rác chụp cận, ưu tiên nắp, cốc, giấy, carton, túi, đầu lọc; gắn nhãn ở `#/label` | Nhóm | `data/train_pool` | 16–17/12 |
+| 9 | Nếu bước 8 có ít nhất khoảng 150 ảnh đã gắn nhãn trước tối 17/12: train **v7** = v6 + ảnh nhóm, so theo mục 6 | Claude | `yolo26n_v7_960` | khoảng 1,5 giờ |
+
+**Tập train v5 (bước 3):**
+- Toàn bộ train của v4: WaRP, TACO hợp lệ, pLitterStreet, ảnh đường phố không rác.
+- Thêm khoảng 800 ảnh Drinking Waste: AluCan → `can`; Glass, PET, HDPEM → `bottle_jar`.
+- Nhân đôi ảnh TACO, vì đây là nguồn chụp gần duy nhất có đủ 9 nhóm.
+- **Tập chọn checkpoint** cắt 10% từ train theo từng nguồn, thay cho tập val đã khóa.
+
+**Không làm trong đợt này** (ghi vào `HUONG_PHAT_TRIEN.md`):
+- model lớn hơn;
+- đổi taxonomy, ví dụ thêm lớp pin vào detector;
+- tinh chỉnh tham số tăng cường dữ liệu;
+- ensemble;
+- TTA (suy luận với ảnh tăng cường).
+
+## 5. Đo lường (cho mọi model)
+
+| Tập | Ảnh | Đo cái gì | Ghi chú |
+|---|---|---|---|
+| `smoke_v3_val` (đã khóa) | 267 | Ảnh băng chuyền và TACO | Từ v6 không còn dùng để chọn checkpoint. Với các model cũ, số trên tập này lạc quan. |
+| `plitter_test_v1` (đã khóa) | 122 | Rác lề đường, vật nhỏ | Cùng nguồn với dữ liệu train pLitterStreet, nhưng khác ảnh |
+| `closeup_test_v1` (đã khóa, mới) | khoảng 150 | Chai và lon chụp cận | Chỉ đo 2 nhóm; cùng nguồn với dữ liệu train Drinking Waste, nhưng khác vật |
+| 12 ảnh demo | 12 | Kiểm tra nhanh trước khi demo | Không khóa. Được chọn khi đang dùng model cũ nên thiên về model cũ. Chỉ dùng để kiểm tra, không báo cáo như kết quả. |
+
+Mỗi tập ghi: mAP50 kèm CI95, precision và recall từng lớp ở ngưỡng 0,25, recall vật nhỏ, tốc độ GPU. Thêm tốc độ CPU cho model định đưa vào demo.
+
+## 6. Điều kiện thay model demo
+
+1. Trên **mỗi** tập đã khóa, mAP50 không thấp hơn model demo quá 0,02. Riêng tập chụp cận và tập lề đường phải cao hơn.
+2. Ảnh demo nhận đúng ít nhất 10/12.
+3. CPU: trung vị dưới 100 ms mỗi ảnh.
+4. Test backend, kể cả test có model thật (`--run-model-tests`), đều đạt.
+
+Không đạt thì giữ model demo hiện tại. Kết quả vẫn ghi vào nhật ký để đưa vào báo cáo.
+
+## 7. Đổi model và quay lại
+
+- **Đổi model:**
+  1. Tạo `models/registry/detector/v2.0` (`best.pt`, `pilot_summary.json`, `sha256.txt`, manifest).
+  2. Sửa `backend/app/yolo_detector_manifest.json` và `DEFAULT_RUN` trong `backend/app/yolo_detector.py`.
+  3. Chạy `pytest` (cả `--run-model-tests`), khởi động lại server, kiểm tra 12 ảnh demo trên trình duyệt.
+  4. Ghi ADR vào `docs/DECISIONS.md`.
+- **Quay lại model cũ:** `git checkout` hai file trên rồi khởi động lại server. Model v1.0 vẫn nằm nguyên ở `models/registry/detector/v1.0`.
+
+## 8. Rủi ro
+
+| Rủi ro | Cách xử lý |
+|---|---|
+| Phiên Claude kết thúc làm dừng train | Chạy bằng `systemd-run --user`; nếu vẫn bị dừng thì chạy tiếp bằng `--resume` |
+| Drinking Waste toàn ảnh nền trơn, model học "nền trơn = chai" | Chỉ lấy khoảng 800 ảnh; theo dõi số báo nhầm trên tập lề đường và tập val |
+| Tập chụp cận chỉ có chai và lon | Ghi rõ trong báo cáo; ảnh nhóm tự chụp (bước 8, 9) sẽ bù các nhóm còn lại |
+| Không kịp 18/12 | v5a là phương án dự phòng: đạt điều kiện 1 và 3; ảnh demo 9/12 nên chưa đạt điều kiện 2 |
+
+## 9. Dùng cho báo cáo
+
+- Chương Thực nghiệm: bảng ở `docs/TRAINING_LOG.md` cùng `eval/training_runs.csv` để vẽ biểu đồ.
+- Hai bài học nên viết:
+  - **Chỉ số trên một tập đánh giá không đủ:** v5b có mAP cao nhất nhưng hỏng trên ảnh chụp cận.
+  - **Dữ liệu quan trọng hơn kích thước model:** thêm ảnh lề đường làm mAP trên ảnh lề đường tăng từ 0,119 lên 0,280; đổi sang model lớn lại làm hỏng khả năng khái quát.

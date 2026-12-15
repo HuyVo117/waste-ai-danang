@@ -1,0 +1,95 @@
+{
+ "run": "yolo26s_v5b_960_e60",
+ "imgsz": 960,
+ "hits": 3,
+ "total": 12,
+ "photos": [
+  {
+   "photo": "01_chai_nhua_pet.jpg",
+   "expected": "bottle_jar",
+   "found": [
+    "bag_film_wrapper"
+   ],
+   "hit": false
+  },
+  {
+   "photo": "02_chai_thuy_tinh.jpg",
+   "expected": "bottle_jar",
+   "found": [
+    "bottle_jar"
+   ],
+   "hit": true
+  },
+  {
+   "photo": "03_lon_kim_loai.jpg",
+   "expected": "can",
+   "found": [
+    "bottle_jar",
+    "can"
+   ],
+   "hit": true
+  },
+  {
+   "photo": "04_nap_chai_nhua.jpg",
+   "expected": "cap_lid",
+   "found": [],
+   "hit": false
+  },
+  {
+   "photo": "05_hop_carton.jpg",
+   "expected": "carton",
+   "found": [],
+   "hit": false
+  },
+  {
+   "photo": "06_hop_nuoc_giay.jpg",
+   "expected": "carton",
+   "found": [
+    "bag_film_wrapper"
+   ],
+   "hit": false
+  },
+  {
+   "photo": "07_tui_nhua_trang.jpg",
+   "expected": "bag_film_wrapper",
+   "found": [],
+   "hit": false
+  },
+  {
+   "photo": "08_tui_nhua_xanh.jpg",
+   "expected": "bag_film_wrapper",
+   "found": [
+    "bag_film_wrapper"
+   ],
+   "hit": true
+  },
+  {
+   "photo": "09_carton_va_tui_rac.jpg",
+   "expected": "carton",
+   "found": [
+    "bag_film_wrapper"
+   ],
+   "hit": false
+  },
+  {
+   "photo": "10_khay_xop.jpg",
+   "expected": "other_litter",
+   "found": [],
+   "hit": false
+  },
+  {
+   "photo": "11_vong_nhua_giu_lon.jpg",
+   "expected": "other_litter",
+   "found": [
+    "bag_film_wrapper"
+   ],
+   "hit": false
+  },
+  {
+   "photo": "14_coc_do_kiem_tra.jpg",
+   "expected": "cup",
+   "found": [],
+   "hit": false
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "created_at": "2026-12-15T19:31:02+00:00",
+ "model": {
+  "weights": "runs/waste_pilot/yolo26s_v5b_960_e60/weights/best.pt",
+  "sha256": "400011c46d890806b0406f05b0d2e37ed608459fe59e59f10c1d6722eb447d9d",
+  "names": [
+   "bottle_jar",
+   "can",
+   "cup",
+   "carton",
+   "cap_lid",
+   "bag_film_wrapper",
+   "paper",
+   "cigarette",
+   "other_litter"
+  ]
+ },
+ "config": {
+  "imgsz": 960,
+  "device": "0",
+  "pred_conf": 0.001,
+  "nms_iou": 0.7,
+  "operating_conf": 0.25,
+  "bootstrap": 1000,
+  "seed": 0,
+  "ap": "101-point, greedy one-to-one IoU matching (Ultralytics recipe)"
+ },
+ "environment": {
+  "python": "3.14.4",
+  "torch": "2.14.1+cu126",
+  "ultralytics": "8.4.208",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+ },
+ "code": {
+  "git_commit": "452fba14ece6b72db504e5b2c4f9d993a29a5e25",
+  "working_tree_dirty": true
+ },
+ "test_sets": {
+  "closeup_test_v1": {
+   "lock": "eval/locks/closeup_test_v1.lock",
+   "lock_sha256": "714c7b622f3d91d9a50cde066c470476ba226899287abd4665a6cc7010ea081b",
+   "images": 160,
+   "objects": 182,
+   "map50": 0.5185741169111262,
+   "map50_ci95": [
+    0.47327191210096725,
+    0.5945662051116738
+   ],
+   "map50_95": 0.34387143755270666,
+   "map50_95_ci95": [
+    0.3065257963585998,
+    0.4047808256936324
+   ],
+   "per_class": {
+    "bottle_jar": {
+     "gt": 142,
+     "ap50": 0.6984517686550098,
+     "ap50_ci95": [
+      0.6297828951427015,
+      0.7673054721455264
+     ],
+     "precision@0.25": 0.7448979591836735,
+     "recall@0.25": 0.5140845070422535
+    },
+    "can": {
+     "gt": 40,
+     "ap50": 0.3386964651672425,
+     "ap50_ci95": [
+      0.2540282679799932,
+      0.48567709955139643
+     ],
+     "precision@0.25": 0.3055555555555556,
+     "recall@0.25": 0.275
+    },
+    "cup": {
+     "gt": 0,
+     "ap50": null,
+     "ap50_ci95": null,
+     "precision@0.25": 0.0,
+     "recall@0.25": null
+    },
+    "carton": {
+     "gt": 0,
+     "ap50": null,
+     "ap50_ci95": null,
+     "precision@0.25": 0.0,
+     "recall@0.25": null
+    },
+    "cap_lid": {
+     "gt": 0,
+     "ap50": null,
+     "ap50_ci95": null,
+     "precision@0.25": 0.0,
+     "recall@0.25": null
+    },
+    "bag_film_wrapper": {
+     "gt": 0,
+     "ap50": null,
+     "ap50_ci95": null,
+     "precision@0.25": 0.0,
+     "recall@0.25": null
+    },
+    "paper": {
+     "gt": 0,
+     "ap50": null,
+     "ap50_ci95": null,
+     "precision@0.25": null,
+     "recall@0.25": null
+    },
+    "cigarette": {
+     "gt": 0,
+     "ap50": null,
+     "ap50_ci95": null,
+     "precision@0.25": null,
+     "recall@0.25": null
+    },
+    "other_litter": {
+     "gt": 0,
+     "ap50": null,
+     "ap50_ci95": null,
+     "precision@0.25": 0.0,
+     "recall@0.25": null
+    }
+   },
+   "small_object_recall": null,
+   "small_objects": 0,
+   "negative_images": 0,
+   "fp_per_negative_image": null,
+   "model_ms_per_image": {
+    "p50": 11.488211999903797,
+    "p95": 31.917354100136208,
+    "scope": "Ultralytics preprocess+inference+postprocess, batch 1, excludes disk read"
+   },
+   "ultralytics_val_reference": {
+    "map50": 0.5185750198107237,
+    "map50_95": 0.340851671465765
+   }
+  }
+ }
+}

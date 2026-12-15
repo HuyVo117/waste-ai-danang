@@ -110,3 +110,19 @@ Không đạt thì giữ model demo hiện tại. Kết quả vẫn ghi vào nh�
 - Hai bài học nên viết:
   - **Chỉ số trên một tập đánh giá không đủ:** v5b có mAP cao nhất nhưng hỏng trên ảnh chụp cận.
   - **Dữ liệu quan trọng hơn kích thước model:** thêm ảnh lề đường làm mAP trên ảnh lề đường tăng từ 0,119 lên 0,280; đổi sang model lớn lại làm hỏng khả năng khái quát.
+
+## 10. Kết quả đợt 16/12 (bước 1–7)
+
+| Model | smoke (đã khóa) | đường phố | cận cảnh | 12 ảnh demo | CPU trung vị |
+|---|---|---|---|---|---|
+| Model demo v1.0 (n, 640) | 0,264 | 0,119 | 0,733 | 11/12 | 27 ms |
+| v6 (n, 960, 80 epoch) | 0,179 | 0,271 | 0,993 | 9/12 | 37 ms |
+
+**Quyết định (bước 7): giữ model demo v1.0, không đổi sang v6.** v6 trượt 2 trong 4 điều kiện ở mục 6: smoke thấp hơn 0,085 (cho phép 0,02) và 9/12 ảnh demo (cần ≥10). v6 sai 3 ảnh: nắp chai, vòng nhựa, cốc. Model demo cũng sai ảnh cốc.
+
+Cách đọc số liệu:
+- **Cận cảnh 0,993 bị thổi phồng.** Train và test cùng nguồn Drinking Waste. Các ảnh test là vật khác nhưng cùng phông nền và cùng cách chụp. Thước đo đúng cho ảnh chụp cận là 12 ảnh demo chụp thật, và trên đó v6 không tốt hơn model demo.
+- **Smoke của các run trước được lợi.** Model demo, v4, v5a và v5b đều chọn checkpoint trên chính tập smoke (val của v3). v6 là run duy nhất được chấm smoke trên dữ liệu chưa từng dùng, nên một phần mức giảm 0,085 là do cách đo cũ.
+- **Đường phố tăng thật:** từ 0,119 lên 0,271, nhờ dữ liệu pLitterStreet.
+
+Còn thiếu ảnh chụp cận của các nhóm nắp, cốc, vòng nhựa, giấy và túi. Ảnh tải về không có loại này (Drinking Waste chỉ có chai và lon), nên bước 8 (nhóm tự chụp và gắn nhãn) là cách duy nhất còn lại để cải thiện trước 18/12. Nếu không có ảnh nhóm, model demo v1.0 được đóng băng.

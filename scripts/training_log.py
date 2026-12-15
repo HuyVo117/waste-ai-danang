@@ -22,7 +22,7 @@ NOTES = {
     'yolo26n_v4_640': 'v4: bỏ 291 ảnh TACO thiếu giấy phép, thêm 1.087 ảnh pLitterStreet (lề đường Đông Nam Á).',
     'yolo26n_v4_960': 'Như v4-640, ảnh 960 px để thấy vật nhỏ.',
     'yolo26n_v5a_960_e80': 'Như v4-960, đặt 80 epoch, dừng sớm ở 67 (v4 chạy hết 30 epoch mà điểm còn tăng).',
-    'yolo26n_v6_960': 'Kế hoạch docs/KE_HOACH_CAI_TIEN_DETECTOR.md: tập v5 = v4 + 800 ảnh Drinking Waste (chai, lon chụp gần, CC0) + nhân đôi TACO; chọn checkpoint trên 10% cắt từ train, không còn dùng tập val đã khóa.',
+    'yolo26n_v6_960': 'Kế hoạch docs/KE_HOACH_CAI_TIEN_DETECTOR.md: tập v5 = v4 + 800 ảnh Drinking Waste (chai, lon chụp gần, CC0) + nhân đôi TACO; chọn checkpoint trên 10% cắt từ train, không còn dùng tập val đã khóa. KHÔNG triển khai (trượt tiêu chí mục 6): smoke 0.179 (thấp hơn model demo 0.085), 12 ảnh demo 9/12 (cần ≥10; sai nắp chai, vòng nhựa, cốc). Lưu ý: cận cảnh 0.993 bị thổi phồng vì cùng nguồn Drinking Waste với train (khác vật, cùng cách chụp); smoke của mọi run trước đều có lợi vì tập đó từng dùng để chọn checkpoint, v6 là run duy nhất được chấm smoke công bằng.',
     'yolo26s_v5b_960_e60': 'Như v4-960, model lớn hơn (YOLO26s), đặt 60 epoch, dừng sớm ở 39 (tốt nhất epoch 19). Bị ngắt 2 lần (epoch 14, 29) và chạy tiếp bằng --resume. KHÔNG dùng: trên 12 ảnh demo chụp cận chỉ nhận đúng 3/12 (model cũ 11/12, v5a 9/12): overfit, mất khả năng nhận vật chụp gần; hai tập đã khóa không có ảnh cận nên không thấy lỗi này.',
 }
 

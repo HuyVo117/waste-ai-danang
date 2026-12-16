@@ -339,7 +339,11 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
   - Dữ liệu v4 không có box rác y tế: ảnh có khẩu trang hoặc găng tay đã bị bỏ khi dựng v4. Vì vậy mọi box `medical` sẽ đến từ ảnh nhóm gắn tay.
 - **Đánh giá:**
   - Các tập đã khóa vẫn 9 lớp và không sửa.
-  - Trước khi chấm v7, `eval/run_eval.py` phải gộp dự đoán `styrofoam` và `medical` vào `other_litter`, rồi mới so với nhãn 9 lớp. Hiện script từ chối model có danh sách lớp khác tập khóa.
+  - `eval/run_eval.py` gộp dự đoán `styrofoam` và `medical` vào `other_litter` trước khi so với nhãn 9 lớp (`MERGE`, `class_remap`; làm ngày 16/12).
+    - Thứ tự lớp khác, hoặc có lớp lạ ngoài hai lớp này, thì script vẫn từ chối.
+    - Scorecard ghi `merged_into_lock_classes`.
+    - Số Ultralytics val tham chiếu không gộp lớp.
+    - Model 9 lớp cho kết quả như trước: v1.0 trên smoke_v3_test vẫn đạt mAP50 0,2252.
   - Cốc xốp trong tập khóa mang nhãn `cup`. Khi v7 nhận đúng là xốp, việc gộp sẽ tính thành sai lớp, nên kết quả v7 ở lớp `cup` có thể thấp hơn thực tế. Cần ghi điều này khi báo cáo.
 - **Khi triển khai** (chỉ khi người dùng duyệt v7 theo D15):
   - adapter `object_groups_v1` của Decision Engine cần ánh xạ thêm `styrofoam` và `medical`;

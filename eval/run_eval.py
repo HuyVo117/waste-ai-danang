@@ -37,6 +37,8 @@ LOCK_DIR = ROOT / "eval/locks"
 SCORE_DIR = ROOT / "eval/scorecards"
 IOUS = np.linspace(0.5, 0.95, 10)
 IMG_EXT = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
+# ADR D18: v7 adds two classes after the 9 locked ones; on 9-class locks they are scored as other_litter.
+MERGE = {"styrofoam": "other_litter", "medical": "other_litter"}
 
 
 def sha256(path: Path) -> str:
@@ -228,6 +230,13 @@ def load_model(spec: Path):
     return weights, digest
 
 
+def class_remap(model_names: list[str], lock_names: list[str]) -> np.ndarray:
+    """model class id -> lock class id. Same taxonomy, or the lock's classes first plus MERGE-able extras."""
+    if model_names[:len(lock_names)] != lock_names or any(n not in MERGE for n in model_names[len(lock_names):]):
+        raise SystemExit(f"taxonomy {lock_names} != model classes {model_names}")
+    return np.array([lock_names.index(MERGE.get(n, n)) for n in model_names], dtype=int)
+
+
 def predict(model, lock, args) -> tuple[list[dict], list[float]]:
     images, speed = [], []
     for item in lock["items"]:
@@ -241,7 +250,7 @@ def predict(model, lock, args) -> tuple[list[dict], list[float]]:
                 gt_cls = rows[:, 0].astype(int)
                 xc, yc, bw, bh = rows[:, 1] * w, rows[:, 2] * h, rows[:, 3] * w, rows[:, 4] * h
                 gt_box = np.stack([xc - bw / 2, yc - bh / 2, xc + bw / 2, yc + bh / 2], 1)
-        pb = r.boxes.xyxy.cpu().numpy(); pc = r.boxes.cls.cpu().numpy().astype(int); cf = r.boxes.conf.cpu().numpy()
+        pb = r.boxes.xyxy.cpu().numpy(); pc = args.remap[r.boxes.cls.cpu().numpy().astype(int)]; cf = r.boxes.conf.cpu().numpy()
         images.append({"image": item["image"], "pred_box": pb, "pred_cls": pc, "conf": cf,
                        "gt_box": gt_box, "gt_cls": gt_cls})
         speed.append(sum(r.speed.values()))
@@ -266,7 +275,7 @@ def val_predictions(model, lock, images, args) -> dict:
             if item["label"]:
                 (base / "labels/test" / f"{i:05d}.txt").symlink_to(ROOT / item["label"])
         (base / "data.yaml").write_text(json.dumps({"path": str(base), "train": "images/test", "val": "images/test",
-                                                    "test": "images/test", "names": lock["names"]}))
+                                                    "test": "images/test", "names": args.model_names}))
         m = model.val(data=str(base / "data.yaml"), split="test", imgsz=args.imgsz, batch=16, device=args.device,
                       plots=False, verbose=False, save_json=True, workers=0, project=tmp, name="val")
         preds = json.loads((Path(m.save_dir) / "predictions.json").read_text())
@@ -276,7 +285,7 @@ def val_predictions(model, lock, images, args) -> dict:
     for i, im in enumerate(images):
         ps = by_image.get(i, [])
         box = np.array([[x, y, x + w, y + h] for x, y, w, h in (p["bbox"] for p in ps)]).reshape(-1, 4)
-        cls = np.array([p["category_id"] - 1 for p in ps], dtype=int)
+        cls = args.remap[np.array([p["category_id"] - 1 for p in ps], dtype=int)]
         im["map_box"], im["map_cls"], im["map_conf"] = box, cls, np.array([p["score"] for p in ps])
         im["tp"] = match(box, cls, im["gt_box"], im["gt_cls"])
     return {"map50": float(m.box.map50), "map50_95": float(m.box.map)}
@@ -290,10 +299,8 @@ def run(args) -> int:
     locks = [(p, verify_lock(p)) for p in args.lock]
     model = YOLO(str(weights))
     names = [model.names[i] for i in range(len(model.names))]
-    for path, lock in locks:
-        if lock["names"] != names:
-            raise SystemExit(f"{path.name}: taxonomy {lock['names']} != model classes {names}")
-    nc = len(names)
+    remaps = {path: class_remap(names, lock["names"]) for path, lock in locks}
+    args.model_names = names
     rng = np.random.default_rng(args.seed)
     try:
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -301,7 +308,8 @@ def run(args) -> int:
     except Exception:
         commit, dirty = None, None
     card = {"created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "model": {"weights": rel(weights), "sha256": digest, "names": names},
+            "model": {"weights": rel(weights), "sha256": digest, "names": names,
+                      "merged_into_lock_classes": {n: MERGE[n] for n in names if n in MERGE}},
             "config": {"imgsz": args.imgsz, "device": str(args.device), "pred_conf": 0.001, "nms_iou": 0.7,
                        "operating_conf": args.op_conf, "bootstrap": args.bootstrap, "seed": args.seed,
                        "ap": "101-point, greedy one-to-one IoU matching (Ultralytics recipe)"},
@@ -310,6 +318,7 @@ def run(args) -> int:
                             "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None},
             "code": {"git_commit": commit, "working_tree_dirty": dirty}, "test_sets": {}}
     for path, lock in locks:
+        args.remap, names, nc = remaps[path], lock["names"], len(lock["names"])
         images, speed = predict(model, lock, args)
         reference = val_predictions(model, lock, images, args)
         n = len(images)
@@ -330,6 +339,8 @@ def run(args) -> int:
                "model_ms_per_image": {"p50": float(np.percentile(speed, 50)), "p95": float(np.percentile(speed, 95)),
                                       "scope": "Ultralytics preprocess+inference+postprocess, batch 1, excludes disk read"}}
         res["ultralytics_val_reference"] = reference
+        if (args.remap != np.arange(len(args.remap))).any():
+            reference["note"] = "Ultralytics val scores the model's own classes (not merged); our numbers merge MERGE classes"
         card["test_sets"][lock["name"]] = res
         fmt = lambda v, c: "—" if v is None else f"{v:.4f} [{c[0]:.4f}, {c[1]:.4f}]" if c else f"{v:.4f}"
         print(f"{lock['name']}: {n} img, {res['objects']} obj | mAP50 {fmt(res['map50'], res['map50_ci95'])} "

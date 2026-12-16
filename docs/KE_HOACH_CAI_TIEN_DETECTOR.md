@@ -272,6 +272,11 @@ Thêm 1.000 ảnh vào các tập 4–7 theo yêu cầu ngày 16/12, sau đó b�
   - Trên smoke, phần giảm chủ yếu ở các lớp ít box: cup (8 box GT) 0,448 → 0,190, cap_lid 0,148 → 0,101, bag 0,300 → 0,220. Khoảng tin cậy 95% của hai model chồng lên nhau.
   - Trong ảnh nhóm đã gắn: cup chỉ có 58 box, cigarette 2 box, chưa có box styrofoam hay medical nào.
   - **Không đạt D15, giữ v1.0.** Scorecard: `eval/scorecards/scorecard_weights_20261216_195513.json`.
+- **Batch (đo 16/12, ảnh 960 px, 1 epoch trên 25% dữ liệu v7a, RTX 4050 6 GB):**
+  - batch 8: 100,6 giây, VRAM 3,4 GB;
+  - batch 12: 83,6 giây (nhanh hơn 17%), VRAM 4,9 GB;
+  - batch 16: 105,9 giây, VRAM 5,7 GB (sát trần nên chậm hơn).
+  - v7b dùng `--batch 12`. Ultralytics cộng dồn gradient đến 64 ảnh nên cách học gần như không đổi so với v7a.
 - **Đợt sau:** dựng với `--out data/processed/waste_multisource_v7b`, train run `yolo26n_v7b_960`. Mỗi đợt ghi vào `docs/TRAINING_LOG.md`, đánh giá theo D15 và so với v1.0. Chỉ đổi model demo khi người dùng duyệt.
 
 **Dựng dữ liệu v7** (ADR D15): `scripts/build_waste_multisource_v7.py`.

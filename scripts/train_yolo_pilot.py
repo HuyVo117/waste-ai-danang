@@ -66,8 +66,9 @@ def main():
     settings.update({key: False for key in ("sync", "wandb", "comet", "clearml", "mlflow", "dvc", "tensorboard") if key in settings})
     if not 1 <= args.epochs <= 150:
         raise SystemExit("Epochs must be 1-150")
-    if args.batch < 1 or args.batch > 8:
-        raise SystemExit("Pilot batch must be 1-8")
+    # RTX 4050 6 GB at 960 px (16/12): batch 8 = 3.4 GB, 12 = 4.9 GB and 17% faster, 16 = 5.7 GB and slower.
+    if args.batch < 1 or args.batch > 12:
+        raise SystemExit("Pilot batch must be 1-12")
     if not args.name or Path(args.name).name != args.name or args.name in (".", ".."):
         raise SystemExit("Run name must be a single directory name")
     data_path = args.data.resolve()

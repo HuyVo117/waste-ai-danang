@@ -210,8 +210,13 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
 
 - **Chỉ train v7 khi** `data/train_pool` có ít nhất 150 ảnh nhóm đã gắn nhãn trước tối 17/12.
 - **Dữ liệu:**
-  - train của v4 cộng ảnh nhóm;
+  - train của v4 cộng ảnh đã gắn nhãn tay trong `data/train_pool`;
   - không dùng Drinking Waste, không nhân đôi TACO (H1–H3 chưa kiểm chứng, xem `docs/HUONG_PHAT_TRIEN.md`).
+  - **Bổ sung 16/12, người dùng duyệt:** ảnh thật hay ảnh mạng đều được, miễn là nhóm gắn nhãn tay.
+    - `train_pool` nhận thêm ảnh dataset ngoài có giấy phép rõ ràng, chỉ để train, bằng `scripts/train_pool.py import-external`. Lệnh này bỏ ảnh gần trùng với mọi tập đã khóa và với ảnh demo.
+    - Đã nhập 399 ảnh Garbage Dataset v12 (MIT), xem `docs/provenance/garbage_dataset_gd_v12.json`.
+    - Ảnh không được gắn nhãn thì không dùng để train.
+  - **`closeup_team_v1` chỉ lấy từ ảnh nhóm tự chụp** (origin `own`), không bao giờ lấy từ ảnh ngoài. Nếu không có ảnh nhóm tự chụp thì không có tập này, và điều kiện 2 phần `closeup_team_v1` không đánh giá được. Khi đó cần người dùng quyết định trước khi train.
 - **Tập chọn checkpoint:** chia theo nhóm, trước mọi bước nhân đôi:
   - WaRP theo camera và cửa sổ 1 giờ;
   - pLitterStreet theo video;

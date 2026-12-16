@@ -7,5 +7,14 @@
   "content": "36,777 files = 13,348 images x 3 folders (original/, standardized_256/, standardized_384/); 10 classes, image-level labels only, no boxes",
   "duplicate_check": "All 756 original/battery images are near-duplicates (dHash, 4 rotations, Hamming <= 4) of images already used by the battery classifier v2 (Kaggle 12-class garbage.zip) or of test_hazard_v1 candidates; a 150-image sample is at distance 0 from the old Kaggle battery folder, i.e. the same photos. Some of them sit in the v2 val/test splits.",
   "decision": "Not used for training. It adds no new battery images, would leak v2 val/test into train, and cannot train the YOLO detector (no boxes).",
-  "note": "dHash at Hamming <= 4 also matches some unrelated plain-background images (e.g. 9/150 plastic images vs old battery images), so it over-filters negatives; irrelevant here since no positives remain."
+  "note": "dHash at Hamming <= 4 also matches some unrelated plain-background images (e.g. 9/150 plastic images vs old battery images), so it over-filters negatives; irrelevant here since no positives remain.",
+  "train_pool_import_2026_12_16": {
+    "decision": "User approved (16/12) using existing/internet images for HAND labelling. 399 images imported into data/train_pool/train (origin external, license MIT) for hand-drawn boxes; the dataset labels are not used. Train only, never test.",
+    "command": "scripts/train_pool.py import-external --license MIT --source-url https://www.kaggle.com/datasets/sumn2u/garbage-classification-v2 --session \"GD <class>\"",
+    "sample": "original/ images with short side >= 300 px, evenly spaced by file name: plastic 120, paper 70, trash 70, cardboard 60 (1 dropped as near-duplicate of a locked/demo image), metal 50, glass 30; battery/biological/clothes/shoes not used",
+    "risks": [
+      "mostly web/studio photos on plain backgrounds (see unverified H1 in docs/HUONG_PHAT_TRIEN.md)",
+      "\"trash\" contains masks and non-waste objects: labellers leave those images unlabelled (unlabelled images are not trained on)"
+    ]
+  }
 }

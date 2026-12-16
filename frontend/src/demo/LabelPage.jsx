@@ -46,7 +46,9 @@ export default function LabelPage() {
       api('/api/label/sets').then((s) => setSets(s.sets)).catch(() => {}); setDirty(false); setMsg({ text: `Đã lưu ${r.boxes} box.`, bad: false });
       setList((l) => ({ ...l, images: l.images.map((i) => (i.name === current ? { ...i, labeled: true, boxes: r.boxes } : i)) }));
       if (next) {
-        const rest = list.images.filter((i) => i.name !== current && !i.labeled);
+        // next unlabeled image AFTER this one (wrapping), so labellers who start at different numbers don't collide
+        const at = list.images.findIndex((i) => i.name === current);
+        const rest = [...list.images.slice(at + 1), ...list.images.slice(0, at)].filter((i) => !i.labeled);
         if (rest.length) { setDirty(false); setTimeout(() => open(rest[0].name)); }
       }
     } catch (e) { setMsg({ text: e.message, bad: true }); }

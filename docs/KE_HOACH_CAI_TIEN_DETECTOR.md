@@ -234,7 +234,8 @@ Từng lớp so với v1.0 (AP50, theo `eval/run_eval.py`):
 | `train_pool_6/train` | 240 |
 | `train_pool_7/train` | 232 |
 | `train_pool_8/train` … `train_pool_19/train` | 231, 224, 228, 225, 230, 218, 232, 217, 215, 220, 225, 223 (tổng 2.688) |
-| **Tổng** | **4.532** |
+| `train_pool_20/train` … `train_pool_46/train` | khoảng 253 mỗi tập, tổng 6.832 (Garbage v34, ảnh rác ven đường; giấy phép chưa kiểm tra theo quyết định của người dùng, xem `docs/provenance/garbage_v34_platform.json`) |
+| **Tổng** | **11.364** |
 
 Thêm 1.000 ảnh vào các tập 4–7 theo yêu cầu ngày 16/12, sau đó bỏ ảnh gần trùng giữa cả 7 tập. Đêm 16/12 thêm toàn bộ 2.956 ảnh Garbage Dataset còn dùng được vào các tập 8–19, rồi bỏ 258 ảnh gần trùng với các tập trước. **Từ 16/12 mỗi tập có 11 lớp** (ADR D18): thêm `styrofoam` (Xốp) và `medical` (Rác y tế). Với khoảng 4.000 ảnh train, mỗi lần train v7 mất ước chừng 2,5–3 giờ (v6 với 3.283 ảnh mất 125 phút).
 
@@ -245,6 +246,10 @@ Thêm 1.000 ảnh vào các tập 4–7 theo yêu cầu ngày 16/12, sau đó b�
   ```
   Ảnh nhóm tự chụp: dùng `prepare --session "<ngày nơi chụp>"`.
 - Ảnh chưa gắn nhãn không được dùng.
+
+**Train theo đợt (người dùng quyết định chiều 16/12):** thay vì chờ gắn xong hết mới train một lần, train ngay khi tập 1–19 đã gắn khoảng 80%, rồi train lại sau khi nhóm gắn tiếp từ 19h.
+- **v7a:** `waste_multisource_v7a`, gồm train của v4 và 3.739 ảnh nhóm đã gắn. Có 5.518 ảnh train, 667 ảnh val chọn checkpoint, 11 lớp. Chưa có box `styrofoam` nào do nhóm gắn và chưa có box `medical` nào; 37 box xốp đến từ TACO. Run: `yolo26n_v7a_960`, bắt đầu 16:16.
+- **Đợt sau:** dựng với `--out data/processed/waste_multisource_v7b`, train run `yolo26n_v7b_960`. Mỗi đợt ghi vào `docs/TRAINING_LOG.md`, đánh giá theo D15 và so với v1.0. Chỉ đổi model demo khi người dùng duyệt.
 
 **Dựng dữ liệu v7** (ADR D15): `scripts/build_waste_multisource_v7.py`.
 - Dữ liệu gồm train của v4 và mọi ảnh đã gắn nhãn trong `train_pool*`. Không dùng Drinking Waste, không nhân đôi TACO.

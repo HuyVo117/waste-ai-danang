@@ -136,7 +136,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--min-labelled', type=int, default=150)
+    ap.add_argument('--out', type=Path, default=OUT, help='fresh folder per build, e.g. data/processed/waste_multisource_v7b')
     args = ap.parse_args(argv)
+    out = args.out if args.out.is_absolute() else ROOT / args.out
     pool, counts = pool_rows()
     print(json.dumps(dict(counts), ensure_ascii=False))
     if args.dry_run:
@@ -144,7 +146,7 @@ def main(argv=None) -> int:
         return 0
     if len(pool) < args.min_labelled:
         raise SystemExit(f'Mới có {len(pool)} ảnh đã gắn nhãn, cần ít nhất {args.min_labelled} (ADR D15)')
-    if OUT.exists():
+    if out.exists():
         raise SystemExit('Use a fresh dataset version')
     rows = v4_rows() + pool
     split_groups(rows, random.Random(42))
@@ -159,8 +161,8 @@ def main(argv=None) -> int:
                 counts[f"{r['source']}:dropped_locked_or_demo"] += 1
                 continue
         stem = f"{r['source']}_{r['src_image'].stem}" if r['source'].startswith('train_pool') else r['src_image'].stem
-        img = OUT / 'images' / r['split'] / f"{stem}{r['src_image'].suffix}"
-        lab = OUT / 'labels' / r['split'] / f'{stem}.txt'
+        img = out / 'images' / r['split'] / f"{stem}{r['src_image'].suffix}"
+        lab = out / 'labels' / r['split'] / f'{stem}.txt'
         img.parent.mkdir(parents=True, exist_ok=True)
         lab.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(r['src_image'], img)
@@ -168,17 +170,17 @@ def main(argv=None) -> int:
         lab.write_text(text, encoding='utf-8')
         counts['taco_foam_to_styrofoam'] += n
         manifest.append({'split': r['split'], 'source': r['source'], 'origin': r['origin'], 'license': r['license'],
-                         'group': r['group'], 'image_file': img.relative_to(OUT).as_posix(),
-                         'label_file': lab.relative_to(OUT).as_posix(), 'sha256': sha})
+                         'group': r['group'], 'image_file': img.relative_to(out).as_posix(),
+                         'label_file': lab.relative_to(out).as_posix(), 'sha256': sha})
         counts[f"{r['source']}:{r['split']}"] += 1
-    (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
+    (out / 'manifest.json').write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
     audit = {'image_counts': dict(Counter(m['split'] for m in manifest)), 'build_counts': dict(counts),
              'limitations': ['selection val = 10% of groups per source; report only on the locked sets',
                              'train_pool images labelled by hand by the group; outside images (e.g. Garbage Dataset, '
                              'MIT) are mostly web/studio photos on plain backgrounds',
                              'no own-photo test set unless closeup_team_v1 exists (ADR D15)']}
-    (OUT / 'audit.json').write_text(json.dumps(audit, indent=1, ensure_ascii=False))
-    (OUT / 'dataset.yaml').write_text('\n'.join([f'path: "{OUT.as_posix()}"', 'train: images/train', 'val: images/val',
+    (out / 'audit.json').write_text(json.dumps(audit, indent=1, ensure_ascii=False))
+    (out / 'dataset.yaml').write_text('\n'.join([f'path: "{out.as_posix()}"', 'train: images/train', 'val: images/val',
                                                  'test: images/val', 'names:'] +
                                                 [f'  {i}: {n}' for i, n in enumerate(NAMES)]) + '\n')
     print(json.dumps(audit, indent=1, ensure_ascii=False))

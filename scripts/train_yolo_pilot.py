@@ -11,6 +11,8 @@ import platform
 import subprocess
 import time
 
+import yaml
+
 
 ROOT = Path(__file__).resolve().parents[1]
 os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "logs/ultralytics_config"))
@@ -73,12 +75,13 @@ def main():
     refuse_evaluation_sets(dataset, manifest)
     if not torch.cuda.is_available():
         raise SystemExit("CUDA unavailable; pilot will not silently switch to CPU")
+    nc = len(yaml.safe_load(data_path.read_text(encoding="utf-8"))["names"])
     for item in manifest:
         if sha256(dataset / item["image_file"]) != item["sha256"]:
             raise SystemExit(f"Image changed since audit: {item['image_file']}")
         for line in (dataset / item["label_file"]).read_text().splitlines():
             values = line.split()
-            if len(values) != 5 or not 0 <= int(values[0]) < 9 or any(not 0 <= float(v) <= 1 for v in values[1:]):
+            if len(values) != 5 or not 0 <= int(values[0]) < nc or any(not 0 <= float(v) <= 1 for v in values[1:]):
                 raise SystemExit(f"Invalid YOLO label: {item['label_file']}")
     run_dir = ROOT / "runs/waste_pilot" / args.name
     last = run_dir / "weights/last.pt"

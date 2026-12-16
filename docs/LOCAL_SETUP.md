@@ -18,7 +18,7 @@ backend/.venv-linux/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 
 npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173
 ```
 
-- Weights không nằm trong Git. Bản chuẩn ở `models/registry/<task>/<version>/` (kèm `sha256.txt`); backend đọc `runs/waste_pilot/yolo26n_multisource30_v1` và `runs/battery_screen/yolo26n_cls_multisource_v2` (cùng hash). Backup: `scripts/backup_artifacts.sh <đích>`.
+- Weights không nằm trong Git. Bản chuẩn ở `models/registry/<task>/<version>/` (kèm `sha256.txt`); backend đọc `runs/waste_pilot/yolo26n_v4_960` (từ 16/12, ADR D16; trước đó `yolo26n_multisource30_v1`) và `runs/battery_screen/yolo26n_cls_multisource_v2` (cùng hash). Backup: `scripts/backup_artifacts.sh <đích>`.
 - Đánh giá model: `backend/.venv-linux/bin/python eval/run_eval.py run --model models/registry/detector/v1.0 --lock eval/locks/<tập>.lock`.
 - Khóa API (vd. `ROBOFLOW_API_KEY`) để trong `.env` ở gốc repo (đã ignore); không in, không commit.
 
@@ -158,7 +158,7 @@ Backend đã có `POST /api/yolo/detect` (multipart `file`) và
 Swagger ở cổng 8000 hiển thị schema `DetectionResponse` và các lỗi có code.
 Frontend chưa đổi sang endpoint này.
 
-Mặc định dùng run có sẵn `runs/waste_pilot/yolo26n_multisource30_v1`, manifest
+Mặc định dùng run có sẵn `runs/waste_pilot/yolo26n_v4_960` (ADR D16), manifest
 mapping/hash tại `backend/app/yolo_detector_manifest.json`; không cần dataset
 để inference, không tự download. Backend hiện đã có Ultralytics 8.4.208.
 `YOLO_DETECTOR_RUN` chỉ đổi nơi chứa bản sao cùng artifact đã pin hash;

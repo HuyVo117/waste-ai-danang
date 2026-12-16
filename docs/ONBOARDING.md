@@ -29,7 +29,7 @@ Repo là public. Vì vậy weights, dữ liệu và database không bao giờ đ
 
 | Thư mục | Nội dung | Dung lượng | Cần cho |
 |---|---|---:|---|
-| `runs/waste_pilot/yolo26n_multisource30_v1/` | detector đang dùng (`weights/best.pt`) | 5 MB | phân tích ảnh |
+| `runs/waste_pilot/yolo26n_v4_960/` | detector đang dùng từ 16/12 (`weights/best.pt`, 960 px; ADR D16). Bản cũ v1.0: `runs/waste_pilot/yolo26n_multisource30_v1/` | 5 MB | phân tích ảnh |
 | `runs/battery_screen/yolo26n_cls_multisource_v2/` | classifier pin v2 | 3 MB | cảnh báo pin |
 | `models/registry/` | bản chuẩn của hai model trên, kèm `sha256.txt` | 8 MB | đánh giá (`eval/run_eval.py`) |
 | `data/teacher_student/teacher_artifacts/grounding_dino_tiny/` | Grounding DINO tiny | 659 MB | gợi ý đồ cồng kềnh, Teacher |

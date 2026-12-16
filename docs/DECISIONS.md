@@ -222,7 +222,7 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
   - khóa trước khi train.
 - **Cấu hình giống hệt v4_960:** YOLO26n pretrained COCO, 960 px, seed 42. Chỉ khác ảnh nhóm và cách chia tập chọn checkpoint.
 - **Trước khi train:** đo v1.0 và v4_960 trên `closeup_team_v1`.
-- **Điều kiện thay**, so với model demo tại thời điểm đó:
+- **Điều kiện thay**, so với **v4_960** (model demo từ 16/12, ADR D16). v7 khác v4_960 đúng một yếu tố là ảnh nhóm:
   1. smoke không thấp hơn quá 0,02;
   2. lề đường và `closeup_team_v1` phải cao hơn;
   3. `closeup_test_v1` chỉ để tham khảo;
@@ -231,4 +231,49 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
   6. `pytest --run-model-tests` đạt.
 - **Báo kèm:**
   - CI95 và bảng từng lớp;
-  - mức chênh giữa v7 và v4_960, tức ảnh hưởng của ảnh nhóm.
+  - mức chênh giữa v7 và v4_960, tức ảnh hưởng của ảnh nhóm;
+  - đo theo thùng như ADR D16 (12 ảnh demo và cận cảnh); v7 không được chỉ sai thùng nhiều hơn v4_960.
+
+### D16: Đổi model demo sang v4_960 (16/12/2026)
+
+- **Quyết định:** người dùng duyệt đổi detector demo từ v1.0 (`yolo26n_multisource30_v1`, 640 px) sang `yolo26n_v4_960` (YOLO26n, 960 px, SHA-256 `5f206528…52af`). Lý do: v4_960 đạt cả 4 điều kiện viết từ trước (mục 6 kế hoạch; số đo ở mục 12). Giữ v1.0 lúc này là đổi luật sau khi đã thấy kết quả. Lưu ý từ ADR D14: v4_960 được chọn sau khi đã thấy điểm.
+- **Kiểm tra thêm trước khi đổi: đo theo thùng.** Theo luật Việt Nam (Đà Nẵng, mặc định của demo):
+  - Các cặp hay bị nhầm nằm cùng thùng. `can` và `bottle_jar` cùng thùng `recyclable` (kim loại, nhựa). `carton` và `bag_film_wrapper` cùng `recyclable` khi sạch, và cùng chuyển sang `other` khi dính thức ăn.
+  - **Điều kiện đổi:** v4_960 không được chỉ sai thùng nhiều hơn v1.0 quá 1 ảnh demo. Đạt: cả hai đều 0.
+  - Với tờ hướng dẫn Nhật (Nagasaki, Yokkaichi, ADR D8), các nhóm này thuộc mục khác nhau, nhưng phần lớn ở trạng thái CONFIRM (hỏi người dùng). Chưa đo theo thùng cho hai thành phố này.
+
+| Đo theo thùng (Đà Nẵng) | v1.0 | v4_960 |
+|---|---|---|
+| 12 ảnh demo qua `/api/decision/analyze`: đúng thùng / sai thùng / không chỉ thùng | 8 / 0 / 4 | 5 / 0 / 7 |
+| Cận cảnh, 182 vật (box khớp IoU ≥ 0,5): đúng thùng / sai thùng / REVIEW / bỏ sót | 98 / 0 / 56 / 28 | 87 / 0 / 59 / 36 |
+| Ảnh demo có nhãn đúng (qua backend) | 11/12 | 10/12 |
+| smoke / lề đường / cận cảnh mAP50 | 0,264 / 0,119 / 0,733 | 0,245 / 0,280 / 0,781 |
+| CPU trung vị | 23 ms | 44 ms |
+
+  Cách tính:
+  - "Đúng thùng" tính khi Decision Engine chỉ đúng thùng, giả định người dùng trả lời CONFIRM là vật sạch.
+  - REVIEW (độ tin cậy dưới 0,50, `other_litter`, box quá nhỏ) không chỉ thùng: hệ thống báo cần người kiểm tra, không tính là sai thùng.
+  - Ảnh 10 (khay xốp) đúng là thùng `other`; ảnh 11 (vòng nhựa) đúng là `recyclable`. Cả hai được model nhận là `other_litter`, nên với cả hai model đều thành REVIEW.
+- **Cái giá phải chấp nhận:** v4_960 không chỉ sai thùng nhiều hơn, nhưng **chỉ ra thùng ít hơn** vì độ tin cậy thấp hơn. Trên ảnh demo, 06 (hộp giấy), 07 và 08 (túi) chỉ đạt 0,26–0,38, dưới ngưỡng 0,50, nên thành REVIEW. Trên tập cận cảnh, số vật được chỉ đúng thùng giảm từ 98 xuống 87, số bị bỏ sót tăng từ 28 lên 36.
+- **Cách đọc số liệu:**
+  - Chỉ lề đường tăng rõ: CI95 tách hẳn (0,093–0,184 so với 0,229–0,424).
+  - smoke và cận cảnh có CI95 chồng nhau, nên chỉ kết luận được là "không kém đi".
+- **Lỗi đã biết của model demo v4_960:**
+  - ảnh 06: hộp giấy đựng nước bị nhận là túi (`bag_film_wrapper`, 0,36);
+  - ảnh 14: cốc không được phát hiện;
+  - tập cận cảnh: gọi chai là lon 13/142 lần (v1.0: 7/142). Cùng thùng ở Đà Nẵng, nên không sai thùng.
+- **Các bước đã làm** (mục 7 kế hoạch):
+  1. tạo `models/registry/detector/v2.0` (`best.pt`, `pilot_summary.json`, `environment.txt`, `results.csv`, manifest, `sha256.txt`; hash đã kiểm);
+  2. sửa `backend/app/yolo_detector_manifest.json` (model_id, hash, imgsz 960, dataset hash) và `DEFAULT_RUN` trong `backend/app/yolo_detector.py`;
+  3. `pytest --run-model-tests`: 248 đạt, 20 bỏ qua (test MobileNet cũ thiếu checkpoint), 7 test model đạt;
+  4. khởi động lại `demo-server`. `/api/yolo/capabilities` báo `yolo26n_v4_960@5f2065287cd0`, artifact đã xác minh. 12 ảnh demo qua server đang chạy cho 10/12 nhãn đúng. Phiên làm việc không có công cụ điều khiển trình duyệt, nên bước kiểm tra trên trình duyệt chưa làm bằng tay.
+- **Quay lại v1.0:**
+  ```
+  git checkout fdde809 -- backend/app/yolo_detector_manifest.json backend/app/yolo_detector.py
+  systemctl --user restart demo-server
+  ```
+  Hoặc chép `models/registry/detector/v1.0/yolo_detector_manifest.json` đè lên manifest và đặt lại `DEFAULT_RUN = ROOT / 'runs/waste_pilot/yolo26n_multisource30_v1'`. Weights v1.0 vẫn nằm nguyên ở `runs/` và `models/registry/detector/v1.0`.
+- **Chưa đổi:**
+  - `demo_set/replay/*.json` vẫn là kết quả ghi bằng v1.0;
+  - comment "Current detector" trong `configs/decision_engine_v1.yaml` chưa sửa, vì không sửa Decision Engine (hash cấu hình).
+  - Bộ artifact gửi cho bạn trong nhóm (`dev_artifacts_v0.1.0`) chưa có v4_960.

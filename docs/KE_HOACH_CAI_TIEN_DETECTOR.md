@@ -106,6 +106,13 @@ Không đạt thì giữ model demo hiện tại. Kết quả vẫn ghi vào nh�
 
 ## 9. Dùng cho báo cáo
 
+- **Lỗi đã biết của model demo** v4_960 (ADR D16), cần ghi trong phần hạn chế:
+  - ảnh demo 06: hộp giấy đựng nước bị nhận là túi;
+  - ảnh demo 14: cốc không được phát hiện;
+  - tập cận cảnh: gọi chai là lon 13/142 lần (v1.0: 7/142). Cùng thùng ở Đà Nẵng nên không làm sai thùng;
+  - độ tin cậy thấp hơn v1.0, nên chỉ ra thùng ít hơn (ảnh demo 5/12 so với 8/12; cận cảnh 87 so với 98 trên 182 vật), dù không chỉ sai thùng lần nào (0 ở cả hai model).
+- **Số liệu chỉ kết luận được tới đâu:** chỉ tăng ở lề đường là chắc chắn (CI95 tách hẳn). smoke và cận cảnh có CI95 chồng nhau, nên chỉ nói được là "không kém đi".
+
 - Chương Thực nghiệm: bảng ở `docs/TRAINING_LOG.md` cùng `eval/training_runs.csv` để vẽ biểu đồ.
 - Hai bài học nên viết:
   - **Chỉ số trên một tập đánh giá không đủ:** v5b có mAP cao nhất nhưng hỏng trên ảnh chụp cận.
@@ -197,4 +204,4 @@ Từng lớp so với v1.0 (AP50, theo `eval/run_eval.py`):
 - **Lề đường:** tăng ở mọi lớp có đối tượng; bag 0,303 → 0,586.
 - **Cận cảnh:** chai 0,787 → 0,802, lon 0,679 → 0,760. Nhưng v4_960 hay gọi chai là lon hơn (precision lớp lon 0,604 → 0,484).
 
-**Đánh giá:** v4_960 đạt cả 4 điều kiện của mục 6 khi đã đo đủ. Điểm yếu: smoke sát ngưỡng, các lớp nhỏ (nắp, cốc, túi) kém hơn trên smoke, và đúng 10/12 ảnh demo. **Model demo vẫn là v1.0 cho tới khi người dùng duyệt.**
+**Đánh giá:** v4_960 đạt cả 4 điều kiện của mục 6 khi đã đo đủ. Điểm yếu: smoke sát ngưỡng, các lớp nhỏ (nắp, cốc, túi) kém hơn trên smoke, và đúng 10/12 ảnh demo. **Đã đổi model demo sang v4_960 ngày 16/12 sau khi người dùng duyệt và kiểm tra theo thùng (ADR D16).**

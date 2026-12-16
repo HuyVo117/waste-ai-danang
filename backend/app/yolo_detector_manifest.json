@@ -1,13 +1,13 @@
 {
   "manifest_version": 1,
-  "model_id": "yolo26n_multisource30_v1",
+  "model_id": "yolo26n_v4_960",
   "architecture": "YOLO26n",
   "task": "detect",
   "taxonomy": "object_groups",
-  "checkpoint_sha256": "dc8f481be1668c960b78264db70c5f48c44d42b8fcb2fab93d23625532225efc",
-  "summary_sha256": "4b8aa49fcc845ce6432a1b188b7c767ee99e3daaf81d84c2ad3f053f5c556b9e",
+  "checkpoint_sha256": "5f2065287cd06e001fd00a52e7fee0b5642aace839a06eeb60ffc69bad3852af",
+  "summary_sha256": "a3e831964be6ef28a30fcc1abbf980efe5819c6e9a63a001c09b850b7bf6d821",
   "training_ultralytics_version": "8.4.208",
-  "imgsz": 640,
+  "imgsz": 960,
   "class_mapping": [
     {
       "class_id": 0,
@@ -55,14 +55,14 @@
       "label_vi": "Vật thể rác khác"
     }
   ],
-  "dataset_yaml_sha256": "88e85848e96436000aa5d2a6c62b6d23b8210db7102c2415575366a47ca52a1a",
+  "dataset_yaml_sha256": "df744c2aa359f10f4a641cd2b00dde172b630384a8ae00f2209e803cda253142",
   "mapping_verified_from": [
     "checkpoint.names and detection head nc",
     "pilot_summary.json per_class",
     "dataset.yaml names (hash matched training summary)",
     "scripts/prepare_taco_pilot.py CLASSES"
   ],
-  "verified_on": "2026-11-10",
+  "verified_on": "2026-12-16",
   "experimental": true,
   "production_ready": false
 }

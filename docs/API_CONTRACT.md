@@ -63,7 +63,8 @@ cho thử inference. Máy thiếu artifact sẽ trả 503, không tự tải mod
 `/api/predict`, `/api/detect` hoặc `/api/safety/scan`. `GET /api/yolo/capabilities`
 trả capability chi tiết, model identity/mapping và ngưỡng hiện tại.
 
-Artifact mặc định: `runs/waste_pilot/yolo26n_multisource30_v1/weights/best.pt`
+Artifact mặc định (từ 16/12/2026, ADR D16): `runs/waste_pilot/yolo26n_v4_960/weights/best.pt`
+(bản lưu: `models/registry/detector/v2.0`; model cũ v1.0 `yolo26n_multisource30_v1` ở `models/registry/detector/v1.0`)
 và `pilot_summary.json`; manifest đi kèm code:
 `backend/app/yolo_detector_manifest.json`. Không cần dataset để phục vụ inference.
 `YOLO_DETECTOR_RUN` cho phép đổi thư mục chứa **bản sao cùng artifact đã xác minh**;
@@ -84,8 +85,8 @@ khớp hash training và taxonomy script. Không suy ra từ bảy nhãn vật l
 | 7 | cigarette |
 | 8 | other_litter |
 
-Model: YOLO26n, task detect, run version `yolo26n_multisource30_v1`, weights SHA-256
-`dc8f481be1668c960b78264db70c5f48c44d42b8fcb2fab93d23625532225efc`.
+Model: YOLO26n, task detect, run version `yolo26n_v4_960`, weights SHA-256
+`5f2065287cd06e001fd00a52e7fee0b5642aace839a06eeb60ffc69bad3852af`.
 Checkpoint và runtime Ultralytics đã xác minh là **8.4.208**; khác phiên bản runtime
 thì báo unavailable, không tự cài lại. Run metadata cũng được pin hash trong manifest.
 Khi nạp thật còn kiểm task/names/head/version; không chỉ dựa vào report JSON.
@@ -121,7 +122,7 @@ Cấu hình môi trường (không override bằng input của người upload):
 - Phải hữu hạn và `0 < confidence <= uncertainty <= 1`. Cấu hình sai báo 503
   `invalid_configuration`, không âm thầm dùng lại default. Các ngưỡng là lựa chọn
   kỹ thuật thử nghiệm, chưa hiệu chỉnh/xác nhận trên dữ liệu Đà Nẵng.
-- Input size 640 theo run; CPU, max_det=100; không train/download khi inference.
+- Input size 960 theo run (manifest `imgsz`); CPU, max_det=100; không train/download khi inference.
 
 Trạng thái YOLO: unavailable, invalid_artifact, invalid_configuration,
 experimental_not_loaded, experimental_loaded, load_failed, inference_error.

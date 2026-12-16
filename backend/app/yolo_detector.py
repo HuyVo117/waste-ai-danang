@@ -14,7 +14,7 @@ from typing import Literal, Optional
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_RUN = ROOT / 'runs/waste_pilot/yolo26n_v4_960'
+DEFAULT_RUN = ROOT / 'runs/waste_pilot/yolo26n_multisource30_v1'
 ARCHITECTURES = {'YOLO26n': 'yolo26n.pt', 'YOLO26s': 'yolo26s.pt'}   # manifest architecture -> pretrained file the run started from
 MANIFEST_PATH = Path(__file__).with_name('yolo_detector_manifest.json')
 MAX_DETECTIONS = 100

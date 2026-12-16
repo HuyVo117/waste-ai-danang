@@ -8,9 +8,9 @@ ngưỡng 0,25; khoảng trong ngoặc là CI95 bootstrap. Ô trống: chưa đo
 
 | Lần train | Ngày | Model | Ảnh | Epoch (chạy/đặt) | Ảnh train | Phút | mAP50 Val đã khóa (267 ảnh, 75% băng chuyền) | mAP50 Lề đường (122 ảnh) | mAP50 Chụp cận (160 ảnh, chai và lon) | Recall vật nhỏ lề đường | ms/ảnh | 12 ảnh demo | Demo |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `yolo26n_multisource30_v1` | 10/11/2026 | yolo26n | 640 | 30/30 | 1655 | 23 | 0.264 [0.209–0.348] | 0.119 [0.093–0.184] | 0.733 [0.669–0.805] | 0.043 | 6.6 | 11/12 |  |
+| `yolo26n_multisource30_v1` | 10/11/2026 | yolo26n | 640 | 30/30 | 1655 | 23 | 0.264 [0.209–0.348] | 0.119 [0.093–0.184] | 0.733 [0.669–0.805] | 0.043 | 6.6 | 11/12 | đang chạy |
 | `yolo26n_v4_640` | 12/12/2026 | yolo26n | 640 | 28/30 | 2451 | 17 | 0.221 [0.181–0.288] | 0.271 [0.184–0.443] |  | 0.333 | 6.4 | 7/12 |  |
-| `yolo26n_v4_960` | 12/12/2026 | yolo26n | 960 | 30/30 | 2451 | 36 | 0.245 [0.199–0.327] | 0.280 [0.229–0.424] | 0.781 [0.719–0.845] | 0.406 | 7.3 | 10/12 | đang chạy |
+| `yolo26n_v4_960` | 12/12/2026 | yolo26n | 960 | 30/30 | 2451 | 36 | 0.245 [0.199–0.327] | 0.280 [0.229–0.424] | 0.781 [0.719–0.845] | 0.406 | 7.3 | 10/12 |  |
 | `yolo26n_v5a_960_e80` | 14/12/2026 | yolo26n | 960 | 67/80 | 2451 | 81 | 0.270 [0.222–0.355] | 0.280 [0.243–0.388] | 0.614 [0.543–0.697] | 0.449 | 7.3 | 9/12 |  |
 | `yolo26s_v5b_960_e60` | 14/12/2026 | yolo26s | 960 | 39/60 | 2451 | 73 | 0.295 [0.247–0.375] | 0.351 [0.240–0.527] | 0.519 [0.473–0.595] | 0.435 | 7.9 | 3/12 |  |
 | `yolo26n_v6_960` | 16/12/2026 | yolo26n | 960 | 80/80 | 3283 | 125 | 0.179 [0.157–0.238] | 0.271 [0.234–0.369] | 0.993 [0.989–0.995] | 0.464 | 6.9 | 9/12 |  |
@@ -19,7 +19,7 @@ ngưỡng 0,25; khoảng trong ngoặc là CI95 bootstrap. Ô trống: chưa đo
 
 - `yolo26n_multisource30_v1`: Model demo gốc. 1.655 ảnh train: WaRP (băng chuyền) 1.000, TACO 600, ảnh đường phố không rác 55.
 - `yolo26n_v4_640`: v4: bỏ 291 ảnh TACO thiếu giấy phép, thêm 1.087 ảnh pLitterStreet (lề đường Đông Nam Á).
-- `yolo26n_v4_960`: Như v4-640, ảnh 960 px để thấy vật nhỏ. Ứng viên dự phòng, chọn sau khi đã thấy điểm; checkpoint chọn trên smoke, epoch 29/30 (ADR D14). Đo 16/12: đạt 4 điều kiện mục 6 (CPU 44 ms, pytest --run-model-tests đạt, 10/12 ảnh demo qua backend). Thành model demo ngày 16/12 (ADR D16); lỗi đã biết: ảnh 06 hộp giấy → túi, ảnh 14 cốc không thấy, cận cảnh gọi chai là lon 13/142.
+- `yolo26n_v4_960`: Như v4-640, ảnh 960 px để thấy vật nhỏ. Ứng viên dự phòng, chọn sau khi đã thấy điểm; checkpoint chọn trên smoke, epoch 29/30 (ADR D14). Đo 16/12: đạt 4 điều kiện mục 6 (CPU 44 ms, pytest --run-model-tests đạt, 10/12 ảnh demo qua backend). Đổi làm model demo rồi quay về v1.0 cùng ngày 16/12 (ADR D16, D17): không chỉ sai thùng lần nào, nhưng chỉ đúng thùng ít hơn trên ảnh chụp cận (12 ảnh demo 5 so với 8; cận cảnh 87 so với 98 trên 182 vật). Lề đường tốt hơn hẳn (37 so với 5 vật đúng thùng).
 - `yolo26n_v5a_960_e80`: Như v4-960, đặt 80 epoch, dừng sớm ở 67 (v4 chạy hết 30 epoch mà điểm còn tăng).
 - `yolo26s_v5b_960_e60`: Như v4-960, model lớn hơn (YOLO26s), đặt 60 epoch, dừng sớm ở 39 (tốt nhất epoch 19). Bị ngắt 2 lần (epoch 14, 29) và chạy tiếp bằng --resume. KHÔNG dùng: trên 12 ảnh demo chụp cận chỉ nhận đúng 3/12 (model cũ 11/12, v5a 9/12): overfit, mất khả năng nhận vật chụp gần; hai tập đã khóa không có ảnh cận nên không thấy lỗi này.
 - `yolo26n_v6_960`: Kế hoạch docs/KE_HOACH_CAI_TIEN_DETECTOR.md: tập v5 = v4 + 800 ảnh Drinking Waste (chai, lon chụp gần, CC0) + nhân đôi TACO; chọn checkpoint trên 10% cắt từ train, không còn dùng tập val đã khóa. KHÔNG triển khai (trượt tiêu chí mục 6): smoke 0.179 (thấp hơn model demo 0.085), 12 ảnh demo 9/12 (cần ≥10; sai nắp chai, vòng nhựa, cốc). Lưu ý: cận cảnh 0.993 bị thổi phồng vì cùng nguồn Drinking Waste với train (khác vật, cùng cách chụp); smoke của mọi run trước đều có lợi vì tập đó từng dùng để chọn checkpoint, v6 là run duy nhất được chấm smoke công bằng.

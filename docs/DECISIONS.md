@@ -204,7 +204,7 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
 - Checkpoint của v4_960 được chọn trên chính `smoke_v3_val` (epoch 29/30). Số smoke của nó (0,245) vì vậy hơi lạc quan. `last.pt` (epoch 30) cho 0,240 theo ultralytics val, nên mức lạc quan này nhỏ.
 - `closeup_test_v1` là tập **ngoài nguồn** với v4_960 vì train v4 không có Drinking Waste. Mức cận cảnh 0,781 so với 0,733 của v1.0 vì vậy là bằng chứng thật, nhưng chỉ cho chai và lon, và CI95 hai bên chồng nhau.
 - Số đo đầy đủ ở mục 12 của `docs/KE_HOACH_CAI_TIEN_DETECTOR.md`: đạt cả 4 điều kiện của mục 6.
-- Đổi model demo chỉ khi người dùng duyệt, theo mục 7 của kế hoạch. Thứ tự dự phòng: v7 → v4_960 → v1.0.
+- Đổi model demo chỉ khi người dùng duyệt, theo mục 7 của kế hoạch. Thứ tự dự phòng lúc này là v7 → v4_960 → v1.0. Đã thay ở D17: v7 → v1.0.
 
 ### D15: Điều kiện thay model demo cho v7, ghi trước khi train (16/12/2026)
 
@@ -222,17 +222,19 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
   - khóa trước khi train.
 - **Cấu hình giống hệt v4_960:** YOLO26n pretrained COCO, 960 px, seed 42. Chỉ khác ảnh nhóm và cách chia tập chọn checkpoint.
 - **Trước khi train:** đo v1.0 và v4_960 trên `closeup_team_v1`.
-- **Điều kiện thay**, so với **v4_960** (model demo từ 16/12, ADR D16). v7 khác v4_960 đúng một yếu tố là ảnh nhóm:
+- **Điều kiện thay**, so với **v1.0** (model demo; sửa ngày 16/12 sau D17. Bản trước so với v4_960):
   1. smoke không thấp hơn quá 0,02;
   2. lề đường và `closeup_team_v1` phải cao hơn;
   3. `closeup_test_v1` chỉ để tham khảo;
   4. ảnh demo đúng ít nhất 10/12;
   5. CPU trung vị dưới 100 ms;
-  6. `pytest --run-model-tests` đạt.
+  6. `pytest --run-model-tests` đạt;
+  7. đo theo thùng (Đà Nẵng, cách đo của D16/D17): **không có vật nào bị chỉ sai thùng**;
+  8. số lần chỉ đúng thùng trên 12 ảnh demo và trên tập cận cảnh (`closeup_test_v1`, cùng cách ghép box) **không thấp hơn v1.0** (8/12 và 98/182).
 - **Báo kèm:**
   - CI95 và bảng từng lớp;
-  - mức chênh giữa v7 và v4_960, tức ảnh hưởng của ảnh nhóm;
-  - đo theo thùng như ADR D16 (12 ảnh demo và cận cảnh); v7 không được chỉ sai thùng nhiều hơn v4_960.
+  - mức chênh giữa v7 và v4_960, tức ảnh hưởng của ảnh nhóm (hai run chỉ khác nhau ở ảnh nhóm);
+  - kết quả thùng trên tập lề đường, chỉ để ghi lại.
 
 ### D16: Đổi model demo sang v4_960 (16/12/2026)
 
@@ -277,3 +279,39 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
   - `demo_set/replay/*.json` vẫn là kết quả ghi bằng v1.0;
   - comment "Current detector" trong `configs/decision_engine_v1.yaml` chưa sửa, vì không sửa Decision Engine (hash cấu hình).
   - Bộ artifact gửi cho bạn trong nhóm (`dev_artifacts_v0.1.0`) chưa có v4_960.
+
+### D17: Quay model demo về v1.0 (16/12/2026)
+
+- **Quyết định:** người dùng yêu cầu quay detector demo về v1.0 (`yolo26n_multisource30_v1`, 640 px). Lệnh đã chạy:
+  ```
+  git checkout fdde809 -- backend/app/yolo_detector_manifest.json backend/app/yolo_detector.py
+  systemctl --user restart demo-server
+  ```
+  Registry `models/registry/detector/v2.0` (v4_960) được giữ nguyên, không xoá.
+- **Lý do:** v4_960 cho kết quả thùng kém hơn trên ảnh chụp cận, vốn là cách người dùng thật chụp:
+  - 12 ảnh demo: số ảnh đúng thùng giảm từ 8 xuống 5;
+  - tập cận cảnh: số vật đúng thùng giảm từ 98 xuống 87 trên 182 vật, số vật bỏ sót tăng từ 28 lên 36.
+- **Thiếu sót của điều kiện cũ:**
+  - Điều kiện đổi ở D16 chỉ kiểm tra *sai thùng* (cả hai model đều 0), không kiểm tra *số lần chỉ đúng thùng*.
+  - Một model chỉ ra thùng ít hơn vẫn qua được điều kiện đó, dù người dùng nhận được ít câu trả lời hữu ích hơn.
+  - Điều kiện cho v7 (D15) đã bổ sung phần này.
+- **Không chỉnh ngưỡng tin cậy** (0,50 của Decision Engine) để bù cho v4_960: không có tập sạch để chọn ngưỡng. Các tập đã khóa chỉ dùng để báo cáo; chọn ngưỡng trên chúng là dùng tập test để chỉnh model.
+- **Kiểm tra sau khi quay về:**
+  - `/api/yolo/capabilities` báo `yolo26n_multisource30_v1@dc8f481be166`, artifact đã xác minh;
+  - `pytest --run-model-tests`: 248 đạt, 20 bỏ qua (test MobileNet cũ thiếu checkpoint), 7 test model đạt;
+  - 12 ảnh demo qua server đang chạy (`/api/decision/analyze`, Đà Nẵng): 8 đúng thùng / 0 sai thùng / 4 không ra thùng, khớp với lần đo trước.
+- **Đo thêm theo thùng, chỉ ghi lại, không dùng để quyết định** (`scripts/diag_bins_lockset.py`):
+
+| 182 vật có thùng đúng xác định | Đúng thùng | Sai thùng | REVIEW | Bỏ sót | Báo nhầm vẫn ra thùng* |
+|---|---|---|---|---|---|
+| Lề đường, v1.0 | 5 | 0 | 43 | 134 | 7 |
+| Lề đường, v4_960 | 37 | 0 | 72 | 73 | 6 |
+| Cận cảnh, v1.0 | 98 | 0 | 56 | 28 | 14 |
+| Cận cảnh, v4_960 | 87 | 0 | 59 | 36 | 16 |
+
+  \* Box không khớp vật nào trong nhãn nhưng vẫn được chỉ thùng.
+
+  Ngoài 182 vật trên, tập lề đường còn 11 vật `other_litter`. Nhóm này không có một thùng đúng duy nhất, và cả hai model đều bỏ sót cả 11.
+
+  Ở lề đường, v4_960 tốt hơn hẳn (37 so với 5). Ở ảnh chụp cận, v1.0 tốt hơn. Demo dùng ảnh chụp cận, nên giữ v1.0.
+- **Thứ tự dự phòng:** v7 (chỉ khi đạt D15) → v1.0.

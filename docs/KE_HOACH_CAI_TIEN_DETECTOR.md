@@ -102,16 +102,30 @@ Không đạt thì giữ model demo hiện tại. Kết quả vẫn ghi vào nh�
 | Phiên Claude kết thúc làm dừng train | Chạy bằng `systemd-run --user`; nếu vẫn bị dừng thì chạy tiếp bằng `--resume` |
 | Drinking Waste toàn ảnh nền trơn, model học "nền trơn = chai" | Chỉ lấy khoảng 800 ảnh; theo dõi số báo nhầm trên tập lề đường và tập val |
 | Tập chụp cận chỉ có chai và lon | Ghi rõ trong báo cáo; ảnh nhóm tự chụp (bước 8, 9) sẽ bù các nhóm còn lại |
-| Không kịp 18/12 | Thứ tự dự phòng: **v7 → v4_960 → v1.0**. v5a không còn là dự phòng vì trượt điều kiện 1: cận cảnh 0,614 < 0,733 của v1.0 (bản trước của bảng này ghi sai là v5a đạt điều kiện 1). v4_960 là ứng viên được chọn **sau khi đã thấy điểm**, xem ADR D14. |
+| Không kịp 18/12 | Thứ tự dự phòng: **v7 → v1.0** (từ ADR D17; trước đó là v7 → v4_960 → v1.0). v5a không còn là dự phòng vì trượt điều kiện 1: cận cảnh 0,614 < 0,733 của v1.0 (bản trước của bảng này ghi sai là v5a đạt điều kiện 1). v4_960 là ứng viên được chọn **sau khi đã thấy điểm**, xem ADR D14. |
 
 ## 9. Dùng cho báo cáo
 
-- **Lỗi đã biết của model demo** v4_960 (ADR D16), cần ghi trong phần hạn chế:
-  - ảnh demo 06: hộp giấy đựng nước bị nhận là túi;
-  - ảnh demo 14: cốc không được phát hiện;
-  - tập cận cảnh: gọi chai là lon 13/142 lần (v1.0: 7/142). Cùng thùng ở Đà Nẵng nên không làm sai thùng;
-  - độ tin cậy thấp hơn v1.0, nên chỉ ra thùng ít hơn (ảnh demo 5/12 so với 8/12; cận cảnh 87 so với 98 trên 182 vật), dù không chỉ sai thùng lần nào (0 ở cả hai model).
-- **Số liệu chỉ kết luận được tới đâu:** chỉ tăng ở lề đường là chắc chắn (CI95 tách hẳn). smoke và cận cảnh có CI95 chồng nhau, nên chỉ nói được là "không kém đi".
+- **Lỗi đã biết của model demo v1.0** (ADR D17), cần ghi trong phần hạn chế. Mọi số đều đã đo ở D16/D17 hoặc mục 12:
+  - ảnh demo 14: cốc bị nhận là lon (0,49, dưới ngưỡng nên thành REVIEW);
+  - ảnh demo 04: nắp chai đạt 0,56 nhưng thành REVIEW;
+  - ảnh 10, 11 (khay xốp, vòng nhựa): `other_litter`, luôn thành REVIEW;
+  - cận cảnh: chai bị gọi là lon 7/142 lần, lon bị gọi là chai 2/40 lần. Cùng thùng ở Đà Nẵng nên không sai thùng;
+  - lề đường: rất kém, mAP50 0,119, chỉ 5/182 vật được chỉ đúng thùng, 134 vật bị bỏ sót. Demo không nên dùng ảnh rác lề đường chụp xa.
+- **Bài học: model đạt điều kiện mAP nhưng kém ở kết quả thùng** (ADR D16, D17).
+  - v4_960 đạt cả 4 điều kiện viết trước (mAP trên 3 tập đã khóa, 10/12 ảnh demo, CPU, test), và không chỉ sai thùng lần nào. Nhưng độ tin cậy thấp hơn, nên Decision Engine (ngưỡng 0,50) trả REVIEW nhiều hơn, và người dùng nhận được ít câu trả lời hữu ích hơn trên ảnh chụp cận.
+  - Điều kiện chỉ kiểm tra "sai thùng" là thiếu. Phải đo cả "đúng thùng", và đo trên cùng kiểu ảnh mà người dùng sẽ chụp.
+  - Model được đổi rồi quay về trong cùng ngày.
+
+| | v1.0 | v4_960 |
+|---|---|---|
+| mAP50 smoke / lề đường / cận cảnh | 0,264 / 0,119 / 0,733 | 0,245 / 0,280 / 0,781 |
+| 4 điều kiện mAP và vận hành (mục 6) | (model gốc) | đạt cả 4 |
+| 12 ảnh demo: đúng thùng / sai thùng / không ra thùng | 8 / 0 / 4 | 5 / 0 / 7 |
+| Cận cảnh 182 vật: đúng thùng / sai / REVIEW / bỏ sót | 98 / 0 / 56 / 28 | 87 / 0 / 59 / 36 |
+| Lề đường 182 vật: đúng thùng / sai / REVIEW / bỏ sót | 5 / 0 / 43 / 134 | 37 / 0 / 72 / 73 |
+
+- **Số liệu chỉ kết luận được tới đâu:** chỉ mức tăng mAP ở lề đường là chắc chắn (CI95 tách hẳn). smoke và cận cảnh có CI95 chồng nhau. Điểm mAP và kết quả thùng có thể đi ngược nhau: v4_960 có mAP cận cảnh cao hơn nhưng chỉ đúng thùng ít hơn.
 
 - Chương Thực nghiệm: bảng ở `docs/TRAINING_LOG.md` cùng `eval/training_runs.csv` để vẽ biểu đồ.
 - Hai bài học nên viết:
@@ -204,4 +218,4 @@ Từng lớp so với v1.0 (AP50, theo `eval/run_eval.py`):
 - **Lề đường:** tăng ở mọi lớp có đối tượng; bag 0,303 → 0,586.
 - **Cận cảnh:** chai 0,787 → 0,802, lon 0,679 → 0,760. Nhưng v4_960 hay gọi chai là lon hơn (precision lớp lon 0,604 → 0,484).
 
-**Đánh giá:** v4_960 đạt cả 4 điều kiện của mục 6 khi đã đo đủ. Điểm yếu: smoke sát ngưỡng, các lớp nhỏ (nắp, cốc, túi) kém hơn trên smoke, và đúng 10/12 ảnh demo. **Đã đổi model demo sang v4_960 ngày 16/12 sau khi người dùng duyệt và kiểm tra theo thùng (ADR D16).**
+**Đánh giá:** v4_960 đạt cả 4 điều kiện của mục 6 khi đã đo đủ. Điểm yếu: smoke sát ngưỡng, các lớp nhỏ (nắp, cốc, túi) kém hơn trên smoke, và đúng 10/12 ảnh demo. **Đã đổi model demo sang v4_960 ngày 16/12 (ADR D16), rồi quay về v1.0 cùng ngày vì kết quả thùng trên ảnh chụp cận kém hơn (ADR D17).**

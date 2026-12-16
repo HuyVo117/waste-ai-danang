@@ -6,5 +6,8 @@
   "use": "HAND labelling only (11 classes, ADR D18); the dataset's Garbage/Not Garbage boxes are not used. Train only, never test.",
   "filter": "dHash <= 4 with 4 rotations + mirror: 1 near a locked/demo image, 27 near v3/v4 data, 44 near train_pool 1..19, 398 near another image of this dataset (Roboflow augmented copies) -> 6832 kept",
   "sets": "train_pool_20 .. train_pool_46 (27 sets, about 253 images each), session 'Garbage v34', origin external",
-  "risks": ["many images are screenshots or WhatsApp photos; Roboflow stretched every image to 640x640, so object proportions may be distorted"]
+  "risks": [
+    "many images are screenshots or WhatsApp photos; Roboflow stretched every image to 640x640, so object proportions may be distorted"
+  ],
+  "withdrawn_2026_12_16": "Withdrawn the same evening at the user's request: images are distant, over-sharpened/compressed street scenes of garbage piles in India (many screenshots, GPS overlays, watermarks); single objects can rarely be told apart. Of 257 images labelled, 225 of 272 boxes were other_litter, mostly one box around a whole pile or patch of ground, which conflicts with the per-object detector (the pLitterStreet 'pile' class was dropped for the same reason). Sets moved (not deleted, labels kept) to data/raw/garbage_v34_sets/; the label page and the v7 builder only see data/train_pool*, so none of it is used for v7b."
 }

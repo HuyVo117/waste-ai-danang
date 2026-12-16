@@ -237,6 +237,13 @@ Từng lớp so với v1.0 (AP50, theo `eval/run_eval.py`):
 | `train_pool_20/train` … `train_pool_46/train` | khoảng 253 mỗi tập, tổng 6.832 (Garbage v34, ảnh rác ven đường; giấy phép chưa kiểm tra theo quyết định của người dùng, xem `docs/provenance/garbage_v34_platform.json`) |
 | **Tổng** | **11.364** |
 
+**Đã rút tập 20–46 tối 16/12.**
+- Lý do:
+  - Ảnh là đống rác ven đường ở Ấn Độ, chụp xa, mờ hoặc nén mạnh, nên khó tách từng vật.
+  - 225/272 box đã gắn là một box `other_litter` lớn bao cả đống rác. Kiểu box này mâu thuẫn với detector theo từng vật.
+- Các tập được chuyển sang `data/raw/garbage_v34_sets/`, không xóa và giữ nguyên nhãn. Trang gắn nhãn và v7b không dùng chúng.
+- **Nguyên tắc gắn nhãn:** không nhận ra vật thì không khoanh. Không khoanh cả đống rác thành một box.
+
 Thêm 1.000 ảnh vào các tập 4–7 theo yêu cầu ngày 16/12, sau đó bỏ ảnh gần trùng giữa cả 7 tập. Đêm 16/12 thêm toàn bộ 2.956 ảnh Garbage Dataset còn dùng được vào các tập 8–19, rồi bỏ 258 ảnh gần trùng với các tập trước. **Từ 16/12 mỗi tập có 11 lớp** (ADR D18): thêm `styrofoam` (Xốp) và `medical` (Rác y tế). Với khoảng 4.000 ảnh train, mỗi lần train v7 mất ước chừng 2,5–3 giờ (v6 với 3.283 ảnh mất 125 phút).
 
 - **Thêm tập mới:**

@@ -116,6 +116,19 @@ def v4_rows() -> list[dict]:
     return rows
 
 
+RARE = {'cup', 'cap_lid', 'cigarette', 'other_litter', 'styrofoam', 'medical'}
+
+
+def thin_pool(rows: list[dict], keep: float, rng: random.Random) -> list[dict]:
+    """Keep every train_pool image with a rare class (or no box); keep a `keep` share of the others."""
+    out = []
+    for r in rows:
+        classes = {NAMES[int(line.split()[0])] for line in r['src_label'].read_text(encoding='utf-8').splitlines() if line.strip()}
+        if not classes or classes & RARE or rng.random() < keep:
+            out.append(r)
+    return out
+
+
 def external_rows(names: list[str], data: Path = ROOT / 'data/external_labelled') -> list[dict]:
     """Outside datasets that already have boxes (scripts/import_labelled_external.py), train side only."""
     rows = []
@@ -150,6 +163,8 @@ def main(argv=None) -> int:
     ap.add_argument('--min-labelled', type=int, default=150)
     ap.add_argument('--external', action='append', default=[],
                     help='data/external_labelled/<name> made by import_labelled_external.py (repeatable)')
+    ap.add_argument('--pool-keep', type=float, default=1.0,
+                    help='share of train_pool images WITHOUT a rare class to keep (1.0 = all)')
     ap.add_argument('--out', type=Path, default=OUT, help='fresh folder per build, e.g. data/processed/waste_multisource_v7b')
     args = ap.parse_args(argv)
     out = args.out if args.out.is_absolute() else ROOT / args.out
@@ -162,6 +177,10 @@ def main(argv=None) -> int:
         raise SystemExit(f'Mới có {len(pool)} ảnh đã gắn nhãn, cần ít nhất {args.min_labelled} (ADR D15)')
     if out.exists():
         raise SystemExit('Use a fresh dataset version')
+    if args.pool_keep < 1.0:
+        before = len(pool)
+        pool = thin_pool(pool, args.pool_keep, random.Random(7))
+        counts['train_pool:thinned_out'] = before - len(pool)
     rows = v4_rows() + pool + external_rows(args.external)
     split_groups(rows, random.Random(42))
     locked_sha = {i['image_sha256'] for lock in (ROOT / 'eval/locks').glob('*.lock')

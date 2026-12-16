@@ -13,7 +13,9 @@ from backend.app import decision_engine as de
 N = ['bottle_jar', 'can', 'cup', 'carton', 'cap_lid', 'bag_film_wrapper', 'paper', 'cigarette', 'other_litter']
 MODELS = (('v1.0', 'runs/waste_pilot/yolo26n_multisource30_v1/weights/best.pt', 640),
           ('v4_960', 'runs/waste_pilot/yolo26n_v4_960/weights/best.pt', 960),
-          ('v7a', 'runs/waste_pilot/yolo26n_v7a_960/weights/best.pt', 960))
+          ('v7a', 'runs/waste_pilot/yolo26n_v7a_960/weights/best.pt', 960),
+          ('v7b', 'runs/waste_pilot/yolo26n_v7b_960/weights/best.pt', 960),
+          ('v7c', 'runs/waste_pilot/yolo26n_v7c_960/weights/best.pt', 960))
 
 
 def iou(a, b):

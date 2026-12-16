@@ -284,6 +284,16 @@ Thêm 1.000 ảnh vào các tập 4–7 theo yêu cầu ngày 16/12, sau đó b�
   - batch 12: 83,6 giây (nhanh hơn 17%), VRAM 4,9 GB;
   - batch 16: 105,9 giây, VRAM 5,7 GB (sát trần nên chậm hơn).
   - v7b dùng `--batch 12`. Ultralytics cộng dồn gradient đến 64 ảnh nên cách học gần như không đổi so với v7a.
+- **Đêm 16/12 (người dùng giao toàn quyền đến 10h15):**
+  - **v7b:** dữ liệu `waste_multisource_v7b` gồm v4 train, 3.912 ảnh nhóm đã gắn và 2 bộ Roboflow có sẵn nhãn (CC BY 4.0, chỉ dùng để train).
+    - Bộ đầu lọc thuốc lá: 1.135 ảnh.
+    - Bộ rác thải Việt Nam: 498 ảnh, gồm Xốp, Rác y tế, túi, khăn giấy.
+    - Tổng 7.143 ảnh train và 848 ảnh val chọn checkpoint. Train batch 12, bắt đầu 21:13.
+  - **v7c:** giống v7b, nhưng chỉ giữ 50% ảnh nhóm gắn mà không có lớp hiếm (`--pool-keep 0.5`, bỏ 1.683 ảnh). Còn 5.628 ảnh train.
+    - Thí nghiệm này kiểm tra giả thuyết: ảnh nền trơn làm kết quả trên ảnh demo và smoke kém đi.
+    - Cách trộn được chọn sau khi đã thấy kết quả test của v7a. Cần ghi rõ điều này trong báo cáo.
+  - Mỗi run tự được chấm bằng `scripts/eval_v7_candidate.sh`. Kết quả nằm ở `eval/candidates/<run>/` và `eval/scorecards/scorecard_<run>.json`.
+  - Nguồn đã xem nhưng bỏ, kèm lý do: `docs/provenance/roboflow_labelled_2026_12_16.json`.
 - **Đợt sau:** dựng với `--out data/processed/waste_multisource_v7b`, train run `yolo26n_v7b_960`. Mỗi đợt ghi vào `docs/TRAINING_LOG.md`, đánh giá theo D15 và so với v1.0. Chỉ đổi model demo khi người dùng duyệt.
 
 **Dựng dữ liệu v7** (ADR D15): `scripts/build_waste_multisource_v7.py`.

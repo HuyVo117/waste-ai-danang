@@ -37,3 +37,12 @@ def test_relabel_foam_only_matching_boxes():
     assert n == 1
     assert out == '9 0.5 0.5 0.2 0.2\n2 0.1 0.1 0.05 0.05\n'
     assert v7.NAMES[9:] == ['styrofoam', 'medical']
+
+
+def test_thin_pool_keeps_rare_classes(tmp_path):
+    rows = []
+    for i, text in enumerate(['0 0.5 0.5 0.1 0.1\n'] * 50 + ['2 0.5 0.5 0.1 0.1\n'] * 5 + ['']):
+        lab = tmp_path / f'{i}.txt'; lab.write_text(text); rows.append({'src_label': lab})
+    kept = v7.thin_pool(rows, 0.5, random.Random(0))
+    assert all(r in kept for r in rows[50:])          # cups and the empty (negative) label stay
+    assert 10 < sum(r in kept for r in rows[:50]) < 40

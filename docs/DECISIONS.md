@@ -197,3 +197,38 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
 - Server kiểm tra trước khi ghi: box chuẩn hóa xyxy trong [0, 1], nhãn thuộc taxonomy v2 hoặc `battery` hoặc `custom` kèm tên. Mỗi lần gửi được lưu thành một bản ghi riêng.
 - Ảnh vẫn bị xóa EXIF và GPS. Bản ghi mang `never_test`. Góp ý trên ảnh mẫu mang thêm `never_train`.
 - Góp ý chỉ là **ứng viên nhãn train**: phải qua người duyệt trong workspace review trước khi dùng, và không bao giờ vào tập test. Ảnh có người cần duyệt quyền riêng tư.
+
+### D14: v4_960 là ứng viên dự phòng được chọn sau khi đã thấy điểm (16/12/2026)
+
+- Sau khi v6 trượt, `yolo26n_v4_960` được đề xuất làm ứng viên thay model demo. Đề xuất này **được đưa ra sau khi đã thấy điểm** của mọi run trên các tập đã khóa, nên là lựa chọn hậu nghiệm, không phải giả thuyết đặt trước.
+- Checkpoint của v4_960 được chọn trên chính `smoke_v3_val` (epoch 29/30). Số smoke của nó (0,245) vì vậy hơi lạc quan. `last.pt` (epoch 30) cho 0,240 theo ultralytics val, nên mức lạc quan này nhỏ.
+- `closeup_test_v1` là tập **ngoài nguồn** với v4_960 vì train v4 không có Drinking Waste. Mức cận cảnh 0,781 so với 0,733 của v1.0 vì vậy là bằng chứng thật, nhưng chỉ cho chai và lon, và CI95 hai bên chồng nhau.
+- Số đo đầy đủ ở mục 12 của `docs/KE_HOACH_CAI_TIEN_DETECTOR.md`: đạt cả 4 điều kiện của mục 6.
+- Đổi model demo chỉ khi người dùng duyệt, theo mục 7 của kế hoạch. Thứ tự dự phòng: v7 → v4_960 → v1.0.
+
+### D15: Điều kiện thay model demo cho v7, ghi trước khi train (16/12/2026)
+
+- **Chỉ train v7 khi** `data/train_pool` có ít nhất 150 ảnh nhóm đã gắn nhãn trước tối 17/12.
+- **Dữ liệu:**
+  - train của v4 cộng ảnh nhóm;
+  - không dùng Drinking Waste, không nhân đôi TACO (H1–H3 chưa kiểm chứng, xem `docs/HUONG_PHAT_TRIEN.md`).
+- **Tập chọn checkpoint:** chia theo nhóm, trước mọi bước nhân đôi:
+  - WaRP theo camera và cửa sổ 1 giờ;
+  - pLitterStreet theo video;
+  - ảnh nhóm theo vật hoặc cảnh.
+- **Tập test `closeup_team_v1`:**
+  - khoảng 1/3 ảnh nhóm, chia theo vật hoặc cảnh;
+  - loại ảnh gần trùng (dHash) với mọi tập và với 12 ảnh demo;
+  - khóa trước khi train.
+- **Cấu hình giống hệt v4_960:** YOLO26n pretrained COCO, 960 px, seed 42. Chỉ khác ảnh nhóm và cách chia tập chọn checkpoint.
+- **Trước khi train:** đo v1.0 và v4_960 trên `closeup_team_v1`.
+- **Điều kiện thay**, so với model demo tại thời điểm đó:
+  1. smoke không thấp hơn quá 0,02;
+  2. lề đường và `closeup_team_v1` phải cao hơn;
+  3. `closeup_test_v1` chỉ để tham khảo;
+  4. ảnh demo đúng ít nhất 10/12;
+  5. CPU trung vị dưới 100 ms;
+  6. `pytest --run-model-tests` đạt.
+- **Báo kèm:**
+  - CI95 và bảng từng lớp;
+  - mức chênh giữa v7 và v4_960, tức ảnh hưởng của ảnh nhóm.

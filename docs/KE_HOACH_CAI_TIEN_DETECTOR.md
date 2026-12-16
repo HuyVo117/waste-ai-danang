@@ -72,7 +72,7 @@ Hai cột đầu là mAP50 tính theo `eval/run_eval.py`. Cột cuối đếm s�
 |---|---|---|---|
 | `smoke_v3_val` (đã khóa) | 267 | Ảnh băng chuyền và TACO | Từ v6 không còn dùng để chọn checkpoint. Với các model cũ, số trên tập này lạc quan. |
 | `plitter_test_v1` (đã khóa) | 122 | Rác lề đường, vật nhỏ | Cùng nguồn với dữ liệu train pLitterStreet, nhưng khác ảnh |
-| `closeup_test_v1` (đã khóa, mới) | khoảng 150 | Chai và lon chụp cận | Chỉ đo 2 nhóm; cùng nguồn với dữ liệu train Drinking Waste, nhưng khác vật |
+| `closeup_test_v1` (đã khóa, mới) | 160 | Chai và lon chụp cận | Chỉ đo 2 nhóm. **Ngoài nguồn** với v1.0, v4, v5a, v5b (train của chúng không có Drinking Waste), nên là bằng chứng thật cho các model này. **Cùng nguồn** với v6 (train v6 có Drinking Waste, khác vật): với v6 chỉ để tham khảo. |
 | 12 ảnh demo | 12 | Kiểm tra nhanh trước khi demo | Không khóa. Được chọn khi đang dùng model cũ nên thiên về model cũ. Chỉ dùng để kiểm tra, không báo cáo như kết quả. |
 
 Mỗi tập ghi: mAP50 kèm CI95, precision và recall từng lớp ở ngưỡng 0,25, recall vật nhỏ, tốc độ GPU. Thêm tốc độ CPU cho model định đưa vào demo.
@@ -102,7 +102,7 @@ Không đạt thì giữ model demo hiện tại. Kết quả vẫn ghi vào nh�
 | Phiên Claude kết thúc làm dừng train | Chạy bằng `systemd-run --user`; nếu vẫn bị dừng thì chạy tiếp bằng `--resume` |
 | Drinking Waste toàn ảnh nền trơn, model học "nền trơn = chai" | Chỉ lấy khoảng 800 ảnh; theo dõi số báo nhầm trên tập lề đường và tập val |
 | Tập chụp cận chỉ có chai và lon | Ghi rõ trong báo cáo; ảnh nhóm tự chụp (bước 8, 9) sẽ bù các nhóm còn lại |
-| Không kịp 18/12 | v5a là phương án dự phòng: đạt điều kiện 1 và 3; ảnh demo 9/12 nên chưa đạt điều kiện 2 |
+| Không kịp 18/12 | Thứ tự dự phòng: **v7 → v4_960 → v1.0**. v5a không còn là dự phòng vì trượt điều kiện 1: cận cảnh 0,614 < 0,733 của v1.0 (bản trước của bảng này ghi sai là v5a đạt điều kiện 1). v4_960 là ứng viên được chọn **sau khi đã thấy điểm**, xem ADR D14. |
 
 ## 9. Dùng cho báo cáo
 
@@ -125,7 +125,7 @@ Cách đọc số liệu:
 - **Smoke của các run trước được lợi.** Model demo, v4, v5a và v5b đều chọn checkpoint trên chính tập smoke (val của v3). v6 là run duy nhất được chấm smoke trên dữ liệu chưa từng dùng, nên một phần mức giảm 0,085 là do cách đo cũ.
 - **Đường phố tăng thật:** từ 0,119 lên 0,271, nhờ dữ liệu pLitterStreet.
 
-Còn thiếu ảnh chụp cận của các nhóm nắp, cốc, vòng nhựa, giấy và túi. Ảnh tải về không có loại này (Drinking Waste chỉ có chai và lon), nên bước 8 (nhóm tự chụp và gắn nhãn) là cách duy nhất còn lại để cải thiện trước 18/12. Nếu không có ảnh nhóm, model demo v1.0 được đóng băng.
+Còn thiếu ảnh chụp cận của các nhóm nắp, cốc, vòng nhựa, giấy và túi. Ảnh tải về không có loại này (Drinking Waste chỉ có chai và lon), nên bước 8 (nhóm tự chụp và gắn nhãn) là cách duy nhất còn lại để cải thiện trước 18/12. Nếu không có ảnh nhóm thì không có v7; khi đó chọn giữa v4_960 và v1.0 (mục 12, ADR D14).
 
 ## 11. Chẩn đoán v6 (16/12, không train)
 
@@ -169,3 +169,32 @@ Lệnh: `scripts/diag_selection_leak.py`, `scripts/diag_smoke_per_source.py`. Ha
 - **H1:** 500 ảnh chai sạch của Drinking Waste làm lệch ranh giới chai/lon theo hướng "vật hình trụ đứng riêng thì là chai", gây ra việc nhận lon thành chai ở mục 6. Còn ngược với điều này: Drinking Waste cũng có 300 lon.
 - **H2:** Nhân đôi TACO làm model học thuộc 278 ảnh TACO (tương đương khoảng 160 lượt qua mỗi ảnh). Dấu hiệu: TACO trên smoke tụt từ 0,228 xuống 0,147 so với v5a last, dù TACO được nhân đôi.
 - **H3:** Bớt 10% train (246 ảnh) cho tập chọn checkpoint, cộng với độ lệch của một seed duy nhất, có thể giải thích một phần mức tụt. Các lớp paper và cup có dưới 10 đối tượng nên dao động rất lớn.
+
+## 12. Đo v4_960 làm ứng viên dự phòng (16/12, không đổi model demo)
+
+v4_960 được chọn làm ứng viên **sau khi đã thấy điểm** của mọi run, và checkpoint của nó được chọn trên chính tập smoke (epoch 29/30). Vì vậy số smoke của nó hơi lạc quan; xem ADR D14.
+
+| Điều kiện (mục 6) | v1.0 | v4_960 | Đạt? |
+|---|---|---|---|
+| smoke mAP50 (CI95) | 0,264 (0,209–0,348) | 0,245 (0,199–0,327) | Có: thấp hơn 0,019, trong ngưỡng 0,02 (sát ngưỡng) |
+| Lề đường mAP50 | 0,119 (0,093–0,184) | 0,280 (0,229–0,424) | Có: cao hơn |
+| Cận cảnh mAP50 (ngoài nguồn với cả hai) | 0,733 (0,669–0,805) | 0,781 (0,719–0,845) | Có: cao hơn, nhưng CI95 chồng nhau |
+| 12 ảnh demo, qua backend `/api/yolo/detect` | 11/12 (sai 14 cốc) | 10/12 (sai 06 hộp giấy → túi, 14 cốc → không thấy) | Có: đủ 10 |
+| CPU trung vị (90 ảnh, 30 mỗi tập khóa, tính cả đọc ảnh) | 23 ms | 44 ms | Có: < 100 ms |
+| `pytest --run-model-tests` trong worktree tạm trỏ v4_960 | — | 248 đạt, 20 bỏ qua (đều là test MobileNet cũ thiếu checkpoint); 7 test model đạt | Có |
+
+Nhầm lon và chai (ma trận nhầm lẫn của ultralytics val, chỉ để chẩn đoán):
+
+| | smoke: lon → chai (54 lon) | smoke: chai → lon | cận cảnh: lon → chai (40 lon) | cận cảnh: chai → lon (142 chai) |
+|---|---|---|---|---|
+| v1.0 | 12 | 2 | 2 | 7 |
+| v4_960 | 9 | 3 | 0 | 13 |
+
+Đo thêm smoke để chẩn đoán (ultralytics val): v4_960 `best.pt` 0,244 (WaRP 0,389, TACO 0,243); `last.pt` 0,240 (WaRP 0,388, TACO 0,251). best và last gần như bằng nhau, nên lợi thế do chọn checkpoint trên smoke ở run này nhỏ.
+
+Từng lớp so với v1.0 (AP50, theo `eval/run_eval.py`):
+- **smoke:** tăng ở bottle_jar, can, carton, other_litter; giảm ở cup (8 đối tượng), cap_lid, bag, paper (9), cigarette. Các lớp giảm đều có ít đối tượng.
+- **Lề đường:** tăng ở mọi lớp có đối tượng; bag 0,303 → 0,586.
+- **Cận cảnh:** chai 0,787 → 0,802, lon 0,679 → 0,760. Nhưng v4_960 hay gọi chai là lon hơn (precision lớp lon 0,604 → 0,484).
+
+**Đánh giá:** v4_960 đạt cả 4 điều kiện của mục 6 khi đã đo đủ. Điểm yếu: smoke sát ngưỡng, các lớp nhỏ (nắp, cốc, túi) kém hơn trên smoke, và đúng 10/12 ảnh demo. **Model demo vẫn là v1.0 cho tới khi người dùng duyệt.**

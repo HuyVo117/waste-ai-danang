@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SETS = [('smoke_v3_val', 'Val đã khóa (267 ảnh, 75% băng chuyền)'), ('plitter_test_v1', 'Lề đường (122 ảnh)'),
         ('closeup_test_v1', 'Chụp cận (160 ảnh, chai và lon)')]
 NOTES = {
+    'yolo26n_v7a_960': 'Đợt 1 của v7 (16/12): train v4 + 3.739 ảnh nhóm tự gắn nhãn (phần lớn Garbage Dataset nền trơn), 11 lớp (ADR D18), chấm trên tập khóa 9 lớp bằng cách gộp xốp/y tế vào other_litter. Không đạt D15: smoke thấp hơn v1.0 0,036 (cho phép 0,02), ảnh demo 7/12 (cần ≥10), đúng thùng trên 12 ảnh demo 7 so với 8. Tốt hơn v1.0 ở lề đường (mAP50 0,273 so với 0,119; 42 so với 5 vật đúng thùng) và chụp cận (105 so với 98 vật đúng thùng); không chỉ sai thùng lần nào. Không đổi model demo.',
     'yolo26n_multisource30_v1': 'Model demo gốc. 1.655 ảnh train: WaRP (băng chuyền) 1.000, TACO 600, ảnh đường phố không rác 55.',
     'yolo26n_v4_640': 'v4: bỏ 291 ảnh TACO thiếu giấy phép, thêm 1.087 ảnh pLitterStreet (lề đường Đông Nam Á).',
     'yolo26n_v4_960': 'Như v4-640, ảnh 960 px để thấy vật nhỏ. Ứng viên dự phòng, chọn sau khi đã thấy điểm; checkpoint chọn trên smoke, epoch 29/30 (ADR D14). Đo 16/12: đạt 4 điều kiện mục 6 (CPU 44 ms, pytest --run-model-tests đạt, 10/12 ảnh demo qua backend). Đổi làm model demo rồi quay về v1.0 cùng ngày 16/12 (ADR D16, D17): không chỉ sai thùng lần nào, nhưng chỉ đúng thùng ít hơn trên ảnh chụp cận (12 ảnh demo 5 so với 8; cận cảnh 87 so với 98 trên 182 vật). Lề đường tốt hơn hẳn (37 so với 5 vật đúng thùng).',

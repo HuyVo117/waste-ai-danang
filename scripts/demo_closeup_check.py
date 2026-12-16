@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PHOTOS = ROOT / 'data/demo_extra_buoichieu'
 EXPECTED = {'01': 'bottle_jar', '02': 'bottle_jar', '03': 'can', '04': 'cap_lid', '05': 'carton', '06': 'carton',
             '07': 'bag_film_wrapper', '08': 'bag_film_wrapper', '09': 'carton', '10': 'other_litter', '11': 'other_litter', '14': 'cup'}
+# ADR D18: photo 10 is a foam tray, so an 11-class model may also answer styrofoam.
+ALSO = {'10': 'styrofoam'}
 
 
 def main():
@@ -27,7 +29,7 @@ def main():
     for photo in sorted(p for p in PHOTOS.glob('*.jpg') if p.name[:2] in EXPECTED):
         r = model.predict(str(photo), imgsz=args.imgsz, conf=0.25, device='cpu', verbose=False)[0]
         found = sorted({r.names[int(c)] for c in r.boxes.cls.tolist()})
-        rows.append({'photo': photo.name, 'expected': EXPECTED[photo.name[:2]], 'found': found, 'hit': EXPECTED[photo.name[:2]] in found})
+        rows.append({'photo': photo.name, 'expected': EXPECTED[photo.name[:2]], 'found': found, 'hit': bool({EXPECTED[photo.name[:2]], ALSO.get(photo.name[:2])} & set(found))})
     out = ROOT / 'eval/demo_checks' / f'{args.run}.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({'run': args.run, 'imgsz': args.imgsz, 'hits': sum(r['hit'] for r in rows), 'total': len(rows), 'photos': rows}, indent=1))

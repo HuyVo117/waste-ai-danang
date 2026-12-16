@@ -57,6 +57,8 @@ def main():
     parser.add_argument("--imgsz", type=int, choices=[640, 960], default=640)
     parser.add_argument("--patience", type=int, default=10)
     parser.add_argument("--resume", action="store_true", help="continue an interrupted run from its last.pt (same arguments)")
+    parser.add_argument("--report-only", action="store_true",
+                        help="training finished but the report step failed: write pilot_summary.json from best.pt")
     args = parser.parse_args()
     from ultralytics import YOLO, settings
     import torch
@@ -87,7 +89,9 @@ def main():
     last = run_dir / "weights/last.pt"
     if args.resume and (not last.is_file() or (run_dir / "pilot_summary.json").exists()):
         raise SystemExit(f"Nothing to resume in {run_dir}")
-    if run_dir.exists() and not args.resume:
+    if args.report_only and (not (run_dir / "weights/best.pt").is_file() or (run_dir / "pilot_summary.json").exists()):
+        raise SystemExit(f"Nothing to report in {run_dir}")
+    if run_dir.exists() and not (args.resume or args.report_only):
         raise SystemExit(f"Run already exists; choose a fresh name: {run_dir}")
     model_cache = ROOT / "checkpoints/yolo_pretrained"
     model_cache.mkdir(parents=True, exist_ok=True)
@@ -95,7 +99,9 @@ def main():
     initial_checkpoint_hash = sha256(model_cache / args.model)
     torch.cuda.reset_peak_memory_stats()
     started = time.perf_counter()
-    if args.resume:  # Ultralytics restores data, epochs, optimizer state and RNG from last.pt
+    if args.report_only:
+        pass
+    elif args.resume:  # Ultralytics restores data, epochs, optimizer state and RNG from last.pt
         YOLO(str(last)).train(resume=True)
     else:
         model.train(data=str(data_path), epochs=args.epochs, imgsz=args.imgsz, batch=args.batch,
@@ -105,7 +111,7 @@ def main():
                     cache=False, project=str(ROOT / "runs/waste_pilot"), name=args.name,
                     exist_ok=False, save=True, val=True, verbose=False)
     train_seconds = time.perf_counter() - started
-    if args.resume:  # results.csv "time" restarts at 0 on resume: add up each segment's last value
+    if args.resume or args.report_only:  # results.csv "time" restarts at 0 on resume: add up each segment's last value
         times = [float(row["time"]) for row in csv.DictReader((run_dir / "results.csv").open())]
         train_seconds = sum(t for t, nxt in zip(times, times[1:] + [0.0]) if nxt < t)
     best_path = run_dir / "weights/best.pt"
@@ -117,7 +123,7 @@ def main():
     per_class = []
     for index, class_id in enumerate(validation.box.ap_class_index):
         p, r, ap50, ap = validation.box.class_result(index)
-        per_class.append({"class_id": int(class_id), "class_name": CLASSES[int(class_id)],
+        per_class.append({"class_id": int(class_id), "class_name": trained.names[int(class_id)],
                           "precision": float(p), "recall": float(r), "mAP50": float(ap50), "mAP50_95": float(ap)})
     # Warm up, then time full model.predict calls on validation inputs only.
     val_paths = [dataset / item["image_file"] for item in manifest if item["split"] == "val"]
@@ -135,7 +141,7 @@ def main():
                "best_checkpoint": str(best_path), "best_checkpoint_sha256": sha256(best_path),
                "epochs_requested": args.epochs, "patience": args.patience, "seed": 42, "batch": args.batch, "imgsz": args.imgsz,
                "gpu": torch.cuda.get_device_name(0), "train_seconds": train_seconds,
-               "peak_allocated_vram_mib": torch.cuda.max_memory_allocated() / 1024**2,
+               "peak_allocated_vram_mib": None if args.report_only else torch.cuda.max_memory_allocated() / 1024**2,
                "validation_metrics": {k: float(v) for k, v in validation.results_dict.items()},
                "per_class": per_class, "dataset": str(data_path), "dataset_yaml_sha256": sha256(data_path),
                "manifest_sha256": sha256(dataset / "manifest.json"), "image_counts": audit["image_counts"],
@@ -151,5 +157,4 @@ def main():
 
 
 if __name__ == "__main__":
-    from prepare_taco_pilot import CLASSES
     main()

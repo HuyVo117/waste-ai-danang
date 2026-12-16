@@ -249,6 +249,29 @@ Thêm 1.000 ảnh vào các tập 4–7 theo yêu cầu ngày 16/12, sau đó b�
 
 **Train theo đợt (người dùng quyết định chiều 16/12):** thay vì chờ gắn xong hết mới train một lần, train ngay khi tập 1–19 đã gắn khoảng 80%, rồi train lại sau khi nhóm gắn tiếp từ 19h.
 - **v7a:** `waste_multisource_v7a`, gồm train của v4 và 3.739 ảnh nhóm đã gắn. Có 5.518 ảnh train, 667 ảnh val chọn checkpoint, 11 lớp. Chưa có box `styrofoam` nào do nhóm gắn và chưa có box `medical` nào; 37 box xốp đến từ TACO. Run: `yolo26n_v7a_960`, bắt đầu 16:16.
+- **Kết quả v7a** (xong 19:54, 80 epoch, 217 phút; `best.pt` ở epoch 62, sha256 `cb3715694923…`). Chấm theo D15 và so với v1.0:
+
+  | Điều kiện D15 | v1.0 | v7a | Đạt? |
+  |---|---|---|---|
+  | 1. smoke_v3_val mAP50 (thấp hơn không quá 0,02) | 0,264 | 0,228 (−0,036) | Không |
+  | 2. plitter_test_v1 mAP50 (lề đường) | 0,119 | 0,273 | Có |
+  | 2. closeup_team_v1 | — | — | Chưa có tập |
+  | 3. closeup_test_v1 mAP50 (chỉ tham khảo) | 0,733 | 0,826 | — |
+  | 4. Ảnh demo nhận đúng nhóm (cần ≥10/12) | 11/12 | 7/12 | Không |
+  | 5. CPU trung vị (cần <100 ms) | — | 35 ms | Có |
+  | 6. pytest --run-model-tests | — | chưa chạy (chỉ cần khi triển khai) | — |
+  | 7. Sai thùng (12 ảnh demo, cận cảnh, lề đường) | 0 | 0 | Có |
+  | 8. Đúng thùng, 12 ảnh demo (không dưới 8) | 8 | 7 | Không |
+  | 8. Đúng thùng, cận cảnh (không dưới 98/182) | 98 | 105 | Có |
+
+  - Theo thùng, lề đường: v1.0 có 5 đúng thùng / 0 sai thùng / 43 REVIEW / 134 bỏ sót; v7a có 42 / 0 / 77 / 63.
+  - Theo thùng, cận cảnh: v1.0 có 98 / 0 / 56 / 28; v7a có 105 / 0 / 40 / 37.
+  - Kết quả thùng trên 12 ảnh demo đo offline (`model.predict` + Decision Engine); với v1.0 cách đo này cho 8/0/4, khớp với lần đo qua server.
+  - Khoảng cách v7a–v4_960: smoke 0,228 so với 0,245; lề đường 0,273 so với 0,280; cận cảnh 0,826 so với 0,781; ảnh demo 7/12 so với 10/12.
+  - Ảnh demo bị trượt: 04 nắp, 05 hộp carton và 10 khay xốp không thấy vật nào; 06 hộp giấy bị nhận là túi hoặc giấy; 14 cốc bị nhận là túi.
+  - Trên smoke, phần giảm chủ yếu ở các lớp ít box: cup (8 box GT) 0,448 → 0,190, cap_lid 0,148 → 0,101, bag 0,300 → 0,220. Khoảng tin cậy 95% của hai model chồng lên nhau.
+  - Trong ảnh nhóm đã gắn: cup chỉ có 58 box, cigarette 2 box, chưa có box styrofoam hay medical nào.
+  - **Không đạt D15, giữ v1.0.** Scorecard: `eval/scorecards/scorecard_weights_20261216_195513.json`.
 - **Đợt sau:** dựng với `--out data/processed/waste_multisource_v7b`, train run `yolo26n_v7b_960`. Mỗi đợt ghi vào `docs/TRAINING_LOG.md`, đánh giá theo D15 và so với v1.0. Chỉ đổi model demo khi người dùng duyệt.
 
 **Dựng dữ liệu v7** (ADR D15): `scripts/build_waste_multisource_v7.py`.

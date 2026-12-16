@@ -4,7 +4,8 @@ import { boxFromPoints, imagePoint } from './feedback.mjs';
 
 const CLASS_VI = {
   bottle_jar: 'Chai / lọ', can: 'Lon', cup: 'Cốc', carton: 'Hộp carton', cap_lid: 'Nắp', bag_film_wrapper: 'Túi / màng / vỏ gói',
-  paper: 'Giấy', cigarette: 'Đầu lọc thuốc lá', other_litter: 'Rác khác', battery: 'Pin',
+  paper: 'Giấy', cigarette: 'Đầu lọc thuốc lá', other_litter: 'Rác khác', styrofoam: 'Xốp',
+  medical: 'Rác y tế', battery: 'Pin',
 };
 const nameOf = (c) => (CLASS_VI[c] ? `${CLASS_VI[c]} (${c})` : c);
 

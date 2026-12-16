@@ -233,9 +233,10 @@ Từng lớp so với v1.0 (AP50, theo `eval/run_eval.py`):
 | `train_pool_5/train` | 239 |
 | `train_pool_6/train` | 240 |
 | `train_pool_7/train` | 232 |
-| **Tổng** | **1.844** |
+| `train_pool_8/train` … `train_pool_19/train` | 231, 224, 228, 225, 230, 218, 232, 217, 215, 220, 225, 223 (tổng 2.688) |
+| **Tổng** | **4.532** |
 
-Thêm 1.000 ảnh vào các tập 4–7 theo yêu cầu ngày 16/12, sau đó bỏ ảnh gần trùng giữa cả 7 tập. Với khoảng 4.000 ảnh train, mỗi lần train v7 mất ước chừng 2,5–3 giờ (v6 với 3.283 ảnh mất 125 phút).
+Thêm 1.000 ảnh vào các tập 4–7 theo yêu cầu ngày 16/12, sau đó bỏ ảnh gần trùng giữa cả 7 tập. Đêm 16/12 thêm toàn bộ 2.956 ảnh Garbage Dataset còn dùng được vào các tập 8–19, rồi bỏ 258 ảnh gần trùng với các tập trước. **Từ 16/12 mỗi tập có 11 lớp** (ADR D18): thêm `styrofoam` (Xốp) và `medical` (Rác y tế). Với khoảng 4.000 ảnh train, mỗi lần train v7 mất ước chừng 2,5–3 giờ (v6 với 3.283 ảnh mất 125 phút).
 
 - **Thêm tập mới:**
   ```

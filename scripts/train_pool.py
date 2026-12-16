@@ -22,17 +22,18 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'eval'))
 sys.path.insert(0, str(ROOT / 'scripts'))
 import handlabel as hl  # noqa: E402
-from build_waste_multisource_v5 import Known, rotations  # noqa: E402
-from vn_selfshot import detector_classes  # noqa: E402
+from build_waste_multisource_v5 import NAMES, Known, rotations  # noqa: E402
 
 DATA = ROOT / 'data/train_pool'
 README = 'Ảnh để gắn nhãn tay trên trang #/label rồi dùng để train detector. Không chứa ảnh của tập test.\n'
 DEMO_DIRS = ('data/demo_extra_buoichieu', 'data/demo_photos')
 UNKNOWN_LICENSE = {'', 'unknown', 'none', 'n/a', '?'}
+# ADR D18: the 9 detector groups + 2 taxonomy-v2 groups, appended so ids 0-8 and existing labels stay valid.
+CLASSES = (*NAMES, 'styrofoam', 'medical')
 
 
 def spec(data: Path = DATA) -> hl.SetSpec:
-    return hl.SetSpec('train_pool', data, detector_classes(), ('train',), README, external_split='train')
+    return hl.SetSpec('train_pool', data, CLASSES, ('train',), README, external_split='train')
 
 
 def protected(root: Path = ROOT) -> Known:

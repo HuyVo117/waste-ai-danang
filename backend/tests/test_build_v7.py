@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
+import build_waste_multisource_v7 as v7  # noqa: E402
 from build_waste_multisource_v7 import group_key, split_groups  # noqa: E402
 
 
@@ -28,3 +29,11 @@ def test_split_never_puts_one_group_on_both_sides():
     assert all(len(s) == 1 for s in sides.values())
     assert any(r['split'] == 'val' for r in rows if r['source'] == 'plitterstreet')
     assert any(r['split'] == 'val' for r in rows if r['source'] == 'train_pool_3')
+
+
+def test_relabel_foam_only_matching_boxes():
+    text = '8 0.5 0.5 0.2 0.2\n2 0.1 0.1 0.05 0.05\n'
+    out, n = v7.relabel_foam(text, [[0.5, 0.5, 0.2, 0.2]])
+    assert n == 1
+    assert out == '9 0.5 0.5 0.2 0.2\n2 0.1 0.1 0.05 0.05\n'
+    assert v7.NAMES[9:] == ['styrofoam', 'medical']

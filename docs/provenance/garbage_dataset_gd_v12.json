@@ -14,8 +14,10 @@
     "sample": "original/ images with short side >= 300 px, evenly spaced by file name: plastic 120, paper 70, trash 70, cardboard 60 (1 dropped as near-duplicate of a locked/demo image), metal 50, glass 30; battery/biological/clothes/shoes not used",
     "risks": [
       "mostly web/studio photos on plain backgrounds (see unverified H1 in docs/HUONG_PHAT_TRIEN.md)",
-      "\"trash\" contains masks and non-waste objects: labellers leave those images unlabelled (unlabelled images are not trained on)"
+      "\"trash\" contains masks and non-waste objects: since ADR D18 masks/gloves/syringes are boxed as medical; non-waste-only images get an empty label (negative) or stay unlabelled"
     ],
-    "more_sets": "16/12 evening: +500 images into train_pool_2/3 and +1000 into train_pool_4..7 (same rules, interleaved across sets, no image used twice); near-duplicates across all sets removed from the newer, unlabelled sets. Totals after dedupe: train_pool 398, _2 243, _3 247, _4 245, _5 239, _6 240, _7 232 = 1844 images."
+    "more_sets": "16/12 evening: +500 images into train_pool_2/3 and +1000 into train_pool_4..7 (same rules, interleaved across sets, no image used twice); near-duplicates across all sets removed from the newer, unlabelled sets. Totals after dedupe: train_pool 398, _2 243, _3 247, _4 245, _5 239, _6 240, _7 232 = 1844 images.",
+    "remaining_sets": "16/12 night: the remaining usable GD original/ images (short side >= 300 px, classes plastic, paper, cardboard, metal, glass, trash; 2956 not yet used) split across new sets train_pool_8..19; 258 near-duplicates (dHash <= 4, 4 rotations) of images in earlier sets removed from these new, unlabelled sets. Totals: _8 231, _9 224, _10 228, _11 225, _12 230, _13 218, _14 232, _15 217, _16 215, _17 220, _18 225, _19 223 = 2688; all 19 sets = 4532 images.",
+    "classes": "ADR D18 (16/12): classes.txt of every train_pool* set = 9 v1 groups + styrofoam (9) + medical (10); masks/gloves/syringes in 'trash' images are now labelled medical instead of being skipped."
   }
 }

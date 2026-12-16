@@ -320,3 +320,30 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
 
   Ở lề đường, v4_960 tốt hơn hẳn (37 so với 5). Ở ảnh chụp cận, v1.0 tốt hơn. Demo dùng ảnh chụp cận, nên giữ v1.0.
 - **Thứ tự dự phòng:** v7 (chỉ khi đạt D15) → v1.0.
+
+## D18 — Thêm 2 lớp gắn nhãn cho v7: `styrofoam`, `medical` (16/12/2026)
+
+- **Bối cảnh:** người dùng thấy 9 nhóm của detector v1 chưa đủ cho lượng dữ liệu đang gắn nhãn, và yêu cầu thêm lớp.
+- **Quyết định:**
+  - Chỉ thêm 2 nhóm đã có trong taxonomy v2 (D7) và trong Decision Engine.
+  - Hai lớp được nối vào cuối danh sách, nên id 0–8 và các nhãn đã gắn vẫn đúng.
+
+  | id | Lớp | Gồm | Decision Engine (đã có sẵn) |
+  |---|---|---|---|
+  | 9 | `styrofoam` (Xốp) | hộp, khay, cốc, mảnh xốp | rác khác |
+  | 10 | `medical` (Rác y tế) | khẩu trang, găng tay, bơm hoặc kim tiêm | HAZARD |
+- **Áp dụng:**
+  - `classes.txt` của mọi tập `data/train_pool*` có 11 lớp. Danh sách nằm ở `CLASSES` trong `scripts/train_pool.py`.
+  - Trang `#/label` hiện tên tiếng Việt của hai lớp mới.
+  - `scripts/build_waste_multisource_v7.py` dựng dữ liệu 11 lớp. Trong train của v4 có 38 box xốp TACO: Foam cup (trước là `cup`), Foam food container và Styrofoam piece (trước là `other_litter`). Script đổi 38 box này sang `styrofoam` theo chú thích gốc của TACO; cả 38 đều khớp chính xác.
+  - Dữ liệu v4 không có box rác y tế: ảnh có khẩu trang hoặc găng tay đã bị bỏ khi dựng v4. Vì vậy mọi box `medical` sẽ đến từ ảnh nhóm gắn tay.
+- **Đánh giá:**
+  - Các tập đã khóa vẫn 9 lớp và không sửa.
+  - Trước khi chấm v7, `eval/run_eval.py` phải gộp dự đoán `styrofoam` và `medical` vào `other_litter`, rồi mới so với nhãn 9 lớp. Hiện script từ chối model có danh sách lớp khác tập khóa.
+  - Cốc xốp trong tập khóa mang nhãn `cup`. Khi v7 nhận đúng là xốp, việc gộp sẽ tính thành sai lớp, nên kết quả v7 ở lớp `cup` có thể thấp hơn thực tế. Cần ghi điều này khi báo cáo.
+- **Khi triển khai** (chỉ khi người dùng duyệt v7 theo D15):
+  - adapter `object_groups_v1` của Decision Engine cần ánh xạ thêm `styrofoam` và `medical`;
+  - manifest detector cần 11 lớp.
+- **Rủi ro:**
+  - `medical` có ít ảnh, nên có thể học kém. Đây không phải detector y tế đã kiểm chứng; hướng dẫn y tế vẫn dựa trên báo cáo của người dùng (xem AGENTS.md).
+  - Xốp trắng trên nền trơn dễ nhầm với giấy.

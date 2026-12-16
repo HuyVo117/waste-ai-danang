@@ -6,6 +6,8 @@
 - Checkpoint-selection val = 10% of GROUPS per source, chosen before anything else, so near-identical frames
   never sit on both sides: WaRP by camera + day + hour, pLitterStreet by video, own photos by session,
   every other image on its own (TACO, street negatives, outside datasets such as Garbage Dataset).
+- Classes (ADR D18): the 9 v1 groups + styrofoam (9) + medical (10). TACO foam boxes in v4 (Foam cup,
+  Foam food container, Styrofoam piece; 38 in train) are relabelled styrofoam from the TACO source annotations.
 - Any image that is an exact or near duplicate (dHash, 4 rotations, Hamming <= 4) of a locked evaluation image
   or a demo photo is dropped.
 
@@ -28,8 +30,12 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from build_waste_multisource_v5 import NAMES, rotations, yaml_text  # noqa: E402
-from train_pool import protected  # noqa: E402
+from build_waste_multisource_v5 import rotations  # noqa: E402
+from train_pool import CLASSES, protected  # noqa: E402
+
+NAMES = list(CLASSES)
+TACO = ROOT / 'data/raw/taco/annotations.json'
+FOAM = ('Foam cup', 'Foam food container', 'Styrofoam piece')
 
 V4 = ROOT / 'data/processed/waste_multisource_v4'
 OUT = ROOT / 'data/processed/waste_multisource_v7'
@@ -54,7 +60,7 @@ def pool_rows(data: Path = ROOT / 'data') -> tuple[list[dict], Counter]:
     for manifest in sorted(data.glob('train_pool*/manifest.json')):
         base = manifest.parent
         if (base / 'classes.txt').read_text(encoding='utf-8').split() != NAMES:
-            raise SystemExit(f'{base}/classes.txt khác 9 lớp của detector')
+            raise SystemExit(f'{base}/classes.txt khác {len(NAMES)} lớp (ADR D18)')
         for r in json.loads(manifest.read_text(encoding='utf-8')):
             image = base / 'train/images' / r['image']
             label = base / 'train/labels' / (Path(r['image']).stem + '.txt')
@@ -71,15 +77,42 @@ def pool_rows(data: Path = ROOT / 'data') -> tuple[list[dict], Counter]:
     return rows, counts
 
 
+def taco_foam() -> dict[str, list[list[float]]]:
+    """TACO original_file -> normalised [cx, cy, w, h] of its foam boxes."""
+    a = json.loads(TACO.read_text(encoding='utf-8'))
+    foam = {c['id'] for c in a['categories'] if c['name'] in FOAM}
+    images = {i['id']: i for i in a['images']}
+    out: dict[str, list[list[float]]] = {}
+    for x in a['annotations']:
+        if x['category_id'] in foam:
+            i = images[x['image_id']]
+            bx, by, bw, bh = x['bbox']
+            out.setdefault(i['file_name'], []).append([(bx + bw / 2) / i['width'], (by + bh / 2) / i['height'],
+                                                       bw / i['width'], bh / i['height']])
+    return out
+
+
+def relabel_foam(text: str, boxes: list[list[float]]) -> tuple[str, int]:
+    """Set class styrofoam on every label line that matches a foam box (sum of |diff| < 1e-3)."""
+    lines, n = [], 0
+    for line in text.splitlines():
+        f = line.split()
+        if f and any(sum(abs(float(f[k + 1]) - b[k]) for k in range(4)) < 1e-3 for b in boxes):
+            f[0], n = str(NAMES.index('styrofoam')), n + 1
+        lines.append(' '.join(f))
+    return '\n'.join(lines) + ('\n' if lines else ''), n
+
+
 def v4_rows() -> list[dict]:
-    rows = []
+    rows, foam = [], taco_foam()
     for r in json.loads((V4 / 'manifest.json').read_text()):
         if r['split'] != 'train':
             continue
         name = Path(r['image_file']).name
         rows.append({'source': r['source'], 'origin': 'dataset', 'license': r.get('source_license'),
                      'src_image': V4 / r['image_file'], 'src_label': V4 / r['label_file'],
-                     'group': group_key(r['source'], name)})
+                     'group': group_key(r['source'], name),
+                     'foam': foam.get(r.get('provenance', {}).get('original_file'), []) if r['source'] == 'hf_taco' else []})
     return rows
 
 
@@ -131,7 +164,9 @@ def main(argv=None) -> int:
         img.parent.mkdir(parents=True, exist_ok=True)
         lab.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(r['src_image'], img)
-        shutil.copy2(r['src_label'], lab)
+        text, n = relabel_foam(r['src_label'].read_text(encoding='utf-8'), r.get('foam', []))
+        lab.write_text(text, encoding='utf-8')
+        counts['taco_foam_to_styrofoam'] += n
         manifest.append({'split': r['split'], 'source': r['source'], 'origin': r['origin'], 'license': r['license'],
                          'group': r['group'], 'image_file': img.relative_to(OUT).as_posix(),
                          'label_file': lab.relative_to(OUT).as_posix(), 'sha256': sha})
@@ -143,7 +178,9 @@ def main(argv=None) -> int:
                              'MIT) are mostly web/studio photos on plain backgrounds',
                              'no own-photo test set unless closeup_team_v1 exists (ADR D15)']}
     (OUT / 'audit.json').write_text(json.dumps(audit, indent=1, ensure_ascii=False))
-    (OUT / 'dataset.yaml').write_text(yaml_text(OUT, 'images/train', 'images/val', 'images/val'))
+    (OUT / 'dataset.yaml').write_text('\n'.join([f'path: "{OUT.as_posix()}"', 'train: images/train', 'val: images/val',
+                                                 'test: images/val', 'names:'] +
+                                                [f'  {i}: {n}' for i, n in enumerate(NAMES)]) + '\n')
     print(json.dumps(audit, indent=1, ensure_ascii=False))
     return 0
 

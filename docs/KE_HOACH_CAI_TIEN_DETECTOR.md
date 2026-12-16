@@ -126,3 +126,46 @@ Cách đọc số liệu:
 - **Đường phố tăng thật:** từ 0,119 lên 0,271, nhờ dữ liệu pLitterStreet.
 
 Còn thiếu ảnh chụp cận của các nhóm nắp, cốc, vòng nhựa, giấy và túi. Ảnh tải về không có loại này (Drinking Waste chỉ có chai và lon), nên bước 8 (nhóm tự chụp và gắn nhãn) là cách duy nhất còn lại để cải thiện trước 18/12. Nếu không có ảnh nhóm, model demo v1.0 được đóng băng.
+
+## 11. Chẩn đoán v6 (16/12, không train)
+
+Lệnh: `scripts/diag_selection_leak.py`, `scripts/diag_smoke_per_source.py`. Hai script chạy trên bản sao của tập đã khóa và chỉ dùng để chẩn đoán. Số đo bằng ultralytics val, có thể lệch vài phần nghìn so với `eval/run_eval.py` (v6: 0,170 so với 0,179).
+
+### Đã xác minh
+
+1. **Tập chọn checkpoint của v6 bị rò rỉ.** Tập này được chia ngẫu nhiên theo từng ảnh, nên ảnh val và ảnh train lấy từ cùng một video hoặc băng chuyền:
+   - pLitterStreet: 94/109 ảnh val có ảnh train cách ≤60 khung hình trong cùng video, 49 ảnh cách ≤10 khung.
+   - WaRP: 42/100 ảnh val có ảnh train chụp cách ≤60 giây trên cùng camera; 46/100 có dHash ≤10 so với train.
+   - Hậu quả: điểm val dùng để chọn checkpoint lên tới 0,386, trong khi smoke chỉ 0,179.
+   - Không có rò rỉ ở các nguồn khác: bản TACO nhân đôi chỉ nằm trong train, còn Drinking Waste không có ảnh nào trong val.
+   - **smoke_v3_val sạch:** ảnh WaRP gần nhất trong train cách trung vị khoảng 15,5 giờ, không ảnh nào cách ≤60 giây.
+2. **Ánh xạ class của Drinking Waste đúng.** Mỗi tiền tố tên file chỉ có đúng một id (AluCan 0, Glass 1, HDPEM 2, PET 3). Đã xem bằng mắt 16 ảnh có vẽ box, đều đúng. Mỗi ảnh chỉ có một vật trên nền sàn hoặc thảm trơn.
+3. **Lợi thế do chọn checkpoint trên smoke có đo được, nhưng nhỏ.** Với v5a, smoke đạt 0,265 ở `best.pt` (epoch 47, chọn trên smoke) và 0,230 ở `last.pt` (epoch 67), tức chênh khoảng 0,035. Với v6, `best.pt` 0,170 và `last.pt` 0,159.
+4. **v6 vẫn kém v5a khi so công bằng:** `last.pt` 0,230 so với 0,159, tụt ở cả hai nguồn.
+
+   | smoke mAP50 | Tất cả (267) | WaRP (200) | TACO (55) |
+   |---|---|---|---|
+   | v1.0 best | 0,268 | 0,334 | 0,280 |
+   | v5a best | 0,265 | 0,403 | 0,296 |
+   | v5a last | 0,230 | 0,393 | 0,228 |
+   | v6 best | 0,170 | 0,315 | 0,160 |
+   | v6 last | 0,159 | 0,316 | 0,147 |
+5. **Phần tụt nằm ở các lớp có rất ít đối tượng.** smoke là trung bình của 9 lớp. AP50 từ v5a best sang v6 best:
+   - paper: 0,163 → 0,020 (9 đối tượng);
+   - cup: 0,236 → 0,114 (8);
+   - can: 0,380 → 0,147 (54);
+   - bag: 0,322 → 0,179 (20).
+
+   bottle_jar gần như không đổi: 0,710 → 0,658 (382 đối tượng).
+6. **v6 nhầm lon thành chai.** Ma trận nhầm lẫn trên smoke, với 54 lon: v5a nhận đúng 34 lon, 6 lon bị gọi là chai. v6 chỉ đúng 15, có 15 lon bị gọi là chai và 11 lon bị bỏ sót.
+7. **Các cặp run tách được từng yếu tố:**
+   - Độ phân giải, cùng dữ liệu v4: `v4_640` so với `v4_960`. smoke 0,221 → 0,245, đường phố 0,271 → 0,280, ảnh demo 7 → 10/12. Hai run chạy cùng số epoch đặt trước, nhưng `v4_640` dừng sớm ở epoch 28 (tốt nhất epoch 18), còn `v4_960` vẫn tăng đến epoch 29. CI95 hai bên chồng nhau.
+   - Dữ liệu, cùng 640 px: v1.0 (dữ liệu v3) so với `v4_640` (dữ liệu v4). smoke 0,264 → 0,221, đường phố 0,119 → 0,271, ảnh demo 11 → 7/12. Điểm yếu của cặp này: v1.0 train trên máy Windows khác, không còn `args.yaml`.
+   - **v5a so với v6: các yếu tố lẫn vào nhau.** Cùng 960 px, nhưng khác cả dữ liệu (thêm Drinking Waste, nhân đôi TACO, bớt 10% train cho tập chọn checkpoint), khác cách chọn checkpoint và khác độ dài train (67 so với 80 epoch). Không tách được phần nào do Drinking Waste, phần nào do nhân đôi TACO.
+   - Mọi so sánh trên chỉ dựa trên một seed (42).
+
+### Giả thuyết (chưa kiểm chứng, cần thêm run để tách)
+
+- **H1:** 500 ảnh chai sạch của Drinking Waste làm lệch ranh giới chai/lon theo hướng "vật hình trụ đứng riêng thì là chai", gây ra việc nhận lon thành chai ở mục 6. Còn ngược với điều này: Drinking Waste cũng có 300 lon.
+- **H2:** Nhân đôi TACO làm model học thuộc 278 ảnh TACO (tương đương khoảng 160 lượt qua mỗi ảnh). Dấu hiệu: TACO trên smoke tụt từ 0,228 xuống 0,147 so với v5a last, dù TACO được nhân đôi.
+- **H3:** Bớt 10% train (246 ảnh) cho tập chọn checkpoint, cộng với độ lệch của một seed duy nhất, có thể giải thích một phần mức tụt. Các lớp paper và cup có dưới 10 đối tượng nên dao động rất lớn.

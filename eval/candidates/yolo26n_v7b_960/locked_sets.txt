@@ -1,0 +1,4 @@
+smoke_v3_val: 267 img, 824 obj | mAP50 0.2223 [0.1859, 0.3022] | mAP50-95 0.1635 [0.1326, 0.2363] | ultralytics val mAP50 0.2182 | FP/neg img 0.0
+plitter_test_v1: 122 img, 193 obj | mAP50 0.3348 [0.2694, 0.5269] | mAP50-95 0.1986 [0.1610, 0.3294] | ultralytics val mAP50 0.3342 | FP/neg img None
+closeup_test_v1: 160 img, 182 obj | mAP50 0.8447 [0.7988, 0.8889] | mAP50-95 0.6146 [0.5669, 0.6665] | ultralytics val mAP50 0.8242 | FP/neg img None
+scorecard: eval/scorecards/scorecard_yolo26n_v7b_960.json

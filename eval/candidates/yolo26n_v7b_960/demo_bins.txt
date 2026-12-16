@@ -1,0 +1,11 @@
+v1.0 {'đúng thùng': 8, 'sai thùng': 0, 'không chỉ thùng': 4}
+    04_nap_chai_nhua.jpg không chỉ thùng [('cap_lid', 0.56, 'REVIEW')]
+    10_khay_xop.jpg không chỉ thùng [('other_litter', 0.95, 'REVIEW')]
+    11_vong_nhua_giu_lon.jpg không chỉ thùng [('other_litter', 0.82, 'REVIEW')]
+    14_coc_do_kiem_tra.jpg không chỉ thùng [('can', 0.49, 'REVIEW')]
+v7b {'đúng thùng': 7, 'sai thùng': 0, 'không chỉ thùng': 5}
+    04_nap_chai_nhua.jpg không chỉ thùng [('cigarette', 0.3, 'REVIEW')]
+    05_hop_carton.jpg không chỉ thùng []
+    10_khay_xop.jpg không chỉ thùng []
+    11_vong_nhua_giu_lon.jpg không chỉ thùng [('other_litter', 0.62, 'REVIEW')]
+    14_coc_do_kiem_tra.jpg không chỉ thùng [('bottle_jar', 0.45, 'REVIEW')]

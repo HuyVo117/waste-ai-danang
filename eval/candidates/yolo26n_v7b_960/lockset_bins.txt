@@ -1,0 +1,2 @@
+plitter_test_v1.lock v7b: 182 vật có thùng đúng xác định -> {'GT other_litter: REVIEW': 3, 'GT other_litter: bỏ sót': 8, 'REVIEW': 72, 'báo nhầm (box không khớp GT) vẫn ra thùng': 4, 'bỏ sót': 66, 'đúng thùng': 44}
+closeup_test_v1.lock v7b: 182 vật có thùng đúng xác định -> {'REVIEW': 26, 'báo nhầm (box không khớp GT) vẫn ra thùng': 20, 'bỏ sót': 59, 'đúng thùng': 97}

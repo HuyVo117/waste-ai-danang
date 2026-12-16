@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SETS = [('smoke_v3_val', 'Val đã khóa (267 ảnh, 75% băng chuyền)'), ('plitter_test_v1', 'Lề đường (122 ảnh)'),
         ('closeup_test_v1', 'Chụp cận (160 ảnh, chai và lon)')]
 NOTES = {
+    'yolo26n_v7b_960': 'Đợt 2 của v7 (16–17/12): như v7a (3.912 ảnh nhóm) + Roboflow cigarette-butts 1.135 ảnh và rac-thai-con-lai 498 ảnh (xốp, y tế, túi, khăn giấy), batch 12, best epoch 64/80. Không đạt D15: smoke mAP50 0,222 (v1.0 0,264), ảnh demo 7/12, đúng thùng demo 7 so với 8, cận cảnh 97 so với 98. mAP50-95 tốt nhất đến nay ở lề đường (0,199) và cận cảnh (0,615); precision cận cảnh 0,93 nhưng recall 0,52 (bỏ sót 59/182). Không sai thùng lần nào. Không đổi model demo.',
     'yolo26n_v7a_960': 'Đợt 1 của v7 (16/12): train v4 + 3.739 ảnh nhóm tự gắn nhãn (phần lớn Garbage Dataset nền trơn), 11 lớp (ADR D18), chấm trên tập khóa 9 lớp bằng cách gộp xốp/y tế vào other_litter. Không đạt D15: smoke thấp hơn v1.0 0,036 (cho phép 0,02), ảnh demo 7/12 (cần ≥10), đúng thùng trên 12 ảnh demo 7 so với 8. Tốt hơn v1.0 ở lề đường (mAP50 0,273 so với 0,119; 42 so với 5 vật đúng thùng) và chụp cận (105 so với 98 vật đúng thùng); không chỉ sai thùng lần nào. Không đổi model demo.',
     'yolo26n_multisource30_v1': 'Model demo gốc. 1.655 ảnh train: WaRP (băng chuyền) 1.000, TACO 600, ảnh đường phố không rác 55.',
     'yolo26n_v4_640': 'v4: bỏ 291 ảnh TACO thiếu giấy phép, thêm 1.087 ảnh pLitterStreet (lề đường Đông Nam Á).',

@@ -15,6 +15,7 @@
     "risks": [
       "mostly web/studio photos on plain backgrounds (see unverified H1 in docs/HUONG_PHAT_TRIEN.md)",
       "\"trash\" contains masks and non-waste objects: labellers leave those images unlabelled (unlabelled images are not trained on)"
-    ]
+    ],
+    "more_sets": "16/12 evening: +500 images into train_pool_2/3 and +1000 into train_pool_4..7 (same rules, interleaved across sets, no image used twice); near-duplicates across all sets removed from the newer, unlabelled sets. Totals after dedupe: train_pool 398, _2 243, _3 247, _4 245, _5 239, _6 240, _7 232 = 1844 images."
   }
 }

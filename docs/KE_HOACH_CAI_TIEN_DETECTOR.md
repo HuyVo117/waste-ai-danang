@@ -229,6 +229,13 @@ Từng lớp so với v1.0 (AP50, theo `eval/run_eval.py`):
 | `train_pool/train` | 398 |
 | `train_pool_2/train` | 243 |
 | `train_pool_3/train` | 247 |
+| `train_pool_4/train` | 245 |
+| `train_pool_5/train` | 239 |
+| `train_pool_6/train` | 240 |
+| `train_pool_7/train` | 232 |
+| **Tổng** | **1.844** |
+
+Thêm 1.000 ảnh vào các tập 4–7 theo yêu cầu ngày 16/12, sau đó bỏ ảnh gần trùng giữa cả 7 tập. Với khoảng 4.000 ảnh train, mỗi lần train v7 mất ước chừng 2,5–3 giờ (v6 với 3.283 ảnh mất 125 phút).
 
 - **Thêm tập mới:**
   ```

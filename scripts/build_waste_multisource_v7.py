@@ -1,0 +1,152 @@
+"""Build waste_multisource_v7 (ADR D15): v4 train + every HAND-LABELLED image in data/train_pool*/.
+
+- v4: only its train rows (its val is the locked smoke_v3_val). No Drinking Waste, no TACO oversampling.
+- train_pool*: an image is used only if it has a label file (empty file = "no object" negative); unlabelled
+  images are skipped. Sets are listed in data/train_pool*/manifest.json.
+- Checkpoint-selection val = 10% of GROUPS per source, chosen before anything else, so near-identical frames
+  never sit on both sides: WaRP by camera + day + hour, pLitterStreet by video, own photos by session,
+  every other image on its own (TACO, street negatives, outside datasets such as Garbage Dataset).
+- Any image that is an exact or near duplicate (dHash, 4 rotations, Hamming <= 4) of a locked evaluation image
+  or a demo photo is dropped.
+
+  backend/.venv-linux/bin/python scripts/build_waste_multisource_v7.py --dry-run     # counts only
+  backend/.venv-linux/bin/python scripts/build_waste_multisource_v7.py              # needs >= 150 labelled
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import random
+import re
+import shutil
+import sys
+from collections import Counter
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from build_waste_multisource_v5 import NAMES, rotations, yaml_text  # noqa: E402
+from train_pool import protected  # noqa: E402
+
+V4 = ROOT / 'data/processed/waste_multisource_v4'
+OUT = ROOT / 'data/processed/waste_multisource_v7'
+SELECT_FRACTION = 0.10
+
+
+def group_key(source: str, name: str, session: str | None = None, origin: str | None = None) -> str:
+    """Rows sharing a key go to the same side of the train / selection-val split."""
+    if source == 'kaggle_warp':
+        m = re.match(r'warp_(.*?)[_-]?(\d{1,2})-(\w{3})_(\d+)-\d+-\d+\.jpg$', name)
+        return f'warp:{m[1]}:{m[2]}-{m[3]}:{m[4]}' if m else f'warp:{name}'
+    if source == 'plitterstreet':
+        m = re.match(r'plitter_(.+)_\d+\.jpg$', name)
+        return f'plitter:{m[1]}' if m else f'plitter:{name}'
+    if source.startswith('train_pool') and origin == 'own':
+        return f'{source}:{session}'
+    return f'{source}:{name}'
+
+
+def pool_rows(data: Path = ROOT / 'data') -> tuple[list[dict], Counter]:
+    rows, counts = [], Counter()
+    for manifest in sorted(data.glob('train_pool*/manifest.json')):
+        base = manifest.parent
+        if (base / 'classes.txt').read_text(encoding='utf-8').split() != NAMES:
+            raise SystemExit(f'{base}/classes.txt khác 9 lớp của detector')
+        for r in json.loads(manifest.read_text(encoding='utf-8')):
+            image = base / 'train/images' / r['image']
+            label = base / 'train/labels' / (Path(r['image']).stem + '.txt')
+            if not image.is_file():
+                counts[f'{base.name}:missing_image'] += 1
+                continue
+            if not label.is_file():
+                counts[f'{base.name}:unlabelled_skipped'] += 1
+                continue
+            rows.append({'source': base.name, 'origin': r.get('origin'), 'session': r.get('session'),
+                         'license': r.get('license', 'own photo'), 'src_image': image, 'src_label': label,
+                         'group': group_key(base.name, r['image'], r.get('session'), r.get('origin'))})
+            counts[f'{base.name}:labelled'] += 1
+    return rows, counts
+
+
+def v4_rows() -> list[dict]:
+    rows = []
+    for r in json.loads((V4 / 'manifest.json').read_text()):
+        if r['split'] != 'train':
+            continue
+        name = Path(r['image_file']).name
+        rows.append({'source': r['source'], 'origin': 'dataset', 'license': r.get('source_license'),
+                     'src_image': V4 / r['image_file'], 'src_label': V4 / r['label_file'],
+                     'group': group_key(r['source'], name)})
+    return rows
+
+
+def split_groups(rows: list[dict], rng: random.Random) -> None:
+    by_source: dict[str, list[str]] = {}
+    for r in rows:
+        src = 'train_pool' if r['source'].startswith('train_pool') else r['source']
+        by_source.setdefault(src, [])
+        if r['group'] not in by_source[src]:
+            by_source[src].append(r['group'])
+    val_groups = set()
+    for src, groups in sorted(by_source.items()):
+        groups = sorted(groups)
+        rng.shuffle(groups)
+        val_groups.update(groups[:max(1, round(SELECT_FRACTION * len(groups)))])
+    for r in rows:
+        r['split'] = 'val' if r['group'] in val_groups else 'train'
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--min-labelled', type=int, default=150)
+    args = ap.parse_args(argv)
+    pool, counts = pool_rows()
+    print(json.dumps(dict(counts), ensure_ascii=False))
+    if args.dry_run:
+        print(f'Ảnh nhóm đã gắn nhãn: {len(pool)} (cần >= {args.min_labelled} để train)')
+        return 0
+    if len(pool) < args.min_labelled:
+        raise SystemExit(f'Mới có {len(pool)} ảnh đã gắn nhãn, cần ít nhất {args.min_labelled} (ADR D15)')
+    if OUT.exists():
+        raise SystemExit('Use a fresh dataset version')
+    rows = v4_rows() + pool
+    split_groups(rows, random.Random(42))
+    locked_sha = {i['image_sha256'] for lock in (ROOT / 'eval/locks').glob('*.lock')
+                  for i in json.loads(lock.read_text()).get('items', [])}
+    known = protected()
+    manifest = []
+    for r in rows:
+        sha = hashlib.sha256(r['src_image'].read_bytes()).hexdigest()
+        with Image.open(r['src_image']) as im:
+            if sha in locked_sha or known.near(rotations(im)):
+                counts[f"{r['source']}:dropped_locked_or_demo"] += 1
+                continue
+        stem = f"{r['source']}_{r['src_image'].stem}" if r['source'].startswith('train_pool') else r['src_image'].stem
+        img = OUT / 'images' / r['split'] / f"{stem}{r['src_image'].suffix}"
+        lab = OUT / 'labels' / r['split'] / f'{stem}.txt'
+        img.parent.mkdir(parents=True, exist_ok=True)
+        lab.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(r['src_image'], img)
+        shutil.copy2(r['src_label'], lab)
+        manifest.append({'split': r['split'], 'source': r['source'], 'origin': r['origin'], 'license': r['license'],
+                         'group': r['group'], 'image_file': img.relative_to(OUT).as_posix(),
+                         'label_file': lab.relative_to(OUT).as_posix(), 'sha256': sha})
+        counts[f"{r['source']}:{r['split']}"] += 1
+    (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
+    audit = {'image_counts': dict(Counter(m['split'] for m in manifest)), 'build_counts': dict(counts),
+             'limitations': ['selection val = 10% of groups per source; report only on the locked sets',
+                             'train_pool images labelled by hand by the group; outside images (e.g. Garbage Dataset, '
+                             'MIT) are mostly web/studio photos on plain backgrounds',
+                             'no own-photo test set unless closeup_team_v1 exists (ADR D15)']}
+    (OUT / 'audit.json').write_text(json.dumps(audit, indent=1, ensure_ascii=False))
+    (OUT / 'dataset.yaml').write_text(yaml_text(OUT, 'images/train', 'images/val', 'images/val'))
+    print(json.dumps(audit, indent=1, ensure_ascii=False))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

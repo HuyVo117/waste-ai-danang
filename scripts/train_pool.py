@@ -1,7 +1,7 @@
 """data/train_pool: photos to label by hand on the web page #/label and later train on (detector classes).
 Never put test-set photos here: the training script refuses any image hashed in an evaluation lock.
 
-  backend/.venv-linux/bin/python scripts/train_pool.py init
+  backend/.venv-linux/bin/python scripts/train_pool.py [--set train_pool_2] init
   backend/.venv-linux/bin/python scripts/train_pool.py prepare --src <photos> --session "12/12 Hai Chau"
   backend/.venv-linux/bin/python scripts/train_pool.py import-external --src <images> --license MIT \
       --source-url https://www.kaggle.com/datasets/... --session "GD cardboard"
@@ -77,6 +77,7 @@ def import_external(src: Path, license: str, source_url: str, session: str, data
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = parser.add_subparsers(dest='cmd', required=True)
+    parser.add_argument('--set', default='train_pool', help='data/<set>; one set per labeller, all named train_pool*')
     sub.add_parser('init')
     pr = sub.add_parser('prepare')
     pr.add_argument('--src', type=Path, required=True)
@@ -87,12 +88,15 @@ def main(argv=None) -> int:
     ex.add_argument('--source-url', required=True)
     ex.add_argument('--session', required=True)
     args = parser.parse_args(argv)
+    if not args.set.startswith('train_pool') or not args.set.replace('_', '').isalnum():
+        raise SystemExit('--set phải có dạng train_pool, train_pool_2, ...')
+    data = ROOT / 'data' / args.set
     if args.cmd == 'init':
-        return hl.init(spec())
+        return hl.init(spec(data))
     if args.cmd == 'import-external':
-        import_external(args.src, args.license, args.source_url, args.session)
+        import_external(args.src, args.license, args.source_url, args.session, data)
         return 0
-    hl.ingest(spec(), args.src, 'train', hl.clean_session(args.session), 'own')
+    hl.ingest(spec(data), args.src, 'train', hl.clean_session(args.session), 'own')
     return 0
 
 

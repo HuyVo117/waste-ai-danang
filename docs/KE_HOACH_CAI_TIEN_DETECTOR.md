@@ -219,3 +219,49 @@ Từng lớp so với v1.0 (AP50, theo `eval/run_eval.py`):
 - **Cận cảnh:** chai 0,787 → 0,802, lon 0,679 → 0,760. Nhưng v4_960 hay gọi chai là lon hơn (precision lớp lon 0,604 → 0,484).
 
 **Đánh giá:** v4_960 đạt cả 4 điều kiện của mục 6 khi đã đo đủ. Điểm yếu: smoke sát ngưỡng, các lớp nhỏ (nắp, cốc, túi) kém hơn trên smoke, và đúng 10/12 ảnh demo. **Đã đổi model demo sang v4_960 ngày 16/12 (ADR D16), rồi quay về v1.0 cùng ngày vì kết quả thùng trên ảnh chụp cận kém hơn (ADR D17).**
+
+## 13. Gắn nhãn theo nhóm và train v7 (từ 16/12 tối)
+
+**Các tập gắn nhãn trên trang `#/label`:** mỗi người một tập. Ảnh là Garbage Dataset v12 (MIT), nhóm khoanh tay, nhãn gốc của bộ dữ liệu không dùng. Đã bỏ ảnh gần trùng giữa các tập và với tập test đã khóa hoặc ảnh demo.
+
+| Tập | Ảnh |
+|---|---|
+| `train_pool/train` | 398 |
+| `train_pool_2/train` | 243 |
+| `train_pool_3/train` | 247 |
+
+- **Thêm tập mới:**
+  ```
+  scripts/train_pool.py --set train_pool_4 init
+  scripts/train_pool.py --set train_pool_4 import-external ...
+  ```
+  Ảnh nhóm tự chụp: dùng `prepare --session "<ngày nơi chụp>"`.
+- Ảnh chưa gắn nhãn không được dùng.
+
+**Dựng dữ liệu v7** (ADR D15): `scripts/build_waste_multisource_v7.py`.
+- Dữ liệu gồm train của v4 và mọi ảnh đã gắn nhãn trong `train_pool*`. Không dùng Drinking Waste, không nhân đôi TACO.
+- Tập chọn checkpoint lấy 10% số nhóm ở mỗi nguồn:
+  - WaRP theo camera, ngày và giờ chụp;
+  - pLitterStreet theo video;
+  - ảnh nhóm tự chụp theo buổi chụp;
+  - ảnh ngoài theo từng ảnh.
+- Script bỏ mọi ảnh trùng hoặc gần trùng với tập đã khóa và với ảnh demo.
+- Đã chạy thử với 0 ảnh nhóm: không nhóm nào nằm cả hai phía train và val. Bỏ 5 ảnh của v4 vì gần trùng ảnh đã khóa: 4 ảnh TACO, 1 ảnh WaRP. Ngưỡng dHash ≤ 4 có thể báo nhầm với ảnh nền trơn.
+
+**Lệnh, khi có ít nhất 150 ảnh đã gắn nhãn:**
+```
+backend/.venv-linux/bin/python scripts/build_waste_multisource_v7.py --dry-run   # đếm ảnh đã gắn
+backend/.venv-linux/bin/python scripts/build_waste_multisource_v7.py
+systemd-run --user --unit=train-v7 --working-directory=$PWD backend/.venv-linux/bin/python scripts/train_yolo_pilot.py \
+  --data data/processed/waste_multisource_v7/dataset.yaml --name yolo26n_v7_960 --model yolo26n.pt \
+  --imgsz 960 --epochs 80 --patience 20 --batch 8 --workers 0
+```
+
+**Sau khi train:** đo theo D15:
+- smoke, lề đường, cận cảnh (bằng `eval/run_eval.py`);
+- 12 ảnh demo;
+- kết quả thùng: `scripts/diag_bins_lockset.py`, và 12 ảnh demo qua server;
+- CPU;
+- `pytest --run-model-tests`.
+
+So với v1.0. Đổi model demo chỉ khi người dùng duyệt.

@@ -1,0 +1,24 @@
+{
+  "decision": "16/12 evening: the user supplied a Roboflow API key and gave full decision authority until 10:15 to collect datasets and train. Outside datasets with existing boxes are imported train-only with scripts/import_labelled_external.py (classes mapped to the 11 train_pool classes, images with unmapped classes skipped, near-duplicates of locked/demo images skipped).",
+  "api_key": "kept in a scratch file outside the repository; not in .env, git or any document",
+  "used": [
+    {"name": "rf_cigarette_butts", "source_url": "https://universe.roboflow.com/work5/cigarette-butts-rqmue", "version": 3, "license": "CC BY 4.0",
+     "local_raw": "data/raw/rf_cigarette_butts_work5_v3/export.zip (sha256 prefix 0a9a04074df98c2c)",
+     "content": "1143 colour photos of cigarette butts on the ground, 640x640, no Roboflow augmentation; polygon labels converted to boxes",
+     "map": {"cigarette butts": "cigarette"}, "result": "1135 images, 5316 boxes (8 near-duplicates of each other skipped, 0 near locked/demo)"},
+    {"name": "rf_rac_thai_con_lai", "source_url": "https://universe.roboflow.com/binh-nguyen-5p1vq/rac-thai-con-lai", "version": 7, "license": "CC BY 4.0",
+     "local_raw": "data/raw/rf_rac_thai_con_lai_v7/export.zip (sha256 prefix 92204ab82c1b89a1)",
+     "content": "877 images (Vietnamese labels), many web/product photos with watermarks; polygons converted to boxes",
+     "map": {"hop xop": "styrofoam", "khau trang": "medical", "tui nilon": "bag_film_wrapper", "khan giay": "paper"},
+     "dropped_classes": ["Hop nhua", "Ong hut", "chai lo manh vo thuy tinh", "dung cu an uong go", "hop giay", "hop kim loai", "hop nhua", "rac thai huu co", "toc bui ban"],
+     "result": "498 images: styrofoam 418, medical 154, bag_film_wrapper 498, paper 103 boxes",
+     "risks": ["'hop xop' includes EPE foam fruit nets, not only food boxes", "product photos, not litter on the ground"]}
+  ],
+  "rejected": {
+    "eyad-amin-ukdly/cigarettesbutts": "grayscale + histogram equalisation preprocessing, 3x augmented with mosaic",
+    "rs2/bottle-caps-0mkpo": "only caps are boxed, the bottles they sit on are unlabelled (would teach bottles as background)",
+    "the-workspace-workspace/litterlocator-home-project, blockroboflow/trash-detection-1fjjc-9danm, timothyy/litter-detection-tvrhr": "TACO category names: likely TACO copies, leak risk to locked sets that contain TACO images",
+    "danang-trash/trash4yoloex-frz9z": "classes are bare numbers with no documented meaning; 3x augmented",
+    "Garbage v34 (Ultralytics Platform)": "see garbage_v34_platform.json (withdrawn)"
+  }
+}

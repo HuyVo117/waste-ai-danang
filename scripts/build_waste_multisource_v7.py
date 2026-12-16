@@ -116,6 +116,18 @@ def v4_rows() -> list[dict]:
     return rows
 
 
+def external_rows(names: list[str], data: Path = ROOT / 'data/external_labelled') -> list[dict]:
+    """Outside datasets that already have boxes (scripts/import_labelled_external.py), train side only."""
+    rows = []
+    for name in names:
+        base = data / name
+        for r in json.loads((base / 'manifest.json').read_text(encoding='utf-8')):
+            rows.append({'source': name, 'origin': 'dataset', 'license': r['license'],
+                         'src_image': base / 'images' / r['image'],
+                         'src_label': base / 'labels' / (Path(r['image']).stem + '.txt'), 'group': r['group']})
+    return rows
+
+
 def split_groups(rows: list[dict], rng: random.Random) -> None:
     by_source: dict[str, list[str]] = {}
     for r in rows:
@@ -136,6 +148,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--min-labelled', type=int, default=150)
+    ap.add_argument('--external', action='append', default=[],
+                    help='data/external_labelled/<name> made by import_labelled_external.py (repeatable)')
     ap.add_argument('--out', type=Path, default=OUT, help='fresh folder per build, e.g. data/processed/waste_multisource_v7b')
     args = ap.parse_args(argv)
     out = args.out if args.out.is_absolute() else ROOT / args.out
@@ -148,7 +162,7 @@ def main(argv=None) -> int:
         raise SystemExit(f'Mới có {len(pool)} ảnh đã gắn nhãn, cần ít nhất {args.min_labelled} (ADR D15)')
     if out.exists():
         raise SystemExit('Use a fresh dataset version')
-    rows = v4_rows() + pool
+    rows = v4_rows() + pool + external_rows(args.external)
     split_groups(rows, random.Random(42))
     locked_sha = {i['image_sha256'] for lock in (ROOT / 'eval/locks').glob('*.lock')
                   for i in json.loads(lock.read_text()).get('items', [])}
@@ -178,7 +192,8 @@ def main(argv=None) -> int:
              'limitations': ['selection val = 10% of groups per source; report only on the locked sets',
                              'train_pool images labelled by hand by the group; outside images (e.g. Garbage Dataset, '
                              'MIT) are mostly web/studio photos on plain backgrounds',
-                             'no own-photo test set unless closeup_team_v1 exists (ADR D15)']}
+                             'no own-photo test set unless closeup_team_v1 exists (ADR D15)'] +
+                            [f'external labelled source {n}: boxes from the dataset authors, only mapped classes kept' for n in args.external]}
     (out / 'audit.json').write_text(json.dumps(audit, indent=1, ensure_ascii=False))
     (out / 'dataset.yaml').write_text('\n'.join([f'path: "{out.as_posix()}"', 'train: images/train', 'val: images/val',
                                                  'test: images/val', 'names:'] +

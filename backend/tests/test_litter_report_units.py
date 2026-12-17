@@ -29,3 +29,9 @@ def test_report_photo_is_a_reencoded_thumbnail(api_client):
     r = stored(api_client, report(api_client, city_id='danang', detected_groups='bottle,not_a_group'))
     assert r['image_base64'].startswith('data:image/jpeg;base64,')   # PIL re-save: no EXIF/GPS from the original
     assert r['detected_waste_classes'] == ['bottle']
+
+
+def test_litter_report_rejects_out_of_range_input(api_client):
+    for bad in ({'latitude': '91', 'longitude': '108'}, {'latitude': '16', 'longitude': '108', 'severity': 'huge'},
+                {'latitude': '16', 'longitude': '108', 'address': 'x' * 301}):
+        assert api_client.post("/api/litter-reports", data=bad).status_code == 422

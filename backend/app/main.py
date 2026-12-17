@@ -9,7 +9,7 @@ import urllib.parse
 import urllib.request
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, Any, List, Literal, Optional, Tuple
 
 from fastapi import FastAPI, File, UploadFile, HTTPException, status, Query, Body, Form
 from fastapi.middleware.cors import CORSMiddleware
@@ -1694,12 +1694,12 @@ def api_get_litter_reports_stats():
 
 @app.post("/api/litter-reports", response_model=Dict[str, Any], summary="Submit a Crowdsourced Litter Hotspot Report")
 async def api_create_litter_report(
-    latitude: float = Form(..., description="Vĩ độ GPS"),
-    longitude: float = Form(..., description="Kinh độ GPS"),
-    address: Optional[str] = Form(default=None, description="Địa chỉ hoặc mô tả vị trí"),
-    description: Optional[str] = Form(default=None, description="Mô tả bãi rác hoặc tình trạng"),
-    severity: Optional[str] = Form(default="medium", description="Mức độ nghiêm trọng ('low', 'medium', 'high', 'critical')"),
-    reported_by: Optional[str] = Form(default="Người dân", description="Tên người báo cáo"),
+    latitude: float = Form(..., ge=-90, le=90, description="Vĩ độ GPS"),
+    longitude: float = Form(..., ge=-180, le=180, description="Kinh độ GPS"),
+    address: Optional[str] = Form(default=None, max_length=300, description="Địa chỉ hoặc mô tả vị trí"),
+    description: Optional[str] = Form(default=None, max_length=1000, description="Mô tả bãi rác hoặc tình trạng"),
+    severity: Literal["low", "medium", "high", "critical"] = Form(default="medium", description="Mức độ nghiêm trọng"),
+    reported_by: Optional[str] = Form(default="Người dân", max_length=100, description="Tên người báo cáo"),
     file: Optional[UploadFile] = File(default=None, description="Ảnh hiện trường bãi rác"),
     detected_groups: Optional[str] = Form(default=None, max_length=300,
                                           description="Nhóm vật (taxonomy v2) do Decision Engine phát hiện, cách nhau bởi dấu phẩy"),

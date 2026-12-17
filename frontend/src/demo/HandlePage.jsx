@@ -4,7 +4,9 @@ import { api } from './api.js';
 import { TruckIcon } from './icons.jsx';
 import { NEXT_STATUS, SEVERITY, STATUS, mapLink, reportText } from './report.mjs';
 
-const when = (iso) => { const d = new Date(iso); return `${d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })} lúc ${d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`; };
+// built by hand: Chrome's vi-VN day+month format prints "17-12" instead of "17/12"
+const p2 = (n) => String(n).padStart(2, '0');
+const when = (iso) => { const d = new Date(iso); return `${p2(d.getDate())}/${p2(d.getMonth() + 1)} lúc ${p2(d.getHours())}:${p2(d.getMinutes())}`; };
 const ACTION = { pending: 'Nhận xử lý', in_progress: 'Đã dọn xong' };
 
 /** Work list of a city's cleanup unit: citizen reports, most severe first (server order), with one-tap status changes. */

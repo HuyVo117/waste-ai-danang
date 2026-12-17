@@ -293,6 +293,7 @@ Thêm 1.000 ảnh vào các tập 4–7 theo yêu cầu ngày 16/12, sau đó b�
     - Thí nghiệm này kiểm tra giả thuyết: ảnh nền trơn làm kết quả trên ảnh demo và smoke kém đi.
     - Cách trộn được chọn sau khi đã thấy kết quả test của v7a. Cần ghi rõ điều này trong báo cáo.
   - **v7c dừng lúc 4h49 ngày 17/12 theo yêu cầu của người dùng**, ở epoch 63/80 (val chọn checkpoint mAP50-95 0,489). Chưa chấm. Có thể train tiếp bằng `--resume` rồi chạy `scripts/eval_v7_candidate.sh yolo26n_v7c_960 v7c`.
+  - **Kết luận 17/12 (ADR D19):** v7c đã train đủ 80 epoch và đã chấm (kém v7b, có 2 vật sai thùng). Người dùng tự thử cả 3 model v7: gần như không nhận ra vật. **Chốt v1.0 làm model demo.**
   - Mỗi run tự được chấm bằng `scripts/eval_v7_candidate.sh`. Kết quả nằm ở `eval/candidates/<run>/` và `eval/scorecards/scorecard_<run>.json`.
   - Nguồn đã xem nhưng bỏ, kèm lý do: `docs/provenance/roboflow_labelled_2026_12_16.json`.
 - **Đợt sau:** dựng với `--out data/processed/waste_multisource_v7b`, train run `yolo26n_v7b_960`. Mỗi đợt ghi vào `docs/TRAINING_LOG.md`, đánh giá theo D15 và so với v1.0. Chỉ đổi model demo khi người dùng duyệt.

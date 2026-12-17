@@ -351,3 +351,20 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
 - **Rủi ro:**
   - `medical` có ít ảnh, nên có thể học kém. Đây không phải detector y tế đã kiểm chứng; hướng dẫn y tế vẫn dựa trên báo cáo của người dùng (xem AGENTS.md).
   - Xốp trắng trên nền trơn dễ nhầm với giấy.
+
+## D19 — Chốt v1.0 làm model demo cho buổi bảo vệ (17/12/2026)
+
+- **Quyết định:** giữ `yolo26n_multisource30_v1` (v1.0) làm model demo và chốt model theo mốc 18/12. Không đổi sang v7a, v7b hay v7c.
+- **Căn cứ 1, số đo theo D15** (chi tiết ở `docs/KE_HOACH_CAI_TIEN_DETECTOR.md` §13 và `docs/TRAINING_LOG.md`):
+  - cả ba model v7 chỉ nhận đúng 7/12 ảnh demo, trong khi v1.0 nhận đúng 11/12;
+  - số ảnh demo được chỉ đúng thùng: v7 có 7, v1.0 có 8;
+  - v7c còn chỉ sai thùng 2 vật ở tập chụp cận.
+- **Căn cứ 2, người dùng tự thử ngày 17/12:**
+  - Người dùng chụp vật cận, rõ, qua 4 server chạy song song. Cổng 8000 chạy v1.0; cổng 8001–8003 chạy v7a, v7b, v7c từ một bản sao code tạm chỉ dùng để thử, không đưa vào repo.
+  - Kết luận của người dùng: ba model v7 gần như không nhận ra vật nào, chỉ v1.0 nhận tốt.
+  - Điều này khớp với số đo: ở ngưỡng tin cậy 0,25, v7b chỉ tìm thấy 52% vật trên ảnh chụp cận, v7c 39%, còn v1.0 64%.
+- **Ghi vào báo cáo:**
+  - v7b có mAP50-95 cao nhất ở lề đường (0,199 so với 0,067) và chụp cận (0,615 so với 0,510).
+  - Tuy vậy nó trượt ảnh demo và khi dùng thật. mAP là trung bình trên mọi ngưỡng tin cậy, nên không thay được phép thử ở đúng ngưỡng mà ứng dụng dùng.
+  - Đây là lý do D15 có các điều kiện về ảnh demo và về kết quả thùng.
+- **Không làm:** không hạ ngưỡng tin cậy để "cứu" v7. Lý do giống D17: không có tập sạch để chọn ngưỡng.

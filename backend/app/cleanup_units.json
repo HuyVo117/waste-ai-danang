@@ -1,0 +1,31 @@
+{
+  "version": "2026-12-17",
+  "note": "Our server stores each report and shows it on #/xu-ly. Nothing is sent to a city system automatically: no public API exists. The channels below are where a citizen or operator forwards a report by hand.",
+  "cities": {
+    "danang": {
+      "unit_vi": "Tổng đài 1022 Đà Nẵng (Trung tâm Thông tin dịch vụ công), chuyển phản ánh đến đơn vị vệ sinh môi trường",
+      "channels": [
+        {"label_vi": "Gọi tổng đài", "value": "(0236) 1022", "href": "tel:02361022"},
+        {"label_vi": "Cổng tiếp nhận phản ánh", "value": "1022.vn", "href": "https://1022.vn"},
+        {"label_vi": "Ứng dụng", "value": "1022 Đà Nẵng, Zalo Tổng đài 1022", "href": null}
+      ],
+      "source_url": "https://www.sggp.org.vn/tong-dai-1022-da-nang-kenh-gop-y-van-minh-xu-ly-hieu-qua-post590931.html",
+      "source_checked_on": "2026-12-17",
+      "verification_status": "needs_confirmation"
+    },
+    "nagasaki": {
+      "unit_vi": "Phòng Tuần hoàn tài nguyên (資源循環課), Sở Môi trường thành phố Nagasaki",
+      "channels": [],
+      "source_url": "https://www.city.nagasaki.lg.jp/jigyo/330000/333000/p041714.html",
+      "source_checked_on": "2026-12-17",
+      "verification_status": "channel_not_found"
+    },
+    "yokkaichi": {
+      "unit_vi": "Bộ phận môi trường của thành phố Yokkaichi",
+      "channels": [],
+      "source_url": null,
+      "source_checked_on": "2026-12-17",
+      "verification_status": "channel_not_found"
+    }
+  }
+}

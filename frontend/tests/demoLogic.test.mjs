@@ -34,6 +34,7 @@ test('hash routes', () => {
   assert.deepEqual(hashRoute(''), { page: 'classify', pairId: null });
   assert.deepEqual(hashRoute('#/display'), { page: 'display', pairId: null });
   assert.deepEqual(hashRoute('#/phone/abc_DEF-1'), { page: 'phone', pairId: 'abc_DEF-1' });
+  assert.deepEqual(hashRoute('#/xu-ly'), { page: 'xu-ly', pairId: null });
   assert.deepEqual(hashRoute('#/nope'), { page: 'classify', pairId: null });
 });
 

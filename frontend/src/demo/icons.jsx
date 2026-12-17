@@ -35,3 +35,17 @@ export function CloseIcon({ size = 22 }) {
 export function LocateIcon({ size = 20 }) {
   return <svg {...base} width={size} height={size}><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></svg>;
 }
+
+export function LeafIcon({ size = 22 }) {
+  return <svg {...base} width={size} height={size}><path d="M5 19c0-8 5.5-13.5 15-14-.4 9.6-6 15-14 15" /><path d="M5 19c3-4.5 6.5-7.5 10-9.5" /></svg>;
+}
+
+export function TruckIcon({ size = 22 }) {
+  return <svg {...base} width={size} height={size}><path d="M3 6.5h10.5v9.5H3z" /><path d="M13.5 9.5h3.8l2.7 3.2V16h-6.5" />
+    <circle cx="7" cy="17.5" r="1.7" /><circle cx="16.8" cy="17.5" r="1.7" /><path d="M6 9.5v3.5M9 9.5v3.5" /></svg>;
+}
+
+export function WaveIcon({ size = 22 }) {
+  return <svg {...base} width={size} height={size}><path d="M2.5 9c2.4 0 2.4-2 4.8-2s2.4 2 4.7 2 2.4-2 4.8-2 2.3 2 4.7 2" />
+    <path d="M2.5 14c2.4 0 2.4-2 4.8-2s2.4 2 4.7 2 2.4-2 4.8-2 2.3 2 4.7 2" /><path d="M2.5 19c2.4 0 2.4-2 4.8-2s2.4 2 4.7 2 2.4-2 4.8-2 2.3 2 4.7 2" /></svg>;
+}

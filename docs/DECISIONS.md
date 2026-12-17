@@ -368,3 +368,27 @@ Nguồn: `docs/Kế hoạch huấn luyện, đánh giá & nghiên cứu mô hìn
   - Tuy vậy nó trượt ảnh demo và khi dùng thật. mAP là trung bình trên mọi ngưỡng tin cậy, nên không thay được phép thử ở đúng ngưỡng mà ứng dụng dùng.
   - Đây là lý do D15 có các điều kiện về ảnh demo và về kết quả thùng.
 - **Không làm:** không hạ ngưỡng tin cậy để "cứu" v7. Lý do giống D17: không có tập sạch để chọn ngưỡng.
+
+## D20 — Phản ánh điểm rác từ màn quét gửi ảnh và vị trí cho đơn vị xử lý (17/12/2026)
+
+- **Bối cảnh:** ngày 17/12 người dùng yêu cầu thêm chức năng sau khi quét rác bằng điện thoại: gửi phản ánh kèm ảnh và vị trí cho đơn vị dọn rác của Đà Nẵng hoặc của thành phố khác. Cùng ngày, người dùng yêu cầu đổi giao diện vì nền xanh đậm quá tối.
+- **Quyết định:**
+  - Sau khi có kết quả nhận diện, màn quét có nút "Báo điểm rác này". Ảnh và vị trí chỉ được gửi khi người dùng bấm "Gửi phản ánh".
+    - Đây là ngoại lệ có chủ đích với D11 (tọa độ không rời trình duyệt khi phân loại). Phần phân loại vẫn giữ đúng D11.
+  - Vị trí lấy theo thứ tự: EXIF của ảnh, vị trí hiện tại, hoặc chọn trên bản đồ.
+    - Qua http (mạng LAN hoặc Tailscale), trình duyệt chặn định vị, nên ứng dụng mở bản đồ để chọn.
+  - Ảnh được lưu dạng ảnh thu nhỏ JPEG đã bỏ EXIF và hiện công khai trên bản đồ phản ánh. Giao diện báo trước điều này cho người dùng.
+  - Đơn vị nhận được chọn theo `cityAt` (`configs/city_regions.json`) và lưu vào cột mới `litter_reports.city_id`. Thành phố không nằm trong danh sách thì `city_id` là `NULL`.
+  - Danh sách đơn vị nằm ở `backend/app/cleanup_units.json`, đọc qua `GET /api/litter-reports/units`:
+    - Đà Nẵng: Tổng đài 1022 (gọi (0236) 1022, cổng 1022.vn, ứng dụng "1022 Đà Nẵng" và Zalo Tổng đài 1022). Nguồn: bài báo SGGP, tra ngày 17/12/2026. Trạng thái `needs_confirmation`.
+    - Nagasaki và Yokkaichi: chưa tìm được kênh tiếp nhận công khai, trạng thái `channel_not_found`.
+  - Hệ thống **không tự gửi** phản ánh tới thành phố vì chưa có API công khai. Sau khi gửi, ứng dụng hiện kênh chính thức và nội dung soạn sẵn để người dân tự chuyển tiếp.
+  - Trang mới `#/xu-ly` ("Đơn vị xử lý") dành cho đơn vị xử lý: lọc theo thành phố và trạng thái, đổi trạng thái chưa xử lý → đang xử lý → đã xử lý qua `PATCH /api/litter-reports/{id}/status`.
+- **Rủi ro đã biết:**
+  - `PATCH` trạng thái chỉ được bảo vệ bằng mã truy cập chung (`WASTE_ACCESS_CODE`), chưa có tài khoản riêng cho đơn vị xử lý. Ai có mã đều đổi được trạng thái. Chấp nhận được cho demo; triển khai thật cần đăng nhập.
+  - Kênh tiếp nhận cần được thành phố xác nhận trước khi giới thiệu là kênh chính thức.
+- **Sửa lỗi kèm theo:** `backend/app/main.py` thiếu `import base64`, nên trước đây mọi ảnh phản ánh đều bị bỏ mà chỉ ghi cảnh báo vào log. Lỗi được phát hiện nhờ test `backend/tests/test_litter_report_units.py`.
+- **Giao diện:**
+  - Bảng màu sáng "Lá non" (nền #f4f8f2, màu chính #2f7d4f, màu biển #2a6f97), có biểu tượng lá, xe rác và sóng.
+  - Chế độ tối không còn tự bật theo hệ điều hành; chỉ bật khi có `data-theme="dark"`.
+  - Decision Engine và model không đổi.

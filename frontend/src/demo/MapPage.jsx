@@ -91,7 +91,7 @@ export default function MapPage() {
     const L = window.L;
     layer.current.clearLayers();
     for (const r of shown) {
-      L.circleMarker([r.latitude, r.longitude], { radius: 8, weight: 2, color: r.is_sample ? '#7b8a83' : (r.severity === 'critical' ? '#b3261e' : '#163a2e'),
+      L.circleMarker([r.latitude, r.longitude], { radius: 8, weight: 2, color: r.is_sample ? '#7b8a83' : (r.severity === 'critical' ? '#b3261e' : '#2f7d4f'),
         dashArray: r.is_sample ? '3 3' : null, fillOpacity: r.is_sample ? 0.15 : 0.6 })
         .bindPopup(`${r.is_sample ? '<b>Dữ liệu mẫu, không phải phản ánh thật</b><br>' : ''}${(r.address || '').replace(/</g, '&lt;')}`)
         .addTo(layer.current);

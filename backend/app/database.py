@@ -159,6 +159,8 @@ def init_db(db_path: Optional[Path] = None) -> None:
             conn.execute("ALTER TABLE litter_reports ADD COLUMN source_url TEXT DEFAULT NULL;")
         if "title" not in existing_litter_cols:
             conn.execute("ALTER TABLE litter_reports ADD COLUMN title TEXT DEFAULT NULL;")
+        if "city_id" not in existing_litter_cols:   # city whose cleanup unit should handle the report
+            conn.execute("ALTER TABLE litter_reports ADD COLUMN city_id TEXT DEFAULT NULL;")
 
         _seed_initial_litter_reports_if_empty(conn)
 
@@ -902,8 +904,8 @@ def create_litter_report(report_data: Dict[str, Any], db_path: Optional[Path] = 
         created_at, latitude, longitude, address, description,
         image_base64, detected_waste_classes, severity, status,
         resolved_at, resolved_note, upvotes, reported_by,
-        source_type, source_name, source_url, title
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        source_type, source_name, source_url, title, city_id
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
     """
     params = (
         created_at,
@@ -922,7 +924,8 @@ def create_litter_report(report_data: Dict[str, Any], db_path: Optional[Path] = 
         report_data.get("source_type", "citizen"),
         report_data.get("source_name", report_data.get("reported_by", "Người dân")),
         report_data.get("source_url"),
-        report_data.get("title")
+        report_data.get("title"),
+        report_data.get("city_id")
     )
     with get_db_connection(target_path) as conn:
         cursor = conn.cursor()

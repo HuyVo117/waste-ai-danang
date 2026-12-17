@@ -1,4 +1,5 @@
 from backend.app.knowledge_base import RECOMMENDATIONS_FROM_KB as RECOMMENDATIONS, get_disposal_guidance
+import base64
 import csv
 import io
 import json
@@ -1604,6 +1605,7 @@ class LitterReportItem(BaseModel):
     source_url: Optional[str] = None
     title: Optional[str] = None
     distance_km: Optional[float] = None
+    city_id: Optional[str] = None
     is_sample: bool = Field(default=False, description='Dữ liệu mẫu nạp sẵn hoặc tin chưa xác minh; không phải phản ánh thật')
 
 class LitterReportsStatsResponse(BaseModel):
@@ -1701,6 +1703,8 @@ async def api_create_litter_report(
     file: Optional[UploadFile] = File(default=None, description="Ảnh hiện trường bãi rác"),
     detected_groups: Optional[str] = Form(default=None, max_length=300,
                                           description="Nhóm vật (taxonomy v2) do Decision Engine phát hiện, cách nhau bởi dấu phẩy"),
+    city_id: Optional[str] = Form(default=None, max_length=40,
+                                  description="Thành phố chứa vị trí (id trong /api/decision/cities); bỏ trống nếu ngoài các thành phố hỗ trợ"),
 ):
     """
     Tiếp nhận báo cáo điểm nóng rác thải tự phát từ người dân:
@@ -1764,7 +1768,8 @@ async def api_create_litter_report(
         "image_base64": image_thumb_b64,
         "detected_waste_classes": detected_classes,
         "status": "pending",
-        "upvotes": 1
+        "upvotes": 1,
+        "city_id": city_id if city_id in CLEANUP_UNITS['cities'] else None,
     }
 
     report_id = create_litter_report(report_payload)
@@ -1775,6 +1780,15 @@ async def api_create_litter_report(
         "detected_waste_classes": detected_classes,
         "message": "Đã ghi nhận phản ánh điểm rác."
     }
+
+
+CLEANUP_UNITS = json.loads((Path(__file__).with_name('cleanup_units.json')).read_text(encoding='utf-8'))
+
+
+@app.get("/api/litter-reports/units", summary="Cleanup units and their official channels per city")
+def api_cleanup_units():
+    """Đơn vị tiếp nhận phản ánh rác của từng thành phố. Hệ thống không tự gửi sang thành phố (không có API công khai)."""
+    return CLEANUP_UNITS
 
 
 @app.patch("/api/litter-reports/{report_id}/status", summary="Update Litter Report Status")

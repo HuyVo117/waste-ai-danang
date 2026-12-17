@@ -6,11 +6,12 @@ import CityBar from './CityBar.jsx';
 import ClassifyPage from './ClassifyPage.jsx';
 import CollectPage from './CollectPage.jsx';
 import DisplayPage from './DisplayPage.jsx';
+import HandlePage from './HandlePage.jsx';
 import HistoryPage from './HistoryPage.jsx';
 import LabelPage from './LabelPage.jsx';
 import { EvalPage, ModelPage } from './InfoPages.jsx';
 import MapPage from './MapPage.jsx';
-import { CloseIcon, MenuIcon } from './icons.jsx';
+import { BinIcon, CloseIcon, LeafIcon, MenuIcon, WaveIcon } from './icons.jsx';
 import { NEEDS_CHOICE, applyLocation, areaNote, cityNames, geolocationStatus, locate, noticeText } from './location.mjs';
 import { DEFAULT_CITY, hashRoute } from './logic.mjs';
 import { api } from './api.js';
@@ -23,6 +24,7 @@ const NAV = [
   ['display', 'Màn hình lớn'],
   ['history', 'Lịch sử'],
   ['map', 'Bản đồ rác'],
+  ['xu-ly', 'Đơn vị xử lý'],
   ['collect', 'Thu gom và nguy hại'],
   ['eval', 'Đánh giá'],
   ['model', 'Về model'],
@@ -103,6 +105,7 @@ export default function DemoApp() {
     <a className="skip" href="#main">Bỏ qua menu</a>
     <header className="masthead">
       <a className="wordmark" href="#/classify">
+        <span className="wordmark-mark"><LeafIcon size={22} /></span>
         <span className="wordmark-name">Phân loại rác</span>
         <span className="wordmark-city">{(city?.name_vi || 'Đà Nẵng').split(',')[0]}</span>
       </a>
@@ -126,12 +129,15 @@ export default function DemoApp() {
       {route.page === 'display' && <DisplayPage city={city} />}
       {route.page === 'history' && <HistoryPage />}
       {route.page === 'map' && <MapPage />}
+      {route.page === 'xu-ly' && <HandlePage />}
       {route.page === 'collect' && <CollectPage />}
       {route.page === 'eval' && <EvalPage />}
       {route.page === 'model' && <ModelPage />}
       {route.page === 'label' && <LabelPage />}
     </main>
     <footer className="colophon">
+      <p className="eco-line"><span className="eco-icons"><LeafIcon size={20} /><BinIcon kind="recyclable" size={20} /><WaveIcon size={20} /></span>
+        Bỏ rác đúng thùng, báo ngay khi thấy rác đổ bừa: phố sạch hơn, biển sạch hơn.</p>
       <p>Bản thử nghiệm của đồ án tốt nghiệp. Kết quả là gợi ý của model, không xác nhận một vật là an toàn. Pin và rác y tế luôn giữ riêng.</p>
       {!phone && <p><a href="#/legacy">Mở giao diện cũ (MobileNet)</a></p>}
     </footer>

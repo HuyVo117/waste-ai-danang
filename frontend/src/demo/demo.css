@@ -1,17 +1,21 @@
-/* "Biển báo đô thị": public-signage clarity for a city waste-sorting tool.
-   Cool stone paper, moss ink, signal colours used only for decision states.
+/* "Lá non": a light, open palette for a city cleanliness tool. Leaf green for actions, sea blue for the
+   environmental accents, signal colours only for decision states. Light by default: the earlier moss-dark
+   look read as heavy on phones (feedback 17/12), so dark mode is opt-in (data-theme="dark") only.
    Bins carry no colour of their own: Da Nang has no published bin-colour rule. */
 :root {
-  --paper: #eef1ed;
+  --paper: #f4f8f2;
   --surface: #ffffff;
-  --ink: #163a2e;
-  --ink-hover: #22513f;
+  --ink: #2f7d4f;
+  --ink-hover: #276a43;
   --on-ink: #ffffff;
-  --text: #17221d;
-  --muted: #5a6a62;
-  --rule: #cbd3cc;
-  --rule-strong: #9fada5;
-  --accept: #1e6b46;   --accept-bg: #e3f0e8;
+  --leaf-bg: #e5f1e7;
+  --sea: #2a6f97;
+  --sea-bg: #e3eff6;
+  --text: #1f2a24;
+  --muted: #56665d;
+  --rule: #d9e4db;
+  --rule-strong: #a8baad;
+  --accept: #2f7d4f;   --accept-bg: #e5f1e7;
   --confirm: #8a5a00;  --confirm-line: #b7791f; --confirm-bg: #fbf1dc;
   --review: #4f5b66;   --review-bg: #e8ecef;
   --hazard: #b3261e;   --hazard-bg: #fbe7e5;
@@ -20,19 +24,11 @@
   --measure: 68ch;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #111815; --surface: #19221e; --ink: #9fd3b8; --ink-hover: #b8e2cb; --on-ink: #0f1d17;
-    --text: #e6ece8; --muted: #9db0a6; --rule: #2d3a34; --rule-strong: #4a5b53;
-    --accept: #7fd1a3; --accept-bg: #16301f; --confirm: #f2c66b; --confirm-line: #c9973a; --confirm-bg: #2e2511;
-    --review: #b3c0cb; --review-bg: #222b31; --hazard: #ff8f86; --hazard-bg: #3a1614; --focus: #7aa7ff;
-    color-scheme: dark;
-  }
-}
 :root[data-theme="dark"] {
-  --paper: #111815; --surface: #19221e; --ink: #9fd3b8; --ink-hover: #b8e2cb; --on-ink: #0f1d17;
-  --text: #e6ece8; --muted: #9db0a6; --rule: #2d3a34; --rule-strong: #4a5b53;
-  --accept: #7fd1a3; --accept-bg: #16301f; --confirm: #f2c66b; --confirm-line: #c9973a; --confirm-bg: #2e2511;
+  --paper: #152019; --surface: #1c2a22; --ink: #8fd0a8; --ink-hover: #b0e0c2; --on-ink: #10201a; --leaf-bg: #1f3427;
+  --sea: #8cc4e6; --sea-bg: #17303f;
+  --text: #e6ece8; --muted: #a3b5ab; --rule: #2f3f36; --rule-strong: #4d5f55;
+  --accept: #8fd0a8; --accept-bg: #1f3427; --confirm: #f2c66b; --confirm-line: #c9973a; --confirm-bg: #2e2511;
   --review: #b3c0cb; --review-bg: #222b31; --hazard: #ff8f86; --hazard-bg: #3a1614; --focus: #7aa7ff;
   color-scheme: dark;
 }
@@ -62,11 +58,13 @@ body { background: var(--paper); color: var(--text); font-family: var(--font); f
 
 /* ---------- masthead: the wordmark is a street-name plate ---------- */
 .masthead { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 16px;
-  padding: 10px max(16px, calc((100vw - 1200px) / 2)); background: var(--surface); border-bottom: 1px solid var(--rule); }
-.wordmark { display: inline-flex; flex-direction: column; line-height: 1.1; padding: 6px 12px 7px; border-radius: 4px;
-  background: var(--ink); color: var(--on-ink) !important; text-decoration: none; box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 3.5px var(--on-ink); }
-.wordmark-name { font-weight: 700; font-size: 1.02rem; letter-spacing: -0.01em; }
-.wordmark-city { font-size: .78rem; opacity: .85; }
+  padding: 10px max(16px, calc((100vw - 1200px) / 2)); background: var(--surface); border-top: 4px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.wordmark { display: grid; grid-template-columns: auto auto; column-gap: 10px; align-items: center; line-height: 1.1;
+  color: var(--text) !important; text-decoration: none; }
+.wordmark-mark { grid-row: 1 / span 2; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50% 50% 50% 8px;
+  background: var(--leaf-bg); color: var(--ink); }
+.wordmark-name { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--ink); }
+.wordmark-city { font-size: .8rem; color: var(--muted); }
 .nav { display: flex; gap: 2px; margin-left: auto; flex-wrap: wrap; }
 .nav a { color: var(--muted); text-decoration: none; padding: 8px 10px; border-bottom: 3px solid transparent; font-weight: 500; }
 .nav a:hover { color: var(--text); }
@@ -74,9 +72,15 @@ body { background: var(--paper); color: var(--text); font-family: var(--font); f
 .menu-toggle { display: none; margin-left: auto; align-items: center; gap: 6px; background: none; border: 1px solid var(--rule-strong);
   border-radius: 8px; padding: 8px 12px; color: var(--text); font: inherit; font-weight: 500; cursor: pointer; min-height: 44px; }
 main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16px 40px; }
-.colophon { border-top: 1px solid var(--rule); padding: 16px max(16px, calc((100vw - 1200px) / 2)) 28px; color: var(--muted); font-size: .875rem; }
+.colophon { position: relative; margin-top: 18px; padding: 22px max(16px, calc((100vw - 1200px) / 2)) 28px; color: var(--muted); font-size: .875rem;
+  background: var(--leaf-bg); }
+/* a shoreline instead of a rule: Da Nang's city edge is the sea */
+.colophon::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px;
+  background: radial-gradient(circle at 10px -4px, transparent 11px, var(--leaf-bg) 12px) 0 0 / 20px 10px repeat-x; }
+.eco-line { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 600; font-size: .95rem; }
+.eco-icons { display: inline-flex; gap: 4px; color: var(--sea); }
 .colophon p { max-width: var(--measure); }
-.legacy-bar { padding: 10px 16px; background: #163a2e; }
+.legacy-bar { padding: 10px 16px; background: #2f7d4f; }
 .legacy-bar a { color: #fff; }
 
 /* ---------- controls ---------- */
@@ -351,3 +355,41 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16
 .label-boxes li.active { font-weight: 600; }
 .label-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (min-width: 900px) { .label-grid { grid-template-columns: minmax(220px, 1fr) 3fr; } .label-list { max-height: 75vh; } }
+
+/* ---------- litter report from a scan (ADR D20) ---------- */
+.report-cta { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; max-width: 900px;
+  padding: 14px 16px; border: 1px solid var(--rule); border-left: 6px solid var(--sea); border-radius: 0 10px 10px 0; background: var(--sea-bg); color: var(--sea); }
+.report-cta p { margin: 0; color: var(--text); }
+.report-cta-title { font-weight: 700; }
+.report-form, .report-done { max-width: 900px; border-left: 6px solid var(--sea); }
+.report-form h2, .report-done h2 { color: var(--sea); }
+.report-preview { display: grid; grid-template-columns: 120px 1fr; gap: 12px; margin-bottom: 10px; }
+.report-preview img { width: 120px; height: 90px; object-fit: cover; border-radius: 6px; }
+.map-small { height: 280px; margin: 10px 0; }
+.report-unit { padding: 8px 12px; background: var(--leaf-bg); border-radius: 6px; }
+.channels { margin: 8px 0 12px; }
+.channels ul { margin: 4px 0; }
+.report-done textarea, .handle-item textarea { font-size: .85rem; margin-top: 8px; }
+
+/* ---------- cleanup unit work list (#/xu-ly) ---------- */
+.handle-stats { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.handle-stats li { padding: 8px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--rule); }
+.handle-stats b { font-size: 1.15rem; font-variant-numeric: tabular-nums; margin-right: 4px; }
+.handle-stats .st-pending b { color: var(--confirm); }
+.handle-stats .st-in_progress b { color: var(--sea); }
+.handle-stats .st-resolved b { color: var(--accept); }
+.handle-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.handle-item { display: grid; grid-template-columns: 120px 1fr; gap: 14px; padding: 12px; background: var(--surface);
+  border: 1px solid var(--rule); border-left: 6px solid var(--confirm-line); border-radius: 0 8px 8px 0; }
+.handle-item.st-in_progress { border-left-color: var(--sea); }
+.handle-item.st-resolved { border-left-color: var(--accept); opacity: .85; }
+.handle-item img, .handle-item .thumb-empty { width: 120px; height: 90px; object-fit: cover; border-radius: 6px; }
+.handle-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.handle-status { margin-left: auto; font-size: .82rem; font-weight: 600; color: var(--muted); }
+.empty svg { vertical-align: middle; margin-right: 6px; color: var(--sea); }
+@media (max-width: 640px) {
+  .report-cta { grid-template-columns: auto 1fr; }
+  .report-cta .btn { grid-column: 1 / -1; }
+  .report-preview, .handle-item { grid-template-columns: 88px 1fr; }
+  .report-preview img, .handle-item img, .handle-item .thumb-empty { width: 88px; height: 66px; }
+}

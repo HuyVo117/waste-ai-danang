@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import BinStrip from './BinStrip.jsx';
 import { CityNote } from './CityBar.jsx';
 import DemoGallery from './DemoGallery.jsx';
+import ReportPanel from './ReportPanel.jsx';
 import ResultView from './ResultView.jsx';
 import { api, prepareImage } from './api.js';
 import { thumbnail, upsertHistory } from './history.js';
@@ -77,6 +78,7 @@ function Lookup({ city }) {
 export default function ClassifyPage({ pairId = null, city = null, onPhotoLocation = null, locationNote = null }) {
   const cityId = city?.id || 'danang';
   const [photo, setPhoto] = useState(null);       // {file, url, width, height} of a camera/gallery photo
+  const [photoGps, setPhotoGps] = useState(null); // EXIF GPS of that photo: sent only if the user sends a litter report (ADR D20)
   const [result, setResult] = useState(null);
   const [seq, setSeq] = useState(null);
   const [imageUrl, setImageUrl] = useState('');
@@ -154,9 +156,11 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
     const my = ++job.current;
     setError(''); setResult(null); setConsent('none'); setStatus('preparing');
     try {
-      // GPS is read from the original file (the re-encoded upload carries no EXIF) and only turned into a city.
-      const [gps, prepared] = await Promise.all([onPhotoLocation ? gpsFromFile(file) : null, prepareImage(file)]);
+      // GPS is read from the original file (the re-encoded upload carries no EXIF): it becomes a city for the bins,
+      // and stays in the browser unless the user sends a litter report about this photo.
+      const [gps, prepared] = await Promise.all([gpsFromFile(file), prepareImage(file)]);
       if (my !== job.current) return;
+      setPhotoGps(gps);
       setPhoto(prepared); setImageUrl(prepared.url);
       const useCity = onPhotoLocation ? onPhotoLocation(gps) : cityId;
       await run({ kind: 'photo', prepared }, useCity);
@@ -260,6 +264,8 @@ export default function ClassifyPage({ pairId = null, city = null, onPhotoLocati
 
     {result && <ResultView key={imageUrl} imageUrl={imageUrl} result={result} onResolve={resolve} onContribute={sendContribution}
       note={locationNote?.text || locationNote?.area ? <CityNote {...locationNote} /> : null} />}
+
+    {result && photo && <ReportPanel key={imageUrl} photo={photo} gps={photoGps} result={result} />}
 
     {result && photo && <section className="consent" aria-label="Gửi ảnh cho nhóm">
       {consent === 'none' && <button type="button" className="btn btn-line" onClick={() => setConsent('asking')}>Gửi ảnh này cho nhóm phát triển</button>}

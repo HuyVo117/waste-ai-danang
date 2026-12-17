@@ -1,31 +1,9 @@
 <div class="cover">
+<p align="center"><span style="font-size:14pt"><b>ĐẠI HỌC ĐÀ NẴNG</b></span></p><p align="center"><span style="font-size:14pt"><b>TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG VIỆT – HÀN</b></span></p><p align="center"><span style="font-size:14pt"><b>KHOA KHOA HỌC MÁY TÍNH</b></span></p><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p><p align="center"><span style="font-size:28pt"><b>ĐỒ ÁN CHUYÊN NGÀNH</b></span></p><p>&nbsp;</p><p>&nbsp;</p><p align="center"><span style="font-size:20pt"><b>ĐỀ TÀI: XÂY DỰNG ỨNG DỤNG PHÂN LOẠI RÁC THẢI BẰNG TRÍ TUỆ NHÂN TẠO VÀ PHẢN ÁNH ĐIỂM RÁC CHO THÀNH PHỐ ĐÀ NẴNG</b></span></p><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p><p style="margin-left:3cm"><span style="font-size:14pt"><b>SINH VIÊN THỰC HIỆN : [HỌ TÊN SINH VIÊN 1], [HỌ TÊN SINH VIÊN 2]</b></span></p><p style="margin-left:3cm"><span style="font-size:14pt"><b>GIẢNG VIÊN HƯỚNG DẪN : [HỌC HÀM, HỌC VỊ, HỌ TÊN]</b></span></p><p style="margin-left:3cm"><span style="font-size:14pt"><b>LỚP : [.....]</b></span></p><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p><p align="center"><span style="font-size:13pt"><b>Đà Nẵng, tháng 12 năm 2026</b></span></p>
+</div>
 
-ĐẠI HỌC ĐÀ NẴNG
-
-**TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG VIỆT – HÀN**
-
-**KHOA KHOA HỌC MÁY TÍNH**
-
-&nbsp;
-
-**ĐỒ ÁN CHUYÊN NGÀNH**
-
-&nbsp;
-
-**XÂY DỰNG ỨNG DỤNG PHÂN LOẠI RÁC THẢI BẰNG TRÍ TUỆ NHÂN TẠO VÀ PHẢN ÁNH ĐIỂM RÁC CHO THÀNH PHỐ ĐÀ NẴNG**
-
-&nbsp;
-
-Sinh viên thực hiện: [Họ tên sinh viên 1], MSSV [.....], lớp [.....]
-
-[Họ tên sinh viên 2], MSSV [.....], lớp [.....]
-
-Giảng viên hướng dẫn: [Học hàm, học vị, họ tên giảng viên]
-
-&nbsp;
-
-Đà Nẵng, tháng 12 năm 2026
-
+<div>
+<p align="center" style="page-break-before: always"><span style="font-size:14pt"><b>ĐẠI HỌC ĐÀ NẴNG</b></span></p><p align="center"><span style="font-size:14pt"><b>TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG VIỆT – HÀN</b></span></p><p align="center"><span style="font-size:14pt"><b>KHOA KHOA HỌC MÁY TÍNH</b></span></p><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p><p align="center"><span style="font-size:20pt"><b>ĐỒ ÁN CHUYÊN NGÀNH</b></span></p><p>&nbsp;</p><p>&nbsp;</p><p align="center"><span style="font-size:20pt"><b>ĐỀ TÀI: XÂY DỰNG ỨNG DỤNG PHÂN LOẠI RÁC THẢI BẰNG TRÍ TUỆ NHÂN TẠO VÀ PHẢN ÁNH ĐIỂM RÁC CHO THÀNH PHỐ ĐÀ NẴNG</b></span></p><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p><p style="margin-left:3cm"><span style="font-size:14pt"><b>Sinh viên thực hiện : [Họ tên sinh viên 1] – MSSV: [.....]</b></span></p><p style="margin-left:3cm"><span style="font-size:14pt"><b>[Họ tên sinh viên 2] – MSSV: [.....]</b></span></p><p style="margin-left:3cm"><span style="font-size:14pt"><b>Lớp : [.....]</b></span></p><p style="margin-left:3cm"><span style="font-size:14pt"><b>Giảng viên hướng dẫn : [Học hàm, học vị, họ tên]</b></span></p><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p><p align="center"><span style="font-size:13pt"><b>Đà Nẵng, tháng 12 năm 2026</b></span></p>
 </div>
 
 # NHẬN XÉT CỦA GIẢNG VIÊN HƯỚNG DẪN
@@ -65,15 +43,13 @@ Nhóm sinh viên thực hiện
 
 # MỤC LỤC
 
-> Khi mở bản .docx trong Microsoft Word: đặt con trỏ ở đây, chọn References → Table of Contents để Word tự sinh mục
-> lục có số trang. Các tiêu đề trong tài liệu đã dùng kiểu Heading 1–3.
-
 - MỞ ĐẦU
 - CHƯƠNG 1. CƠ SỞ LÝ THUYẾT
 - CHƯƠNG 2. PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG
 - CHƯƠNG 3. HUẤN LUYỆN MÔ HÌNH, ĐÁNH GIÁ VÀ TRIỂN KHAI
-- TỔNG KẾT
+- KẾT LUẬN
 - TÀI LIỆU THAM KHẢO
+- PHỤ LỤC
 
 # DANH MỤC BẢNG
 
@@ -119,30 +95,40 @@ Nhóm sinh viên thực hiện
 - Hình 3.7. Kết quả theo thùng
 - Hình 3.8 – 3.21. Giao diện ứng dụng
 
-# DANH MỤC TỪ VIẾT TẮT VÀ ĐƠN VỊ
+# DANH MỤC CỤM TỪ VIẾT TẮT VÀ ĐƠN VỊ
 
-**Từ viết tắt**
+**Từ viết tắt** (xếp theo thứ tự chữ cái; mỗi từ được giải nghĩa trong ngoặc ở lần dùng đầu tiên)
 
-| Viết tắt | Tiếng Anh | Nghĩa trong đồ án |
-|---|---|---|
-| AI | Artificial Intelligence | Trí tuệ nhân tạo |
-| CNN | Convolutional Neural Network | Mạng nơ-ron tích chập |
-| YOLO | You Only Look Once | Họ mô hình phát hiện vật thể một giai đoạn |
-| IoU | Intersection over Union | Tỉ lệ phần giao trên phần hợp của hai box |
-| AP / mAP | (mean) Average Precision | Độ chính xác trung bình (trung bình trên các lớp) |
-| CI95 | 95% Confidence Interval | Khoảng tin cậy 95% |
-| ECE | Expected Calibration Error | Sai số hiệu chỉnh độ tin cậy |
-| EXIF | Exchangeable Image File Format | Siêu dữ liệu trong ảnh (máy chụp, thời gian, có thể có GPS) |
-| GPS | Global Positioning System | Tọa độ vị trí |
-| API | Application Programming Interface | Giao diện lập trình giữa giao diện web và máy chủ |
-| CSDL | – | Cơ sở dữ liệu |
-| ADR | Architecture Decision Record | Bản ghi quyết định thiết kế (`docs/DECISIONS.md`) |
-| UC | Use case | Ca sử dụng |
-| OSM | OpenStreetMap | Bản đồ nền mở |
-| BVMT | – | Bảo vệ môi trường |
-| GPU / CPU | Graphics / Central Processing Unit | Bộ xử lý đồ họa / bộ xử lý trung tâm |
-| VRAM | Video RAM | Bộ nhớ của GPU |
-| AMP | Automatic Mixed Precision | Huấn luyện trộn số thực 16 và 32 bit |
+| STT | Viết tắt | Cụm từ đầy đủ | Nghĩa trong đồ án |
+|---|---|---|---|
+| 1 | ADR | Architecture Decision Record | Bản ghi quyết định thiết kế (`docs/DECISIONS.md`) |
+| 2 | AI | Artificial Intelligence | Trí tuệ nhân tạo |
+| 3 | AMP | Automatic Mixed Precision | Huấn luyện trộn số thực 16 và 32 bit |
+| 4 | AP / mAP | (mean) Average Precision | Độ chính xác trung bình (trung bình trên các lớp) |
+| 5 | API | Application Programming Interface | Giao diện lập trình giữa giao diện web và máy chủ |
+| 6 | BVMT | – | Bảo vệ môi trường |
+| 7 | CI95 | 95% Confidence Interval | Khoảng tin cậy 95% |
+| 8 | CNN | Convolutional Neural Network | Mạng nơ-ron tích chập |
+| 9 | CSDL | – | Cơ sở dữ liệu |
+| 10 | DFL | Distribution Focal Loss | Mô-đun dự đoán biên box của các bản YOLO trước |
+| 11 | ECE | Expected Calibration Error | Sai số hiệu chỉnh độ tin cậy |
+| 12 | EXIF | Exchangeable Image File Format | Siêu dữ liệu trong ảnh (máy chụp, thời gian, có thể có GPS) |
+| 13 | GPS | Global Positioning System | Tọa độ vị trí |
+| 14 | GPU / CPU | Graphics / Central Processing Unit | Bộ xử lý đồ họa / bộ xử lý trung tâm |
+| 15 | HTTP | HyperText Transfer Protocol | Giao thức web không mã hóa; trình duyệt chặn định vị khi dùng giao thức này |
+| 16 | INT8 | 8-bit integer | Lượng tử hóa trọng số về số nguyên 8 bit |
+| 17 | IoU | Intersection over Union | Tỉ lệ phần giao trên phần hợp của hai box |
+| 18 | JPEG | Joint Photographic Experts Group | Định dạng ảnh nén |
+| 19 | LAN | Local Area Network | Mạng nội bộ (Wi-Fi hoặc điểm phát của laptop) |
+| 20 | NMS | Non-Maximum Suppression | Bước lọc các box trùng nhau sau khi phát hiện |
+| 21 | ONNX, TFLite | Open Neural Network Exchange, TensorFlow Lite | Định dạng để chạy mô hình trên thiết bị khác |
+| 22 | OSM | OpenStreetMap | Bản đồ nền mở |
+| 23 | QR | Quick Response (code) | Mã vạch hai chiều để điện thoại quét |
+| 24 | SQL | Structured Query Language | Ngôn ngữ truy vấn CSDL |
+| 25 | UC | Use case | Ca sử dụng |
+| 26 | UML | Unified Modeling Language | Ngôn ngữ mô hình hóa dùng cho biểu đồ use case, tuần tự, hoạt động |
+| 27 | VRAM | Video RAM | Bộ nhớ của GPU |
+| 28 | YOLO | You Only Look Once | Họ mô hình phát hiện vật thể một giai đoạn |
 
 **Đơn vị và cách đọc số liệu**
 
@@ -171,8 +157,8 @@ giữ nguyên tiếng Anh như trong mã nguồn.
 
 ## 1. Lý do chọn đề tài
 
-Từ ngày 01/01/2025, hộ gia đình ở Việt Nam phải phân loại chất thải rắn sinh hoạt tại nguồn thành ba nhóm theo
-Khoản 1 Điều 75 Luật Bảo vệ môi trường 2020 [1]. Trên thực tế, nhiều người không chắc một vật cụ thể (cốc giấy dính
+Luật Bảo vệ môi trường (BVMT) 2020 chia chất thải rắn sinh hoạt thành ba nhóm (khoản 1 Điều 75) và yêu cầu hộ gia
+đình, cá nhân phân loại tại nguồn chậm nhất từ ngày 31/12/2024 (khoản 7 Điều 79) [3]. Trên thực tế, nhiều người không chắc một vật cụ thể (cốc giấy dính
 trà sữa, nắp chai, túi nilon, đầu lọc thuốc lá, pin) thuộc nhóm nào. Bỏ sai thùng làm bẩn phần tái chế được, còn pin
 và rác y tế bỏ lẫn gây nguy hiểm cho người thu gom.
 
@@ -212,10 +198,10 @@ quy định của thành phố, hỏi lại khi camera không đủ chắc, và 
 
 - Quy định áp dụng: Luật BVMT 2020 cho Đà Nẵng. Ứng dụng có thêm quy định của hai thành phố Nhật Bản (Nagasaki,
   Yokkaichi) để minh họa việc thay bộ quy tắc theo địa phương.
-- Mô hình chạy trên laptop làm máy chủ, trong mạng LAN hoặc Tailscale. Điện thoại dùng trình duyệt, không cần cài
+- Mô hình chạy trên laptop làm máy chủ, trong mạng nội bộ (LAN) hoặc mạng riêng Tailscale. Điện thoại dùng trình duyệt, không cần cài
   ứng dụng.
 - Phản ánh được lưu trong hệ thống và hiển thị cho đơn vị xử lý. Hệ thống **không** tự gửi sang hệ thống của thành
-  phố, vì chưa có API công khai.
+  phố, vì chưa có giao diện lập trình ứng dụng (API) công khai.
 - Rác y tế và vật nghi phóng xạ chỉ có hướng dẫn dựa trên khai báo của người dùng. Đồ án không xây dựng bộ phát hiện y
   tế hay đo phóng xạ.
 - Chưa có ảnh tự chụp ở Đà Nẵng trong các tập test.
@@ -224,10 +210,10 @@ quy định của thành phố, hỏi lại khi camera không đủ chắc, và 
 
 - **Nghiên cứu tài liệu:** văn bản pháp luật, bài báo về MobileNetV3, YOLO, chỉ số đánh giá phát hiện vật thể.
 - **Thực nghiệm:** huấn luyện nhiều lần, mỗi lần đổi dữ liệu hoặc cấu hình. Đánh giá trên tập test khóa bằng hash,
-  dùng bootstrap 1.000 lần để tính khoảng tin cậy 95%.
-- **Đánh giá theo điều kiện dùng thật:** ngoài mAP, đo kết quả theo thùng ở đúng ngưỡng ứng dụng dùng, thử 12 ảnh
+  dùng bootstrap [4] 1.000 lần để tính khoảng tin cậy 95%.
+- **Đánh giá theo điều kiện dùng thật:** ngoài độ chính xác trung bình (mAP), đo kết quả theo thùng ở đúng ngưỡng ứng dụng dùng, thử 12 ảnh
   demo chụp bằng điện thoại, và cho nhóm tự thử song song nhiều mô hình.
-- **Phát triển phần mềm lặp:** mỗi quyết định thiết kế được ghi thành ADR; mã có kiểm thử tự động (pytest cho máy
+- **Phát triển phần mềm lặp:** mỗi quyết định thiết kế được ghi thành bản ghi quyết định thiết kế (ADR); mã có kiểm thử tự động (pytest cho máy
   chủ, node:test cho giao diện).
 
 ## 5. Kết quả đạt được
@@ -236,9 +222,10 @@ quy định của thành phố, hỏi lại khi camera không đủ chắc, và 
   cảnh báo pin. Người dân có thể gửi phản ánh điểm rác kèm ảnh và vị trí; đơn vị xử lý nhận và cập nhật trạng thái.
 - Bảng so sánh 1 mô hình phân loại, 9 lần huấn luyện detector và 1 bộ sàng lọc pin, với cùng một quy trình đánh giá.
 - Mô hình demo YOLO26n v1.0: nhận đúng 11/12 ảnh demo, không chỉ sai thùng vật nào trên 182 vật chụp cận, xử lý một
-  ảnh trong 23 ms trên CPU.
+  ảnh trong 23 mili giây (ms) trên bộ xử lý trung tâm (CPU).
 - Bộ sàng lọc pin: precision 0,998, recall 0,981 trên tập test phát triển.
-- Các bài học về thu thập dữ liệu: dữ liệu giống ảnh dùng thật quan trọng hơn số lượng ảnh.
+- Các quan sát về thu thập dữ liệu (chưa phải kết luận nhân quả, xem mục 3.7): thêm dữ liệu khác kiểu ảnh dùng thật
+  không làm mô hình tốt hơn khi dùng thật.
 
 ## 6. Ý nghĩa thực tiễn
 
@@ -248,11 +235,25 @@ quy định của thành phố, hỏi lại khi camera không đủ chắc, và 
 - Quy trình đánh giá (tập test khóa, đánh giá theo thùng, ảnh demo) có thể dùng lại cho các nhóm làm bài toán tương
   tự.
 
+## 7. Bố cục báo cáo
+
+Ngoài Mở đầu và Kết luận, báo cáo gồm ba chương:
+
+- **Chương 1. Cơ sở lý thuyết:** quy định phân loại rác, mạng nơ-ron tích chập, MobileNetV3, YOLO26, các chỉ số đánh
+  giá và công nghệ sử dụng.
+- **Chương 2. Phân tích và thiết kế hệ thống:** kiến trúc, yêu cầu, tác nhân, use case, Decision Engine, biểu đồ tuần
+  tự, cơ sở dữ liệu và API.
+- **Chương 3. Huấn luyện mô hình, đánh giá và triển khai:** dữ liệu, cấu hình huấn luyện, kết quả các mô hình, giới hạn
+  của các kết luận, môi trường triển khai và giao diện.
+
+Phụ lục ghi cách cài đặt, chạy hệ thống và danh sách các quyết định thiết kế.
+
 # CHƯƠNG 1. CƠ SỞ LÝ THUYẾT
 
 ## 1.1. Phân loại chất thải rắn sinh hoạt tại nguồn
 
-Khoản 1 Điều 75 Luật Bảo vệ môi trường số 72/2020/QH14 [1] chia chất thải rắn sinh hoạt thành ba nhóm. Công văn
+Khoản 1 Điều 75 Luật Bảo vệ môi trường số 72/2020/QH14 [3] chia chất thải rắn sinh hoạt thành ba nhóm; khoản 7 Điều 79
+đặt thời hạn phân loại chậm nhất ngày 31/12/2024. Công văn
 9368/BTNMT-KSONMT (11/2023) [2] hướng dẫn chi tiết từng nhóm con. Ứng dụng dùng thêm một nhánh "nguy hại, giữ riêng"
 cho pin và rác y tế, thuộc nhóm 3, mục 3.1 theo hướng dẫn trên.
 
@@ -280,7 +281,7 @@ nhiều so với huấn luyện từ đầu. Mọi mô hình trong đồ án đ�
 
 ## 1.3. MobileNetV3
 
-MobileNetV3 [3] là họ CNN nhẹ cho thiết bị di động. Mạng dùng tích chập tách theo chiều sâu (depthwise separable
+MobileNetV3 [6] là họ CNN nhẹ cho thiết bị di động. Mạng dùng tích chập tách theo chiều sâu (depthwise separable
 convolution) để giảm số phép tính, khối squeeze-and-excitation để đánh trọng số các kênh, và hàm kích hoạt h-swish.
 Kiến trúc được tìm bằng tìm kiếm kiến trúc mạng (NAS). Bản Large với đầu ra 7 lớp có khoảng 4,21 triệu tham số (đếm
 trên máy hiện tại bằng torchvision).
@@ -292,8 +293,8 @@ Mô hình phân loại trả về **một nhãn cho cả ảnh**. Đây là gi�
 Bài toán phát hiện vật thể tìm mọi vật trong ảnh. Với mỗi vật, mô hình trả về một box (tọa độ hình chữ nhật), một
 nhãn lớp và một độ tin cậy.
 
-YOLO [4] là họ mô hình phát hiện **một giai đoạn**: một lần chạy mạng cho ra toàn bộ box, nên đủ nhanh để chạy theo
-thời gian thực. Đồ án dùng **YOLO26** của Ultralytics [5], bản phát hành năm 2025. Theo tài liệu Ultralytics, YOLO26
+YOLO [9] là họ mô hình phát hiện **một giai đoạn**: một lần chạy mạng cho ra toàn bộ box, nên đủ nhanh để chạy theo
+thời gian thực. Đồ án dùng **YOLO26** của Ultralytics [11], bản phát hành năm 2025. Theo tài liệu Ultralytics, YOLO26
 dự đoán đầu-cuối không cần bước lọc trùng NMS (non-maximum suppression) khi suy luận, và bỏ mô-đun DFL để dễ xuất sang
 thiết bị biên. Nhóm dùng hai cỡ:
 
@@ -317,15 +318,19 @@ trùng khít, bằng 0 khi không chạm nhau.
 | F1 | 2·P·R / (P + R) | 0 – 1 | Trung bình điều hòa của precision và recall |
 | AP | Diện tích dưới đường precision–recall của một lớp | 0 – 1 | Chất lượng xếp hạng box của một lớp trên mọi ngưỡng tin cậy |
 | mAP50 | Trung bình AP các lớp, IoU ≥ 0,50 | 0 – 1 | Tìm đúng vật, box chỉ cần trùng một nửa |
-| mAP50-95 | Trung bình mAP ở IoU 0,50; 0,55; …; 0,95 | 0 – 1 | Vừa tìm đúng vật vừa khoanh box chính xác. **Chỉ số ưu tiên số 1 của nhóm** |
+| mAP50-95 | Trung bình mAP ở IoU 0,50; 0,55; …; 0,95 (cách tính của COCO [7]) | 0 – 1 | Vừa tìm đúng vật vừa khoanh box chính xác. **Chỉ số xếp hạng số 1 của nhóm** (sau bước loại an toàn) |
 | Accuracy | Số ảnh đoán đúng / tổng số ảnh | 0 – 100% | Dùng cho mô hình phân loại (MobileNetV3, pin) |
 | Macro F1 | Trung bình F1 của các lớp, mỗi lớp cùng trọng số | 0 – 100% | Không để lớp đông ảnh lấn át lớp ít ảnh |
 | ECE | Trung bình chênh lệch giữa độ tin cậy và tỉ lệ đúng thật, theo từng khoảng độ tin cậy | 0 – 1, càng nhỏ càng tốt | Mô hình nói "chắc 90%" thì có đúng khoảng 90% không |
-| CI95 bootstrap | Lấy mẫu lại có hoàn lại 1.000 lần các ảnh test, tính lại chỉ số, lấy phân vị 2,5% và 97,5% | cùng thang với chỉ số | Mức dao động của chỉ số do tập test có hạn. Hai mô hình có CI95 chồng nhau thì chưa kết luận được bên nào hơn |
+| CI95 bootstrap | Lấy mẫu lại có hoàn lại [4] 1.000 lần các ảnh test, tính lại chỉ số, lấy phân vị 2,5% và 97,5% | cùng thang với chỉ số | Mức dao động của chỉ số do tập test có hạn. Hai mô hình có CI95 chồng nhau thì chưa kết luận được bên nào hơn |
 
-**Thứ tự ưu tiên khi so sánh detector** (do nhóm quyết định): mAP50-95 > recall > precision > thời gian suy luận.
-Ngoài ra có ba điều kiện an toàn bắt buộc (ADR D15): không vật nào bị chỉ sai thùng, nhận đúng ít nhất 10/12 ảnh
-demo, thời gian trên CPU dưới 100 ms/ảnh.
+**Cách chọn detector** (do nhóm quyết định trước khi huấn luyện v7, ADR D15) gồm hai bước theo thứ tự:
+
+1. **Loại:** bỏ mọi mô hình không đạt cả ba điều kiện an toàn: không vật nào bị chỉ sai thùng, nhận đúng ít nhất
+   10/12 ảnh demo, thời gian trên CPU dưới 100 ms/ảnh.
+2. **Xếp hạng** các mô hình còn lại: mAP50-95 > recall > precision > thời gian suy luận.
+
+Vì bước 1 đứng trước, một mô hình có mAP50-95 cao hơn vẫn có thể bị loại. Đây là trường hợp của v5b và v7b (mục 3.6).
 
 **Lưu ý:** mAP tính trên mọi ngưỡng tin cậy, còn ứng dụng chỉ giữ box có độ tin cậy từ 0,25 và chỉ chỉ thùng khi độ
 tin cậy từ 0,50. Vì vậy nhóm đo thêm precision và recall ở ngưỡng 0,25, và kết quả cuối cùng theo thùng (mục 3.6).
@@ -346,6 +351,12 @@ tin cậy từ 0,50. Vì vậy nhóm đo thêm precision và recall ở ngưỡn
 | Kiểm thử | pytest, node:test, oxlint | Kiểm thử máy chủ, logic giao diện, kiểm tra mã |
 | Phần cứng huấn luyện | Laptop GPU NVIDIA RTX 4050 6 GB | Huấn luyện mọi detector |
 
+## Kết chương 1
+
+Chương 1 trình bày căn cứ pháp lý của bài toán (ba nhóm rác theo Luật BVMT 2020), hai hướng tiếp cận bằng học sâu
+(phân loại ảnh với MobileNetV3 và phát hiện vật thể với YOLO26), các chỉ số dùng để so sánh mô hình và cách chọn mô
+hình gồm bước loại theo điều kiện an toàn rồi mới xếp hạng. Chương 2 dùng các nền tảng này để thiết kế hệ thống.
+
 # CHƯƠNG 2. PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG
 
 ## 2.1. Tổng quan hệ thống
@@ -357,9 +368,9 @@ Mỗi yêu cầu phải kèm mã truy cập (`WASTE_ACCESS_CODE`).
 
 ![Hình 2.1. Kiến trúc tổng thể hệ thống](figures/h6_kien_truc.png)
 
-*Hình 2.1. Kiến trúc tổng thể. Khối màu xanh nhạt là ba thành phần AI: detector YOLO26n v1.0, nhánh sàng lọc pin và
-Decision Engine. Đường nét đứt là kết nối ra ngoài: bản đồ nền OSM (cần Internet) và kênh chính thức của thành phố
-(người dân tự chuyển tiếp).*
+*Hình 2.1. Kiến trúc tổng thể hệ thống*
+
+Khối màu xanh nhạt là ba thành phần AI: detector YOLO26n v1.0, nhánh sàng lọc pin và Decision Engine. Đường nét đứt là kết nối ra ngoài: bản đồ nền OSM (cần Internet) và kênh chính thức của thành phố (người dân tự chuyển tiếp).
 
 Luồng xử lý chính:
 
@@ -419,8 +430,9 @@ Luồng xử lý chính:
 
 ![Hình 2.2. Biểu đồ use case](figures/h7_use_case.png)
 
-*Hình 2.2. Biểu đồ use case. UC05 "Báo điểm rác" mở rộng (extend) UC01: nút báo điểm rác hiện sau khi có kết quả
-phân loại.*
+*Hình 2.2. Biểu đồ use case*
+
+UC05 "Báo điểm rác" mở rộng (extend) UC01: nút báo điểm rác hiện sau khi có kết quả phân loại.
 
 ### 2.4.1. Đặc tả use case "Phân loại rác bằng ảnh"
 
@@ -507,7 +519,7 @@ phân loại.*
 | Điều kiện sau | Ảnh có nhãn dùng được cho lần huấn luyện sau. Ảnh của tập test không bao giờ được đưa vào đây |
 
 Các use case còn lại (UC03, UC04, UC06, UC07, UC09, UC12, UC13) chỉ đọc dữ liệu hoặc có một bước, được mô tả cùng
-giao diện ở mục 3.9.
+giao diện ở mục 3.10.
 
 ## 2.5. Thiết kế Decision Engine
 
@@ -549,18 +561,21 @@ trên tập test, vì như vậy là dùng tập test để tối ưu mô hình.
 
 ![Hình 2.3. Biểu đồ hoạt động của Decision Engine](figures/h10_hoat_dong_decision_engine.png)
 
-*Hình 2.3. Biểu đồ hoạt động: mỗi vật đi qua các điều kiện theo thứ tự nguy hại → REVIEW → CONFIRM → ACCEPT.*
+*Hình 2.3. Biểu đồ hoạt động của Decision Engine*
 
 ## 2.6. Biểu đồ tuần tự
 
 ![Hình 2.4. Biểu đồ tuần tự: phân loại rác bằng ảnh](figures/h8_tuan_tu_phan_loai.png)
 
-*Hình 2.4. Phân loại rác bằng ảnh (UC01, UC02). Mũi tên nét liền là yêu cầu, nét đứt là kết quả trả về.*
+*Hình 2.4. Biểu đồ tuần tự: phân loại rác bằng ảnh*
+
+Mũi tên nét liền là yêu cầu, nét đứt là kết quả trả về.
 
 ![Hình 2.5. Biểu đồ tuần tự: báo điểm rác và xử lý phản ánh](figures/h9_tuan_tu_bao_diem_rac.png)
 
-*Hình 2.5. Báo điểm rác (UC05) và xử lý phản ánh (UC10). Việc định tuyến (`cityAt`) chạy trong trình duyệt bằng ranh
-giới thành phố tải từ máy chủ; máy chủ chỉ chấp nhận `city_id` có trong danh sách đơn vị.*
+*Hình 2.5. Biểu đồ tuần tự: báo điểm rác và xử lý phản ánh*
+
+Việc định tuyến (`cityAt`) chạy trong trình duyệt bằng ranh giới thành phố tải từ máy chủ; máy chủ chỉ chấp nhận `city_id` có trong danh sách đơn vị.
 
 ## 2.7. Thiết kế cơ sở dữ liệu
 
@@ -571,7 +586,9 @@ hình, không phải bảng, để dễ sửa khi có thông tin chính thức.
 
 ![Hình 2.6. Sơ đồ dữ liệu](figures/h11_csdl.png)
 
-*Hình 2.6. Sơ đồ dữ liệu. `litter_reports.city_id` trỏ đến một khóa trong `cleanup_units.json`.*
+*Hình 2.6. Sơ đồ dữ liệu*
+
+`litter_reports.city_id` trỏ đến một khóa trong `cleanup_units.json`.
 
 **Bảng 2.12. Bảng `litter_reports`**
 
@@ -610,7 +627,7 @@ Chỉ mục: `status`, `created_at` (giảm dần), `severity`, để trang Đơ
 | `cities.<city_id>.verification_status` | chuỗi | `needs_confirmation` (đã có nguồn, cần thành phố xác nhận) hoặc `channel_not_found` |
 
 Nội dung hiện tại: Đà Nẵng dùng Tổng đài 1022 (gọi (0236) 1022, cổng 1022.vn, ứng dụng "1022 Đà Nẵng", Zalo Tổng đài
-1022), nguồn là bài báo SGGP [9], trạng thái `needs_confirmation`. Với Nagasaki và Yokkaichi, nhóm chưa tìm được kênh
+1022), nguồn là bài báo SGGP [1], trạng thái `needs_confirmation`. Với Nagasaki và Yokkaichi, nhóm chưa tìm được kênh
 tiếp nhận công khai.
 
 ## 2.8. Thiết kế API
@@ -634,6 +651,13 @@ tiếp nhận công khai.
 | `GET/PUT /api/label/sets/...` | Đọc ảnh và lưu nhãn cho công cụ gắn nhãn |
 | `GET /api/demo/scorecards` | Kết quả đánh giá các mô hình cho trang Đánh giá |
 | `GET /api/health` | Trạng thái máy chủ và mô hình (`runtime_ready` của từng mô hình) |
+
+## Kết chương 2
+
+Chương 2 phân tích bốn tác nhân và 13 use case, đặc tả sáu use case chính, thiết kế Decision Engine với bốn trạng thái
+HAZARD, REVIEW, CONFIRM, ACCEPT, cùng kiến trúc, cơ sở dữ liệu và API. Thiết kế cố ý lưu ít dữ liệu: ảnh phân loại không
+lưu; ảnh và vị trí chỉ được lưu khi người dân chủ động gửi phản ánh. Chương 3 trình bày việc huấn luyện, đánh giá mô
+hình và triển khai thiết kế này.
 
 # CHƯƠNG 3. HUẤN LUYỆN MÔ HÌNH, ĐÁNH GIÁ VÀ TRIỂN KHAI
 
@@ -690,14 +714,14 @@ Nhận xét:
 
 ![Hình 3.1. Quy trình dữ liệu, huấn luyện và chọn mô hình](figures/h12_quy_trinh_du_lieu.png)
 
-*Hình 3.1. Quy trình. Ảnh từ nhiều nguồn được ánh xạ về cùng bộ nhóm vật, loại ảnh gần trùng với tập test, chia
-train/val theo nhóm, huấn luyện, rồi đánh giá trên tập test đã khóa. Một mô hình chỉ thay mô hình demo khi đạt mọi
-điều kiện của ADR D15.*
+*Hình 3.1. Quy trình dữ liệu, huấn luyện và chọn mô hình*
+
+Ảnh từ nhiều nguồn được ánh xạ về cùng bộ nhóm vật, loại ảnh gần trùng với tập test, chia train/val theo nhóm, huấn luyện, rồi đánh giá trên tập test đã khóa. Một mô hình chỉ thay mô hình demo khi đạt mọi điều kiện của ADR D15.
 
 Các bước chính:
 
 1. **Ánh xạ nhãn.** Mỗi bộ dữ liệu có bộ lớp riêng. Ví dụ, TACO có 60 lớp như "Clear plastic bottle", "Glass jar".
-   Mọi lớp được ánh xạ về 9 nhóm theo `configs/taxonomy_v2.yaml`.
+   Mọi lớp được ánh xạ về 9 nhóm theo `configs/taxonomy_v2.yaml`. TACO được mô tả trong [8].
 2. **Loại ảnh gần trùng.** Dùng dHash, xét cả 4 góc xoay và ảnh lật, để bỏ ảnh train gần trùng với ảnh test và 12 ảnh
    demo.
 3. **Chia theo nhóm.** WaRP chia theo camera và khung 1 giờ, pLitterStreet theo video, ảnh nhóm tự chụp theo vật hoặc
@@ -707,7 +731,9 @@ Các bước chính:
 
 ![Hình 3.2. Thành phần dữ liệu train của từng lần huấn luyện](figures/h3_du_lieu_train.png)
 
-*Hình 3.2. Số ảnh train theo nguồn. Dữ liệu tăng từ 1.655 ảnh (v1.0) lên 7.143 ảnh (v7b), tức gấp 4,3 lần.*
+*Hình 3.2. Thành phần dữ liệu train của từng lần huấn luyện*
+
+Dữ liệu tăng từ 1.655 ảnh (v1.0) lên 7.143 ảnh (v7b), tức gấp 4,3 lần.
 
 ## 3.4. Cấu hình huấn luyện
 
@@ -751,9 +777,9 @@ biết chắc optimizer. Nhật ký `results.csv` cho thấy tốc độ học g
 
 ![Hình 3.3. Đường học của mô hình v1.0](figures/h13_duong_hoc_v1.png)
 
-*Hình 3.3. Đường học của v1.0 qua 30 epoch. Trái: loss box (độ lệch vị trí box) và loss cls (sai nhóm) trên train và
-val, đều giảm đều, không có dấu hiệu học thuộc rõ. Phải: mAP trên tập val do Ultralytics tính trong lúc train
-(mAP50-95 cuối 0,170). Số này khác một chút với số của `eval/run_eval.py` ở mục 3.6 vì cách tính khác nhau.*
+*Hình 3.3. Đường học của mô hình v1.0*
+
+Trái: loss box (độ lệch vị trí box) và loss cls (sai nhóm) trên train và val, đều giảm đều, không có dấu hiệu học thuộc rõ. Phải: mAP trên tập val do Ultralytics tính trong lúc train (mAP50-95 cuối 0,170). Số này khác một chút với số của `eval/run_eval.py` ở mục 3.6 vì cách tính khác nhau.
 
 ## 3.5. Phương pháp đánh giá
 
@@ -784,7 +810,7 @@ Ngoài các chỉ số ở Bảng 1.2, nhóm đo **kết quả theo thùng** cho
 Cách huấn luyện:
 
 - MobileNetV3-Large của torchvision với trọng số ImageNet; thay lớp cuối bằng `Linear(1280, số lớp)` rồi fine-tune.
-- Dữ liệu: RealWaste và Kaggle Garbage Classification, ánh xạ về các lớp `plastic`, `paper`, `metal`, `glass`,
+- Dữ liệu: RealWaste [10] và Kaggle Garbage Classification, ánh xạ về các lớp `plastic`, `paper`, `metal`, `glass`,
   `organic`, `other`. Bản sau thêm `medical`.
 - Tiền xử lý: `Resize(256) → CenterCrop(224) → Normalize(ImageNet)`.
 - Huấn luyện 10 epoch, lịch học cosine bắt đầu từ lr = 0,001. Bản 7 lớp mất 1.469 giây (khoảng 24,5 phút). Bản 6 lớp
@@ -820,7 +846,7 @@ Nhận xét:
   thủy tinh 8 lần.
 - Đường học bản 7 lớp: train accuracy tăng từ 77,1% lên 99,2%, val accuracy từ 81,0% lên 94,9%. Chênh lệch khoảng 4
   điểm phần trăm ở cuối cho thấy mô hình bắt đầu học thuộc tập train.
-- Hiệu chỉnh độ tin cậy (bản 6 lớp): temperature scaling [7] với T = 1,64 giảm ECE trên test từ 0,021 xuống 0,012.
+- Hiệu chỉnh độ tin cậy (bản 6 lớp): temperature scaling [5] với T = 1,64 giảm ECE trên test từ 0,021 xuống 0,012.
 
 **Vì sao chuyển sang detector.** Không phải vì MobileNet có điểm thấp, mà vì:
 
@@ -860,8 +886,9 @@ Ngày trong bảng thuộc năm 2026. "Epoch chạy/đặt" nhỏ hơn số đ�
   - Ảnh demo giảm còn 7/12 (640 px) và 10/12 (960 px).
   - v4-960 được đổi làm model demo rồi quay về v1.0 ngay trong ngày (ADR D16, D17): số vật chụp cận đúng thùng giảm
     từ 98 xuống 87.
-  - *Nguyên nhân:* v4-640 cùng kích thước ảnh với v1.0, chỉ khác dữ liệu, mà demo giảm từ 11/12 xuống 7/12. Dữ liệu
-    lề đường kéo mô hình về phía vật nhỏ, xa.
+  - *Giải thích hợp lý nhất:* v4-640 cùng kích thước ảnh với v1.0 và khác chủ yếu ở dữ liệu (thêm ảnh lề đường, bớt
+    TACO), mà demo giảm từ 11/12 xuống 7/12. Tuy nhiên hai lần không hoàn toàn cùng điều kiện: không còn biết optimizer
+    của v1.0, v1.0 chạy trên Windows, v4-640 dừng sớm ở epoch 28. Vì vậy đây chưa phải kết luận nhân quả.
 - **v5a.** Huấn luyện lâu hơn (67 epoch).
   - Lề đường giữ mAP50 0,280; chụp cận giảm (mAP50-95 0,416); demo 9/12.
   - *Nguyên nhân:* mô hình khớp hơn với phân bố tập train (băng chuyền, lề đường), xa hơn với ảnh chụp cận.
@@ -908,7 +935,9 @@ kết luận v4-960 tốt hơn v1.0 ở lề đường. Ở smoke, khoảng củ
 
 ![Hình 3.4. mAP50-95 trên ba tập test đã khóa](figures/h1_map50_95.png)
 
-*Hình 3.4. mAP50-95 theo từng tập. Ở smoke, v1.0 (màu xanh) ngang v5a và chỉ sau v5b; ở lề đường, v1.0 thấp nhất.*
+*Hình 3.4. mAP50-95 trên ba tập test đã khóa*
+
+Ở smoke, v1.0 (màu xanh) ngang v5a và chỉ sau v5b; ở lề đường, v1.0 thấp nhất.
 
 **Bảng 3.9. mAP50, recall và precision ở ngưỡng tin cậy 0,25 (ngưỡng ứng dụng)**
 
@@ -928,8 +957,9 @@ Recall và precision là tổng trên mọi lớp (micro), tính từ số liệ
 
 ![Hình 3.5. Recall và precision ở ngưỡng 0,25](figures/h2_recall_precision.png)
 
-*Hình 3.5. Ở lề đường, mọi mô hình sau v1.0 tìm được nhiều vật hơn hẳn (recall 0,39–0,53 so với 0,19). Ở chụp cận,
-v7b và v7c chính xác hơn nhưng bỏ sót nhiều hơn v1.0.*
+*Hình 3.5. Recall và precision ở ngưỡng 0,25*
+
+Ở lề đường, mọi mô hình sau v1.0 tìm được nhiều vật hơn hẳn (recall 0,39–0,53 so với 0,19). Ở chụp cận, v7b và v7c chính xác hơn nhưng bỏ sót nhiều hơn v1.0.
 
 **Bảng 3.10. Ảnh demo, kết quả theo thùng và tốc độ**
 
@@ -956,12 +986,13 @@ Ghi chú về bảng:
 
 ![Hình 3.6. Số ảnh demo nhận đúng nhóm](figures/h4_anh_demo.png)
 
-*Hình 3.6. Chỉ v1.0 (11/12) và v4-960 (10/12) đạt yêu cầu từ 10/12 trở lên.*
+*Hình 3.6. Số ảnh demo nhận đúng nhóm*
 
 ![Hình 3.7. Kết quả theo thùng](figures/h5_ket_qua_thung.png)
 
-*Hình 3.7. Chỉ v7c có vật bị chỉ sai thùng (2 vật). Ở lề đường, v1.0 chỉ đúng thùng 5 vật, các mô hình sau 37–44
-vật.*
+*Hình 3.7. Kết quả theo thùng*
+
+Ở lề đường, v1.0 chỉ đúng thùng 5 vật, các mô hình sau 37–44 vật.
 
 ### 3.6.4. Vì sao v1.0 vẫn tốt nhất cho demo
 
@@ -1006,16 +1037,62 @@ Pin là rác nguy hại, nên nhóm huấn luyện riêng một bộ phân loạ
 Đây là tập test phát triển, chưa phải kiểm chứng độc lập. Trên phần ảnh Kaggle, recall chỉ 0,911. Kết quả "không phải
 pin" **không** có nghĩa là vật an toàn.
 
-## 3.7. Bài học về thu thập dữ liệu
+## 3.7. Giới hạn của các kết luận
 
-1. **Dữ liệu giống ảnh dùng thật quan trọng hơn số lượng.** v7b có 7.143 ảnh train, gấp 4,3 lần v1.0, nhưng demo giảm
-   từ 11/12 xuống 7/12. Mỗi khi thêm một nguồn, mô hình tốt lên ở kiểu ảnh của nguồn đó và có thể kém đi ở kiểu khác.
-   Cần xác định trước người dùng sẽ chụp thế nào, rồi thu thập đúng kiểu ảnh đó.
+Mục này nêu những điểm mà số liệu ở mục 3.6 **chưa** chứng minh được, để người đọc không hiểu kết luận rộng hơn bằng
+chứng cho phép.
+
+**1. Chọn v1.0 dựa trên bước loại an toàn, không dựa trên chỉ số ưu tiên số 1.** Ở tập chụp cận, v7b có mAP50-95
+0,615 [0,567–0,666], cao hơn rõ v1.0 0,510 [0,469–0,569]. v7b bị loại ở bước 1 (mục 1.5) vì chỉ nhận đúng 7/12 ảnh
+demo. Nhưng 12 ảnh là mẫu rất nhỏ:
+
+- Kiểm định chính xác Fisher hai phía cho 11/12 (v1.0) so với 7/12 (v7b) cho p ≈ 0,16, tức **chưa có ý nghĩa thống kê**
+  ở mức 5%. Chỉ chênh lệch 11/12 so với 3/12 (v5b) là có ý nghĩa (p ≈ 0,003).
+- 12 ảnh demo được chọn lúc v1.0 đang chạy, nên có thể thiên về v1.0.
+- Buổi thử thực tế ngày 17/12 không ghi lại số ảnh và số lần nhận đúng, nên chỉ là bằng chứng định tính.
+
+Vì vậy cách nói chính xác là: v1.0 được chọn vì **không có bằng chứng** rằng các mô hình sau an toàn và dùng được ở
+mức ít nhất như v1.0 với ảnh chụp cận, không phải vì đã chứng minh v1.0 tốt hơn.
+
+**2. "Không sai thùng" một phần nhờ hệ thống từ chối trả lời.** Trên 182 vật chụp cận, v1.0 chỉ đúng thùng 98 vật
+(54%); 56 vật ở trạng thái REVIEW và 28 vật bị bỏ sót. Với 0 lần sai trên 182 vật, tỉ lệ sai thùng thật vẫn có thể đến
+khoảng 1,6% (cận trên một phía 95%, "quy tắc ba"). Ở lề đường, v1.0 chỉ đúng thùng 5/182 vật (3%).
+
+**3. Tập test chưa đại diện cho cách dùng thật.** Tập chụp cận chỉ có chai và lon từ một nguồn; chưa có ảnh nào chụp ở
+Đà Nẵng. Kết quả chưa đủ để nói về các nhóm vật khác (cốc, túi, đầu lọc) khi chụp cận.
+
+**4. Các so sánh giữa lần huấn luyện có nhiễu chưa đo.** Mỗi cấu hình chỉ chạy một seed; nhiều cặp mô hình có CI95
+chồng nhau. Các lần huấn luyện thường đổi nhiều yếu tố cùng lúc (v6 đổi ba yếu tố), và cấu hình đầy đủ của v1.0 không
+còn. Các kết luận về ảnh hưởng của dữ liệu ở mục 3.8 vì vậy là **quan sát**, chưa phải quan hệ nhân quả đã kiểm chứng.
+
+**5. Ngưỡng tin cậy chung có thể bất lợi cho một số mô hình.** Mọi mô hình được so ở cùng ngưỡng 0,25 (giữ box) và 0,50
+(chỉ thùng), trong khi mỗi mô hình có mức tự tin khác nhau. Một mô hình như v7b (precision cao, recall thấp) có thể tốt
+hơn nếu có ngưỡng riêng. Nhóm không chọn ngưỡng riêng trên tập test, vì như vậy là dùng tập test để tối ưu mô hình; cách
+đúng là chọn trên tập val riêng của từng mô hình, việc này chưa làm.
+
+**6. MobileNetV3 chưa được chấm trên cùng các tập.** Quyết định chuyển sang detector dựa trên lập luận thiết kế (mục
+3.6.1). Tệp trọng số MobileNet không còn, nên chưa so được hai cách tiếp cận trên cùng ảnh chụp cận.
+
+**7. Nhãn của tập test do nhóm tự gắn.** Nhóm có hướng dẫn gắn nhãn và kiểm tra lại, nhưng chưa đo mức đồng thuận giữa
+những người gắn nhãn.
+
+**Những gì đã làm để giảm sai lệch:** khóa tập test bằng hash trước khi so sánh; loại ảnh train gần trùng với ảnh test;
+chia train/val theo nhóm; tính CI95; từ v6 chọn checkpoint trên tập tách từ train; ghi điều kiện chọn mô hình (D15) trước
+khi huấn luyện v7.
+
+## 3.8. Bài học về thu thập dữ liệu
+
+Các bài học dưới đây là quan sát từ 9 lần huấn luyện, với những giới hạn đã nêu ở mục 3.7.
+
+1. **Dữ liệu giống ảnh dùng thật có vẻ quan trọng hơn số lượng.** v7b có 7.143 ảnh train, gấp 4,3 lần v1.0, nhưng demo
+   giảm từ 11/12 xuống 7/12. Mỗi khi thêm một nguồn, mô hình tốt lên ở kiểu ảnh của nguồn đó và có thể kém đi ở kiểu
+   khác. Cần xác định trước người dùng sẽ chụp thế nào, rồi thu thập đúng kiểu ảnh đó.
 2. **Nhãn phải nhất quán giữa các nguồn.** Nhóm đã loại:
    - bộ "bottle caps" chỉ khoanh nắp, không khoanh chai;
    - khoảng 6.000 ảnh Garbage v34 quá mờ, 225/272 box là cả đống rác gắn chung một nhãn;
    - một bộ đầu lọc thuốc lá là ảnh xám đã biến đổi sẵn.
-3. **Tập test phải độc lập với dữ liệu train.** v6 đạt mAP50 0,993 chỉ vì huấn luyện trên cùng nguồn với tập test.
+3. **Tập test phải độc lập với dữ liệu train.** v6 đạt mAP50 0,993 trên tập chụp cận, nhiều khả năng vì huấn luyện
+   trên cùng nguồn với tập test.
 4. **Tập chọn checkpoint và tập báo cáo phải tách nhau.** Từ v6, checkpoint được chọn trên 10% tách từ train.
 5. **Phải đánh giá ở đúng điều kiện dùng thật.** v5b và v7b là hai ví dụ mAP cao nhưng dùng thật kém.
 6. **Mỗi lần thí nghiệm chỉ đổi một yếu tố.** v6 đổi ba thứ một lúc nên không biết yếu tố nào gây giảm điểm. v7c chỉ
@@ -1023,7 +1100,7 @@ pin" **không** có nghĩa là vật an toàn.
 7. **Còn thiếu ảnh thật ở Đà Nẵng.** Đây là việc nên làm đầu tiên nếu tiếp tục: chụp vài trăm ảnh bằng điện thoại,
    gắn nhãn tay, khóa 1/3 làm tập test trước khi huấn luyện lại.
 
-## 3.8. Môi trường triển khai
+## 3.9. Môi trường triển khai
 
 **Bảng 3.12. Môi trường triển khai**
 
@@ -1039,7 +1116,7 @@ pin" **không** có nghĩa là vật an toàn.
 Lưu ý: khi mở trang qua `http://` (mạng LAN), trình duyệt chặn định vị. Vì vậy khi báo điểm rác, ứng dụng dùng vị trí
 trong EXIF của ảnh, hoặc cho người dùng chạm chọn trên bản đồ.
 
-## 3.9. Giao diện ứng dụng
+## 3.10. Giao diện ứng dụng
 
 Giao diện dùng bảng màu sáng "lá non" (nền xanh rất nhạt, màu chính xanh lá #2f7d4f, màu biển #2a6f97), có biểu tượng
 lá, xe rác và sóng biển. Giao diện thiết kế cho điện thoại trước; nút "Chụp ảnh" và "Chọn ảnh" luôn ở cuối màn hình
@@ -1047,73 +1124,78 @@ lá, xe rác và sóng biển. Giao diện thiết kế cho điện thoại trư
 
 ![Hình 3.8. Trang Phân loại](figures/ss_d_classify_empty.png)
 
-*Hình 3.8. Trang Phân loại (UC01, UC03). Trên cùng là chọn thành phố. Bốn ô giải thích bốn loại thùng theo Luật BVMT
-2020. Bên dưới có ảnh mẫu, ô tra cứu theo tên vật (UC04) và hai nút khai báo nghi rác y tế, phóng xạ.*
+*Hình 3.8. Trang Phân loại*
+
+Trên cùng là chọn thành phố. Bốn ô giải thích bốn loại thùng theo Luật BVMT 2020. Bên dưới có ảnh mẫu, ô tra cứu theo tên vật (UC04) và hai nút khai báo nghi rác y tế, phóng xạ.
 
 ![Hình 3.9. Kết quả phân loại có câu hỏi xác nhận](figures/ss_d_classify_result.jpg)
 
-*Hình 3.9. Kết quả với ảnh có ba vật ở lề đường. Mỗi vật được khoanh và đánh số; viền nét đứt là vật cần hỏi lại. Thẻ
-bên phải hỏi "Vật có dính thức ăn không?" (UC02). Bên dưới là khung "Báo điểm rác này" (UC05).*
+*Hình 3.9. Kết quả phân loại có câu hỏi xác nhận*
+
+Mỗi vật được khoanh và đánh số; viền nét đứt là vật cần hỏi lại. Thẻ bên phải hỏi "Vật có dính thức ăn không?" (UC02). Bên dưới là khung "Báo điểm rác này" (UC05).
 
 ![Hình 3.10. Kết quả ACCEPT trên điện thoại](figures/ss_m_classify_mid.png)
 
-*Hình 3.10. Chai nhựa ở trạng thái ACCEPT: "Bỏ được ngay", thùng Tái chế (nhóm 1), hướng dẫn "Tháo nắp, đổ hết nước,
-nén gọn". Dòng cuối ghi nhóm vật mô hình thấy, độ tin cậy 96% và điểm nghi pin 0%.*
+*Hình 3.10. Kết quả ACCEPT trên điện thoại*
+
+Chai nhựa ở trạng thái ACCEPT: "Bỏ được ngay", thùng Tái chế (nhóm 1), hướng dẫn "Tháo nắp, đổ hết nước, nén gọn". Dòng cuối ghi nhóm vật mô hình thấy, độ tin cậy 96% và điểm nghi pin 0%.
 
 ![Hình 3.11. Cảnh báo pin](figures/ss_m_battery_mid.png)
 
-*Hình 3.11. Ảnh pin rời: nhánh sàng lọc pin nghi có pin, vật chuyển sang HAZARD "Nguy hại, giữ riêng" với hướng dẫn
-không tháo, đục, ép, đốt.*
+*Hình 3.11. Cảnh báo pin*
 
 ![Hình 3.12. Mời báo điểm rác](figures/ss_m_classify_cta.png)
 
-*Hình 3.12. Sau khi có kết quả, ứng dụng hỏi "Rác này đang nằm ngoài đường, bãi đất trống hay bờ biển?" và mời báo
-điểm rác.*
+*Hình 3.12. Mời báo điểm rác*
 
 ![Hình 3.13. Biểu mẫu phản ánh](figures/ss_m_report_form.png)
 
-*Hình 3.13. Biểu mẫu phản ánh (UC05). Ảnh không có vị trí nên ứng dụng mời dùng vị trí hiện tại hoặc chạm chọn trên
-bản đồ. Người dân chọn lượng rác, nhập mô tả và địa chỉ. Ứng dụng báo trước rằng ảnh sẽ được thu nhỏ, bỏ EXIF và hiện
-công khai trên bản đồ.*
+*Hình 3.13. Biểu mẫu phản ánh*
+
+Ảnh không có vị trí nên ứng dụng mời dùng vị trí hiện tại hoặc chạm chọn trên bản đồ. Người dân chọn lượng rác, nhập mô tả và địa chỉ. Ứng dụng báo trước rằng ảnh sẽ được thu nhỏ, bỏ EXIF và hiện công khai trên bản đồ.
 
 ![Hình 3.14. Sau khi gửi phản ánh](figures/ss_m_report_done.png)
 
-*Hình 3.14. Sau khi gửi: mã phản ánh, liên kết đến trang Đơn vị xử lý, các kênh chính thức của Đà Nẵng (Tổng đài
-(0236) 1022, cổng 1022.vn, ứng dụng và Zalo) kèm ngày tra nguồn, và nội dung soạn sẵn để chuyển tiếp.*
+*Hình 3.14. Sau khi gửi phản ánh*
 
 ![Hình 3.15. Trang Đơn vị xử lý](figures/ss_d_xu_ly.png)
 
-*Hình 3.15. Trang Đơn vị xử lý (UC10): số phản ánh theo trạng thái, lọc theo thành phố và trạng thái, kênh tiếp nhận
-của thành phố, danh sách phản ánh có ảnh, mức độ, nhóm vật camera thấy và các nút "Xem vị trí", "Nhận xử lý", "Nội
-dung chuyển tiếp".*
+*Hình 3.15. Trang Đơn vị xử lý*
 
 ![Hình 3.16. Trang Đơn vị xử lý trên điện thoại](figures/ss_m_xu_ly.png)
 
-*Hình 3.16. Trang Đơn vị xử lý trên điện thoại.*
+*Hình 3.16. Trang Đơn vị xử lý trên điện thoại*
 
 ![Hình 3.17. Bản đồ điểm rác](figures/ss_d_map.jpg)
 
-*Hình 3.17. Bản đồ điểm rác (UC06) trên nền OpenStreetMap, có danh sách phản ánh bên dưới.*
+*Hình 3.17. Bản đồ điểm rác*
 
 ![Hình 3.18. Màn hình lớn](figures/ss_d_display.png)
 
-*Hình 3.18. Màn hình lớn (UC08): mã QR để điện thoại quét, kèm hướng dẫn ba bước và ảnh mẫu để trình diễn.*
+*Hình 3.18. Màn hình lớn*
 
 ![Hình 3.19. Thu gom và rác nguy hại](figures/ss_d_collect.png)
 
-*Hình 3.19. Trang Thu gom và nguy hại (UC07): hỏi vật đang gặp là gì, tình trạng pin; liệt kê điểm nhận pin cũ ở Đà
-Nẵng kèm nguồn và trạng thái xác minh.*
+*Hình 3.19. Thu gom và rác nguy hại*
 
 ![Hình 3.20. Trang Đánh giá](figures/ss_d_eval.png)
 
-*Hình 3.20. Trang Đánh giá (UC12): kết quả từng mô hình trên các tập test đã khóa, theo từng nhóm vật.*
+*Hình 3.20. Trang Đánh giá*
 
 ![Hình 3.21. Trang Về model và công cụ gắn nhãn](figures/ss_d_model.png)
 
-*Hình 3.21. Trang Về model: detector đang chạy, nhánh pin, Decision Engine, giới hạn và giấy phép dữ liệu. Công cụ gắn
-nhãn (UC11) nằm ở trang Gắn nhãn.*
+*Hình 3.21. Trang Về model và công cụ gắn nhãn*
 
-# TỔNG KẾT
+Trang Về model: detector đang chạy, nhánh pin, Decision Engine, giới hạn và giấy phép dữ liệu. Công cụ gắn nhãn (UC11) nằm ở trang Gắn nhãn.
+
+## Kết chương 3
+
+Chương 3 trình bày dữ liệu, cấu hình và kết quả của 1 mô hình phân loại, 9 lần huấn luyện detector và bộ sàng lọc pin.
+v1.0 được giữ làm mô hình demo vì là mô hình duy nhất qua bước loại an toàn với ảnh chụp cận; các mô hình sau tốt hơn ở
+lề đường. Mục 3.7 nêu rõ những gì số liệu chưa chứng minh được. Hệ thống đã được triển khai và chạy thử trên điện thoại
+qua mạng nội bộ.
+
+# KẾT LUẬN
 
 ## 1. Kết quả đạt được
 
@@ -1129,8 +1211,10 @@ nhãn (UC11) nằm ở trang Gắn nhãn.*
 **Về mô hình:**
 
 - So sánh có hệ thống 1 mô hình phân loại và 9 lần huấn luyện detector trên cùng các tập test khóa bằng hash, có CI95.
-- Chọn được mô hình demo có căn cứ: v1.0, 11/12 ảnh demo, không chỉ sai thùng, 23 ms/ảnh trên CPU.
-- Rút ra bài học: dữ liệu giống ảnh dùng thật quan trọng hơn số lượng ảnh; mAP cao không đảm bảo dùng thật tốt.
+- Chọn mô hình demo theo điều kiện ghi trước (ADR D15): v1.0, 11/12 ảnh demo, không chỉ sai thùng, 23 ms/ảnh trên
+  CPU. Chênh lệch với các mô hình sau trên 12 ảnh demo phần lớn chưa có ý nghĩa thống kê (mục 3.7).
+- Quan sát chính: thêm dữ liệu khác kiểu ảnh dùng thật không làm mô hình tốt hơn khi dùng thật; mAP cao không đảm
+  bảo dùng thật tốt. Đây là quan sát, chưa phải kết luận nhân quả.
 
 ## 2. Hạn chế
 
@@ -1159,33 +1243,86 @@ nhãn (UC11) nằm ở trang Gắn nhãn.*
 
 # TÀI LIỆU THAM KHẢO
 
-[1] Quốc hội nước CHXHCN Việt Nam, *Luật Bảo vệ môi trường số 72/2020/QH14*, 17/11/2020, Điều 75.
+**Tiếng Việt**
 
-[2] Bộ Tài nguyên và Môi trường, *Công văn 9368/BTNMT-KSONMT hướng dẫn kỹ thuật về phân loại chất thải rắn sinh hoạt*,
-tháng 11/2023.
+[1] Báo Sài Gòn Giải Phóng (sggp.org.vn), bài viết về Tổng đài 1022 Đà Nẵng tiếp nhận phản ánh của người dân. Nhóm tra
+ngày 17/12/2026; đường dẫn đầy đủ trong `backend/app/cleanup_units.json`.
 
-[3] A. Howard et al., "Searching for MobileNetV3," in *Proc. IEEE/CVF International Conference on Computer Vision
-(ICCV)*, 2019, pp. 1314–1324.
+[2] Bộ Tài nguyên và Môi trường (2023), *Công văn số 9368/BTNMT-KSONMT về hướng dẫn kỹ thuật phân loại chất thải rắn
+sinh hoạt*, tháng 11/2023.
 
-[4] J. Redmon, S. Divvala, R. Girshick, A. Farhadi, "You Only Look Once: Unified, Real-Time Object Detection," in
-*Proc. IEEE CVPR*, 2016, pp. 779–788.
+[3] Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam (2020), *Luật Bảo vệ môi trường số 72/2020/QH14*, ngày
+17/11/2020, Điều 75 và Điều 79.
 
-[5] Ultralytics, *YOLO26 documentation*, https://docs.ultralytics.com/models/yolo26/ (truy cập 12/2026).
+**Tiếng Anh**
 
-[6] T.-Y. Lin et al., "Microsoft COCO: Common Objects in Context," in *Proc. ECCV*, 2014 (định nghĩa mAP50-95).
+[4] B. Efron (1979), "Bootstrap Methods: Another Look at the Jackknife," *The Annals of Statistics*, vol. 7, no. 1,
+pp. 1–26.
 
-[7] C. Guo, G. Pleiss, Y. Sun, K. Q. Weinberger, "On Calibration of Modern Neural Networks," in *Proc. ICML*, 2017.
+[5] C. Guo, G. Pleiss, Y. Sun, K. Q. Weinberger (2017), "On Calibration of Modern Neural Networks," in *Proc.
+International Conference on Machine Learning (ICML)*.
 
-[8] P. F. Proença, P. Simões, "TACO: Trash Annotations in Context for Litter Detection," arXiv:2003.06975, 2020.
+[6] A. Howard et al. (2019), "Searching for MobileNetV3," in *Proc. IEEE/CVF International Conference on Computer
+Vision (ICCV)*, pp. 1314–1324.
 
-[9] Báo Sài Gòn Giải Phóng (sggp.org.vn), bài viết về Tổng đài 1022 Đà Nẵng tiếp nhận phản ánh của người dân (nhóm tra
-ngày 17/12/2026; đường dẫn đầy đủ trong `backend/app/cleanup_units.json`).
+[7] T.-Y. Lin et al. (2014), "Microsoft COCO: Common Objects in Context," in *Proc. European Conference on Computer
+Vision (ECCV)*.
 
-[10] B. Efron, "Bootstrap Methods: Another Look at the Jackknife," *The Annals of Statistics*, vol. 7, no. 1, 1979.
+[8] P. F. Proença, P. Simões (2020), "TACO: Trash Annotations in Context for Litter Detection," arXiv:2003.06975.
 
-[11] S. Single, S. Iranmanesh, R. Raad, "RealWaste: A Novel Real-Life Data Set for Landfill Waste Classification
-Using Deep Learning," *Information*, vol. 14, no. 12, 2023.
+[9] J. Redmon, S. Divvala, R. Girshick, A. Farhadi (2016), "You Only Look Once: Unified, Real-Time Object Detection,"
+in *Proc. IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, pp. 779–788.
 
-[12] Các bộ dữ liệu khác: WaRP (Waste Recycling Plant), pLitterStreet, Drinking Waste Classification (Kaggle),
-Garbage Classification (Kaggle), các bộ trên Roboflow Universe. Nguồn và giấy phép ghi trong `docs/TRAINING_LOG.md`
-và `configs/taxonomy_v2.yaml`.
+[10] S. Single, S. Iranmanesh, R. Raad (2023), "RealWaste: A Novel Real-Life Data Set for Landfill Waste Classification
+Using Deep Learning," *Information*, vol. 14, no. 12.
+
+[11] Ultralytics (2025), *YOLO26 documentation*, https://docs.ultralytics.com/models/yolo26/ (truy cập 12/2026).
+
+Các bộ dữ liệu khác (WaRP, pLitterStreet, Drinking Waste Classification, Garbage Classification trên Kaggle, các bộ trên
+Roboflow Universe) được ghi nguồn và giấy phép trong `docs/TRAINING_LOG.md` và `configs/taxonomy_v2.yaml`.
+
+# PHỤ LỤC
+
+## Phụ lục A. Cài đặt và chạy hệ thống
+
+Mọi lệnh chạy từ thư mục gốc của mã nguồn, trên Ubuntu.
+
+1. Kiểm tra môi trường: `backend/.venv-linux/bin/python scripts/check_setup.py`.
+2. Chạy hệ thống: `scripts/run_demo.sh`. Lệnh này build giao diện nếu cần, chạy máy chủ ở cổng 8000 và in mã truy cập
+   cùng địa chỉ mạng nội bộ. Mở `http://localhost:8000/#/display` trên laptop để hiện mã QR cho điện thoại.
+3. Kiểm thử máy chủ: `backend/.venv-linux/bin/python -m pytest backend/tests -v`.
+4. Kiểm thử giao diện: `npm --prefix frontend test`, `npm --prefix frontend run lint`, `npm --prefix frontend run build`.
+5. Đánh giá mô hình trên các tập test đã khóa: `backend/.venv-linux/bin/python eval/run_eval.py`. Lệnh từ chối chạy
+   nếu tập test bị sửa.
+6. Sinh lại hình và bản Word của báo cáo: `scripts/report_figures.py`, `scripts/report_diagrams.py`,
+   `scripts/report_docx.py docs/report/BAO_CAO_DO_AN.md`.
+
+Trọng số mô hình và dữ liệu không nằm trong kho mã công khai. Máy chủ chỉ chạy khi có đúng tệp trọng số theo hash ghi
+trong manifest.
+
+## Phụ lục B. Các quyết định thiết kế (ADR)
+
+Toàn văn trong `docs/DECISIONS.md`.
+
+| Mã | Quyết định |
+|---|---|
+| D1 | YOLO là model phát hiện chính; MobileNet 6 lớp ngừng phát triển |
+| D2 | Đầu ra cuối vẫn là 6 vật liệu + thùng rác |
+| D3 | Không train lại trước khi các tập test được đóng băng |
+| D4 | Hệ thống được phép trả lời "chưa chắc" |
+| D5 | Bỏ mục tiêu chung mAP50 ≥ 0,80 |
+| D6 | Model phải qua scorecard và review trước khi lên demo |
+| D7 | Taxonomy v2 — 11 nhóm vật thể |
+| D8 | Luật phân loại theo thành phố, thêm Nagasaki và Yokkaichi (05/12/2026) |
+| D9 | Nhánh nhận diện mở rộng (Grounding DINO) chạy kèm YOLO (05/12/2026) |
+| D10 | Quy trình đánh giá nhánh mở rộng: ngưỡng riêng từng lớp, lớp mồi, cách gán nhãn (05/12/2026) |
+| D11 | Tự xác định thành phố cho bộ luật, xử lý ngay trên máy người dùng (05/12/2026) |
+| D12 | Dữ liệu đường phố và đo domain shift, chưa train lại (05/12/2026) |
+| D13 | Góp ý gắn nhãn từ người dùng (05–11/12/2026) |
+| D14 | v4_960 là ứng viên dự phòng được chọn sau khi đã thấy điểm (16/12/2026) |
+| D15 | Điều kiện thay model demo cho v7, ghi trước khi train (16/12/2026) |
+| D16 | Đổi model demo sang v4_960 (16/12/2026) |
+| D17 | Quay model demo về v1.0 (16/12/2026) |
+| D18 | Thêm 2 lớp gắn nhãn cho v7: `styrofoam`, `medical` (16/12/2026) |
+| D19 | Chốt v1.0 làm model demo cho buổi bảo vệ (17/12/2026) |
+| D20 | Phản ánh điểm rác từ màn quét gửi ảnh và vị trí cho đơn vị xử lý (17/12/2026) |

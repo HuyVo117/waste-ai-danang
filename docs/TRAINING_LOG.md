@@ -16,6 +16,7 @@ ngưỡng 0,25; khoảng trong ngoặc là CI95 bootstrap. Ô trống: chưa đo
 | `yolo26n_v6_960` | 16/12/2026 | yolo26n | 960 | 80/80 | 3283 | 125 | 0.179 [0.157–0.238] | 0.271 [0.234–0.369] | 0.993 [0.989–0.995] | 0.464 | 6.9 | 9/12 |  |
 | `yolo26n_v7a_960` | 16/12/2026 | yolo26n | 960 | 80/80 | 5518 | 217 | 0.228 [0.193–0.314] | 0.273 [0.238–0.376] | 0.826 [0.773–0.882] | 0.478 | 7.3 | 7/12 |  |
 | `yolo26n_v7b_960` | 17/12/2026 | yolo26n | 960 | 80/80 | 7143 | 278 | 0.222 [0.186–0.302] | 0.335 [0.269–0.527] | 0.845 [0.799–0.889] | 0.420 | 7.0 | 7/12 |  |
+| `yolo26n_v7c_960` | 17/12/2026 | yolo26n | 960 | 80/80 | 5628 | 220 | 0.211 [0.178–0.289] | 0.278 [0.236–0.383] | 0.753 [0.682–0.818] | 0.493 | 6.8 | 7/12 |  |
 
 ### Thay đổi ở từng lần
 
@@ -27,6 +28,7 @@ ngưỡng 0,25; khoảng trong ngoặc là CI95 bootstrap. Ô trống: chưa đo
 - `yolo26n_v6_960`: Kế hoạch docs/KE_HOACH_CAI_TIEN_DETECTOR.md: tập v5 = v4 + 800 ảnh Drinking Waste (chai, lon chụp gần, CC0) + nhân đôi TACO; chọn checkpoint trên 10% cắt từ train, không còn dùng tập val đã khóa. KHÔNG triển khai (trượt tiêu chí mục 6): smoke 0.179 (thấp hơn model demo 0.085), 12 ảnh demo 9/12 (cần ≥10; sai nắp chai, vòng nhựa, cốc). Lưu ý: cận cảnh 0.993 bị thổi phồng vì cùng nguồn Drinking Waste với train (khác vật, cùng cách chụp); smoke của mọi run trước đều có lợi vì tập đó từng dùng để chọn checkpoint, v6 là run duy nhất được chấm smoke công bằng.
 - `yolo26n_v7a_960`: Đợt 1 của v7 (16/12): train v4 + 3.739 ảnh nhóm tự gắn nhãn (phần lớn Garbage Dataset nền trơn), 11 lớp (ADR D18), chấm trên tập khóa 9 lớp bằng cách gộp xốp/y tế vào other_litter. Không đạt D15: smoke thấp hơn v1.0 0,036 (cho phép 0,02), ảnh demo 7/12 (cần ≥10), đúng thùng trên 12 ảnh demo 7 so với 8. Tốt hơn v1.0 ở lề đường (mAP50 0,273 so với 0,119; 42 so với 5 vật đúng thùng) và chụp cận (105 so với 98 vật đúng thùng); không chỉ sai thùng lần nào. Không đổi model demo.
 - `yolo26n_v7b_960`: Đợt 2 của v7 (16–17/12): như v7a (3.912 ảnh nhóm) + Roboflow cigarette-butts 1.135 ảnh và rac-thai-con-lai 498 ảnh (xốp, y tế, túi, khăn giấy), batch 12, best epoch 64/80. Không đạt D15: smoke mAP50 0,222 (v1.0 0,264), ảnh demo 7/12, đúng thùng demo 7 so với 8, cận cảnh 97 so với 98. mAP50-95 tốt nhất đến nay ở lề đường (0,199) và cận cảnh (0,615); precision cận cảnh 0,93 nhưng recall 0,52 (bỏ sót 59/182). Không sai thùng lần nào. Không đổi model demo.
+- `yolo26n_v7c_960`: Thí nghiệm 17/12: như v7b nhưng chỉ giữ 50% ảnh nhóm gắn không có lớp hiếm (--pool-keep 0.5, bỏ 1.683 ảnh nền trơn); dừng ở epoch 63 theo yêu cầu, train tiếp bằng --resume đến 80. Kém v7b ở cả 3 tập khóa (mAP50-95 smoke 0,153, lề đường 0,173, cận cảnh 0,549), ảnh demo 7/12, cận cảnh 85 đúng thùng và 2 SAI THÙNG. Giả thuyết "ảnh nền trơn làm kém" không được ủng hộ: bỏ bớt chúng làm kết quả tệ hơn. Không đổi model demo.
 
 ## Bộ sàng lọc pin (battery / not_battery)
 
